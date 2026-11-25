@@ -14,20 +14,31 @@ import type { ExpoConfig, ConfigContext } from 'expo/config';
  */
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: 'Consumer App', // PLACEHOLDER brand name
-  slug: 'consumer-app', // PLACEHOLDER slug
-  scheme: 'consumerapp', // PLACEHOLDER deep-link scheme
-  version: '0.1.0',
+  name: 'ArtRestOS',
+  slug: 'artrestos',
+  scheme: 'artrestos',
+  version: '1.0.0',
+  icon: './assets/icon.png',
+  backgroundColor: '#121011',
+  splash: { image: './assets/splash.png', resizeMode: 'contain', backgroundColor: '#121011' },
   orientation: 'portrait',
   userInterfaceStyle: 'dark',
   newArchEnabled: true,
   ios: {
     supportsTablet: true,
-    bundleIdentifier: 'com.example.consumerapp', // PLACEHOLDER
+    bundleIdentifier: 'am.artrestos.app',
+    buildNumber: '1',
+    infoPlist: {
+      ITSAppUsesNonExemptEncryption: false,
+      // Test servers may be plain http; tighten once the API is https-only.
+      NSAppTransportSecurity: { NSAllowsArbitraryLoads: true },
+    },
     usesAppleSignIn: true, // CX-APP-2: Apple sign-in entitlement (dev build)
   },
   android: {
-    package: 'com.example.consumerapp', // PLACEHOLDER
+    package: 'am.artrestos.app',
+    versionCode: 1,
+    adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#121011' },
     edgeToEdgeEnabled: true,
   },
   web: {
@@ -36,6 +47,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   plugins: [
     'expo-router',
+    ['expo-build-properties', { android: { usesCleartextTraffic: true } }],
     'expo-localization',
     'expo-secure-store',
     'expo-apple-authentication',
@@ -52,6 +64,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     typedRoutes: true,
   },
   extra: {
+    ...(process.env.EAS_PROJECT_ID ? { eas: { projectId: process.env.EAS_PROJECT_ID } } : {}),
     // Single typed source of the API base URL for runtime (see src/config.ts).
     apiBaseUrl: process.env.EXPO_PUBLIC_API_BASE_URL ?? '',
     // Google OAuth client IDs (expo-auth-session). Set the EXPO_PUBLIC_GOOGLE_* env
