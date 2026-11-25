@@ -30,6 +30,7 @@ export default function RootLayout() {
                 headerTintColor: colors.text,
                 headerTitleStyle: { fontWeight: '700' },
                 contentStyle: { backgroundColor: colors.bg },
+                headerBackButtonDisplayMode: 'minimal',
               }}
             >
               <Stack.Screen name="index" options={{ headerShown: false }} />
