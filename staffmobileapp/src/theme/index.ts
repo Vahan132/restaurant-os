@@ -1,15 +1,27 @@
-/** ArtRestOS Staff — dark theme tokens (shared by POS, Waiter, Host, Kitchen). */
+/**
+ * ArtRestOS Staff — dark theme tokens (shared by POS, Waiter, Host, Kitchen).
+ * Brand (logo kit v1): Ink #23201A, Terracotta #BE4D2B, Terracotta light (on
+ * dark) #E8875F, Cream #FAF6EE, Sage #7D8B6A.
+ */
+export const brand = {
+  ink: '#23201A',
+  terracotta: '#BE4D2B',
+  terracottaLight: '#E8875F',
+  cream: '#FAF6EE',
+  sage: '#7D8B6A',
+} as const;
+
 export const colors = {
-  bg: '#121011',
-  surface: '#1C1A1B',
-  surfaceAlt: '#262324',
-  border: '#332F30',
-  text: '#FFFFFF',
-  textMuted: '#A8A2A4',
-  textFaint: '#6E6769',
-  accent: '#FF6F61',
-  accentText: '#1A0F0E',
-  accentMuted: '#FF6F6133',
+  bg: '#1B1914',
+  surface: brand.ink,
+  surfaceAlt: '#2F2B23',
+  border: '#3D382E',
+  text: brand.cream,
+  textMuted: '#B8B0A2',
+  textFaint: '#7A7366',
+  accent: brand.terracottaLight,
+  accentText: brand.ink,
+  accentMuted: '#E8875F33',
   success: '#22C55E',
   successMuted: '#22C55E26',
   warn: '#F59E0B',

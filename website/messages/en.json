@@ -1,6 +1,6 @@
 {
   "common": {
-    "brand": "Restaurant OS",
+    "brand": "ArtRestOS",
     "getStartedFree": "Get started free",
     "seePricing": "See pricing",
     "readDocs": "Read the docs",
@@ -8,50 +8,50 @@
     "interval": "{interval, select, month {/mo} year {/yr} other {/{interval}}}"
   },
   "metadata": {
-    "defaultTitle": "Restaurant OS — The operating system for modern restaurants.",
-    "siteDescription": "Restaurant OS unifies point-of-sale, kitchen display, tables & reservations, QR ordering and live reporting in one warm, fast platform — so your team can focus on the food.",
+    "defaultTitle": "ArtRestOS — The operating system for modern restaurants.",
+    "siteDescription": "ArtRestOS unifies point-of-sale, kitchen display, tables & reservations, QR ordering and live reporting in one warm, fast platform — so your team can focus on the food.",
     "home": {
-      "description": "Restaurant OS unifies point-of-sale, kitchen display, tables & reservations, QR ordering and live reporting in one warm, fast platform — so your team can focus on the food."
+      "description": "ArtRestOS unifies point-of-sale, kitchen display, tables & reservations, QR ordering and live reporting in one warm, fast platform — so your team can focus on the food."
     },
     "about": {
       "title": "About",
-      "description": "Restaurant OS is built by people who’ve worked the line — software that respects the craft and the pace of a restaurant."
+      "description": "ArtRestOS is built by people who’ve worked the line — software that respects the craft and the pace of a restaurant."
     },
     "pricing": {
       "title": "Pricing",
-      "description": "Simple, flat monthly pricing for Restaurant OS — Starter, Growth and Pro. No per-sale fees, 14-day free trial."
+      "description": "Simple, flat monthly pricing for ArtRestOS — Starter, Growth and Pro. No per-sale fees, 14-day free trial."
     },
     "docs": {
       "title": "Documentation",
-      "description": "Everything you need to set up and run Restaurant OS — from your first menu to live reporting."
+      "description": "Everything you need to set up and run ArtRestOS — from your first menu to live reporting."
     },
     "login": {
       "title": "Log in",
-      "description": "Sign in to your Restaurant OS account."
+      "description": "Sign in to your ArtRestOS account."
     },
     "signup": {
       "title": "Get started",
-      "description": "Create your Restaurant OS account and start serving today."
+      "description": "Create your ArtRestOS account and start serving today."
     },
     "forgot": {
       "title": "Forgot password",
-      "description": "Request a link to reset your Restaurant OS password."
+      "description": "Request a link to reset your ArtRestOS password."
     },
     "reset": {
       "title": "Reset password",
-      "description": "Choose a new password for your Restaurant OS account."
+      "description": "Choose a new password for your ArtRestOS account."
     },
     "account": {
       "title": "Account",
-      "description": "Manage your Restaurant OS account, subscription and billing."
+      "description": "Manage your ArtRestOS account, subscription and billing."
     },
     "privacy": {
       "title": "Privacy Policy",
-      "description": "How Restaurant OS collects, uses and protects personal data under Armenian data-protection law. Draft pending legal review."
+      "description": "How ArtRestOS collects, uses and protects personal data under Armenian data-protection law. Draft pending legal review."
     },
     "terms": {
       "title": "Terms & Conditions",
-      "description": "The agreement governing use of the Restaurant OS platform, including the 7-day free trial and billing terms. Draft pending legal review."
+      "description": "The agreement governing use of the ArtRestOS platform, including the 7-day free trial and billing terms. Draft pending legal review."
     }
   },
   "nav": {
@@ -148,7 +148,7 @@
     },
     "testimonials": {
       "eyebrow": "Loved by operators",
-      "title": "Kitchens and dining rooms run calmer on Restaurant OS",
+      "title": "Kitchens and dining rooms run calmer on ArtRestOS",
       "items": {
         "0": { "quote": "We switched mid-summer and our tickets times dropped within a week. The kitchen display alone was worth it.", "name": "Lena Petrosyan", "role": "Owner · Olive & Ember" },
         "1": { "quote": "QR ordering took the pressure off the floor on weekends. Guests love it and our covers went up.", "name": "Marco Ferraro", "role": "GM · Trattoria Nonna" },
@@ -257,7 +257,7 @@
       "dedicatedManager": "Dedicated success manager"
     },
     "comparison": {
-      "caption": "Feature comparison across Restaurant OS plans",
+      "caption": "Feature comparison across ArtRestOS plans",
       "header": "Compare plans",
       "included": "Included",
       "notIncluded": "Not included",
@@ -299,7 +299,7 @@
       },
       "hardware": {
         "q": "What hardware do I need?",
-        "a": "Restaurant OS runs in the browser, so any reasonably modern tablet, laptop, or POS terminal works. Kitchen displays only need a screen and a browser."
+        "a": "ArtRestOS runs in the browser, so any reasonably modern tablet, laptop, or POS terminal works. Kitchen displays only need a screen and a browser."
       },
       "cut": {
         "q": "Do you take a cut of my sales?",
@@ -358,7 +358,7 @@
       "forgot": "Forgot password?",
       "submit": "Sign in",
       "submitting": "Signing in…",
-      "footer": "New to Restaurant OS? <link>Create an account</link>",
+      "footer": "New to ArtRestOS? <link>Create an account</link>",
       "toastSuccess": "Welcome back",
       "toastError": "Couldn’t sign you in"
     },
@@ -431,7 +431,7 @@
     "nav": { "back": "Back", "continue": "Continue", "create": "Create account", "creating": "Creating account…" },
     "signin": "Already have an account? <link>Sign in</link>",
     "toastSuccess": "Your account is ready",
-    "toastSuccessDesc": "Welcome to Restaurant OS.",
+    "toastSuccessDesc": "Welcome to ArtRestOS.",
     "toastError": "Couldn’t create your account"
   },
   "account": {
@@ -612,7 +612,7 @@
   "docs": {
     "index": {
       "eyebrow": "Documentation",
-      "title": "Run Restaurant OS like a pro",
+      "title": "Run ArtRestOS like a pro",
       "intro": "Practical guides for every part of the platform — set up your restaurant, build your menu and floor, run service, and grow with your numbers. New here? Start with <link>Getting started</link>."
     },
     "sections": {

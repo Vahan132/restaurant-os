@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent, type ReactNode } from 'react';
+import brandLogo from '@/assets/brand/logo-horizontal.svg';
 import { useTranslations } from 'next-intl';
 import { useAuthControllerLogin } from '@/api/generated/auth/auth';
 import { useDevicesControllerEnroll } from '@/api/generated/devices/devices';
@@ -100,6 +101,8 @@ function EnrollDeviceScreen() {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-gray-100 p-6">
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={brandLogo.src} alt="ArtRestOS" className="mb-4 h-9 w-auto" />
         <h1 className="text-3xl font-bold text-gray-900">{t('title')}</h1>
         <p className="mt-2 text-base text-gray-500">{t('subtitle')}</p>
 

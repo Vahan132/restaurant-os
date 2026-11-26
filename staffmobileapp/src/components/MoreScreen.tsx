@@ -17,6 +17,7 @@ import { resetDevice, signOut } from '@/lib/session';
 import { APP_VERSION } from '@/config';
 import { Card, Chip, H1, P, Row, Screen } from '@/components/ui';
 import { LanguagePicker } from '@/components/LanguagePicker';
+import { BrandLogo } from '@/components/BrandLogo';
 import { ConnectionDot } from '@/components/ConnectionDot';
 import { Avatar, StaffLoginScreen } from '@/components/gates/StaffLoginScreen';
 import { colors, radii, space } from '@/theme';
@@ -162,6 +163,13 @@ export function MoreScreen() {
           }
         />
       </Section>
+
+      <View style={{ alignItems: 'center', paddingVertical: space.lg, gap: 6 }}>
+        <BrandLogo height={22} />
+        <P style={{ fontSize: 12 }}>
+          {t('version')} {APP_VERSION}
+        </P>
+      </View>
 
       <Modal visible={switching} animationType="slide" onRequestClose={() => setSwitching(false)}>
         <View style={{ flex: 1, backgroundColor: colors.bg }}>

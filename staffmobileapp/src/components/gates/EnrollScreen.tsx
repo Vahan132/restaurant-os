@@ -8,6 +8,7 @@ import { normalizeBaseUrl, useEndpointStore } from '@/stores/endpoint';
 import { useDeviceStore, type DeviceSurface } from '@/stores/device';
 import { Button, Card, Chip, Field, H1, P, Row, Screen } from '@/components/ui';
 import { LanguagePicker } from '@/components/LanguagePicker';
+import { BrandLogo } from '@/components/BrandLogo';
 import { colors, radii, space } from '@/theme';
 
 /**
@@ -108,7 +109,7 @@ export function EnrollScreen() {
   return (
     <Screen scroll edges={['top', 'bottom']}>
       <Row style={{ justifyContent: 'space-between' }}>
-        <Text style={{ color: colors.accent, fontWeight: '800', fontSize: 16 }}>ArtRestOS</Text>
+        <BrandLogo height={26} />
         <LanguagePicker compact />
       </Row>
       <H1>{t('title')}</H1>

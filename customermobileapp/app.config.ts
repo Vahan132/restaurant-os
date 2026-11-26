@@ -3,9 +3,8 @@ import type { ExpoConfig, ConfigContext } from 'expo/config';
 /**
  * App config.
  *
- * NOTE (placeholders): `name`, `slug`, and the iOS/Android bundle identifiers below
- * are PLACEHOLDERS. Replace them with the real brand identifiers once the brand is
- * finalized. See README "Placeholders".
+ * Brand: ArtRestOS guest app (`am.artrestos.app`). Icons/splash come from the
+ * ArtRestOS logo kit v1 (terracotta variants).
  *
  * `EXPO_PUBLIC_API_BASE_URL` is read from the environment and surfaced to runtime code
  * via `expo-constants` (`Constants.expoConfig.extra.apiBaseUrl`). It is also directly
@@ -19,8 +18,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   scheme: 'artrestos',
   version: '1.0.0',
   icon: './assets/icon.png',
-  backgroundColor: '#121011',
-  splash: { image: './assets/splash.png', resizeMode: 'contain', backgroundColor: '#121011' },
+  backgroundColor: '#1B1914',
   orientation: 'portrait',
   userInterfaceStyle: 'dark',
   newArchEnabled: true,
@@ -38,15 +36,20 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   android: {
     package: 'am.artrestos.app',
     versionCode: 1,
-    adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#121011' },
+    adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#BE4D2B' },
     edgeToEdgeEnabled: true,
   },
   web: {
     bundler: 'metro',
     output: 'static',
+    favicon: './assets/favicon.png',
   },
   plugins: [
     'expo-router',
+    [
+      'expo-splash-screen',
+      { image: './assets/splash-icon.png', imageWidth: 288, backgroundColor: '#BE4D2B', resizeMode: 'contain' },
+    ],
     ['expo-build-properties', { android: { usesCleartextTraffic: true } }],
     'expo-localization',
     'expo-secure-store',

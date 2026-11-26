@@ -3,7 +3,7 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 
 export const metadata: Metadata = {
-  title: "Platform Admin",
+  title: "ArtRestOS — Platform Admin",
   description: "Internal platform administration panel",
 };
 

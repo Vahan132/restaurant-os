@@ -1,0 +1,12 @@
+{
+  "name": "ArtRestOS",
+  "short_name": "ArtRestOS",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "theme_color": "#BE4D2B",
+  "background_color": "#FAF6EE",
+  "display": "standalone"
+}

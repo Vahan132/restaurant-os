@@ -19,6 +19,7 @@ import {
 } from '@/lib/kds/ticket';
 import { Button, Card, Centered, Chip, ErrorState, H1, H2, Loading, P, Row, Screen } from '@/components/ui';
 import { ConnectionDot } from '@/components/ConnectionDot';
+import { BrandLogo } from '@/components/BrandLogo';
 import { colors, radii, space } from '@/theme';
 
 const AGE_COLOR: Record<AgeLevel, string> = {
@@ -68,6 +69,7 @@ export default function KitchenScreen() {
   if (!station) {
     return (
       <Screen scroll>
+        <BrandLogo height={24} />
         <H1>{t('pickStation')}</H1>
         <P>{t('pickStationHint')}</P>
         {ALL_STATIONS.map((s) => (

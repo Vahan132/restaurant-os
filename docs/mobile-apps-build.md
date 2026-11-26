@@ -1,131 +1,199 @@
-# Mobile apps — TestFlight and Android internal testing
+# Publishing the ArtRestOS apps to test environments
 
-Three mobile apps ship from this repo:
-
-| App | Folder | iOS bundle ID / Android package | Platforms |
+| App | Folder | iOS bundle ID / Android package | Where testers get it |
 |---|---|---|---|
-| **ArtRestOS Staff** (waiter, POS, host/reservations, kitchen display) | `staffmobileapp/` | `am.artrestos.staff` | iOS + Android |
-| **ArtRestOS** (guest app: discovery, booking, QR ordering) | `customermobileapp/` | `am.artrestos.app` | iOS + Android |
-| **ArtRestOS Missed Calls** (missed-call sync for the host phone) | `mobile-reservation/android-missed-call-sync/` | `am.artrestos.missedcalls` | Android only |
+| **ArtRestOS Staff** (waiter/POS, host, kitchen display) | `staffmobileapp/` | `am.artrestos.staff` | TestFlight · Android APK or Play internal testing |
+| **ArtRestOS** (guest app) | `customermobileapp/` | `am.artrestos.app` | TestFlight · Android APK or Play internal testing |
+| **ArtRestOS Missed Calls** (host phone companion) | `mobile-reservation/android-missed-call-sync/` | `am.artrestos.missedcalls` | Android APK only |
+| Web apps (admin, POS, KDS, QR menu, website, platform admin) | `admin/`, `pos/`, … | — | Test server via the `deploy-web` workflow |
 
-All builds run on Expo's cloud build service (EAS), so a Mac isn't needed.
+Builds run on Expo's cloud build service (**EAS**). You don't need a Mac or Android Studio.
+Icons, splash screens and in-app logos come from `ArtRestOS-logo-kit/`
+(staff + missed-calls apps use the dark variant on Ink `#23201A`; the guest app uses Terracotta `#BE4D2B`).
 
-## 0. One-time setup (≈10 min)
+---
 
-1. Install the EAS command line tool and sign in with the Expo account that will own the apps:
-   ```bash
-   npm i -g eas-cli
-   eas login
-   ```
-2. **Apple:** an Apple Developer Program membership, signed in to App Store Connect. EAS creates the
-   certificates, provisioning profiles and bundle IDs for you during the first iOS build; just sign in
-   with your Apple ID when it asks.
-3. **App Store Connect:** create one app record per iOS app (My Apps → +):
-   - *ArtRestOS Staff*, bundle ID `am.artrestos.staff`, SKU `artrestos-staff`
-   - *ArtRestOS*, bundle ID `am.artrestos.app`, SKU `artrestos-app`
+## Part A — one-time setup (about 30 minutes)
 
-   (If the bundle IDs don't show in the list yet, run the first `eas build` below — it registers them —
-   then create the records.)
-4. **Google Play (only if you use the Play internal testing track):** create the apps
-   *ArtRestOS Staff* (`am.artrestos.staff`) and *ArtRestOS* (`am.artrestos.app`) in Play Console.
-   Play requires the **first** upload of each app to be done by hand in the console (step 3B).
+### A1. Accounts you need
+- **Expo account** (free): https://expo.dev/signup — this owns the builds.
+- **Apple Developer Program** membership ($99/year) on the Apple ID that will publish.
+- **Google Play Console** account ($25 once) — only if you want the Play internal testing track.
+  For quick Android testing, APK links (Part C, option 1) need no Play account.
 
-## 1. Set the server address
-
-- **Staff app:** nothing to bake in. Each device asks for the server address (cloud API or local hub)
-  when a manager sets it up. Optionally pre-fill it by setting `EXPO_PUBLIC_API_BASE_URL` in
-  `staffmobileapp/eas.json` (`build.base.env`), e.g. `https://your-domain/res/api`.
-- **Guest app:** the API address **must** be set before building — open `customermobileapp/eas.json`
-  and set `build.base.env.EXPO_PUBLIC_API_BASE_URL` (e.g. `https://your-domain/res/api`). Google
-  sign-in client IDs go in the same block (blank = Google button disabled; phone OTP and Apple still work).
-
-> The API should be reachable from phones over the internet (not only via Tailscale). Plain `http`
-> works in these test builds (App Transport Security / cleartext are relaxed), but switch to `https`
-> before the public App Store release.
-
-## 2. Link each app to EAS (first time only)
-
+### A2. Install the build tool and sign in
+On your PC (PowerShell or terminal), from the repo root:
 ```bash
-cd staffmobileapp && npm install && eas init        # creates the EAS project
-cd ../customermobileapp && npm install && eas init
-cd ../mobile-reservation/android-missed-call-sync && npm install && eas init
+npm install -g eas-cli
+eas login              # your Expo account
+eas whoami             # check
 ```
 
-For the two apps that use `app.config.ts` (staff and guest), `eas init` prints a project ID. Store it
-so every build picks it up:
-
+### A3. Install each app's packages and link it to EAS
 ```bash
-eas env:create --name EAS_PROJECT_ID --value <printed-id> --environment production --environment preview --visibility plaintext
+cd staffmobileapp
+npm install
+eas init               # answer "Yes" to create the project "artrestos-staff"
+
+cd ../customermobileapp
+npm install
+eas init               # creates "artrestos"
+
+cd ../mobile-reservation/android-missed-call-sync
+npm install
+eas init               # creates "artrestos-missed-calls" (writes the ID into app.json itself)
+```
+The staff and guest apps use `app.config.ts`, so `eas init` prints a **project ID** instead of
+writing it. Save it for each app (run inside that app's folder):
+```bash
+eas env:create --name EAS_PROJECT_ID --value <the-printed-id> --environment production --environment preview --visibility plaintext
 ```
 
-(or add `"EAS_PROJECT_ID": "<id>"` to `build.base.env` in that app's `eas.json`).
+### A4. Set the server address
+- **Guest app (required):** open `customermobileapp/eas.json` → `build.base.env` and set
+  `"EXPO_PUBLIC_API_BASE_URL": "https://<your-server>/res/api"`.
+  Optional in the same block: the three `EXPO_PUBLIC_GOOGLE_*_CLIENT_ID` values (left blank, the Google
+  button is hidden; phone and Apple sign-in still work).
+- **Staff app (optional):** each device asks for the server when a manager sets it up. To pre-fill it,
+  set the same `EXPO_PUBLIC_API_BASE_URL` in `staffmobileapp/eas.json`.
+- The address must be reachable from phones on the internet (a Tailscale-only address won't work for
+  testers). Plain `http://` works in these test builds; switch to `https://` before a public release.
 
-## 3. Build and upload
+### A5. Create the app records in App Store Connect
+https://appstoreconnect.apple.com → **Apps** → **+** → **New App**:
 
-### A. iOS → TestFlight
+| Field | Staff app | Guest app |
+|---|---|---|
+| Platform | iOS | iOS |
+| Name | ArtRestOS Staff | ArtRestOS |
+| Primary language | English (or Armenian) | same |
+| Bundle ID | `am.artrestos.staff` | `am.artrestos.app` |
+| SKU | `artrestos-staff` | `artrestos-app` |
 
+If the bundle ID isn't in the dropdown yet, do the first iOS build (B1) — EAS registers it — then
+come back and create the record.
+
+---
+
+## Part B — iPhone / iPad → TestFlight
+
+### B1. Build and upload
 ```bash
 cd staffmobileapp
 eas build --platform ios --profile production --auto-submit
+```
+The first time, EAS asks you to:
+1. **Sign in with your Apple ID** (and enter the 2-factor code) — type this yourself in the terminal.
+2. **Select the team**, then answer **Yes** to "Generate a new Apple Distribution Certificate" and
+   "Generate a new Provisioning Profile".
+3. For upload, let EAS **create an App Store Connect API key** (recommended) when it asks.
+
+The build takes about 15–25 minutes in the cloud; `--auto-submit` then uploads it to App Store Connect.
+You can close the terminal — progress is on https://expo.dev → your project → Builds / Submissions.
+
+Repeat for the guest app:
+```bash
 cd ../customermobileapp
 eas build --platform ios --profile production --auto-submit
 ```
 
-`--auto-submit` uploads to App Store Connect when the build finishes (~15–25 min). Then in App Store
-Connect → TestFlight: answer the export-compliance question (already declared “no non-exempt
-encryption”), add your internal testers group, and they get it in the TestFlight app.
+### B2. Release it to testers
+1. App Store Connect → your app → **TestFlight**. Wait until the build shows **Ready to Submit /
+   Ready to Test** (Apple processes it for 5–30 min).
+2. If asked about **Export Compliance**, it is already declared in the app ("No" non-exempt encryption).
+3. **Internal testing** (up to 100 people in your App Store Connect team, no review):
+   **Internal Testing → +** → create a group (e.g. "Restaurant team") → add testers → enable the build.
+4. **External testing** (anyone by email or public link, needs a short Beta App Review, ~1 day):
+   **External Testing → +** → add a group → add the build → fill "What to Test" and a contact email →
+   **Submit for Review**. After approval, turn on the **Public Link** if you want to share a link.
+5. Testers install **TestFlight** from the App Store, accept the invite, and tap **Install**.
 
-### B. Android → internal testing
+---
 
-**Option 1 — fastest (no Play Console):** installable APKs shared by link/QR:
+## Part C — Android
 
+### Option 1 — APK links (fastest, no Play Console)
 ```bash
-cd staffmobileapp && eas build --platform android --profile preview
-cd ../customermobileapp && eas build --platform android --profile preview
-cd ../mobile-reservation/android-missed-call-sync && eas build --platform android --profile preview
+cd staffmobileapp
+eas build --platform android --profile preview
+
+cd ../customermobileapp
+eas build --platform android --profile preview
+
+cd ../mobile-reservation/android-missed-call-sync
+eas build --platform android --profile preview
 ```
+The first time, answer **Yes** to "Generate a new Android Keystore" (EAS stores it — keep using
+EAS for that app so updates keep the same signature).
+When each build finishes, its page on expo.dev shows an **Install** link and QR code. Testers open it
+on the phone, download the APK and allow "Install unknown apps" for their browser once.
 
-Each build page has a link/QR code testers open on their Android phone to install.
+### Option 2 — Google Play internal testing (closest to the real store)
+1. Play Console → **Create app** → name *ArtRestOS Staff*, app, free → create. (Repeat later for *ArtRestOS*.)
+2. Build an app bundle:
+   ```bash
+   cd staffmobileapp
+   eas build --platform android --profile production
+   ```
+3. Download the `.aab` from the build page. In Play Console: **Testing → Internal testing → Create new
+   release** → upload the `.aab` → add release notes → **Save → Review release → Start rollout**.
+   (Play requires the very first upload of each app to be done by hand like this.)
+4. **Testers** tab → create an email list → add testers → copy the **opt-in link** and send it.
+5. For later versions you can upload automatically: create a Google service-account key
+   (https://docs.expo.dev/submit/android/), then
+   `eas submit --platform android --profile production --latest`.
 
-**Option 2 — Play internal testing track:**
+Play also asks you to complete the **App content** forms (privacy policy URL, data safety, ads, target
+audience) before the first rollout — internal testing allows a draft state for most of them.
 
-```bash
-cd staffmobileapp && eas build --platform android --profile production
-```
+> The Missed Calls app stays on Option 1 (APK): it is built on an older Expo version, and it is a single
+> companion phone at the host stand, not a store app.
 
-Upload the first `.aab` by hand in Play Console → Testing → Internal testing → Create release.
-After that, later builds can go up automatically with `eas submit --platform android --latest`
-(needs a Play service-account key — see https://docs.expo.dev/submit/android/).
+---
 
-> The Missed Calls app is still on Expo SDK 51 (its call-log and foreground-service libraries), so
-> distribute it with Option 1 (APK). It's a single-device companion for the host phone.
-
-## 4. First run of the Staff app (each device)
-
+## Part D — first run of the Staff app on each device
 1. Open the app → **Set up this device**.
-2. Pick the mode: **Waiter / POS / Host** or **Kitchen display**.
-3. Server: *Cloud* with the API address (e.g. `https://your-domain/res/api`) — tap **Test connection** —
-   or *Local hub* with the hub's LAN address.
-4. Device name, then a **manager's** email + password (used once to authorize the device; not stored).
-5. Staff then tap their name and enter their 6-digit PIN (set PINs in admin → Staff).
+2. Mode: **Waiter / POS / Host** (phones and tablets for the floor) or **Kitchen display** (kitchen/bar tablet).
+3. Server: **Cloud** → `https://<your-server>/res/api` → **Test connection**; or **Local hub** with the
+   hub's LAN address.
+4. Device name, then a **manager's** email and password (used once to authorize the device; never stored).
+5. Staff tap their name and enter their **6-digit PIN** (PINs are set in Admin → Staff).
 
-What each role sees comes from the role's permissions in admin:
-- Tables / orders / checkout: `ORDER_*`, `PAYMENT_PROCESS`, `DISCOUNT_APPLY`, …
-- Reservations tab + missed calls: `RESERVATION_MANAGE` (and *Reservations* enabled in settings)
-- Requests tab (guest QR orders): `ORDER_EDIT`
-- Kitchen display: `KDS_ACCESS`
-- Shift report: `reports:shift:view`; fiscal X/Z: `fiscal:receipt:print` / `REPORTS_VIEW` (hub only)
+Role permissions decide what each person sees: reservations need `RESERVATION_MANAGE`, the kitchen
+display needs `KDS_ACCESS`, guest QR requests need `ORDER_EDIT`, the shift report needs
+`reports:shift:view`, HDM X/Z reports need `fiscal:receipt:print` / `REPORTS_VIEW` (Local hub only).
 
-## 5. New versions
+---
 
-- Bump `version` in `app.config.ts` / `app.json` for a user-visible release; build numbers
-  auto-increment (`autoIncrement` + `appVersionSource: remote`).
-- Re-run the same `eas build … --auto-submit` command.
+## Part E — web apps on the test server
+The `deploy-web` GitHub workflow builds and deploys **api, website, admin, pos, kds, customer and
+platform-admin** whenever `develop` is pushed (or run it by hand: GitHub → Actions → *deploy-web* →
+**Run workflow**). So to publish the new logos/favicons on the test server:
+```bash
+git checkout develop
+git merge feature/mobile-apps
+git push origin develop
+```
+Then open the apps under `/res/admin`, `/res/pos`, `/res/kds`, `/res/m/...`, `/res` and
+`/res/platform-admin` and hard-refresh (Ctrl+F5) to see the new favicon.
 
-## Checks done before handing over
+---
 
-- `staffmobileapp`: `npm run typecheck`, `npm test`, `expo export` for iOS and Android (Hermes bundles),
-  `expo prebuild` (native config: bundle IDs, ATS, cleartext, splash/icon) all pass.
-- `customermobileapp`: typecheck + unit tests with the regenerated API client.
-- Not done here: a native compile on EAS and testing on a physical device against a live server — the
-  first EAS build is the native compile.
+## Part F — publishing a new test version
+1. Change code, commit.
+2. For a user-visible version bump, edit `version` in `app.config.ts` (or `app.json` for Missed Calls).
+   Build numbers increase automatically.
+3. Run the same commands again:
+   - iOS: `eas build --platform ios --profile production --auto-submit` → it appears in TestFlight;
+     internal testers get it automatically, external groups need the new build added.
+   - Android APK: `eas build --platform android --profile preview` → share the new link.
+   - Play: `eas build --platform android --profile production` → `eas submit --platform android --latest`.
+
+## Troubleshooting
+- **"Bundle identifier is not available"** — the ID is taken by another Apple team; pick a new one in
+  `app.config.ts` (`ios.bundleIdentifier`) and in App Store Connect.
+- **Build fails on `npm ci`** — run `npm install` in that app folder, commit the updated
+  `package-lock.json`, build again.
+- **App opens but can't reach the server** — check the API address (Part A4) and that it is reachable
+  from mobile data, not only office Wi-Fi.
+- **Staff can't see a tab** — the role is missing the permission listed in Part D.

@@ -10,6 +10,7 @@ import { getDeviceSecret, useDeviceStore } from '@/stores/device';
 import { Button, ErrorState, H1, H2, Loading, P, Row, Screen } from '@/components/ui';
 import { PIN_LENGTH, PinDots, PinPad } from '@/components/PinPad';
 import { LanguagePicker } from '@/components/LanguagePicker';
+import { BrandLogo } from '@/components/BrandLogo';
 import { colors, radii, space } from '@/theme';
 
 /**
@@ -60,7 +61,8 @@ export function StaffLoginScreen({
   return (
     <Screen edges={['top', 'bottom']}>
       <Row style={{ justifyContent: 'space-between', marginBottom: space.md }}>
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1, gap: 6 }}>
+          {!onCancel ? <BrandLogo height={24} style={{ marginBottom: 6 }} /> : null}
           <Text style={{ color: colors.accent, fontWeight: '800' }}>{deviceLabel ?? ts('appName')}</Text>
           <H1>{t('title')}</H1>
           <P>{t('subtitle')}</P>

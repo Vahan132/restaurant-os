@@ -23,7 +23,7 @@
       "blockedPermissions": [],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#121011"
+        "backgroundColor": "#23201A"
       }
     },
     "plugins": [

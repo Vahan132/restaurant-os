@@ -7,7 +7,7 @@ import { DeviceHydrator } from '@/components/DeviceHydrator';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Kitchen Display',
+  title: 'ArtRestOS Kitchen',
   description: 'RES Kitchen Display System',
 };
 

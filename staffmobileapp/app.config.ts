@@ -18,13 +18,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   orientation: 'default',
   icon: './assets/icon.png',
   userInterfaceStyle: 'dark',
-  backgroundColor: '#121011',
+  backgroundColor: '#23201A',
   newArchEnabled: true,
-  splash: {
-    image: './assets/splash.png',
-    resizeMode: 'contain',
-    backgroundColor: '#121011',
-  },
   ios: {
     bundleIdentifier: 'am.artrestos.staff',
     buildNumber: '1',
@@ -46,20 +41,20 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     versionCode: 1,
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
-      backgroundColor: '#121011',
+      backgroundColor: '#23201A',
     },
     edgeToEdgeEnabled: true,
     permissions: ['android.permission.VIBRATE'],
     blockedPermissions: ['android.permission.RECORD_AUDIO'],
   },
-  web: { bundler: 'metro', output: 'single' },
+  web: { bundler: 'metro', output: 'single', favicon: './assets/favicon.png' },
   plugins: [
     'expo-router',
     'expo-localization',
     'expo-secure-store',
     [
       'expo-splash-screen',
-      { image: './assets/splash-icon.png', imageWidth: 180, backgroundColor: '#121011', resizeMode: 'contain' },
+      { image: './assets/splash-icon.png', imageWidth: 200, backgroundColor: '#23201A', resizeMode: 'contain' },
     ],
     [
       'expo-build-properties',
