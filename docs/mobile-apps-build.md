@@ -49,15 +49,17 @@ writing it. Save it for each app (run inside that app's folder):
 eas env:create --name EAS_PROJECT_ID --value <the-printed-id> --environment production --environment preview --visibility plaintext
 ```
 
-### A4. Set the server address
-- **Guest app (required):** open `customermobileapp/eas.json` → `build.base.env` and set
-  `"EXPO_PUBLIC_API_BASE_URL": "https://<your-server>/res/api"`.
-  Optional in the same block: the three `EXPO_PUBLIC_GOOGLE_*_CLIENT_ID` values (left blank, the Google
-  button is hidden; phone and Apple sign-in still work).
-- **Staff app (optional):** each device asks for the server when a manager sets it up. To pre-fill it,
-  set the same `EXPO_PUBLIC_API_BASE_URL` in `staffmobileapp/eas.json`.
-- The address must be reachable from phones on the internet (a Tailscale-only address won't work for
-  testers). Plain `http://` works in these test builds; switch to `https://` before a public release.
+### A4. Server address (already set)
+- Both apps are built against the global API **`https://api.artrestos.am`** — it's preset in
+  `build.base.env.EXPO_PUBLIC_API_BASE_URL` of `staffmobileapp/eas.json` and `customermobileapp/eas.json`.
+  The domain must be live first (see `docs/artrestos-domain.md`).
+- Staff app: a manager can still change the address on the device (e.g. a hub's LAN URL `http://<hub-ip>/api`).
+- Guest app, optional in the same block: the three `EXPO_PUBLIC_GOOGLE_*_CLIENT_ID` values (left blank, the
+  Google button is hidden; phone and Apple sign-in still work).
+- Table QR codes are now `https://{slug}.artrestos.am/qr-menu?qr=<table>`; the guest app's scanner reads the
+  restaurant from the subdomain (old `/res/m/<slug>` codes still scan).
+- Mobile app changes never deploy to the server: `deploy-web` ignores pushes that only touch
+  `staffmobileapp/`, `customermobileapp/`, `mobile-reservation/`.
 
 ### A5. Create the app records in App Store Connect
 https://appstoreconnect.apple.com → **Apps** → **+** → **New App**:

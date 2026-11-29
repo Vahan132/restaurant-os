@@ -40,7 +40,7 @@ instance.interceptors.request.use((config: InternalAxiosRequestConfig) => {
 let refreshPromise: Promise<string | null> | null = null;
 
 // Next strips the basePath from router paths, but a hard `window.location`
-// navigation does not — so prefix it explicitly (e.g. /res/login).
+// navigation does not — so prefix it explicitly (basePath is empty now, served at artrestos.am).
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 function clearAndRedirect() {

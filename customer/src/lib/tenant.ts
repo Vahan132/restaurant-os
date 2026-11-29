@@ -7,8 +7,8 @@
  * dev / slug fallback). The table, when present, comes from the `?qr=` query param.
  *
  * IMPORTANT — path-based deployment: the app is served under a Next.js basePath
- * (e.g. /res/m), so `window.location.pathname` still INCLUDES that prefix
- * ("/res/m/<slug>"). The slug must be read from the basePath-STRIPPED path that
+ * (e.g. /qr-menu), so `window.location.pathname` still INCLUDES that prefix
+ * ("/qr-menu/<slug>"). The slug must be read from the basePath-STRIPPED path that
  * Next exposes via `usePathname()`. `TenantProvider` publishes that value here so
  * non-React callers (the axios interceptor, the cart storage key) can read it.
  */
@@ -22,7 +22,40 @@ let activeSlug = '';
  * never drift. Used to strip the prefix off `window.location.pathname` in the
  * {@link resolveSlug} fallback below. Empty string = no basePath.
  */
-export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '/res/m';
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '/qr-menu';
+
+/**
+ * Platform root domain. On the cloud each restaurant has its own subdomain
+ * ({slug}.artrestos.am/qr-menu?qr=T5), and the subdomain IS the slug. Must match
+ * the API's PLATFORM_ROOT_DOMAIN. Empty string disables host-based resolution.
+ */
+export const PLATFORM_ROOT_DOMAIN = (
+  process.env.NEXT_PUBLIC_PLATFORM_ROOT_DOMAIN ?? 'artrestos.am'
+)
+  .trim()
+  .toLowerCase();
+
+/**
+ * Slug from a hostname directly under the root domain: "demo.artrestos.am" ->
+ * "demo". '' for the root itself, "www", deeper names, other hosts and IPs.
+ * Mirrors the API's TenantResolverService.subdomainSlug.
+ */
+export function slugFromHostname(
+  hostname: string | null | undefined,
+  root: string = PLATFORM_ROOT_DOMAIN,
+): string {
+  const host = (hostname ?? '').trim().toLowerCase().split(':')[0] ?? '';
+  if (!root || !host.endsWith(`.${root}`)) return '';
+  const label = host.slice(0, -(root.length + 1));
+  if (!label || label === 'www' || label.includes('.')) return '';
+  return label;
+}
+
+/** Slug from the current browser host ('' on the server / non-tenant hosts). */
+export function slugFromHost(): string {
+  if (typeof window === 'undefined') return '';
+  return slugFromHostname(window.location.hostname);
+}
 
 /**
  * Extract the restaurant slug from a basePath-STRIPPED path (what `usePathname()`
@@ -36,7 +69,7 @@ export function slugFromPathname(pathname: string | null | undefined): string {
 /**
  * Fallback slug resolution straight from `window.location.pathname` (always
  * synchronously correct on the client), stripping the known basePath first so
- * "/res/m/tavern-ararat" -> "tavern-ararat" (NOT "res"). Returns '' on the
+ * "/qr-menu/tavern-ararat" -> "tavern-ararat" (NOT "res"). Returns '' on the
  * server or for the basePath root. This is the safety net that makes the
  * `X-Restaurant-Slug` header reliable regardless of when TenantProvider publishes.
  */
@@ -79,7 +112,9 @@ export function setActiveSlug(slug: string): void {
  * Returns '' during SSR (before the browser context exists) or for the root path.
  */
 export function resolveSlug(): string {
-  return activeSlug || slugFromLocation();
+  // Subdomain wins ({slug}.artrestos.am/qr-menu); the path form
+  // (/qr-menu/<slug>) stays as the fallback for IPs, localhost and dev.
+  return slugFromHost() || activeSlug || slugFromLocation();
 }
 
 /**

@@ -16,7 +16,7 @@ export class ProvisionHubDto {
 
   @ApiPropertyOptional({
     description:
-      'Cloud API base the hub syncs from, e.g. https://your-server/res/api. The ' +
+      'Cloud API base the hub syncs from, e.g. https://your-server/api. The ' +
       'admin sends its own origin; leave blank only if the hub will be pointed later.',
   })
   @IsOptional()

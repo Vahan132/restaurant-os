@@ -2050,7 +2050,7 @@
     "preparing": "Պատրաստվում է…",
     "dlStep1": "Բացեք ներբեռնված ֆայլը հանգույցի համակարգչում։",
     "dlStep2": "Կրկնակի սեղմեք run.cmd (Windows) կամ run.sh (Mac/Linux)։ Docker Desktop-ը պետք է տեղադրված լինի։",
-    "dlStep3": "Առաջին անգամ սպասեք մի քանի րոպե, ապա բացեք http://localhost/res/pos։",
+    "dlStep3": "Առաջին անգամ սպասեք մի քանի րոպե, ապա բացեք http://localhost/pos։",
     "updateNow": "Թարմացնել հիմա",
     "updateRequested": "Թարմացումը պահանջված է {when}",
     "updateQueued": "Թարմացումը պահանջված է․ հաբը կթարմանա մոտ մեկ րոպեում։",

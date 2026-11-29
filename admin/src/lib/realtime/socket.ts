@@ -5,7 +5,7 @@ import { useAuthStore } from '@/stores/auth';
 /**
  * Realtime endpoint config. Behind the path-based reverse proxy the socket.io
  * server is reached at the bare host (NEXT_PUBLIC_SOCKET_BASE_URL) while the
- * client `path` is overridden to /res/socket.io — nginx maps that back to the
+ * client `path` is overridden to /socket.io — nginx maps that back to the
  * backend's default /socket.io/. Both fall back to dev defaults when unset.
  */
 // Socket host:
@@ -20,14 +20,14 @@ const SOCKET_BASE_URL = ENV_SOCKET_BASE
   : process.env.NODE_ENV === 'production'
     ? '' // same origin (window.location)
     : 'http://localhost:3001';
-// Path is the reverse-proxied socket.io path in production (/res/socket.io),
+// Path is the reverse-proxied socket.io path in production (/socket.io),
 // which nginx maps back to the backend's default /socket.io; dev uses default.
 const ENV_SOCKET_PATH = process.env.NEXT_PUBLIC_SOCKET_PATH;
 const SOCKET_PATH =
   ENV_SOCKET_PATH !== undefined
     ? ENV_SOCKET_PATH || undefined
     : process.env.NODE_ENV === 'production'
-      ? '/res/socket.io'
+      ? '/socket.io'
       : undefined;
 
 /**

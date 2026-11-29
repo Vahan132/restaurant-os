@@ -106,7 +106,7 @@ function isAuthEndpoint(url?: string): boolean {
 }
 
 // Next strips the basePath from router paths, but a hard `window.location`
-// navigation does not — so prefix it explicitly (e.g. /res/pos/login).
+// navigation does not — so prefix it explicitly (e.g. /pos/login).
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 function redirectToLogin(): void {

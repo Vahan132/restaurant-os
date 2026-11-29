@@ -2050,7 +2050,7 @@
     "preparing": "Preparing…",
     "dlStep1": "Unzip the downloaded file on the hub computer.",
     "dlStep2": "Double-click run.cmd (Windows) or run.sh (Mac/Linux). Docker Desktop must be installed.",
-    "dlStep3": "Wait a few minutes on the first run, then open http://localhost/res/pos.",
+    "dlStep3": "Wait a few minutes on the first run, then open http://localhost/pos.",
     "updateNow": "Update now",
     "updateRequested": "Update requested {when}",
     "updateQueued": "Update requested — the hub will update within about a minute.",

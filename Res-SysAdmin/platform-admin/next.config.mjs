@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-const basePath = "/res/platform-admin";
+const basePath = "";
 
 const nextConfig = {
   reactStrictMode: true,

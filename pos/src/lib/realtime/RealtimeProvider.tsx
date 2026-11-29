@@ -18,7 +18,7 @@ import { resolveSocketBaseUrl, resolveSocketPath, useEndpointStore } from '@/sto
  * Realtime endpoint config is resolved from the device's target (see
  * `@/stores/endpoint`):
  *  - Cloud: the socket.io server sits behind nginx — reach the bare host
- *    (NEXT_PUBLIC_SOCKET_BASE_URL) with the `path` overridden to /res/socket.io,
+ *    (NEXT_PUBLIC_SOCKET_BASE_URL) with the `path` overridden to /socket.io,
  *    which nginx maps back to the backend's default /socket.io/.
  *  - Local hub: connect to the hub's LAN base URL directly, with socket.io's
  *    default path (no reverse proxy in front of the hub).

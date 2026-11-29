@@ -59,7 +59,7 @@ export function DownloadHubModal({
     setBusy(true);
     try {
       const cloudUrl =
-        typeof window !== 'undefined' ? `${window.location.origin}/res/api` : undefined;
+        typeof window !== 'undefined' ? `${window.location.origin}/api` : undefined;
       const res = await customInstance<ProvisionResponse>({
         url: '/edge-nodes/provision',
         method: 'POST',

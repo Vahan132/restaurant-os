@@ -20,7 +20,7 @@
     "serverCloud": "Ամպ",
     "serverHub": "Տեղային հաբ",
     "apiUrl": "API հասցե",
-    "apiUrlHint": "Օրինակ՝ https://your-domain/res/api",
+    "apiUrlHint": "Օրինակ՝ https://api.artrestos.am",
     "hubUrl": "Հաբի հասցե",
     "hubUrlHint": "Օրինակ՝ http://192.168.1.20:3001",
     "test": "Ստուգել կապը",

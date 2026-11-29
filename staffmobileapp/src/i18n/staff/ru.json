@@ -20,7 +20,7 @@
     "serverCloud": "Облако",
     "serverHub": "Локальный хаб",
     "apiUrl": "Адрес API",
-    "apiUrlHint": "Например https://your-domain/res/api",
+    "apiUrlHint": "Например https://api.artrestos.am",
     "hubUrl": "Адрес хаба",
     "hubUrlHint": "Например http://192.168.1.20:3001",
     "test": "Проверить связь",

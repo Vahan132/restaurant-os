@@ -13,16 +13,16 @@ import { readPersistedTokens, withRefreshLock } from './refresh-lock';
 // API base URL.
 //  - An explicit NEXT_PUBLIC_API_BASE_URL always wins (cross-origin dev, or a
 //    pinned absolute URL).
-//  - Otherwise PRODUCTION defaults to a SAME-ORIGIN relative path (`/res/api`),
+//  - Otherwise PRODUCTION defaults to a SAME-ORIGIN relative path (`/api`),
 //    so ONE build runs unchanged on the cloud AND on an on-prem hub: both serve
-//    the admin app and the API under the same host via `/res/*`. The hub's LAN
+//    the admin app and the API under the same host via `/api`. The hub's LAN
 //    IP differs per install, so nothing host-specific may be baked in.
 //  - `next dev` falls back to the local API on :3001.
 const ENV_API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
 export const API_BASE_URL = ENV_API_BASE
   ? ENV_API_BASE.replace(/\/$/, '')
   : process.env.NODE_ENV === 'production'
-    ? '/res/api'
+    ? '/api'
     : 'http://localhost:3001';
 
 /** Normalized error shape surfaced to the app (from backend `{ error: {...} }`). */
@@ -135,7 +135,7 @@ function normalizeError(error: AxiosError): ApiError {
 }
 
 // Next strips the basePath from router paths, but a hard `window.location`
-// navigation does not — so prefix it explicitly (e.g. /res/admin/login).
+// navigation does not — so prefix it explicitly (e.g. /admin/login).
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 function redirectToLogin(): void {

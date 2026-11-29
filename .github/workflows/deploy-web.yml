@@ -18,6 +18,15 @@ name: deploy-web
 on:
   push:
     branches: [develop]
+    # Mobile apps ship through EAS (TestFlight / Play), never to the server.
+    # A push that ONLY touches these folders doesn't run this workflow at all;
+    # a mixed push still deploys, and the mobile folders are ignored by `detect`.
+    paths-ignore:
+      - 'staffmobileapp/**'
+      - 'customermobileapp/**'
+      - 'mobile-reservation/**'
+      - 'ArtRestOS-logo-kit/**'
+      - 'docs/mobile-apps-build.md'
   workflow_dispatch: {}
 
 permissions:
@@ -127,26 +136,35 @@ jobs:
           {
             echo 'args<<__ARGS__'
             case "${{ matrix.app }}" in
+              # Cloud layout: {slug}.artrestos.am/{admin,pos,kitchen,qr-menu},
+              # artrestos.am = website, platform.artrestos.am = platform admin,
+              # api.artrestos.am = API. Web apps call SAME-ORIGIN /api + /socket.io
+              # (nginx forwards them to the one API), so the same admin/pos/kds
+              # images also run on hubs.
               website)
-                echo 'NEXT_PUBLIC_API_BASE_URL=/res/api'
-                echo 'NEXT_PUBLIC_ADMIN_URL=/res/admin'
-                echo 'NEXT_PUBLIC_POS_URL=/res/pos'
-                echo 'NEXT_PUBLIC_KDS_URL=/res/kds'
-                echo 'NEXT_PUBLIC_CUSTOMER_URL_TEMPLATE=/res/m/{slug}?qr={qr}'
+                echo 'NEXT_PUBLIC_API_BASE_URL=/api'
+                echo 'NEXT_PUBLIC_ADMIN_URL=https://{slug}.artrestos.am/admin'
+                echo 'NEXT_PUBLIC_POS_URL=https://{slug}.artrestos.am/pos'
+                echo 'NEXT_PUBLIC_KDS_URL=https://{slug}.artrestos.am/kitchen'
+                echo 'NEXT_PUBLIC_CUSTOMER_URL_TEMPLATE=https://{slug}.artrestos.am/qr-menu?qr={qr}'
                 ;;
               admin)
-                echo 'NEXT_PUBLIC_API_BASE_URL=/res/api'
+                echo 'NEXT_PUBLIC_API_BASE_URL=/api'
                 echo 'NEXT_PUBLIC_SOCKET_BASE_URL='
-                echo 'NEXT_PUBLIC_SOCKET_PATH=/res/socket.io'
-                echo 'NEXT_PUBLIC_CUSTOMER_URL_TEMPLATE=/res/m/{slug}?qr={qr}'
+                echo 'NEXT_PUBLIC_SOCKET_PATH=/socket.io'
+                echo 'NEXT_PUBLIC_CUSTOMER_URL_TEMPLATE=https://{slug}.artrestos.am/qr-menu?qr={qr}'
                 ;;
               pos|kds)
-                echo 'NEXT_PUBLIC_API_BASE_URL=/res/api'
+                echo 'NEXT_PUBLIC_API_BASE_URL=/api'
                 echo 'NEXT_PUBLIC_SOCKET_BASE_URL='
-                echo 'NEXT_PUBLIC_SOCKET_PATH=/res/socket.io'
+                echo 'NEXT_PUBLIC_SOCKET_PATH=/socket.io'
                 ;;
-              customer|platform-admin)
-                echo 'NEXT_PUBLIC_API_BASE_URL=/res/api'
+              customer)
+                echo 'NEXT_PUBLIC_API_BASE_URL=/api'
+                echo 'NEXT_PUBLIC_PLATFORM_ROOT_DOMAIN=artrestos.am'
+                ;;
+              platform-admin)
+                echo 'NEXT_PUBLIC_API_BASE_URL=/api'
                 ;;
               api)
                 # EDGE-UPDATE-1: stamp the build so cloud + hub report the SAME
@@ -228,7 +246,7 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$SSH_USER@$SSH_HOST" \
-            "cd ~/restaurant-os && git pull --ff-only && docker compose pull && docker compose up -d && { docker compose exec -T proxy nginx -s reload || docker compose restart proxy; } && docker compose ps"
+            "cd ~/restaurant-os && git pull --ff-only && sh scripts/ensure-cert.sh && docker compose pull && docker compose up -d && { docker compose exec -T proxy nginx -s reload || docker compose restart proxy; } && docker compose ps"
 
   # ── EDGE-UPDATE-1 — publish the HUB images on the develop channel ────────────
   # The hub API is the SAME Dockerfile as the cloud API, so instead of a second

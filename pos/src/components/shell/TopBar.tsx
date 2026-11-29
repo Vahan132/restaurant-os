@@ -55,7 +55,7 @@ export function TopBar() {
 
   function logout() {
     clear();
-    // Hard navigation doesn't get Next's basePath, so prefix it (/res/pos/login).
+    // Hard navigation doesn't get Next's basePath, so prefix it (/pos/login).
     window.location.assign(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/login`);
   }
 

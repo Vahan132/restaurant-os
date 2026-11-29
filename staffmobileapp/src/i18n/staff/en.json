@@ -20,7 +20,7 @@
     "serverCloud": "Cloud",
     "serverHub": "Local hub",
     "apiUrl": "API address",
-    "apiUrlHint": "For example https://your-domain/res/api",
+    "apiUrlHint": "For example https://api.artrestos.am",
     "hubUrl": "Hub address",
     "hubUrlHint": "For example http://192.168.1.20:3001",
     "test": "Test connection",
