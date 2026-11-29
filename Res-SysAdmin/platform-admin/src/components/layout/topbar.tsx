@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useAuthStore } from "@/stores/auth-store";
 import { Button } from "@/components/ui/primitives";
 import { useLogout } from "@/hooks/use-auth";
@@ -19,6 +20,12 @@ export function Topbar() {
             {user?.role ? ` · ${user.role}` : ""}
           </p>
         </div>
+        <Link
+          href="/account"
+          className="text-sm font-medium text-gray-600 hover:text-gray-900 hover:underline"
+        >
+          Change password
+        </Link>
         <Button variant="secondary" size="sm" onClick={() => logout()} loading={loading}>
           Log out
         </Button>

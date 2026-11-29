@@ -13,6 +13,7 @@ const NAV = [
   { href: "/payments", label: "Payments" },
   { href: "/attributes", label: "Attributes" },
   { href: "/catalog", label: "Catalog" },
+  { href: "/email", label: "Email" },
 ];
 
 export function Sidebar() {

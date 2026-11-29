@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   ForbiddenException,
   NotFoundException,
@@ -42,3 +43,28 @@ export const OrganizationSlugAlreadyExists = () =>
 
 export const SubscriptionNotFound = () =>
   new NotFoundException({ code: 'SUBSCRIPTION_NOT_FOUND', message: 'Subscription not found.' });
+
+export const PlatformWrongCurrentPassword = () =>
+  new BadRequestException({
+    code: 'PLATFORM_WRONG_CURRENT_PASSWORD',
+    message: 'The current password is not correct.',
+  });
+
+export const PlatformSamePassword = () =>
+  new BadRequestException({
+    code: 'PLATFORM_SAME_PASSWORD',
+    message: 'Choose a password different from the current one.',
+  });
+
+export const EmailNotConfigured = () =>
+  new BadRequestException({
+    code: 'EMAIL_NOT_CONFIGURED',
+    message: 'Save a Resend API key first.',
+  });
+
+export const EmailEncryptionUnavailable = () =>
+  new BadRequestException({
+    code: 'EMAIL_ENCRYPTION_UNAVAILABLE',
+    message:
+      'FISCAL_MASTER_KEK is not set on the server, so the API key cannot be stored encrypted. Set it in .env (openssl rand -hex 32) or use RESEND_API_KEY.',
+  });

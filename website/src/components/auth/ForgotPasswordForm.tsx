@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AuthShell } from "./AuthShell";
 import { Field, Input } from "@/components/ui/Field";
@@ -16,6 +16,7 @@ import { clearableRegister } from "@/lib/form";
 export function ForgotPasswordForm() {
   const t = useTranslations("auth.forgot");
   const tv = useTranslations("validation");
+  const locale = useLocale();
   const [sent, setSent] = useState(false);
   const forgot = useForgotPassword();
   const { toastError } = useApiError();
@@ -36,7 +37,9 @@ export function ForgotPasswordForm() {
 
   const onSubmit = handleSubmit(async (values) => {
     try {
-      await forgot.mutateAsync({ data: values });
+      await forgot.mutateAsync({
+        data: { ...values, locale: (["hy", "ru", "en"] as const).find((l) => l === locale) },
+      });
     } catch (err) {
       // Non-enumerable by design — only surface true transport failures.
       toastError(err, t("toastError"));

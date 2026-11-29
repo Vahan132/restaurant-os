@@ -287,6 +287,20 @@ export const envSchema = z
       z.coerce.number().int().min(1).default(5_242_880),
     ),
 
+    // ── EMAIL-1: outbound email ─────────────────────────────────────────────
+    // Public URL of the marketing website (signup / login / reset pages). Blank →
+    // derived from PLATFORM_ROOT_DOMAIN (https://<root>, http for localhost).
+    PUBLIC_WEBSITE_URL: z.preprocess(
+      (v) => (typeof v === 'string' && v.trim() === '' ? undefined : v),
+      z.string().url().optional(),
+    ),
+    // Fallback Resend key used only when Platform Admin → Email has none saved
+    // (e.g. no FISCAL_MASTER_KEK to encrypt it with). Blank → emails are logged.
+    RESEND_API_KEY: z.preprocess(
+      (v) => (typeof v === 'string' && v.trim() === '' ? undefined : v),
+      z.string().optional(),
+    ),
+
     // ── PAYNET-1: online payments ───────────────────────────────────────────
     // Public base URL of THIS API as the internet sees it (e.g.
     // https://api.example.am/api). Used to build the Paynet webhook
@@ -374,11 +388,7 @@ export const envSchema = z
     // locally (dev driver) or by synced cloud URLs, so the dev-driver-in-production
     // guard is exempted in EDGE mode — mirroring the edge exemptions elsewhere in
     // this schema. The guard still protects CLOUD production deploys.
-    if (
-      env.NODE_ENV === 'production' &&
-      env.APP_MODE !== 'EDGE' &&
-      env.STORAGE_DRIVER === 'dev'
-    ) {
+    if (env.NODE_ENV === 'production' && env.APP_MODE !== 'EDGE' && env.STORAGE_DRIVER === 'dev') {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['STORAGE_DRIVER'],

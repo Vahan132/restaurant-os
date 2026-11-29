@@ -1,7 +1,7 @@
 /**
  * Builds customer-app URLs for table QR codes from a configurable template.
  * The template uses {slug} (restaurant slug) and {qr} (table qrIdentifier),
- * e.g. "https://{slug}.restaurantos.app/?qr={qr}".
+ * e.g. "https://{slug}.artrestos.am/qr-menu?qr={qr}".
  */
 export const CUSTOMER_URL_TEMPLATE =
   process.env.NEXT_PUBLIC_CUSTOMER_URL_TEMPLATE ?? 'http://localhost:3002/{slug}?qr={qr}';

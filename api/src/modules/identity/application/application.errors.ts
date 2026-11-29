@@ -158,3 +158,15 @@ export const AdminDeviceRequired = () =>
     code: 'ADMIN_DEVICE_REQUIRED',
     message: 'Sign-in from this account requires an enrolled admin device.',
   });
+
+export const EmailNotVerified = () =>
+  new ForbiddenException({
+    code: 'EMAIL_NOT_VERIFIED',
+    message: 'Confirm your email address first — we sent you a link when you signed up.',
+  });
+
+export const InvalidVerificationToken = () =>
+  new BadRequestException({
+    code: 'INVALID_VERIFICATION_TOKEN',
+    message: 'This confirmation link is invalid or has expired. Request a new one.',
+  });

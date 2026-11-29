@@ -28,7 +28,9 @@ async function main(): Promise<void> {
   try {
     const sync = process.argv.includes('--sync') || process.env.PLATFORM_SEED_SYNC === 'true';
     const ids = await seedPlans(prisma, { sync });
-    console.log(`PLATFORM-SEED: plans ${sync ? 'synced' : 'ensured'}: ${Object.keys(ids).join(', ')}`);
+    console.log(
+      `PLATFORM-SEED: plans ${sync ? 'synced' : 'ensured'}: ${Object.keys(ids).join(', ')}`,
+    );
 
     const cat = await seedKitchenCatalog(prisma, { sync });
     console.log(
@@ -42,7 +44,7 @@ async function main(): Promise<void> {
     } else if (!password) {
       console.log('PLATFORM-SEED: no platform user yet — set SEED_ADMIN_PASSWORD to create one.');
     } else {
-      const email = (process.env.SEED_ADMIN_EMAIL ?? 'admin@platform.test').trim().toLowerCase();
+      const email = (process.env.SEED_ADMIN_EMAIL ?? 'support@artrestos.am').trim().toLowerCase();
       await prisma.platformUser.create({
         data: {
           email,

@@ -11,6 +11,10 @@ import {
   PasswordResetTokenRepository,
 } from '../ports/password-reset-token.repository';
 import {
+  EMAIL_VERIFICATION_REPOSITORY,
+  EmailVerificationRepository,
+} from '../ports/email-verification.repository';
+import {
   REFRESH_TOKEN_REPOSITORY,
   RefreshTokenRepository,
 } from '../ports/refresh-token.repository';
@@ -33,6 +37,8 @@ export class ResetPasswordUseCase implements UseCase<ResetPasswordInput, void> {
     private readonly tokens: PasswordResetTokenRepository,
     @Inject(PASSWORD_HASHER) private readonly hasher: PasswordHasher,
     @Inject(REFRESH_TOKEN_REPOSITORY) private readonly refreshTokens: RefreshTokenRepository,
+    @Inject(EMAIL_VERIFICATION_REPOSITORY)
+    private readonly verifications: EmailVerificationRepository,
   ) {}
 
   async execute(input: ResetPasswordInput): Promise<void> {
@@ -51,5 +57,7 @@ export class ResetPasswordUseCase implements UseCase<ResetPasswordInput, void> {
     await this.users.update(user);
     await this.tokens.markUsed(record.id);
     await this.refreshTokens.revokeAllForUser(user.id);
+    // The reset link reached this inbox, so the address is confirmed too.
+    await this.verifications.markVerified(user.id);
   }
 }

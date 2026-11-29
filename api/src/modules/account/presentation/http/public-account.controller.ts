@@ -8,7 +8,6 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { Public } from '../../../../shared/auth/public.decorator';
-import { UserResponse } from '../../../identity/application/dto/responses';
 import { SignupDto } from '../../application/dto/account.dto';
 import {
   EmailAvailableResponse,
@@ -65,15 +64,10 @@ export class PublicAccountController {
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @HttpCode(201)
   @ApiOperation({
-    summary: 'Self-serve signup — provisions an account and auto-logs in the owner.',
+    summary: 'Self-serve signup — provisions the account and emails the owner a confirmation link.',
   })
   @ApiCreatedResponse({ type: SignupResponse })
   async createAccount(@Body() dto: SignupDto): Promise<SignupResponse> {
-    const result = await this.signup.execute(dto);
-    return {
-      accessToken: result.accessToken,
-      refreshToken: result.refreshToken,
-      user: UserResponse.from(result.user),
-    };
+    return this.signup.execute(dto);
   }
 }

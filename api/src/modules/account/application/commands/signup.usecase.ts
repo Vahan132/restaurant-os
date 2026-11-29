@@ -1,10 +1,9 @@
-import { BadRequestException, ConflictException, Inject, Injectable } from '@nestjs/common';
+import { BadRequestException, ConflictException, Inject, Injectable, Logger } from '@nestjs/common';
 import { UseCase } from '../../../../shared/application/use-case';
-import { LoginUseCase } from '../../../identity/application/commands/login.usecase';
+import { SendEmailVerificationUseCase } from '../../../identity/application/commands/send-email-verification.usecase';
 import { ProvisionOrganizationUseCase } from '../../../platform/application/commands/provision-organization.usecase';
 import { ACCOUNT_QUERY, AccountQuery } from '../ports/account-query.port';
 import { slugFormatReason } from '../reserved-subdomains';
-import { User } from '../../../identity/domain/entities/user';
 
 export interface SignupInput {
   ownerName: string;
@@ -17,23 +16,27 @@ export interface SignupInput {
   currency?: string;
   defaultLanguage?: string;
   timezone?: string;
+  /** Website locale (hy / ru / en) for the confirmation email. */
+  locale?: string;
 }
 export interface SignupResult {
-  accessToken: string;
-  refreshToken: string;
-  user: User;
+  email: string;
+  verificationRequired: true;
 }
 
 /**
  * Self-serve signup: validate slug, provision a full account (org + TRIALING
  * subscription + restaurant + owner via the platform ProvisionOrganization),
- * then AUTO-LOGIN the owner (same output as /auth/login).
+ * then email the owner a confirmation link from no-reply@ (SIGNUP-VERIFY-1).
+ * The owner can log in only after confirming.
  */
 @Injectable()
 export class SignupUseCase implements UseCase<SignupInput, SignupResult> {
+  private readonly logger = new Logger(SignupUseCase.name);
+
   constructor(
     private readonly provision: ProvisionOrganizationUseCase,
-    private readonly login: LoginUseCase,
+    private readonly sendVerification: SendEmailVerificationUseCase,
     @Inject(ACCOUNT_QUERY) private readonly query: AccountQuery,
   ) {}
 
@@ -73,16 +76,20 @@ export class SignupUseCase implements UseCase<SignupInput, SignupResult> {
       // actorUserId omitted -> history records changedByType SYSTEM (self-serve).
     });
 
-    // Auto-login the brand-new owner (TRIALING is good standing).
-    const tokens = await this.login.execute({
-      email: result.ownerEmail,
-      password: input.password,
-      organizationId: result.organizationId,
-    });
-    return {
-      accessToken: tokens.accessToken,
-      refreshToken: tokens.refreshToken,
-      user: tokens.user,
-    };
+    // The account exists from here on (slug reserved); login stays blocked until
+    // the emailed link is opened. A failed send is not fatal — the website offers
+    // "send the link again".
+    try {
+      await this.sendVerification.execute({
+        userId: result.ownerUserId,
+        email: result.ownerEmail,
+        name: input.ownerName,
+        restaurantName: input.restaurantName,
+        locale: input.locale ?? input.defaultLanguage,
+      });
+    } catch (err) {
+      this.logger.error(`Signup confirmation email failed: ${(err as Error).message}`);
+    }
+    return { email: result.ownerEmail, verificationRequired: true };
   }
 }

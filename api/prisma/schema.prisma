@@ -720,6 +720,11 @@ model Floor {
   description  String?
   displayOrder Int        @default(0)
   status       ZoneStatus @default(ACTIVE)
+  // FLOOR-PLAN-1: room plan drawn in Admin → Tables → Floor plan editor — the
+  // room outline (polygon, cm), fixtures (walls, doors, bar, …) and each table's
+  // position/shape keyed by table id. Validated by normalizeFloorLayout(). Null =
+  // never drawn (apps fall back to the plain table grid).
+  layout       Json?
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
   deletedAt    DateTime?
@@ -2670,4 +2675,48 @@ model PaymentProviderConfig {
   @@unique([restaurantId, branchId])
   @@index([restaurantId])
   @@map("payment_provider_configs")
+}
+
+// EMAIL-1: platform-wide outbound email (Resend). Singleton row id = "default".
+// The API key is envelope-encrypted like Paynet keys (DEK sealed, DEK wrapped by
+// FISCAL_MASTER_KEK); only the last 4 chars are ever returned.
+model PlatformEmailSettings {
+  id            String  @id @default("default")
+  enabled       Boolean @default(false)
+  apiKeyLast4   String? @map("api_key_last4")
+  apiKeyCipher  Bytes?  @map("api_key_cipher")
+  apiKeyIv      Bytes?  @map("api_key_iv")
+  apiKeyAuthTag Bytes?  @map("api_key_auth_tag")
+  dekCipher     Bytes?  @map("dek_cipher")
+  dekIv         Bytes?  @map("dek_iv")
+  dekAuthTag    Bytes?  @map("dek_auth_tag")
+  kekVersion    Int?    @map("kek_version")
+
+  // Sender identities (must be on a domain verified in Resend).
+  fromName     String  @default("ArtRestOS") @map("from_name")
+  noReplyEmail String  @default("no-reply@artrestos.am") @map("no_reply_email")
+  supportEmail String  @default("support@artrestos.am") @map("support_email")
+
+  lastTestAt    DateTime? @map("last_test_at")
+  lastTestOk    Boolean?  @map("last_test_ok")
+  lastTestError String?   @map("last_test_error")
+
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("platform_email_settings")
+}
+
+// SIGNUP-VERIFY-1: email verification for self-serve signups. A user with a row
+// here and verifiedAt = null cannot log in until they open the emailed link.
+// Users without a row (staff, platform-provisioned, pre-existing) are unaffected.
+model EmailVerificationToken {
+  id         String    @id @default(cuid())
+  userId     String    @unique @map("user_id")
+  tokenHash  String    @unique @map("token_hash")
+  expiresAt  DateTime  @map("expires_at")
+  verifiedAt DateTime? @map("verified_at")
+  lastSentAt DateTime  @default(now()) @map("last_sent_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  @@map("email_verification_tokens")
 }

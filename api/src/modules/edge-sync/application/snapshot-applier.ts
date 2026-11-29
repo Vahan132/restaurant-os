@@ -248,7 +248,12 @@ export class SnapshotApplier {
 
         // ── operational ──────────────────────────────────────────────────────
         await forEachSeq(s.operational.floors, (r) => {
-          const data = r as unknown as Prisma.FloorUncheckedCreateInput;
+          // FLOOR-PLAN-1: nullable Json (room plan) → Prisma.DbNull, like openingHours.
+          const raw = r as unknown as Record<string, unknown>;
+          const data = {
+            ...raw,
+            layout: raw.layout == null ? Prisma.DbNull : raw.layout,
+          } as unknown as Prisma.FloorUncheckedCreateInput;
           return tx.floor.upsert({ where: { id: r.id }, create: data, update: data });
         });
         await forEachSeq(s.operational.tables, (r) => {

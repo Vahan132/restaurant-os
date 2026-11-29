@@ -16,4 +16,9 @@ export interface FloorResponse {
   description: string | null;
   displayOrder: number;
   status: FloorResponseStatus;
+  /**
+   * FLOOR-PLAN-1: room plan (cm), null until drawn.
+   * @nullable
+   */
+  layout?: { [key: string]: unknown } | null;
 }

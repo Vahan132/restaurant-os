@@ -1,6 +1,7 @@
 import { AggregateRoot } from '../../../../shared/domain/aggregate-root';
 import { ZoneStatus } from '../enums';
 import { FloorHasTablesError } from '../tables.errors';
+import { FloorLayout } from '../floor-layout';
 
 export interface FloorProps {
   restaurantId: string;
@@ -9,6 +10,8 @@ export interface FloorProps {
   description: string | null;
   displayOrder: number;
   status: ZoneStatus;
+  /** FLOOR-PLAN-1: room plan, null until drawn. */
+  layout: FloorLayout | null;
   createdAt: Date;
   updatedAt: Date;
   deletedAt: Date | null;
@@ -41,6 +44,7 @@ export class Floor extends AggregateRoot<string> {
       description: input.description ?? null,
       displayOrder: input.displayOrder ?? 0,
       status: ZoneStatus.ACTIVE,
+      layout: null,
       createdAt: now,
       updatedAt: now,
       deletedAt: null,
@@ -69,6 +73,9 @@ export class Floor extends AggregateRoot<string> {
   get status(): ZoneStatus {
     return this.props.status;
   }
+  get layout(): FloorLayout | null {
+    return this.props.layout;
+  }
   get createdAt(): Date {
     return this.props.createdAt;
   }
@@ -88,6 +95,12 @@ export class Floor extends AggregateRoot<string> {
     if (description !== undefined) {
       this.props.description = description;
     }
+    this.touch();
+  }
+
+  /** Replace the room plan (already validated by normalizeFloorLayout) or clear it. */
+  setLayout(layout: FloorLayout | null): void {
+    this.props.layout = layout;
     this.touch();
   }
 

@@ -1,4 +1,15 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  Patch,
+  Post,
+  Put,
+  Query,
+} from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -18,12 +29,14 @@ import { DeleteFloorUseCase } from '../../application/commands/delete-floor.usec
 import { ReorderFloorsUseCase } from '../../application/commands/reorder-floors.usecase';
 import { SetFloorStatusUseCase } from '../../application/commands/set-floor-status.usecase';
 import { UpdateFloorUseCase } from '../../application/commands/update-floor.usecase';
+import { SetFloorLayoutUseCase } from '../../application/commands/set-floor-layout.usecase';
 import {
   CreateFloorDto,
   ListFloorsQuery,
   ReorderFloorsDto,
   SetFloorStatusDto,
   UpdateFloorDto,
+  SetFloorLayoutDto,
 } from '../../application/dto/floor.dto';
 import { FloorResponse } from '../../application/dto/responses';
 import { ListFloorsUseCase } from '../../application/queries/list-floors.usecase';
@@ -39,6 +52,7 @@ export class FloorsController {
     private readonly listFloors: ListFloorsUseCase,
     private readonly createFloor: CreateFloorUseCase,
     private readonly updateFloor: UpdateFloorUseCase,
+    private readonly setFloorLayout: SetFloorLayoutUseCase,
     private readonly setStatus: SetFloorStatusUseCase,
     private readonly reorder: ReorderFloorsUseCase,
     private readonly deleteFloor: DeleteFloorUseCase,
@@ -118,6 +132,26 @@ export class FloorsController {
       name: dto.name,
       description: dto.description,
       displayOrder: dto.displayOrder,
+    });
+    return FloorResponse.from(f);
+  }
+
+  @Put(':id/layout')
+  @RequirePermissions(TABLE_MANAGE)
+  @ApiForbiddenResponse({ description: 'Missing TABLE_MANAGE permission.' })
+  @ApiOperation({ summary: 'Save (or clear with null) the floor room plan.' })
+  @ApiOkResponse({ type: FloorResponse })
+  async setLayout(
+    @CurrentTenant() tenant: TenantContext,
+    @ActiveBranchId() branchId: string,
+    @Param('id') id: string,
+    @Body() dto: SetFloorLayoutDto,
+  ): Promise<FloorResponse> {
+    const f = await this.setFloorLayout.execute({
+      restaurantId: tenant.restaurantId,
+      branchId,
+      floorId: id,
+      layout: dto.layout ?? null,
     });
     return FloorResponse.from(f);
   }

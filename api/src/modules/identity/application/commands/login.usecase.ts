@@ -16,10 +16,15 @@ import { USER_REPOSITORY, UserRepository } from '../../domain/repositories/user.
 import {
   AccountBlocked,
   AdminDeviceRequired,
+  EmailNotVerified,
   InvalidCredentials,
   NoBranchAccessAtEdge,
 } from '../application.errors';
 import { AUTH_POLICY_READER, AuthPolicyReader } from '../ports/auth-policy.reader';
+import {
+  EMAIL_VERIFICATION_REPOSITORY,
+  EmailVerificationRepository,
+} from '../ports/email-verification.repository';
 import { PASSWORD_HASHER, PasswordHasher } from '../ports/password-hasher';
 import { AccountStateChecker } from '../services/account-state.checker';
 import { AuthTokenIssuer } from '../services/auth-token-issuer';
@@ -60,6 +65,8 @@ export class LoginUseCase implements UseCase<LoginInput, LoginOutput> {
     @Inject(BRANCH_ACCESS_RESOLVER) private readonly branchAccess: BranchAccessResolver,
     @Inject(DEVICE_REPOSITORY) private readonly devices: DeviceRepository,
     @Inject(AUTH_POLICY_READER) private readonly policy: AuthPolicyReader,
+    @Inject(EMAIL_VERIFICATION_REPOSITORY)
+    private readonly verifications: EmailVerificationRepository,
     private readonly issuer: AuthTokenIssuer,
     private readonly accountState: AccountStateChecker,
     private readonly events: DomainEventPublisher,
@@ -84,6 +91,12 @@ export class LoginUseCase implements UseCase<LoginInput, LoginOutput> {
 
     if (!user.isActive()) {
       throw AccountBlocked();
+    }
+
+    // SIGNUP-VERIFY-1: a self-serve owner must confirm their email first (only
+    // after the password matched, so this never leaks which emails exist).
+    if (!this.edge.isEdge && (await this.verifications.isPending(user.id))) {
+      throw EmailNotVerified();
     }
 
     // OFF-5: at the edge, a user may log in ONLY if they have access to the

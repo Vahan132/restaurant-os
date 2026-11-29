@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsEmail, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
+import { IsEmail, IsIn, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
 import { IsRestaurantTimeZone } from '../../../../shared/validation/time-zone.decorator';
 import { DEFAULT_LIMIT, DEFAULT_PAGE, MAX_LIMIT } from '../../../../shared/application/pagination';
 
@@ -15,6 +15,13 @@ export class SignupDto {
   @ApiPropertyOptional() @IsOptional() @IsString() currency?: string;
   @ApiPropertyOptional() @IsOptional() @IsString() defaultLanguage?: string;
   @ApiPropertyOptional() @IsOptional() @IsRestaurantTimeZone() timezone?: string;
+  @ApiPropertyOptional({
+    enum: ['hy', 'ru', 'en'],
+    description: 'Language of the confirmation email.',
+  })
+  @IsOptional()
+  @IsIn(['hy', 'ru', 'en'])
+  locale?: string;
 }
 
 export class ChangePlanDto {

@@ -1,3 +1,4 @@
+import { ThrottlerModule } from '@nestjs/throttler';
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 
@@ -74,7 +75,15 @@ import { PrismaRoleRepository } from './infrastructure/persistence/prisma-role.r
 import { PrismaTenantStructureReader } from './infrastructure/persistence/prisma-tenant-structure.reader';
 import { PrismaUserRepository } from './infrastructure/persistence/prisma-user.repository';
 import { PrismaPasswordResetTokenRepository } from './infrastructure/persistence/prisma-password-reset-token.repository';
-import { ConsoleEmailService } from './infrastructure/services/console-email.service';
+import { TransactionalEmailService } from './infrastructure/services/transactional-email.service';
+import { NotificationsModule } from '../notifications/notifications.module';
+import { EMAIL_VERIFICATION_REPOSITORY } from './application/ports/email-verification.repository';
+import { PrismaEmailVerificationRepository } from './infrastructure/persistence/prisma-email-verification.repository';
+import { RESTAURANT_NAME_READER } from './application/ports/restaurant-name.reader';
+import { PrismaRestaurantNameReader } from './infrastructure/persistence/prisma-restaurant-name.reader';
+import { SendEmailVerificationUseCase } from './application/commands/send-email-verification.usecase';
+import { VerifyEmailUseCase } from './application/commands/verify-email.usecase';
+import { ResendVerificationUseCase } from './application/commands/resend-verification.usecase';
 import { EMAIL_SERVICE } from './application/ports/email.service';
 import { PASSWORD_RESET_TOKEN_REPOSITORY } from './application/ports/password-reset-token.repository';
 import { Argon2PasswordHasher } from './infrastructure/services/argon2-password-hasher';
@@ -102,7 +111,13 @@ import { DeviceSecretGuard } from './presentation/http/device-secret.guard';
  * platform module can provision organizations without duplicating logic.
  */
 @Module({
-  imports: [JwtModule.register({})],
+  imports: [
+    JwtModule.register({}),
+    NotificationsModule,
+    // Per-IP limits on forgot-password / verify-email / resend-verification
+    // (same per-module pattern as the other public controllers).
+    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 30 }]),
+  ],
   controllers: [
     AuthController,
     UsersController,
@@ -175,10 +190,17 @@ import { DeviceSecretGuard } from './presentation/http/device-secret.guard';
     { provide: TOKEN_SERVICE, useClass: JwtTokenService },
     { provide: RESTAURANT_KEY_PROVIDER, useClass: PrismaRestaurantKeyProvider },
     { provide: ID_GENERATOR, useClass: CuidIdGenerator },
-    { provide: EMAIL_SERVICE, useClass: ConsoleEmailService },
+    { provide: EMAIL_SERVICE, useClass: TransactionalEmailService },
+    { provide: EMAIL_VERIFICATION_REPOSITORY, useClass: PrismaEmailVerificationRepository },
+    { provide: RESTAURANT_NAME_READER, useClass: PrismaRestaurantNameReader },
+    SendEmailVerificationUseCase,
+    VerifyEmailUseCase,
+    ResendVerificationUseCase,
     { provide: PASSWORD_RESET_TOKEN_REPOSITORY, useClass: PrismaPasswordResetTokenRepository },
   ],
   exports: [
+    // SIGNUP-VERIFY-1: the account module's signup sends the confirmation email.
+    SendEmailVerificationUseCase,
     UserFactory,
     SystemRoleSeeder,
     ID_GENERATOR,

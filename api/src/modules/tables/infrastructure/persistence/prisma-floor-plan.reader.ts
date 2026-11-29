@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../shared/infrastructure/prisma/prisma.service';
 import { FloorPlanFloor, FloorPlanReader } from '../../application/ports/floor-plan.reader';
+import { readStoredFloorLayout } from '../../domain/floor-layout';
 
 /**
  * Builds the floor-plan read model. ACTIVE floors (ordered) with their
@@ -27,6 +28,7 @@ export class PrismaFloorPlanReader implements FloorPlanReader {
         name: floor.name,
         description: floor.description,
         displayOrder: floor.displayOrder,
+        layout: readStoredFloorLayout(floor.layout),
         tables: tables.map((t) => ({
           id: t.id,
           name: t.name,

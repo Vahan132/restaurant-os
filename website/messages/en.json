@@ -52,6 +52,10 @@
     "terms": {
       "title": "Terms & Conditions",
       "description": "The agreement governing use of the ArtRestOS platform, including the 7-day free trial and billing terms. Draft pending legal review."
+    },
+    "verify": {
+      "title": "Confirm email",
+      "description": "Confirm the email address of your ArtRestOS account."
     }
   },
   "nav": {
@@ -142,7 +146,7 @@
       "intro": "No long onboarding, no consultants. Three steps and you’re live.",
       "steps": {
         "signup": { "title": "Sign up", "body": "Create your account in a couple of minutes. No hardware to buy and nothing to install." },
-        "subdomain": { "title": "Set your subdomain", "body": "Claim your-place.restaurantos.app, add your menu and design your floor — we’ll guide you through it." },
+        "subdomain": { "title": "Set your subdomain", "body": "Claim your-place.artrestos.am, add your menu and design your floor — we’ll guide you through it." },
         "serving": { "title": "Start serving", "body": "Open the POS, print your QR codes, and send your first ticket to the kitchen. That’s service." }
       }
     },
@@ -360,7 +364,9 @@
       "submitting": "Signing in…",
       "footer": "New to ArtRestOS? <link>Create an account</link>",
       "toastSuccess": "Welcome back",
-      "toastError": "Couldn’t sign you in"
+      "toastError": "Couldn’t sign you in",
+      "unverifiedTitle": "Confirm your email first",
+      "unverifiedBody": "We sent a confirmation link to {email} when you signed up. Open it, then sign in."
     },
     "forgot": {
       "title": "Reset your password",
@@ -388,6 +394,25 @@
       "toastSuccess": "Password updated",
       "toastSuccessDesc": "You can now sign in with your new password.",
       "toastError": "Couldn’t reset your password"
+    },
+    "verify": {
+      "checkingTitle": "Confirming your email…",
+      "checkingSubtitle": "One moment.",
+      "doneTitle": "Email confirmed",
+      "doneSubtitle": "Your account is ready. Sign in to set up your restaurant.",
+      "signIn": "Sign in",
+      "invalidTitle": "This link has expired",
+      "invalidSubtitle": "Confirmation links work for 48 hours and once only. Enter your email and we’ll send a new one.",
+      "email": "Email",
+      "backToSignin": "Back to sign in",
+      "resend": "Send the link again",
+      "resending": "Sending…",
+      "resendIn": "Send again in {seconds}s",
+      "resentTitle": "Link sent",
+      "resentBody": "If {email} is waiting for confirmation, a new link is on its way.",
+      "resendError": "Couldn’t send the link",
+      "requestTitle": "Confirm your email",
+      "requestSubtitle": "Enter the email you signed up with and we’ll send the confirmation link again."
     }
   },
   "signup": {
@@ -430,9 +455,15 @@
     },
     "nav": { "back": "Back", "continue": "Continue", "create": "Create account", "creating": "Creating account…" },
     "signin": "Already have an account? <link>Sign in</link>",
-    "toastSuccess": "Your account is ready",
-    "toastSuccessDesc": "Welcome to ArtRestOS.",
-    "toastError": "Couldn’t create your account"
+    "toastSuccess": "Account created",
+    "toastSuccessDesc": "Confirm your email to sign in.",
+    "toastError": "Couldn’t create your account",
+    "checkEmail": {
+      "title": "Check your inbox",
+      "body": "We sent a confirmation link to <email></email>. Open it to activate your account.",
+      "spam": "It comes from no-reply@artrestos.am. Not there in a few minutes? Check spam, or send it again.",
+      "signIn": "I’ve confirmed — sign in"
+    }
   },
   "account": {
     "eyebrow": "Your account",
@@ -607,7 +638,9 @@
     "CONFLICT": "That action conflicts with the current state.",
     "INTERNAL_SERVER_ERROR": "Something went wrong on our end. Please try again.",
     "NETWORK_ERROR": "Can’t reach the server. Check your connection and try again.",
-    "default": "Something went wrong. Please try again."
+    "default": "Something went wrong. Please try again.",
+    "EMAIL_NOT_VERIFIED": "Confirm your email address first — check your inbox for the link.",
+    "INVALID_VERIFICATION_TOKEN": "This confirmation link is invalid or has expired."
   },
   "docs": {
     "index": {

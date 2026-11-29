@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { z } from "zod";
 import { useLocale, useTranslations } from "next-intl";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Field, Input } from "@/components/ui/Field";
@@ -20,7 +20,7 @@ import {
   type PublicPlanResponse,
 } from "@/api/hooks";
 import { normalizeError } from "@/api/http-client";
-import { useAuthStore, type SessionUser } from "@/stores/auth";
+import { ResendVerification } from "@/components/auth/ResendVerification";
 import { formatMoney } from "@/lib/money";
 import { validateSlugFormat, slugify, SLUG_MIN, SLUG_MAX, type SlugReason } from "@/lib/slug";
 import { buildCustomerUrl } from "@/lib/platform";
@@ -56,9 +56,10 @@ function useDebounced<T>(value: T, delay = 400): T {
 export function SignupWizard() {
   const t = useTranslations("signup");
   const tv = useTranslations("validation");
-  const router = useRouter();
   const params = useSearchParams();
-  const setSession = useAuthStore((s) => s.setSession);
+  const locale = useLocale();
+  // SIGNUP-VERIFY-1: after a successful signup we show "check your inbox".
+  const [sentTo, setSentTo] = useState<string | null>(null);
   const signup = useSignup();
   const { message: errorMessage, toastError } = useApiError();
 
@@ -227,15 +228,12 @@ export function SignupWizard() {
           currency: data.currency,
           defaultLanguage: data.defaultLanguage,
           timezone: data.timezone,
+          locale: (["hy", "ru", "en"] as const).find((l) => l === locale),
         },
       });
-      setSession({
-        accessToken: res.accessToken,
-        refreshToken: res.refreshToken,
-        user: res.user as unknown as SessionUser,
-      });
       toast.success(t("toastSuccess"), { description: t("toastSuccessDesc") });
-      router.replace("/account");
+      setSentTo(res.email);
+      window.scrollTo({ top: 0 });
     } catch (err) {
       const { code } = normalizeError(err);
       if (code === "EMAIL_TAKEN") {
@@ -250,6 +248,31 @@ export function SignupWizard() {
       }
       toastError(err, t("toastError"));
     }
+  }
+
+  if (sentTo) {
+    return (
+      <Container size="default" className="layer-up py-14 sm:py-20">
+        <div className="mx-auto max-w-md rounded-2xl border border-line bg-paper p-8 text-center shadow-sm sm:p-10">
+          <h1 className="font-display text-2xl min-[425px]:text-3xl">{t("checkEmail.title")}</h1>
+          <p className="mt-3 text-pretty text-muted">
+            {t.rich("checkEmail.body", {
+              email: () => <span className="font-semibold text-ink">{sentTo}</span>,
+            })}
+          </p>
+          <p className="mt-3 text-sm text-muted">{t("checkEmail.spam")}</p>
+          <div className="mt-7 flex flex-col gap-3">
+            <ResendVerification email={sentTo} startCoolingDown />
+            <Link
+              href={`/login?email=${encodeURIComponent(sentTo)}`}
+              className="text-sm font-semibold text-terracotta-ink hover:underline"
+            >
+              {t("checkEmail.signIn")}
+            </Link>
+          </div>
+        </div>
+      </Container>
+    );
   }
 
   return (

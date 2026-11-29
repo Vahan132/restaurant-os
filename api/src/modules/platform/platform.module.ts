@@ -1,3 +1,7 @@
+import { NotificationsModule } from '../notifications/notifications.module';
+import { PlatformEmailController } from './presentation/http/platform-email.controller';
+import { PlatformChangePasswordUseCase } from './application/commands/platform-change-password.usecase';
+import { PlatformEmailSettingsService } from './application/services/platform-email-settings.service';
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { IdentityModule } from '../identity/identity.module';
@@ -84,9 +88,11 @@ import { GetPlatformDashboardUseCase } from './application/queries/get-platform-
     AuditModule,
     FiscalConfigModule,
     FiscalizationModule,
+    NotificationsModule,
   ],
   controllers: [
     PlatformAuthController,
+    PlatformEmailController,
     PlansController,
     OrganizationsController,
     SubscriptionsController,
@@ -103,6 +109,8 @@ import { GetPlatformDashboardUseCase } from './application/queries/get-platform-
     PlatformLoginUseCase,
     PlatformRefreshUseCase,
     PlatformLogoutUseCase,
+    PlatformChangePasswordUseCase,
+    PlatformEmailSettingsService,
     PlatformGetMeUseCase,
     // plans
     ListPlansUseCase,

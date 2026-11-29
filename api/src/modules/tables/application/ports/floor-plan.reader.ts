@@ -1,3 +1,5 @@
+import { FloorLayout } from '../../domain/floor-layout';
+
 export const FLOOR_PLAN_READER = Symbol('FloorPlanReader');
 
 export interface FloorPlanTable {
@@ -13,6 +15,8 @@ export interface FloorPlanFloor {
   name: string;
   description: string | null;
   displayOrder: number;
+  /** FLOOR-PLAN-1: room plan, null until drawn in admin. */
+  layout: FloorLayout | null;
   tables: FloorPlanTable[];
 }
 

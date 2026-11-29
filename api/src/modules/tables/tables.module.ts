@@ -9,6 +9,7 @@ import { FLOOR_PLAN_READER } from './application/ports/floor-plan.reader';
 import { ListFloorsUseCase } from './application/queries/list-floors.usecase';
 import { CreateFloorUseCase } from './application/commands/create-floor.usecase';
 import { UpdateFloorUseCase } from './application/commands/update-floor.usecase';
+import { SetFloorLayoutUseCase } from './application/commands/set-floor-layout.usecase';
 import { ReorderFloorsUseCase } from './application/commands/reorder-floors.usecase';
 import { SetFloorStatusUseCase } from './application/commands/set-floor-status.usecase';
 import { DeleteFloorUseCase } from './application/commands/delete-floor.usecase';
@@ -43,6 +44,7 @@ import { TablesController } from './presentation/http/tables.controller';
     ListFloorsUseCase,
     CreateFloorUseCase,
     UpdateFloorUseCase,
+    SetFloorLayoutUseCase,
     ReorderFloorsUseCase,
     SetFloorStatusUseCase,
     DeleteFloorUseCase,

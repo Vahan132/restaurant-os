@@ -1,5 +1,4 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { UserResponse } from '../../../identity/application/dto/responses';
 
 export class PublicPlanResponse {
   @ApiProperty() code!: string;
@@ -20,10 +19,10 @@ export class EmailAvailableResponse {
   @ApiProperty({ nullable: true, type: String }) reason!: string | null;
 }
 
+/** SIGNUP-VERIFY-1: no tokens — the owner confirms the email, then logs in. */
 export class SignupResponse {
-  @ApiProperty() accessToken!: string;
-  @ApiProperty() refreshToken!: string;
-  @ApiProperty({ type: UserResponse }) user!: UserResponse;
+  @ApiProperty() email!: string;
+  @ApiProperty({ enum: [true] }) verificationRequired!: true;
 }
 
 export class SubscriptionHistoryResponse {

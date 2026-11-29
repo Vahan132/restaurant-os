@@ -1,3 +1,4 @@
+import { FloorLayout } from '../../domain/floor-layout';
 import { ApiProperty } from '@nestjs/swagger';
 import { Floor } from '../../domain/entities/floor';
 import { RestaurantTable } from '../../domain/entities/restaurant-table';
@@ -10,6 +11,9 @@ export class FloorResponse {
   @ApiProperty({ nullable: true, type: String }) description!: string | null;
   @ApiProperty() displayOrder!: number;
   @ApiProperty({ enum: ['ACTIVE', 'INACTIVE'] }) status!: string;
+  /** FLOOR-PLAN-1: room plan (cm), null until drawn. */
+  @ApiProperty({ nullable: true, type: 'object', additionalProperties: true })
+  layout!: FloorLayout | null;
 
   static from(f: Floor): FloorResponse {
     return {
@@ -20,6 +24,7 @@ export class FloorResponse {
       description: f.description,
       displayOrder: f.displayOrder,
       status: f.status,
+      layout: f.layout,
     };
   }
 }
