@@ -1,15 +1,17 @@
 {
   "expo": {
-    "name": "Missed Call Sync",
-    "slug": "android-missed-call-sync",
+    "name": "ArtRestOS Missed Calls",
+    "slug": "artrestos-missed-calls",
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "missedcallsync",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": false,
-    "platforms": ["android"],
+    "platforms": [
+      "android"
+    ],
     "android": {
-      "package": "com.restaurantos.missedcallsync",
+      "package": "am.artrestos.missedcalls",
       "versionCode": 1,
       "permissions": [
         "android.permission.READ_CALL_LOG",
@@ -20,7 +22,8 @@
       ],
       "blockedPermissions": [],
       "adaptiveIcon": {
-        "backgroundColor": "#0B1220"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#23201A"
       }
     },
     "plugins": [
@@ -33,10 +36,7 @@
         }
       ]
     ],
-    "extra": {
-      "eas": {
-        "projectId": "REPLACE_WITH_EAS_PROJECT_ID"
-      }
-    }
+    "extra": {},
+    "icon": "./assets/icon.png"
   }
 }

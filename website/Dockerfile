@@ -9,11 +9,11 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-ARG NEXT_PUBLIC_API_BASE_URL=/res/api
-ARG NEXT_PUBLIC_ADMIN_URL=/res/admin
-ARG NEXT_PUBLIC_POS_URL=/res/pos
-ARG NEXT_PUBLIC_KDS_URL=/res/kds
-ARG NEXT_PUBLIC_CUSTOMER_URL_TEMPLATE=/res/m/{slug}?qr={qr}
+ARG NEXT_PUBLIC_API_BASE_URL=/api
+ARG NEXT_PUBLIC_ADMIN_URL=https://{slug}.artrestos.am/admin
+ARG NEXT_PUBLIC_POS_URL=https://{slug}.artrestos.am/pos
+ARG NEXT_PUBLIC_KDS_URL=https://{slug}.artrestos.am/kitchen
+ARG NEXT_PUBLIC_CUSTOMER_URL_TEMPLATE=https://{slug}.artrestos.am/qr-menu?qr={qr}
 ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL \
     NEXT_PUBLIC_ADMIN_URL=$NEXT_PUBLIC_ADMIN_URL \
     NEXT_PUBLIC_POS_URL=$NEXT_PUBLIC_POS_URL \

@@ -7,6 +7,20 @@ test('parses /res/m/<slug>?qr= form', () => {
   assert.deepEqual(r, { restaurantSlug: 'bistro', branchSlug: null, qr: 'T12' });
 });
 
+test('parses {slug}.artrestos.am/qr-menu?qr= form', () => {
+  const r = parseTableQr('https://bistro.artrestos.am/qr-menu?qr=T5');
+  assert.deepEqual(r, { restaurantSlug: 'bistro', branchSlug: null, qr: 'T5' });
+});
+
+test('parses /qr-menu/<slug>?qr= form', () => {
+  const r = parseTableQr('http://165.227.134.216/qr-menu/cafe?qr=7');
+  assert.deepEqual(r, { restaurantSlug: 'cafe', branchSlug: null, qr: '7' });
+});
+
+test('does not treat api.artrestos.am as a restaurant', () => {
+  assert.equal(parseTableQr('https://api.artrestos.am/x?qr=1'), null);
+});
+
 test('parses storefront branch path with qr', () => {
   const r = parseTableQr('https://x.io/public/bistro/branch/downtown/menu?qr=A4');
   assert.deepEqual(r, { restaurantSlug: 'bistro', branchSlug: 'downtown', qr: 'A4' });

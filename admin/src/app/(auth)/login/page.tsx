@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl';
 import { LoginForm } from '@/components/auth/login-form';
 import { RedirectIfAuthed } from '@/components/auth/redirect-if-authed';
 import { LanguageSwitcher } from '@/components/i18n/language-switcher';
+import brandLogo from '@/assets/brand/logo-horizontal.svg';
 
 export default function LoginPage() {
   const t = useTranslations('auth');
@@ -13,7 +14,8 @@ export default function LoginPage() {
       <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
         <div className="w-full max-w-sm space-y-6 rounded-xl border border-gray-200 bg-white p-8 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-lg font-semibold">{tc('appName')}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={brandLogo.src} alt={tc('appName')} className="h-8 w-auto" />
             <LanguageSwitcher />
           </div>
           <div className="space-y-1">

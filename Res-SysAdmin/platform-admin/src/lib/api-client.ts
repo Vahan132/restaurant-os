@@ -77,7 +77,7 @@ function normalizeError(error: AxiosError): NormalizedError {
 
 function forceLogout(): void {
   useAuthStore.getState().clear();
-  // Hard redirect bypasses next/router, so prefix the basePath (/res/platform-admin).
+  // Hard redirect bypasses next/router, so prefix the basePath (empty: served at the root of platform.artrestos.am).
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   if (typeof window !== "undefined" && !window.location.pathname.startsWith(`${base}/login`)) {
     window.location.href = `${base}/login`;

@@ -31,7 +31,7 @@ export class PublicRestaurantResolverGuard implements CanActivate {
     // An EXPLICIT slug in the request is authoritative and MUST take precedence
     // over host resolution. Otherwise a shared host that happens to resolve to
     // some restaurant (custom domain or subdomain slug) shadows the URL slug, so
-    // every /public/:restaurantSlug/... and /res/m/<slug> request returns that
+    // every /public/:restaurantSlug/... and {slug}.artrestos.am/qr-menu request returns that
     // one restaurant regardless of the slug — breaking multi-tenant isolation.
     // Priority: route-param slug (/public/:restaurantSlug/...) > X-Restaurant-Slug
     // header > ?restaurant= query. Each is matched against Restaurant.slug, never

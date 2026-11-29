@@ -9,6 +9,7 @@ import { usePlatformAuthControllerLogout } from '@/api/generated/platform-auth/p
 import { LanguageSwitcher } from '@/components/i18n/language-switcher';
 import { Button } from '@/components/ui/button';
 import { usePlatformAuthStore } from '@/stores/platform-auth';
+import brandMark from '@/assets/brand/mark.svg';
 
 const NAV = [
   { key: 'catalog', href: '/platform/catalog' },
@@ -38,7 +39,11 @@ export function PlatformShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-gray-50">
       <header className="flex items-center justify-between border-b border-gray-200 bg-white px-6 py-3">
         <div className="flex items-center gap-6">
-          <span className="text-base font-semibold text-gray-900">{t('title')}</span>
+          <span className="flex items-center gap-2 text-base font-semibold text-gray-900">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={brandMark.src} alt="" className="h-6 w-auto" />
+            {t('title')}
+          </span>
           <nav className="flex gap-4 text-sm">
             {NAV.map((n) => (
               <Link

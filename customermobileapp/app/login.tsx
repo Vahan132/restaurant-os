@@ -22,6 +22,7 @@ import { resumePendingIntent } from '@/lib/auth-gate';
 import { apiErrorMessage } from '@/lib/api-error';
 import { looksLikeE164 } from '@/lib/phone';
 import { useLocale } from '@/i18n/useLocale';
+import { BrandLogo } from '@/components/BrandLogo';
 import { colors } from '@/theme/theme';
 
 WebBrowser.maybeCompleteAuthSession();
@@ -125,6 +126,7 @@ export default function LoginSheet() {
 
       <View className="rounded-t-3xl bg-surface px-6 pb-10 pt-3">
         <View className="mb-4 h-1.5 w-12 self-center rounded-full bg-border" />
+        <BrandLogo height={24} style={{ alignSelf: 'center', marginBottom: 14 }} />
 
         <View className="mb-3 flex-row items-center">
           {mode !== 'methods' ? (

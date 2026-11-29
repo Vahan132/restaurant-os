@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Screen } from '@/components/Screen';
 import { TopBar } from '@/components/TopBar';
+import { BrandLogo } from '@/components/BrandLogo';
 import { CategoryStrip } from '@/components/CategoryStrip';
 import { RestaurantCard } from '@/components/RestaurantCard';
 import { CardSkeleton } from '@/components/Skeleton';
@@ -39,6 +40,7 @@ export default function HomeScreen() {
   return (
     <Screen className="px-0">
       <View className="px-5">
+        <BrandLogo height={24} style={{ marginTop: 4, marginBottom: 2 }} />
         <TopBar />
         <CategoryStrip />
       </View>

@@ -380,7 +380,7 @@ export const SETUP_PAGE_HTML = `<!doctype html>
   }
 
   function finishReset() {
-    setTimeout(function () { location.href = '/res/pos'; }, 300);
+    setTimeout(function () { location.href = '/pos'; }, 300);
   }
 
   function doReset() {

@@ -34,9 +34,9 @@ export function PairingCodeModal({ onClose }: { onClose: () => void }) {
   const issue = useEdgeNodesControllerPairingCode();
 
   // The hub pairs against the cloud API base. The admin is served from that same
-  // cloud origin, so the address to type on the hub is this origin + /res/api.
+  // cloud origin, so the address to type on the hub is this origin + /api.
   const serverAddress =
-    typeof window !== 'undefined' ? `${window.location.origin}/res/api` : '';
+    typeof window !== 'undefined' ? `${window.location.origin}/api` : '';
 
   const copy = async (value: string, which: 'code' | 'server') => {
     try {

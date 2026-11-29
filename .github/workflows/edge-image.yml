@@ -89,7 +89,7 @@ jobs:
           cache-to: type=gha,mode=max
 
   # ── EDGE-OFFLINE-UI — build & publish the hub reverse-proxy image ────────────
-  # nginx with the LAN /res/* routing baked in (api/edge-proxy/). PUBLIC + multi-
+  # nginx with the LAN /pos,/kitchen,/admin,/api routing baked in (api/edge-proxy/). PUBLIC + multi-
   # arch so any hub pulls it with no creds. Tagged like the api image (edge-v* +
   # latest), so docker-compose.edge.yml references it via EDGE_IMAGE_TAG.
   # One-time: flip the restaurant-os-edge-proxy GHCR package to Public after the

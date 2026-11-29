@@ -18,6 +18,7 @@ import { EndpointSettings } from '@/components/settings/EndpointSettings';
 import { HdmDeviceButton } from '@/components/settings/HdmDevicePanel';
 import { StaffPickerLogin } from '@/components/auth/StaffPickerLogin';
 import { Can, PERMISSIONS } from '@/lib/permissions';
+import brandMark from '@/assets/brand/mark.svg';
 
 /**
  * POS top bar (workflow-driven shell — NOT an admin sidebar):
@@ -54,7 +55,7 @@ export function TopBar() {
 
   function logout() {
     clear();
-    // Hard navigation doesn't get Next's basePath, so prefix it (/res/pos/login).
+    // Hard navigation doesn't get Next's basePath, so prefix it (/pos/login).
     window.location.assign(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/login`);
   }
 
@@ -69,6 +70,8 @@ export function TopBar() {
             title={live ? 'online' : 'reconnecting'}
           />
         )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={brandMark.src} alt="ArtRestOS" className="h-7 w-auto shrink-0" />
         <h1 className="truncate text-xl font-bold text-gray-900">
           {restaurant?.name ?? t('appName')}
         </h1>

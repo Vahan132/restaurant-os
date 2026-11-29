@@ -23,11 +23,9 @@ expo-env.d.ts
 .env.local
 .env*.local
 
-# Synced spec (regenerate with `npm run sync:spec`)
-/openapi.json
+# Synced spec is committed so EAS cloud builds have it (refresh with `npm run sync:spec`).
 
-# Generated API client (regenerate with `npm run generate:api`)
-/src/api/generated/
+# Generated API client is committed so EAS cloud builds have it (`npm run generate:api`).
 
 # Misc
 *.log

@@ -10,7 +10,7 @@ export interface HubBundleInput {
   branchId: string;
   nodeId: string;
   nodeToken: string;
-  /** Cloud API base (…/res/api). Empty string ⇒ left blank (point later). */
+  /** Cloud API base (…/api). Empty string ⇒ left blank (point later). */
   cloudUrl?: string;
   dbPassword: string;
   jwtAccess: string;
@@ -107,9 +107,9 @@ export function buildHubBundle(input: HubBundleInput): ProvisionHubFile[] {
     'docker image prune -f >nul 2>nul',
     'echo.',
     'echo Done. On this computer the apps are at:',
-    'echo    POS:   http://localhost/res/pos',
-    'echo    KDS:   http://localhost/res/kds',
-    'echo    Admin: http://localhost/res/admin',
+    'echo    POS:   http://localhost/pos',
+    'echo    KDS:   http://localhost/kitchen',
+    'echo    Admin: http://localhost/admin',
     'echo.',
     'echo The hub now updates itself automatically. To update right away, run update.cmd',
     'echo or click "Update now" on the Hubs page of the dashboard.',
@@ -143,7 +143,7 @@ export function buildHubBundle(input: HubBundleInput): ProvisionHubFile[] {
     'docker compose -f docker-compose.edge.yml --env-file .env.edge pull || echo "Could not download updates - starting the local version."',
     'docker compose -f docker-compose.edge.yml --env-file .env.edge up -d',
     'docker image prune -f >/dev/null 2>&1 || true',
-    'echo "Done. Apps: http://localhost/res/pos  (KDS: /res/kds, Admin: /res/admin)"',
+    'echo "Done. Apps: http://localhost/pos  (KDS: /kitchen, Admin: /admin)"',
     'echo "The hub updates itself automatically; ./update.sh updates right away."',
     '',
   ].join('\n');

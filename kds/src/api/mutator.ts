@@ -113,7 +113,7 @@ function normalizeError(error: AxiosError): NormalizedError {
 let refreshPromise: Promise<string | null> | null = null;
 
 // Next strips the basePath from router paths, but a hard `window.location`
-// navigation does not — so prefix it explicitly (e.g. /res/kds/login).
+// navigation does not — so prefix it explicitly (e.g. /kitchen/login).
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 function redirectToLogin(): void {

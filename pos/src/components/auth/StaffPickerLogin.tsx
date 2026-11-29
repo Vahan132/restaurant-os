@@ -9,6 +9,7 @@ import {
   type ButtonHTMLAttributes,
   type ReactNode,
 } from 'react';
+import brandLogo from '@/assets/brand/logo-horizontal.svg';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import {
@@ -114,6 +115,8 @@ export function StaffPickerLogin({
       <div className="mx-auto w-full max-w-3xl">
         <div className="flex items-start justify-between gap-4">
           <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={brandLogo.src} alt="ArtRestOS" className="mb-4 h-9 w-auto" />
             <h1 className="text-3xl font-bold text-gray-900">{t('title')}</h1>
             <p className="mt-2 text-base text-gray-500">{t('subtitle')}</p>
           </div>

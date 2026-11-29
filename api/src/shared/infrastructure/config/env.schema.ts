@@ -289,7 +289,7 @@ export const envSchema = z
 
     // ── PAYNET-1: online payments ───────────────────────────────────────────
     // Public base URL of THIS API as the internet sees it (e.g.
-    // https://api.example.am/res/api). Used to build the Paynet webhook
+    // https://api.example.am/api). Used to build the Paynet webhook
     // `callback_url`. Blank → no callback_url is sent; payments are then confirmed
     // only when the buyer returns (still safe: confirm always re-reads Paynet).
     PUBLIC_API_URL: z.preprocess(

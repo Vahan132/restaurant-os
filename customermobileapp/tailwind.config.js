@@ -1,9 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 // Design tokens (dark-first, brand-neutral). Keep in sync with src/theme/theme.ts.
 //
-// PLACEHOLDER: `accent` is the single coral/salmon primary used for CTAs and active
-// states. It is intentionally one token so it can be swapped in one place when the
-// brand is finalized. See src/theme/theme.ts for the canonical documentation.
+// Brand: ArtRestOS logo kit v1. `accent` (terracotta light) is the single primary
+// used for CTAs and active states. See src/theme/theme.ts.
 module.exports = {
   content: ['./app/**/*.{js,jsx,ts,tsx}', './src/**/*.{js,jsx,ts,tsx}'],
   presets: [require('nativewind/preset')],
@@ -11,20 +10,20 @@ module.exports = {
     extend: {
       colors: {
         // Surfaces
-        bg: '#121011', // app background — near-black, slightly warm
-        surface: '#1C1A1B', // cards — one step lighter
-        surfaceAlt: '#262324', // inputs / bottom sheets
-        border: '#332F30', // subtle hairline
+        bg: '#1B1914', // app background — near-black, slightly warm
+        surface: '#23201A', // cards — one step lighter
+        surfaceAlt: '#2F2B23', // inputs / bottom sheets
+        border: '#3D382E', // subtle hairline
 
         // Text
-        text: '#FFFFFF',
-        textMuted: '#A8A2A4',
-        textFaint: '#6E6769',
+        text: '#FAF6EE',
+        textMuted: '#B8B0A2',
+        textFaint: '#7A7366',
 
-        // Accent — SINGLE coral/salmon primary. PLACEHOLDER pending brand.
-        accent: '#FF6F61',
-        accentText: '#1A0F0E', // on-accent foreground (dark text on coral)
-        accentMuted: '#FF6F6133', // 20% — outline/active-tint variant
+        // Accent — SINGLE coral/salmon primary. ArtRestOS terracotta (light, for dark UI).
+        accent: '#E8875F',
+        accentText: '#23201A', // on-accent foreground (dark text on coral)
+        accentMuted: '#E8875F33', // 20% — outline/active-tint variant
       },
       borderRadius: {
         xl: '16px',

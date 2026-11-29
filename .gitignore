@@ -16,6 +16,9 @@ out/
 
 # Env files — ignore all real envs; keep the .example templates
 .env
+
+# TLS certificates for the bundled proxy (Cloudflare Origin Certificate)
+certs/
 #.env.*
 #!.env.example
 #!.env.*.example

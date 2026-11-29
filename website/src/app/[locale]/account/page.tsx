@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useAccountOverview } from "@/api/hooks";
 import { Card, Row, StatusBadge, QueryState } from "@/components/account/ui";
 import { ButtonLink } from "@/components/ui/Button";
-import { platformUrls, buildCustomerUrl } from "@/lib/platform";
+import { platformUrlsFor, buildCustomerUrl } from "@/lib/platform";
 import { formatDate } from "@/lib/format";
 
 export default function AccountOverviewPage() {
@@ -24,6 +24,7 @@ function Overview({ data }: { data: NonNullable<ReturnType<typeof useAccountOver
   const locale = useLocale();
   const slug = data.restaurant?.slug ?? "";
   const sub = data.subscription;
+  const platformUrls = platformUrlsFor(slug);
 
   const links = [
     { label: t("links.admin"), desc: t("links.adminDesc"), href: platformUrls.admin },

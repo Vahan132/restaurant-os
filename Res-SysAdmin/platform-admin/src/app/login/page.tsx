@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
 import { useLogin } from "@/hooks/use-auth";
 import { Button, Card, Field, Input } from "@/components/ui/primitives";
+import brandLogo from "@/assets/brand/logo-horizontal.svg";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -26,6 +27,8 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-gray-100 p-4">
       <Card className="w-full max-w-sm">
         <div className="space-y-1 border-b border-gray-100 px-6 py-5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={brandLogo.src} alt="ArtRestOS" className="mb-3 h-8 w-auto" />
           <h1 className="text-lg font-semibold text-gray-900">Platform Admin</h1>
           <p className="text-sm text-gray-500">Sign in with your platform account.</p>
         </div>

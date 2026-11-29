@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useEnrollment } from '@/lib/device/useStaffAuth';
 import { EndpointConfig } from './EndpointConfig';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import brandLogo from '@/assets/brand/logo-horizontal-dark.svg';
 
 /**
  * Enrollment gate for an UNENROLLED KDS device. A manager signs in once with
@@ -40,6 +41,8 @@ export function DeviceEnrollment({ onEnrolled }: { onEnrolled: () => void }) {
         className="flex w-full max-w-xl flex-col gap-6 rounded-2xl border border-kiosk-border bg-kiosk-panel p-10"
       >
         <div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={brandLogo.src} alt="ArtRestOS" className="mb-4 h-10 w-auto" />
           <h1 className="text-kiosk-xl font-bold">{t('title')}</h1>
           <p className="mt-2 text-kiosk text-kiosk-muted">{t('subtitle')}</p>
         </div>

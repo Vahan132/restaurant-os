@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import brandMark from '@/assets/brand/mark-dark.svg';
 import { useRouter } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
 import { useAuthStore } from '@/lib/auth/store';
@@ -58,6 +59,8 @@ export function KioskShell({
     <div className="flex h-screen flex-col">
       <header className="flex items-center justify-between gap-4 border-b border-kiosk-border bg-kiosk-panel px-6 py-3">
         <div className="flex items-center gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={brandMark.src} alt="ArtRestOS" className="h-8 w-auto shrink-0" />
           {pinned ? (
             <span className="flex items-baseline gap-2">
               <span className="text-kiosk-lg font-bold">{branchName}</span>

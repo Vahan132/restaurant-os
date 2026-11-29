@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import brandLogo from '@/assets/brand/logo-horizontal-dark.svg';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { StaffPickerEntryResponse } from '@/api/generated/model/staffPickerEntryResponse';
 import { useStaffAuth, useStaffPicker } from '@/lib/device/useStaffAuth';
@@ -151,6 +152,8 @@ export function StaffLogin({
         )}
 
         <div className="text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={brandLogo.src} alt="ArtRestOS" className="mb-4 h-10 w-auto" />
           <h1 className="text-kiosk-xl font-bold">{t('title')}</h1>
           <p className="mt-2 text-kiosk text-kiosk-muted">{t('subtitle')}</p>
         </div>

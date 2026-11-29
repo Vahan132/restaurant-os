@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Restaurant OS",
+    "appName": "ArtRestOS",
     "loading": "Загрузка…",
     "retry": "Повторить",
     "comingSoon": "Скоро",
@@ -2050,7 +2050,7 @@
     "preparing": "Подготовка…",
     "dlStep1": "Распакуйте скачанный файл на компьютере хаба.",
     "dlStep2": "Дважды щёлкните run.cmd (Windows) или run.sh (Mac/Linux). Нужен установленный Docker Desktop.",
-    "dlStep3": "При первом запуске подождите несколько минут, затем откройте http://localhost/res/pos.",
+    "dlStep3": "При первом запуске подождите несколько минут, затем откройте http://localhost/pos.",
     "updateNow": "Обновить сейчас",
     "updateRequested": "Обновление запрошено {when}",
     "updateQueued": "Обновление запрошено — хаб обновится примерно через минуту.",

@@ -12,7 +12,7 @@ export class PairSetupDto {
   @ApiPropertyOptional({
     description:
       'Cloud server address the hub should pair against and remember, e.g. ' +
-      'https://your-server/res/api. Optional when the hub image already has one baked in.',
+      'https://your-server/api. Optional when the hub image already has one baked in.',
   })
   @IsOptional()
   @IsString()

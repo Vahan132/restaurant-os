@@ -3,7 +3,9 @@
  *
  * ORDER-4: table QR codes encode a storefront URL carrying the restaurant slug and the
  * table identifier `qr`, e.g.
- *     https://host/res/m/<restaurantSlug>?...&qr=<table>
+ *     https://<restaurantSlug>.artrestos.am/qr-menu?...&qr=<table>   (current)
+ *     https://host/qr-menu/<restaurantSlug>?...&qr=<table>
+ *     https://host/res/m/<restaurantSlug>?...&qr=<table>              (legacy)
  *     https://host/public/<restaurantSlug>/branch/<branchSlug>/menu?qr=<table>
  * We need `restaurantSlug` + the `qr` value; `branchSlug` is a bonus (the authoritative
  * branch is resolved server-side via GET /public/table?qr=). Parses DEFENSIVELY —
@@ -58,8 +60,12 @@ export function parseTableQr(raw: string | null | undefined): ScannedTable | nul
 
   // Strip scheme + host, keeping only the path (if a full URL was scanned).
   let path = pathPart;
-  const schemed = /^[a-z][a-z0-9+.-]*:\/\/[^/]+(\/.*)?$/i.exec(pathPart);
-  if (schemed) path = schemed[1] ?? '';
+  let host = '';
+  const schemed = /^[a-z][a-z0-9+.-]*:\/\/([^/]+)(\/.*)?$/i.exec(pathPart);
+  if (schemed) {
+    host = (schemed[1] ?? '').toLowerCase().split(':')[0] ?? '';
+    path = schemed[2] ?? '';
+  }
 
   const params = parseQuery(queryPart);
   const qr = params.get('qr') ?? '';
@@ -69,12 +75,16 @@ export function parseTableQr(raw: string | null | undefined): ScannedTable | nul
   let branchSlug: string | null = null;
 
   const publicMatch = /\/public\/([^/]+)\/branch\/([^/?]+)/i.exec(path);
-  const resMatch = /\/res\/m\/([^/?]+)/i.exec(path);
+  const menuMatch = /\/(?:res\/m|qr-menu)\/([^/?]+)/i.exec(path);
+  const hostMatch = /^([a-z0-9-]+)\.artrestos\.am$/.exec(host);
   if (publicMatch) {
     restaurantSlug = safeDecode(publicMatch[1]);
     branchSlug = safeDecode(publicMatch[2]);
-  } else if (resMatch) {
-    restaurantSlug = safeDecode(resMatch[1]);
+  } else if (menuMatch) {
+    restaurantSlug = safeDecode(menuMatch[1]);
+  } else if (hostMatch && hostMatch[1] !== 'www' && hostMatch[1] !== 'api') {
+    // {slug}.artrestos.am/qr-menu?qr=… — the subdomain is the restaurant.
+    restaurantSlug = hostMatch[1];
   }
 
   // Query fallbacks (e.g. ?restaurant=slug&branch=slug).
