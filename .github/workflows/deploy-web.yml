@@ -245,8 +245,20 @@ jobs:
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$SSH_USER@$SSH_HOST" \
-            "cd ~/restaurant-os && git pull --ff-only && sh scripts/ensure-cert.sh && docker compose pull && docker compose up -d && { docker compose exec -T proxy nginx -s reload || docker compose restart proxy; } && docker compose ps"
+          # `bash -s` + `set -x` echoes every remote command, so a failure shows
+          # exactly which step broke (instead of a bare "exit code 1").
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$SSH_USER@$SSH_HOST" 'bash -s' <<'REMOTE'
+          set -euxo pipefail
+          cd ~/restaurant-os
+          git pull --ff-only --quiet
+          git log -1 --oneline
+          sh scripts/ensure-cert.sh
+          docker compose pull --quiet
+          docker compose up -d
+          docker compose exec -T proxy nginx -t
+          docker compose exec -T proxy nginx -s reload || docker compose restart proxy
+          docker compose ps
+          REMOTE
 
   # ── EDGE-UPDATE-1 — publish the HUB images on the develop channel ────────────
   # The hub API is the SAME Dockerfile as the cloud API, so instead of a second
