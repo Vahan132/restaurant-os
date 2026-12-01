@@ -11,6 +11,7 @@ export type ChangeSubscriptionDtoStatus = typeof ChangeSubscriptionDtoStatus[key
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const ChangeSubscriptionDtoStatus = {
+  PENDING: 'PENDING',
   TRIALING: 'TRIALING',
   ACTIVE: 'ACTIVE',
   PAST_DUE: 'PAST_DUE',

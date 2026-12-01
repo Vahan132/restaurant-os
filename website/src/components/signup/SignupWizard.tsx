@@ -260,6 +260,7 @@ export function SignupWizard() {
               email: () => <span className="font-semibold text-ink">{sentTo}</span>,
             })}
           </p>
+          <p className="mt-3 text-sm font-medium text-ink">{t("checkEmail.trial")}</p>
           <p className="mt-3 text-sm text-muted">{t("checkEmail.spam")}</p>
           <div className="mt-7 flex flex-col gap-3">
             <ResendVerification email={sentTo} startCoolingDown />

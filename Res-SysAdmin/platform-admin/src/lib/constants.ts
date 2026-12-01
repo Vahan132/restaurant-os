@@ -1,4 +1,6 @@
 export const SUBSCRIPTION_STATUSES = [
+  // Self-serve signup waiting for email confirmation (plan attached, trial not started).
+  "PENDING",
   "TRIALING",
   "ACTIVE",
   "PAST_DUE",
@@ -22,6 +24,7 @@ export function statusTone(status?: string | null): "green" | "yellow" | "red" |
     case "TRIALING":
       return "blue";
     case "PAST_DUE":
+    case "PENDING":
       return "yellow";
     case "SUSPENDED":
     case "CANCELED":

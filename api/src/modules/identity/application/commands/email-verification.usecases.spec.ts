@@ -25,12 +25,17 @@ class MemRepo implements EmailVerificationRepository {
   }
   async markVerified(u: string) {
     const r = this.rows.get(u);
-    if (r && !r.verifiedAt) r.verifiedAt = new Date();
+    if (r && !r.verifiedAt) {
+      r.verifiedAt = new Date();
+      return true;
+    }
+    return false;
   }
 }
 
 const user = {
   id: 'u1',
+  organizationId: 'o1',
   email: { value: 'owner@cafe.am' },
   fullName: 'Owner',
   restaurantId: 'r1',
@@ -53,14 +58,20 @@ function setup() {
   };
   let n = 0;
   const send = new SendEmailVerificationUseCase(repo, email, { generate: () => `id${++n}` });
-  const verify = new VerifyEmailUseCase(repo, users as never);
+  const published: { eventName: string; organizationId: string }[] = [];
+  const events = {
+    publish: jest.fn(async (e: { eventName: string; organizationId: string }) => {
+      published.push(e);
+    }),
+  };
+  const verify = new VerifyEmailUseCase(repo, users as never, events as never);
   const resend = new ResendVerificationUseCase(
     users as never,
     repo,
     { nameOf: async () => 'Cafe' },
     send,
   );
-  return { repo, sent, send, verify, resend };
+  return { repo, sent, send, verify, resend, published };
 }
 
 const tokenOf = (link: string) => new URL(link).searchParams.get('token') as string;
@@ -81,8 +92,8 @@ describe('SIGNUP-VERIFY-1', () => {
     expect(await repo.isPending('u1')).toBe(true);
   });
 
-  it('verifies once, then reports alreadyVerified', async () => {
-    const { repo, sent, send, verify } = setup();
+  it('verifies once, then reports alreadyVerified; both turn the account on (idempotent)', async () => {
+    const { repo, sent, send, verify, published } = setup();
     await send.execute({ userId: 'u1', email: 'owner@cafe.am', name: 'O', restaurantName: 'C' });
     const token = tokenOf(sent[0].link);
     expect(await verify.execute({ token })).toEqual({
@@ -94,10 +105,14 @@ describe('SIGNUP-VERIFY-1', () => {
       email: 'owner@cafe.am',
       alreadyVerified: true,
     });
+    expect(published.map((e) => [e.eventName, e.organizationId])).toEqual([
+      ['identity.user.email_verified', 'o1'],
+      ['identity.user.email_verified', 'o1'],
+    ]);
   });
 
-  it('rejects unknown and expired tokens', async () => {
-    const { repo, sent, send, verify } = setup();
+  it('rejects unknown and expired tokens without turning anything on', async () => {
+    const { repo, sent, send, verify, published } = setup();
     await expect(verify.execute({ token: 'nope-nope-nope' })).rejects.toMatchObject({
       response: { code: 'INVALID_VERIFICATION_TOKEN' },
     });
@@ -106,6 +121,7 @@ describe('SIGNUP-VERIFY-1', () => {
     await expect(verify.execute({ token: tokenOf(sent[0].link) })).rejects.toMatchObject({
       response: { code: 'INVALID_VERIFICATION_TOKEN' },
     });
+    expect(published).toHaveLength(0);
   });
 
   it('resend: replaces the token after the cooldown, silent for unknown emails', async () => {

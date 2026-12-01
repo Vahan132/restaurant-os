@@ -96,3 +96,18 @@ Platform Admin → **Email** → paste the Resend key → **Save** → **Turn on
 5. Admin → **Tables** → **Draw room plan** → draw, place tables → **Save** → the Floor Plan tab shows the room with live table colours.
 
 Without a key (local dev, hubs), emails are not sent; the API logs them with the link (`[EMAIL NOT SENT …] links=…`).
+
+---
+
+## Account activation after email confirmation (SIGNUP-ACTIVATE-1)
+
+| Step | Organization / subscription |
+|---|---|
+| Owner submits signup with a plan | Account created; subscription **PENDING**, chosen plan attached, no trial dates. Login blocked (`EMAIL_NOT_VERIFIED`). |
+| Owner opens the confirmation link (or resets the password via email) | Subscription **PENDING → TRIALING**, 14-day trial starts *now*; history row `email_verified` (SYSTEM). Owner can sign in. |
+| Platform admin, before confirmation | Organization shows a yellow **PENDING** badge. Setting the status to TRIALING turns the account on by hand (trial starts then). |
+
+Mechanics: `VerifyEmailUseCase` / `ResetPasswordUseCase` publish `identity.user.email_verified`; the platform
+`EmailVerifiedListener` runs `ActivatePendingSubscriptionUseCase` (idempotent — only PENDING changes). Accounts created
+in Platform Admin are unchanged (TRIALING immediately). Migration `20261201000100_subscription_pending` adds the enum value.
+There is still no payment step: when the trial ends, converting to a paid plan is a later task (Paynet).

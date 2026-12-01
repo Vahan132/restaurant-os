@@ -1,3 +1,5 @@
+import { ActivatePendingSubscriptionUseCase } from './application/commands/activate-pending-subscription.usecase';
+import { EmailVerifiedListener } from './application/listeners/email-verified.listener';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { PlatformEmailController } from './presentation/http/platform-email.controller';
 import { PlatformChangePasswordUseCase } from './application/commands/platform-change-password.usecase';
@@ -126,6 +128,8 @@ import { GetPlatformDashboardUseCase } from './application/queries/get-platform-
     // subscriptions
     ChangePlanUseCase,
     SetSubscriptionStatusUseCase,
+    ActivatePendingSubscriptionUseCase,
+    EmailVerifiedListener,
     SubscriptionHistoryAppender,
     // admin read panel
     GetOrgRestaurantsUseCase,

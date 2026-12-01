@@ -28,7 +28,8 @@ export interface SignupResult {
  * Self-serve signup: validate slug, provision a full account (org + TRIALING
  * subscription + restaurant + owner via the platform ProvisionOrganization),
  * then email the owner a confirmation link from no-reply@ (SIGNUP-VERIFY-1).
- * The owner can log in only after confirming.
+ * The subscription is created PENDING with the chosen plan; confirming the email
+ * turns the account on and starts the trial (SIGNUP-ACTIVATE-1).
  */
 @Injectable()
 export class SignupUseCase implements UseCase<SignupInput, SignupResult> {
@@ -74,6 +75,9 @@ export class SignupUseCase implements UseCase<SignupInput, SignupResult> {
       },
       owner: { fullName: input.ownerName, email, password: input.password },
       // actorUserId omitted -> history records changedByType SYSTEM (self-serve).
+      // SIGNUP-ACTIVATE-1: the plan is attached now but the account stays off
+      // (subscription PENDING) until the owner confirms the email.
+      pendingActivation: true,
     });
 
     // The account exists from here on (slug reserved); login stays blocked until

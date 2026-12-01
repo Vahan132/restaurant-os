@@ -11,6 +11,7 @@ export type SubscriptionResponseStatus = typeof SubscriptionResponseStatus[keyof
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const SubscriptionResponseStatus = {
+  PENDING: 'PENDING',
   TRIALING: 'TRIALING',
   ACTIVE: 'ACTIVE',
   PAST_DUE: 'PAST_DUE',

@@ -1,6 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { UseCase } from '../../../../shared/application/use-case';
+import { DomainEventPublisher } from '../../../../shared/infrastructure/events/domain-event-publisher';
+import { UserEmailVerifiedEvent } from '../../domain/events/user-events';
 import { USER_REPOSITORY, UserRepository } from '../../domain/repositories/user.repository';
 import { PasswordHash } from '../../domain/value-objects/password-hash';
 import { RawPassword } from '../../domain/value-objects/raw-password';
@@ -39,6 +41,7 @@ export class ResetPasswordUseCase implements UseCase<ResetPasswordInput, void> {
     @Inject(REFRESH_TOKEN_REPOSITORY) private readonly refreshTokens: RefreshTokenRepository,
     @Inject(EMAIL_VERIFICATION_REPOSITORY)
     private readonly verifications: EmailVerificationRepository,
+    private readonly events: DomainEventPublisher,
   ) {}
 
   async execute(input: ResetPasswordInput): Promise<void> {
@@ -57,7 +60,10 @@ export class ResetPasswordUseCase implements UseCase<ResetPasswordInput, void> {
     await this.users.update(user);
     await this.tokens.markUsed(record.id);
     await this.refreshTokens.revokeAllForUser(user.id);
-    // The reset link reached this inbox, so the address is confirmed too.
-    await this.verifications.markVerified(user.id);
+    // The reset link reached this inbox, so the address is confirmed too — and
+    // a pending self-serve account is turned on (SIGNUP-ACTIVATE-1).
+    if (await this.verifications.markVerified(user.id)) {
+      await this.events.publish(new UserEmailVerifiedEvent(user.id, user.organizationId));
+    }
   }
 }

@@ -22,6 +22,9 @@ enum OrganizationStatus {
 }
 
 enum SubscriptionStatus {
+  // SIGNUP-ACTIVATE-1: self-serve signup waiting for the owner to confirm the
+  // email. The chosen plan is attached; the trial starts on confirmation.
+  PENDING
   TRIALING
   ACTIVE
   PAST_DUE

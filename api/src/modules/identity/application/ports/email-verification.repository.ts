@@ -24,5 +24,6 @@ export interface EmailVerificationRepository {
   findByHash(tokenHash: string): Promise<EmailVerificationRecord | null>;
   findByUserId(userId: string): Promise<EmailVerificationRecord | null>;
   isPending(userId: string): Promise<boolean>;
-  markVerified(userId: string, at?: Date): Promise<void>;
+  /** Returns true when a pending row was confirmed by this call. */
+  markVerified(userId: string, at?: Date): Promise<boolean>;
 }

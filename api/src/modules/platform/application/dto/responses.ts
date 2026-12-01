@@ -106,7 +106,7 @@ export class SubscriptionResponse {
   @ApiProperty() id!: string;
   @ApiProperty() organizationId!: string;
   @ApiProperty() planId!: string;
-  @ApiProperty({ enum: ['TRIALING', 'ACTIVE', 'PAST_DUE', 'CANCELED', 'SUSPENDED'] })
+  @ApiProperty({ enum: ['PENDING', 'TRIALING', 'ACTIVE', 'PAST_DUE', 'CANCELED', 'SUSPENDED'] })
   status!: string;
   @ApiProperty({ nullable: true, type: String }) trialEndsAt!: string | null;
 

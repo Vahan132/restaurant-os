@@ -44,10 +44,11 @@ export class PrismaEmailVerificationRepository implements EmailVerificationRepos
     return row !== null && row.verifiedAt === null;
   }
 
-  async markVerified(userId: string, at: Date = new Date()): Promise<void> {
-    await this.prisma.emailVerificationToken.updateMany({
+  async markVerified(userId: string, at: Date = new Date()): Promise<boolean> {
+    const r = await this.prisma.emailVerificationToken.updateMany({
       where: { userId, verifiedAt: null },
       data: { verifiedAt: at },
     });
+    return r.count > 0;
   }
 }

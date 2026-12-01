@@ -399,7 +399,7 @@
       "checkingTitle": "Confirming your email…",
       "checkingSubtitle": "One moment.",
       "doneTitle": "Email confirmed",
-      "doneSubtitle": "Your account is ready. Sign in to set up your restaurant.",
+      "doneSubtitle": "Your account is on and your 14-day free trial has started. Sign in to set up your restaurant.",
       "signIn": "Sign in",
       "invalidTitle": "This link has expired",
       "invalidSubtitle": "Confirmation links work for 48 hours and once only. Enter your email and we’ll send a new one.",
@@ -462,7 +462,8 @@
       "title": "Check your inbox",
       "body": "We sent a confirmation link to <email></email>. Open it to activate your account.",
       "spam": "It comes from no-reply@artrestos.am. Not there in a few minutes? Check spam, or send it again.",
-      "signIn": "I’ve confirmed — sign in"
+      "signIn": "I’ve confirmed — sign in",
+      "trial": "Your 14-day free trial of the plan you picked starts when you confirm."
     }
   },
   "account": {

@@ -78,6 +78,13 @@ export function SubscriptionPanel({
             {trialEndsAt ? <Meta label="Trial ends" value={formatDate(trialEndsAt)} /> : null}
           </div>
 
+          {currentStatus === "PENDING" ? (
+            <p className="rounded-md bg-yellow-50 p-3 text-sm text-yellow-900">
+              Waiting for the owner to confirm the email. The account turns on and the trial starts
+              automatically when they do. To turn it on now, change the status to TRIALING.
+            </p>
+          ) : null}
+
           <div className="grid grid-cols-1 gap-4 border-t border-gray-100 pt-4 sm:grid-cols-3">
             <Field label="Change plan">
               <Select value={planId} onChange={(e) => setPlanId(e.target.value)}>
