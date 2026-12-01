@@ -399,7 +399,7 @@
       "checkingTitle": "Confirming your email…",
       "checkingSubtitle": "One moment.",
       "doneTitle": "Email confirmed",
-      "doneSubtitle": "Your account is on and your 14-day free trial has started. Sign in to set up your restaurant.",
+      "doneSubtitle": "Thanks! Our team is reviewing your account. We’ll email you as soon as it’s approved, and your 14-day free trial starts then.",
       "signIn": "Sign in",
       "invalidTitle": "This link has expired",
       "invalidSubtitle": "Confirmation links work for 48 hours and once only. Enter your email and we’ll send a new one.",
@@ -412,7 +412,8 @@
       "resentBody": "If {email} is waiting for confirmation, a new link is on its way.",
       "resendError": "Couldn’t send the link",
       "requestTitle": "Confirm your email",
-      "requestSubtitle": "Enter the email you signed up with and we’ll send the confirmation link again."
+      "requestSubtitle": "Enter the email you signed up with and we’ll send the confirmation link again.",
+      "backHome": "Back to the website"
     }
   },
   "signup": {
@@ -463,7 +464,7 @@
       "body": "We sent a confirmation link to <email></email>. Open it to activate your account.",
       "spam": "It comes from no-reply@artrestos.am. Not there in a few minutes? Check spam, or send it again.",
       "signIn": "I’ve confirmed — sign in",
-      "trial": "Your 14-day free trial of the plan you picked starts when you confirm."
+      "trial": "Next, our team reviews your account. We’ll email you when it’s approved — your 14-day free trial starts then."
     }
   },
   "account": {
@@ -641,7 +642,8 @@
     "NETWORK_ERROR": "Can’t reach the server. Check your connection and try again.",
     "default": "Something went wrong. Please try again.",
     "EMAIL_NOT_VERIFIED": "Confirm your email address first — check your inbox for the link.",
-    "INVALID_VERIFICATION_TOKEN": "This confirmation link is invalid or has expired."
+    "INVALID_VERIFICATION_TOKEN": "This confirmation link is invalid or has expired.",
+    "ACCOUNT_PENDING_APPROVAL": "Your account is waiting for approval. We’ll email you as soon as it’s approved."
   },
   "docs": {
     "index": {

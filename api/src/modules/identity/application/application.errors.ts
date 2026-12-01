@@ -22,6 +22,13 @@ export const AccountSuspended = () =>
     message: 'Your organization is suspended or its subscription is not active.',
   });
 
+/** SIGNUP-APPROVAL-1: self-serve account not yet approved by a platform admin. */
+export const AccountPendingApproval = () =>
+  new ForbiddenException({
+    code: 'ACCOUNT_PENDING_APPROVAL',
+    message: 'Your account is waiting for approval. We will email you as soon as it is approved.',
+  });
+
 export const InvalidRefreshToken = () =>
   new UnauthorizedException({
     code: 'INVALID_REFRESH_TOKEN',

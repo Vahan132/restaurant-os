@@ -85,6 +85,11 @@ services:
       FISCAL_SRC_CA_PATH: ${FISCAL_SRC_CA_PATH:-}
       # PAYNET-1 online payments.
       PUBLIC_API_URL: ${PUBLIC_API_URL:-}
+      # EMAIL-1: links in emails (verify / reset) point at the website. Blank →
+      # derived from PLATFORM_ROOT_DOMAIN (https://<root>). Set both on the server.
+      PUBLIC_WEBSITE_URL: ${PUBLIC_WEBSITE_URL:-}
+      # Fallback Resend key when none is saved in Platform Admin → Email.
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
       PAYMENT_ALLOW_STUB: ${PAYMENT_ALLOW_STUB:-false}
       PAYNET_BASE_URL: ${PAYNET_BASE_URL:-https://paynet.am}
     depends_on:

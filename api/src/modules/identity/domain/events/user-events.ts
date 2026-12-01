@@ -56,8 +56,8 @@ export class UserUnblockedEvent extends BaseDomainEvent {
 }
 
 /**
- * SIGNUP-ACTIVATE-1 — the owner proved they own the email (confirmation link or
- * a password reset). The platform module listens and turns the account on.
+ * SIGNUP-APPROVAL-1 — the owner proved they own the email (confirmation link or
+ * a password reset). The platform module tells support the signup is ready for review.
  */
 export class UserEmailVerifiedEvent extends BaseDomainEvent {
   readonly eventName = 'identity.user.email_verified';

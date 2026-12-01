@@ -1,6 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
-import { ActivatePendingSubscriptionUseCase } from '../commands/activate-pending-subscription.usecase';
+import { signupAwaitingApprovalTemplate } from '../../../notifications/application/email-templates';
+import { MailerService } from '../../../notifications/application/mailer.service';
+import { PrismaSignupReviewReader } from '../../infrastructure/persistence/prisma-signup-review.reader';
 
 interface EmailVerifiedPayload {
   userId: string;
@@ -8,23 +10,42 @@ interface EmailVerifiedPayload {
 }
 
 /**
- * SIGNUP-ACTIVATE-1 — when a self-serve owner confirms the email
- * (`identity.user.email_verified`), turn the account on: start the trial of the
- * plan chosen at signup. Awaited by the publisher (emitAsync), so the owner can
- * sign in right after the confirmation page loads; a failure surfaces to the
- * verify request, and opening the link again retries.
+ * SIGNUP-APPROVAL-1 — when a self-serve owner confirms the email
+ * (`identity.user.email_verified`) and the account is still PENDING, tell the
+ * support address that a signup is ready for review. The account is NOT turned
+ * on here: a platform admin approves it (ApproveSignupUseCase). Best-effort — a
+ * failed notification never fails the confirmation.
  */
 @Injectable()
 export class EmailVerifiedListener {
   private readonly logger = new Logger(EmailVerifiedListener.name);
 
-  constructor(private readonly activate: ActivatePendingSubscriptionUseCase) {}
+  constructor(
+    private readonly reviews: PrismaSignupReviewReader,
+    private readonly mailer: MailerService,
+  ) {}
 
-  @OnEvent('identity.user.email_verified', { promisify: true, suppressErrors: false })
+  @OnEvent('identity.user.email_verified', { promisify: true })
   async handle(event: EmailVerifiedPayload): Promise<void> {
-    const result = await this.activate.execute({ organizationId: event.organizationId });
-    if (result === 'ACTIVATED') {
-      this.logger.log(`Organization ${event.organizationId} turned on after email confirmation.`);
+    try {
+      const r = await this.reviews.get(event.organizationId);
+      if (!r || r.subscriptionStatus !== 'PENDING') return;
+      await this.mailer.send({
+        to: await this.mailer.supportAddress(),
+        from: 'noReply',
+        replyTo: r.ownerEmail,
+        email: signupAwaitingApprovalTemplate({
+          organizationName: r.organizationName,
+          restaurantName: r.restaurantName ?? r.organizationName,
+          slug: r.restaurantSlug ?? '—',
+          ownerName: r.ownerName ?? '—',
+          ownerEmail: r.ownerEmail ?? '—',
+          planName: r.planName ?? '—',
+          reviewUrl: `${this.mailer.platformAdminUrl()}/organizations/${r.organizationId}`,
+        }),
+      });
+    } catch (err) {
+      this.logger.error(`Signup review notification failed: ${(err as Error).message}`);
     }
   }
 }

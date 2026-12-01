@@ -79,5 +79,10 @@ describe('EMAIL-1 MailerService', () => {
     expect(make({ root: 'localhost' }).mailer.websiteUrl()).toBe('http://localhost');
     expect(make({ web: 'https://www.x.am/' }).mailer.websiteUrl()).toBe('https://www.x.am');
     expect(maskEmail('support@artrestos.am')).toBe('su***@artrestos.am');
+    expect(make({}).mailer.platformAdminUrl()).toBe('https://platform.artrestos.am');
+    expect(make({}).mailer.restaurantAdminUrl('ararat')).toBe('https://ararat.artrestos.am/admin');
+    expect(make({ root: 'localhost' }).mailer.restaurantAdminUrl('demo')).toBe(
+      'http://demo.localhost/admin',
+    );
   });
 });

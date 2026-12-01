@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { EdgeConfigService } from '../../../../shared/edge/edge-config.service';
-import { AccountSuspended } from '../application.errors';
+import { AccountPendingApproval, AccountSuspended } from '../application.errors';
 import { ACCOUNT_STATE_READER, AccountStateReader } from '../ports/account-state.reader';
 
 const GOOD_SUBSCRIPTION = new Set(['TRIALING', 'ACTIVE']);
@@ -32,6 +32,11 @@ export class AccountStateChecker {
     if (!state) {
       // No such organization — reject.
       throw AccountSuspended();
+    }
+    // SIGNUP-APPROVAL-1: a self-serve signup stays PENDING until a platform
+    // admin approves it — no login (and no refresh) before that.
+    if (state.subscriptionStatus === 'PENDING') {
+      throw AccountPendingApproval();
     }
     const orgOk = state.organizationStatus === 'ACTIVE';
     // Only an EXISTING subscription with a bad status blocks access.

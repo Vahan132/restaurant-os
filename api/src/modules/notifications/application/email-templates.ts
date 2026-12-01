@@ -181,3 +181,71 @@ export function testEmailTemplate(input: { sentBy: string }): RenderedEmail {
     footer: FOOTER.en,
   });
 }
+
+/** SIGNUP-APPROVAL-1 — to the owner: the account was approved, trial started. */
+export function accountApprovedTemplate(input: {
+  locale: EmailLocale;
+  name: string;
+  restaurantName: string;
+  adminUrl: string;
+  trialDays: number;
+}): RenderedEmail {
+  const { locale: lang, name, restaurantName, adminUrl, trialDays } = input;
+  if (lang === 'hy') {
+    return render('Ձեր հաշիվը հաստատված է — ArtRestOS', {
+      lang,
+      heading: `Բարի գալուստ, ${name}`,
+      paragraphs: [
+        `«${restaurantName}»-ի ArtRestOS հաշիվը հաստատված է։ ${trialDays}-օրյա անվճար փորձաշրջանն սկսվել է։`,
+        'Մուտք գործեք ձեր էլ. հասցեով և գաղտնաբառով։',
+      ],
+      button: { label: 'Մուտք ադմին վահանակ', url: adminUrl },
+      footer: FOOTER.hy,
+    });
+  }
+  if (lang === 'ru') {
+    return render('Ваш аккаунт одобрен — ArtRestOS', {
+      lang,
+      heading: `Добро пожаловать, ${name}`,
+      paragraphs: [
+        `Аккаунт ArtRestOS для «${restaurantName}» одобрен. ${trialDays}-дневный бесплатный пробный период начался.`,
+        'Войдите с вашим email и паролем.',
+      ],
+      button: { label: 'Открыть админ-панель', url: adminUrl },
+      footer: FOOTER.ru,
+    });
+  }
+  return render('Your account is approved — ArtRestOS', {
+    lang,
+    heading: `Welcome, ${name}`,
+    paragraphs: [
+      `Your ArtRestOS account for “${restaurantName}” has been approved. Your ${trialDays}-day free trial has started.`,
+      'Sign in with your email and password.',
+    ],
+    button: { label: 'Open the admin panel', url: adminUrl },
+    footer: FOOTER.en,
+  });
+}
+
+/** SIGNUP-APPROVAL-1 — to support@: a confirmed signup is waiting for approval. */
+export function signupAwaitingApprovalTemplate(input: {
+  organizationName: string;
+  restaurantName: string;
+  slug: string;
+  ownerName: string;
+  ownerEmail: string;
+  planName: string;
+  reviewUrl: string;
+}): RenderedEmail {
+  return render(`New signup to approve: ${input.restaurantName}`, {
+    lang: 'en',
+    heading: 'A new restaurant is waiting for approval',
+    paragraphs: [
+      `${input.restaurantName} (${input.organizationName}) — ${input.slug}`,
+      `Owner: ${input.ownerName} <${input.ownerEmail}> — email confirmed.`,
+      `Plan: ${input.planName}. The trial starts when you approve.`,
+    ],
+    button: { label: 'Review in Platform Admin', url: input.reviewUrl },
+    footer: FOOTER.en,
+  });
+}

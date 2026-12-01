@@ -18,7 +18,12 @@ import { toast } from '@/stores/toast';
  * toast. Owner logins are exempt server-side, so they never hit this path.
  */
 /** 403s that are NOT about device anchoring. */
-const OTHER_FORBIDDEN = new Set(['EMAIL_NOT_VERIFIED', 'ACCOUNT_BLOCKED', 'ACCOUNT_SUSPENDED']);
+const OTHER_FORBIDDEN = new Set([
+  'EMAIL_NOT_VERIFIED',
+  'ACCOUNT_PENDING_APPROVAL',
+  'ACCOUNT_BLOCKED',
+  'ACCOUNT_SUSPENDED',
+]);
 
 function isDeviceRequiredError(error: unknown): error is ApiError {
   if (!isApiError(error)) return false;
@@ -36,6 +41,8 @@ export function LoginForm() {
   const [deviceBlocked, setDeviceBlocked] = useState(false);
   // SIGNUP-VERIFY-1: right password, but the owner hasn't confirmed the email yet.
   const [unverified, setUnverified] = useState(false);
+  // SIGNUP-APPROVAL-1: confirmed, but a platform admin hasn't approved the account yet.
+  const [pendingApproval, setPendingApproval] = useState(false);
   const [site, setSite] = useState<string | null>(null);
   useEffect(() => setSite(websiteUrl()), []);
 
@@ -44,6 +51,7 @@ export function LoginForm() {
     setSubmitting(true);
     setDeviceBlocked(false);
     setUnverified(false);
+    setPendingApproval(false);
     try {
       // Send this machine's enrolled ADMIN device secret when present (3A).
       const deviceSecret = (await getAdminDeviceSecret()) ?? undefined;
@@ -52,6 +60,8 @@ export function LoginForm() {
     } catch (error) {
       if (isApiError(error) && error.code === 'EMAIL_NOT_VERIFIED') {
         setUnverified(true);
+      } else if (isApiError(error) && error.code === 'ACCOUNT_PENDING_APPROVAL') {
+        setPendingApproval(true);
       } else if (isDeviceRequiredError(error)) {
         setDeviceBlocked(true);
       } else {
@@ -120,6 +130,16 @@ export function LoginForm() {
               {t('unverifiedResend')}
             </a>
           )}
+        </div>
+      )}
+
+      {pendingApproval && (
+        <div
+          role="alert"
+          className="space-y-1 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800"
+        >
+          <p className="font-medium">{t('pendingApprovalTitle')}</p>
+          <p>{t('pendingApprovalBody')}</p>
         </div>
       )}
 

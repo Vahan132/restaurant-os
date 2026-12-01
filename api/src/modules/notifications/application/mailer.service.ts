@@ -46,6 +46,25 @@ export class MailerService {
     return `${local ? 'http' : 'https'}://${root}`;
   }
 
+  /** Platform Admin URL (platform.<root>), for links in support emails. */
+  platformAdminUrl(): string {
+    const web = new URL(this.websiteUrl());
+    web.hostname = `platform.${web.hostname.replace(/^www\./, '')}`;
+    return web.origin;
+  }
+
+  /** A restaurant's admin URL ({slug}.<root>/admin). */
+  restaurantAdminUrl(slug: string): string {
+    const web = new URL(this.websiteUrl());
+    web.hostname = `${slug}.${web.hostname.replace(/^www\./, '')}`;
+    return `${web.origin}/admin`;
+  }
+
+  /** The support address configured in Platform Admin → Email. */
+  async supportAddress(): Promise<string> {
+    return (await this.settings.getSecrets()).supportEmail;
+  }
+
   envKeyPresent(): boolean {
     return Boolean(this.config.get('RESEND_API_KEY', { infer: true }));
   }

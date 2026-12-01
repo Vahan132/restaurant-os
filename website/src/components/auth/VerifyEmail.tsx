@@ -48,12 +48,9 @@ export function VerifyEmail() {
   if (state.kind === "done") {
     return (
       <AuthShell title={t("doneTitle")} subtitle={t("doneSubtitle")}>
-        <ButtonLink
-          href={`/login?email=${encodeURIComponent(state.email)}`}
-          size="lg"
-          className="w-full"
-        >
-          {t("signIn")}
+        {/* SIGNUP-APPROVAL-1: sign-in opens after a platform admin approves the account. */}
+        <ButtonLink href="/" size="lg" variant="secondary" className="w-full">
+          {t("backHome")}
         </ButtonLink>
       </AuthShell>
     );

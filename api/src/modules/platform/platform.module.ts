@@ -1,5 +1,7 @@
 import { ActivatePendingSubscriptionUseCase } from './application/commands/activate-pending-subscription.usecase';
 import { EmailVerifiedListener } from './application/listeners/email-verified.listener';
+import { ApproveSignupUseCase } from './application/commands/approve-signup.usecase';
+import { PrismaSignupReviewReader } from './infrastructure/persistence/prisma-signup-review.reader';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { PlatformEmailController } from './presentation/http/platform-email.controller';
 import { PlatformChangePasswordUseCase } from './application/commands/platform-change-password.usecase';
@@ -129,6 +131,8 @@ import { GetPlatformDashboardUseCase } from './application/queries/get-platform-
     ChangePlanUseCase,
     SetSubscriptionStatusUseCase,
     ActivatePendingSubscriptionUseCase,
+    ApproveSignupUseCase,
+    PrismaSignupReviewReader,
     EmailVerifiedListener,
     SubscriptionHistoryAppender,
     // admin read panel

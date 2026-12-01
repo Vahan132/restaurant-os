@@ -13,7 +13,14 @@ import {
 } from '../../application/ports/platform-admin-query.port';
 
 const ORG_STATUSES = ['ACTIVE', 'SUSPENDED'];
-const SUBSCRIPTION_STATUSES = ['PENDING', 'TRIALING', 'ACTIVE', 'PAST_DUE', 'CANCELED', 'SUSPENDED'];
+const SUBSCRIPTION_STATUSES = [
+  'PENDING',
+  'TRIALING',
+  'ACTIVE',
+  'PAST_DUE',
+  'CANCELED',
+  'SUSPENDED',
+];
 
 /** Platform-admin read model (PrismaService directly). Cross-org; excludes soft-deleted. */
 @Injectable()

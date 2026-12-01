@@ -99,15 +99,16 @@ Without a key (local dev, hubs), emails are not sent; the API logs them with the
 
 ---
 
-## Account activation after email confirmation (SIGNUP-ACTIVATE-1)
+## Signup approval by a super admin (SIGNUP-APPROVAL-1)
 
-| Step | Organization / subscription |
+| Step | What happens |
 |---|---|
-| Owner submits signup with a plan | Account created; subscription **PENDING**, chosen plan attached, no trial dates. Login blocked (`EMAIL_NOT_VERIFIED`). |
-| Owner opens the confirmation link (or resets the password via email) | Subscription **PENDING → TRIALING**, 14-day trial starts *now*; history row `email_verified` (SYSTEM). Owner can sign in. |
-| Platform admin, before confirmation | Organization shows a yellow **PENDING** badge. Setting the status to TRIALING turns the account on by hand (trial starts then). |
+| Owner submits signup with a plan | Account created; subscription **PENDING**, chosen plan attached, no trial dates. Confirmation email from `no-reply@`. |
+| Owner confirms the email | Still PENDING — login refused with `ACCOUNT_PENDING_APPROVAL` ("waiting for approval"). `support@` gets "New signup to approve" with a link to the organization in Platform Admin. |
+| Super admin → Organizations → the org → **Approve & start trial** | Subscription **PENDING → TRIALING**, 14-day trial of the chosen plan starts now (history `approved_by_platform_admin`). The owner gets "Your account is approved" with `https://{slug}.artrestos.am/admin`. |
+| Owner signs in | Works only when **both** the email is confirmed and the account is approved. |
 
-Mechanics: `VerifyEmailUseCase` / `ResetPasswordUseCase` publish `identity.user.email_verified`; the platform
-`EmailVerifiedListener` runs `ActivatePendingSubscriptionUseCase` (idempotent — only PENDING changes). Accounts created
-in Platform Admin are unchanged (TRIALING immediately). Migration `20261201000100_subscription_pending` adds the enum value.
-There is still no payment step: when the trial ends, converting to a paid plan is a later task (Paynet).
+- The panel shows the owner, whether the email is confirmed, and the restaurant. Approving before the email is confirmed is allowed; the owner still has to confirm before signing in.
+- Pending signups: Platform Admin → Subscriptions → filter **PENDING** (yellow badge).
+- Endpoints: `GET /platform/organizations/:id/signup-review`, `POST /platform/organizations/:id/approve`.
+- Accounts created in Platform Admin are unchanged (TRIALING immediately). No payment step yet; converting to a paid plan after the trial is a later task.

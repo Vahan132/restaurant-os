@@ -60,8 +60,8 @@ export class ResetPasswordUseCase implements UseCase<ResetPasswordInput, void> {
     await this.users.update(user);
     await this.tokens.markUsed(record.id);
     await this.refreshTokens.revokeAllForUser(user.id);
-    // The reset link reached this inbox, so the address is confirmed too — and
-    // a pending self-serve account is turned on (SIGNUP-ACTIVATE-1).
+    // The reset link reached this inbox, so the address is confirmed too
+    // (SIGNUP-APPROVAL-1: support is told the signup is ready for review).
     if (await this.verifications.markVerified(user.id)) {
       await this.events.publish(new UserEmailVerifiedEvent(user.id, user.organizationId));
     }

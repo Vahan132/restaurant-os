@@ -32,7 +32,9 @@
     "forgotPassword": "Forgot password?",
     "unverifiedTitle": "Confirm your email first",
     "unverifiedBody": "Open the confirmation link we emailed you when you signed up, then sign in again.",
-    "unverifiedResend": "Send the link again"
+    "unverifiedResend": "Send the link again",
+    "pendingApprovalTitle": "Waiting for approval",
+    "pendingApprovalBody": "Your account is being reviewed. We’ll email you as soon as it’s approved — then you can sign in here."
   },
   "nav": {
     "hubs": "Hubs",

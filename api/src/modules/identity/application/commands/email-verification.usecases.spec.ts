@@ -92,7 +92,7 @@ describe('SIGNUP-VERIFY-1', () => {
     expect(await repo.isPending('u1')).toBe(true);
   });
 
-  it('verifies once, then reports alreadyVerified; both turn the account on (idempotent)', async () => {
+  it('verifies once (announcing it once), then reports alreadyVerified', async () => {
     const { repo, sent, send, verify, published } = setup();
     await send.execute({ userId: 'u1', email: 'owner@cafe.am', name: 'O', restaurantName: 'C' });
     const token = tokenOf(sent[0].link);
@@ -106,7 +106,6 @@ describe('SIGNUP-VERIFY-1', () => {
       alreadyVerified: true,
     });
     expect(published.map((e) => [e.eventName, e.organizationId])).toEqual([
-      ['identity.user.email_verified', 'o1'],
       ['identity.user.email_verified', 'o1'],
     ]);
   });

@@ -38,16 +38,13 @@ export class VerifyEmailUseCase implements UseCase<{ token: string }, VerifyEmai
       throw InvalidVerificationToken();
     }
     if (record.verifiedAt) {
-      // Re-publish: turning the account on is idempotent, and this retries it if
-      // the first activation attempt failed.
-      await this.events.publish(new UserEmailVerifiedEvent(user.id, user.organizationId));
       return { email: user.email.value, alreadyVerified: true };
     }
     if (record.expiresAt.getTime() < Date.now()) {
       throw InvalidVerificationToken();
     }
     await this.tokens.markVerified(record.userId);
-    // SIGNUP-ACTIVATE-1: platform turns the account on (starts the plan's trial).
+    // SIGNUP-APPROVAL-1: the platform tells support a signup is ready for review.
     await this.events.publish(new UserEmailVerifiedEvent(user.id, user.organizationId));
     return { email: user.email.value, alreadyVerified: false };
   }

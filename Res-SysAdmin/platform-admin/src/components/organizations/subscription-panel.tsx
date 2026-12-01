@@ -18,6 +18,7 @@ import { SUBSCRIPTION_STATUSES, type SubscriptionStatus } from "@/lib/constants"
 import { toList, formatDate, formatDateTime } from "@/lib/format";
 import { pickString } from "@/lib/obj";
 import { getErrorMessage } from "@/lib/errors";
+import { useApproveSignup, useSignupReview } from "@/lib/signup-approval-api";
 
 export function SubscriptionPanel({
   orgId,
@@ -45,6 +46,27 @@ export function SubscriptionPanel({
   const [status, setStatus] = useState<string>(currentStatus ?? "");
 
   const dirty = planId !== (currentPlanId ?? "") || status !== (currentStatus ?? "");
+
+  // SIGNUP-APPROVAL-1: self-serve signups wait in PENDING until approved here.
+  const isPending = currentStatus === "PENDING";
+  const review = useSignupReview(orgId, isPending);
+  const approve = useApproveSignup(orgId);
+
+  async function doApprove() {
+    try {
+      const r = await approve.mutateAsync();
+      toast.success(
+        "Account approved — trial started",
+        r.ownerNotified ? `Email sent to ${r.ownerEmail}.` : "The approval email could not be sent; tell the owner to sign in.",
+      );
+      void queryClient.invalidateQueries({ queryKey: getOrganizationsControllerGetQueryKey(orgId) });
+      void queryClient.invalidateQueries({
+        queryKey: getPlatformAdminControllerSubscriptionHistoryQueryKey(orgId),
+      });
+    } catch (err) {
+      toast.error("Approval failed", getErrorMessage(err));
+    }
+  }
 
   async function save() {
     try {
@@ -78,11 +100,50 @@ export function SubscriptionPanel({
             {trialEndsAt ? <Meta label="Trial ends" value={formatDate(trialEndsAt)} /> : null}
           </div>
 
-          {currentStatus === "PENDING" ? (
-            <p className="rounded-md bg-yellow-50 p-3 text-sm text-yellow-900">
-              Waiting for the owner to confirm the email. The account turns on and the trial starts
-              automatically when they do. To turn it on now, change the status to TRIALING.
-            </p>
+          {isPending ? (
+            <div className="space-y-3 rounded-md border border-yellow-200 bg-yellow-50 p-4 text-sm text-yellow-900">
+              <p className="font-semibold">Waiting for your approval</p>
+              <p>
+                The owner can&apos;t sign in until you approve. Approving starts the{" "}
+                {currentPlanName ? <b>{currentPlanName}</b> : "chosen plan's"} trial now and emails the
+                owner their sign-in link.
+              </p>
+              {review.data ? (
+                <dl className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
+                  <div>
+                    <dt className="inline text-yellow-800">Owner: </dt>
+                    <dd className="inline font-medium">
+                      {review.data.ownerName ?? "—"} · {review.data.ownerEmail ?? "—"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="inline text-yellow-800">Email: </dt>
+                    <dd className="inline font-medium">
+                      {review.data.ownerEmailVerified === true
+                        ? "confirmed ✓"
+                        : review.data.ownerEmailVerified === false
+                          ? "not confirmed yet"
+                          : "—"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="inline text-yellow-800">Restaurant: </dt>
+                    <dd className="inline font-medium">
+                      {review.data.restaurantName ?? "—"}
+                      {review.data.restaurantSlug ? ` (${review.data.restaurantSlug})` : ""}
+                    </dd>
+                  </div>
+                </dl>
+              ) : null}
+              {review.data?.ownerEmailVerified === false ? (
+                <p className="text-xs">
+                  You can approve now; the owner still has to confirm the email before signing in.
+                </p>
+              ) : null}
+              <Button onClick={doApprove} loading={approve.isPending}>
+                Approve &amp; start trial
+              </Button>
+            </div>
           ) : null}
 
           <div className="grid grid-cols-1 gap-4 border-t border-gray-100 pt-4 sm:grid-cols-3">
