@@ -35,6 +35,15 @@ const googleClientIds = (Constants.expoConfig?.extra ?? {}) as {
   googleWebClientId?: string;
 };
 
+/** Google sign-in needs this platform's OAuth client ID; without it the button is hidden. */
+const googleConfigured = Boolean(
+  Platform.OS === 'ios'
+    ? googleClientIds.googleIosClientId
+    : Platform.OS === 'android'
+      ? googleClientIds.googleAndroidClientId
+      : googleClientIds.googleWebClientId,
+);
+
 /**
  * Login sheet (CX-APP-2) — real consumer auth: Google / Apple / phone-OTP. On any
  * success → session is set, the sheet dismisses, and the pending intent resumes.
@@ -50,24 +59,6 @@ export default function LoginSheet() {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  const [, googleResponse, googlePrompt] = Google.useIdTokenAuthRequest({
-    iosClientId: googleClientIds.googleIosClientId,
-    androidClientId: googleClientIds.googleAndroidClientId,
-    webClientId: googleClientIds.googleWebClientId,
-  });
-
-  // Exchange the Google ID token for a session when the native flow returns.
-  useEffect(() => {
-    if (googleResponse?.type !== 'success') return;
-    const idToken = googleResponse.params?.id_token;
-    if (!idToken) return;
-    void run(async () => {
-      const session = await signInGoogleApi({ idToken });
-      await setSession(session);
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [googleResponse]);
 
   function dismissAndResume() {
     router.back();
@@ -88,15 +79,12 @@ export default function LoginSheet() {
     }
   }
 
-  // Google opens the native flow; the ID-token exchange + resume run in the useEffect.
-  const onGoogle = async () => {
-    setError(null);
-    try {
-      await googlePrompt();
-    } catch (e) {
-      setError(apiErrorMessage(e, t));
-    }
-  };
+  // Google: the ID token comes back from GoogleSignInButton; exchange it for a session.
+  const onGoogleIdToken = (idToken: string) =>
+    run(async () => {
+      const session = await signInGoogleApi({ idToken });
+      await setSession(session);
+    });
 
   const onApple = () => run(() => signInWithApple());
 
@@ -146,16 +134,14 @@ export default function LoginSheet() {
 
         {mode === 'methods' ? (
           <View>
-            <Pressable
-              disabled={busy}
-              onPress={onGoogle}
-              className="mb-3 flex-row items-center justify-center rounded-xl bg-text py-3.5 active:opacity-80"
-            >
-              <Ionicons name="logo-google" size={18} color={colors.bg} />
-              <Text className="ml-2 font-semibold" style={{ color: colors.bg }}>
-                {t('login.google')}
-              </Text>
-            </Pressable>
+            {googleConfigured ? (
+              <GoogleSignInButton
+                label={t('login.google')}
+                busy={busy}
+                onIdToken={onGoogleIdToken}
+                onError={(e) => setError(apiErrorMessage(e, t))}
+              />
+            ) : null}
 
             {Platform.OS === 'ios' ? (
               <Pressable
@@ -235,6 +221,57 @@ export default function LoginSheet() {
         ) : null}
       </View>
     </KeyboardAvoidingView>
+  );
+}
+
+/**
+ * Mounted only when the platform's Google client ID is set: expo-auth-session's
+ * Google hook throws during render if that ID is missing.
+ */
+function GoogleSignInButton({
+  label,
+  busy,
+  onIdToken,
+  onError,
+}: {
+  label: string;
+  busy: boolean;
+  onIdToken: (idToken: string) => void;
+  onError: (e: unknown) => void;
+}) {
+  const [, response, prompt] = Google.useIdTokenAuthRequest({
+    iosClientId: googleClientIds.googleIosClientId,
+    androidClientId: googleClientIds.googleAndroidClientId,
+    webClientId: googleClientIds.googleWebClientId,
+  });
+
+  // The native flow returns here; hand the ID token to the sheet.
+  useEffect(() => {
+    if (response?.type !== 'success') return;
+    const idToken = response.params?.id_token;
+    if (idToken) onIdToken(idToken);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [response]);
+
+  const onPress = async () => {
+    try {
+      await prompt();
+    } catch (e) {
+      onError(e);
+    }
+  };
+
+  return (
+    <Pressable
+      disabled={busy}
+      onPress={onPress}
+      className="mb-3 flex-row items-center justify-center rounded-xl bg-text py-3.5 active:opacity-80"
+    >
+      <Ionicons name="logo-google" size={18} color={colors.bg} />
+      <Text className="ml-2 font-semibold" style={{ color: colors.bg }}>
+        {label}
+      </Text>
+    </Pressable>
   );
 }
 
