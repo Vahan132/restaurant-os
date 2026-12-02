@@ -188,7 +188,7 @@ export function AdoptItemModal({
         </Field>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-medium text-gray-700">{t('fAlternateUnits')}</span>
             <Button size="sm" variant="secondary" onClick={addAlt}>
               + {t('addAltUnit')}

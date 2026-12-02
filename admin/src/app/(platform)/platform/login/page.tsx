@@ -11,7 +11,7 @@ export default function PlatformLoginPage() {
     <RedirectIfPlatformAuthed>
       <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
         <div className="w-full max-w-sm space-y-6 rounded-xl border border-gray-200 bg-white p-8 shadow-sm">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-lg font-semibold">{t('title')}</span>
             <LanguageSwitcher />
           </div>

@@ -39,7 +39,7 @@ export function DashboardView() {
   if (!canView) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
         <p className="text-sm text-gray-500">{t('empty')}</p>
       </div>
     );
@@ -52,8 +52,8 @@ export function DashboardView() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
         <Button
           size="sm"
           variant="secondary"
@@ -114,30 +114,32 @@ export function DashboardView() {
               ) : !data || data.recentOrders.length === 0 ? (
                 <p className="text-sm text-gray-500">{t('noRecentOrders')}</p>
               ) : (
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="text-left text-xs uppercase tracking-wide text-gray-500">
-                      <th className="py-1 font-medium">{t('order')}</th>
-                      <th className="py-1 font-medium">{t('table')}</th>
-                      <th className="py-1 font-medium">{t('total')}</th>
-                      <th className="py-1 font-medium">{t('status')}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.recentOrders.map((o) => (
-                      <tr key={o.orderId} className="border-t border-gray-100">
-                        <td className="py-1.5 font-medium text-gray-800">#{o.orderNumber}</td>
-                        <td className="py-1.5 text-gray-600">{o.tableName ?? '—'}</td>
-                        <td className="py-1.5 tabular-nums text-gray-700">
-                          {formatMoney(o.totalAmount, currency)}
-                        </td>
-                        <td className="py-1.5">
-                          <Badge tone={orderTone(o.status)}>{o.status}</Badge>
-                        </td>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="text-left text-xs uppercase tracking-wide text-gray-500">
+                        <th className="py-1 font-medium">{t('order')}</th>
+                        <th className="py-1 font-medium">{t('table')}</th>
+                        <th className="py-1 font-medium">{t('total')}</th>
+                        <th className="py-1 font-medium">{t('status')}</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {data.recentOrders.map((o) => (
+                        <tr key={o.orderId} className="border-t border-gray-100">
+                          <td className="py-1.5 font-medium text-gray-800">#{o.orderNumber}</td>
+                          <td className="py-1.5 text-gray-600">{o.tableName ?? '—'}</td>
+                          <td className="py-1.5 tabular-nums text-gray-700">
+                            {formatMoney(o.totalAmount, currency)}
+                          </td>
+                          <td className="py-1.5">
+                            <Badge tone={orderTone(o.status)}>{o.status}</Badge>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               )}
             </div>
           </div>

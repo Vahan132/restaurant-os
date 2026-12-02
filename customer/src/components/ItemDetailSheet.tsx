@@ -69,7 +69,7 @@ function SheetInner({
       data-testid="item-sheet"
     >
       <div className="absolute inset-0 bg-black/40" onClick={onClose} aria-hidden />
-      <div className="relative flex max-h-[90vh] w-full max-w-2xl flex-col rounded-t-2xl bg-white shadow-xl animate-[slideUp_.2s_ease-out]">
+      <div className="relative flex max-h-[90dvh] w-full max-w-2xl flex-col rounded-t-2xl bg-white shadow-xl animate-[slideUp_.2s_ease-out]">
         <div className="sticky top-0 flex justify-center rounded-t-2xl bg-white pt-3">
           <span className="h-1.5 w-10 rounded-full bg-gray-300" />
           <button

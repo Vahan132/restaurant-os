@@ -80,7 +80,7 @@ export function AvailabilityPanel({ timezone }: { timezone: string }) {
             const style = STATUS_STYLE[table.status as TableStatus];
             return (
               <div key={table.tableId} className="rounded-lg border border-gray-200 p-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-medium text-gray-800">{table.name}</span>
                   <span className={`flex items-center gap-1 text-xs ${style.text}`}>
                     <span className={`h-2 w-2 rounded-sm ${style.swatch}`} />

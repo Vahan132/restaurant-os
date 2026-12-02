@@ -33,18 +33,18 @@ export function OrderHeader({ order, tableName }: OrderHeaderProps) {
     order.type === 'TAKEAWAY' ? t('takeaway') : (tableName ?? t('tableFallback'));
 
   return (
-    <div className="flex items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 py-3">
-      <div className="flex items-center gap-3">
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 bg-white px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         <button
           type="button"
           onClick={() => router.push('/')}
-          className="flex h-12 w-12 select-none items-center justify-center rounded-xl border border-gray-300 text-xl active:scale-95"
+          className="flex h-11 w-11 shrink-0 select-none items-center sm:h-12 sm:w-12 justify-center rounded-xl border border-gray-300 text-xl active:scale-95"
           aria-label="back"
         >
           ←
         </button>
-        <div>
-          <h1 className="text-2xl font-bold leading-tight text-gray-900">
+        <div className="min-w-0">
+          <h1 className="truncate text-xl font-bold leading-tight text-gray-900 sm:text-2xl">
             #{order.orderNumber} · {where}
           </h1>
           <span
@@ -65,12 +65,12 @@ export function OrderHeader({ order, tableName }: OrderHeaderProps) {
           ) : null}
         </div>
       </div>
-      <div className="flex items-center gap-3">
+      <div className="ml-auto flex items-center gap-2 sm:gap-3">
         <BranchMenu />
         <OrderRequestsBell />
         <div className="text-right">
           <p className="text-xs font-medium uppercase tracking-wide text-gray-400">{t('total')}</p>
-          <p className="text-2xl font-bold text-gray-900">{format(order.totals.totalAmount)}</p>
+          <p className="text-xl font-bold text-gray-900 sm:text-2xl">{format(order.totals.totalAmount)}</p>
         </div>
       </div>
     </div>

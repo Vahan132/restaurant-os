@@ -36,8 +36,8 @@ export function CorrectionsManager() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900">{t('correctionsTitle')}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('correctionsTitle')}</h1>
         {canCorrect && (
           <Button variant="primary" onClick={openBlank}>
             + {t('ccNew')}
@@ -61,40 +61,42 @@ export function CorrectionsManager() {
           ) : negatives.length === 0 ? (
             <p className="py-10 text-center text-sm text-gray-500">{t('noNegatives')}</p>
           ) : (
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                  <th className="px-4 py-2 font-medium">{t('colItem')}</th>
-                  <th className="px-4 py-2 font-medium">{t('ccLocation')}</th>
-                  <th className="px-4 py-2 font-medium">{t('negCurrentQty')}</th>
-                  <th className="px-4 py-2" />
-                </tr>
-              </thead>
-              <tbody>
-                {negatives.map((row) => (
-                  <tr key={`${row.itemId}::${row.locationId}`} className="border-b border-gray-100">
-                    <td className="px-4 py-2 font-medium text-gray-800">{row.itemName}</td>
-                    <td className="px-4 py-2 text-gray-600">{row.locationName}</td>
-                    <td className="px-4 py-2">
-                      <Badge tone="red">
-                        {formatNumber(row.quantity)} {row.baseUnit}
-                      </Badge>
-                    </td>
-                    <td className="px-4 py-2 text-right">
-                      {canCorrect && (
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          onClick={() => openFor(row.itemId, row.locationId)}
-                        >
-                          {t('ccCorrect')}
-                        </Button>
-                      )}
-                    </td>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                    <th className="px-4 py-2 font-medium">{t('colItem')}</th>
+                    <th className="px-4 py-2 font-medium">{t('ccLocation')}</th>
+                    <th className="px-4 py-2 font-medium">{t('negCurrentQty')}</th>
+                    <th className="px-4 py-2" />
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {negatives.map((row) => (
+                    <tr key={`${row.itemId}::${row.locationId}`} className="border-b border-gray-100">
+                      <td className="px-4 py-2 font-medium text-gray-800">{row.itemName}</td>
+                      <td className="px-4 py-2 text-gray-600">{row.locationName}</td>
+                      <td className="px-4 py-2">
+                        <Badge tone="red">
+                          {formatNumber(row.quantity)} {row.baseUnit}
+                        </Badge>
+                      </td>
+                      <td className="px-4 py-2 text-right">
+                        {canCorrect && (
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            onClick={() => openFor(row.itemId, row.locationId)}
+                          >
+                            {t('ccCorrect')}
+                          </Button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </div>
       </div>

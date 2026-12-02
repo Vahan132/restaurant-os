@@ -169,7 +169,7 @@ export function ReceiptFormDrawer({ onClose }: { onClose: () => void }) {
       }
     >
       <div className="space-y-5">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('rSupplier')}>
             <select
               className={inputClass}
@@ -219,7 +219,7 @@ export function ReceiptFormDrawer({ onClose }: { onClose: () => void }) {
         <p className="-mt-3 text-xs text-gray-500">{t('rLocationHint')}</p>
 
         <div className="space-y-3">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-semibold text-gray-700">{t('rLines')}</h3>
             <Button size="sm" variant="secondary" onClick={addLine}>
               + {t('addLine')}
@@ -259,7 +259,7 @@ export function ReceiptFormDrawer({ onClose }: { onClose: () => void }) {
                   </Button>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   <Field label={t('rUnit')}>
                     <select
                       className={inputClass}

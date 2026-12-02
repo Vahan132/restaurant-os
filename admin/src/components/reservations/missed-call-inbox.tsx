@@ -104,76 +104,78 @@ export function MissedCallInbox({
         ) : calls.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noMissedCalls')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('mcPhone')}</th>
-                <th className="px-4 py-2 font-medium">{t('mcCaller')}</th>
-                <th className="px-4 py-2 font-medium">{t('mcTime')}</th>
-                <th className="px-4 py-2 font-medium">{t('mcStatus')}</th>
-                <th className="px-4 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {calls.map((c) => (
-                <tr key={c.id} className="border-b border-gray-100 align-top">
-                  <td className="px-4 py-2 font-medium text-gray-800">{c.phoneNumber}</td>
-                  <td className="px-4 py-2 text-gray-700">{c.callerName ?? '—'}</td>
-                  <td className="px-4 py-2 tabular-nums text-gray-600">
-                    {ymdInTz(new Date(c.occurredAt), timezone)}{' '}
-                    {formatTimeInTz(c.occurredAt, timezone)}
-                  </td>
-                  <td className="px-4 py-2">
-                    <div className="flex flex-col gap-1">
-                      <Badge tone={statusTone(c.status)}>{t(`mcStatus${c.status}`)}</Badge>
-                      {c.linkedReservationId && (
-                        <Badge tone="blue">{t('mcLinked')}</Badge>
-                      )}
-                    </div>
-                  </td>
-                  <td className="px-4 py-2">
-                    <div className="flex flex-wrap justify-end gap-1">
-                      <a href={`tel:${c.phoneNumber}`}>
-                        <Button size="sm" variant="secondary">
-                          {t('mcCallBack')}
-                        </Button>
-                      </a>
-                      <Can permission={PERMISSIONS.RESERVATION_MANAGE}>
-                        {c.status === 'NEW' && (
-                          <>
-                            <Button
-                              size="sm"
-                              variant="primary"
-                              disabled={!writesEnabled}
-                              onClick={() => setCreating(c)}
-                            >
-                              {t('mcCreate')}
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="secondary"
-                              disabled={pending}
-                              onClick={() => void onHandle(c.id)}
-                            >
-                              {t('mcHandle')}
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              disabled={pending}
-                              onClick={() => void onDismiss(c.id)}
-                            >
-                              {t('mcDismiss')}
-                            </Button>
-                          </>
-                        )}
-                      </Can>
-                    </div>
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('mcPhone')}</th>
+                  <th className="px-4 py-2 font-medium">{t('mcCaller')}</th>
+                  <th className="px-4 py-2 font-medium">{t('mcTime')}</th>
+                  <th className="px-4 py-2 font-medium">{t('mcStatus')}</th>
+                  <th className="px-4 py-2" />
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {calls.map((c) => (
+                  <tr key={c.id} className="border-b border-gray-100 align-top">
+                    <td className="px-4 py-2 font-medium text-gray-800">{c.phoneNumber}</td>
+                    <td className="px-4 py-2 text-gray-700">{c.callerName ?? '—'}</td>
+                    <td className="px-4 py-2 tabular-nums text-gray-600">
+                      {ymdInTz(new Date(c.occurredAt), timezone)}{' '}
+                      {formatTimeInTz(c.occurredAt, timezone)}
+                    </td>
+                    <td className="px-4 py-2">
+                      <div className="flex flex-col gap-1">
+                        <Badge tone={statusTone(c.status)}>{t(`mcStatus${c.status}`)}</Badge>
+                        {c.linkedReservationId && (
+                          <Badge tone="blue">{t('mcLinked')}</Badge>
+                        )}
+                      </div>
+                    </td>
+                    <td className="px-4 py-2">
+                      <div className="flex flex-wrap justify-end gap-1">
+                        <a href={`tel:${c.phoneNumber}`}>
+                          <Button size="sm" variant="secondary">
+                            {t('mcCallBack')}
+                          </Button>
+                        </a>
+                        <Can permission={PERMISSIONS.RESERVATION_MANAGE}>
+                          {c.status === 'NEW' && (
+                            <>
+                              <Button
+                                size="sm"
+                                variant="primary"
+                                disabled={!writesEnabled}
+                                onClick={() => setCreating(c)}
+                              >
+                                {t('mcCreate')}
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="secondary"
+                                disabled={pending}
+                                onClick={() => void onHandle(c.id)}
+                              >
+                                {t('mcHandle')}
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                disabled={pending}
+                                onClick={() => void onDismiss(c.id)}
+                              >
+                                {t('mcDismiss')}
+                              </Button>
+                            </>
+                          )}
+                        </Can>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

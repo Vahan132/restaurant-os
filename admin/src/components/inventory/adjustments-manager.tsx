@@ -42,8 +42,8 @@ export function AdjustmentsManager() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900">{t('adjustmentsTitle')}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('adjustmentsTitle')}</h1>
         {canCreate && (
           <Button variant="primary" onClick={() => setFormOpen(true)}>
             + {t('addAdjustment')}
@@ -63,39 +63,41 @@ export function AdjustmentsManager() {
         ) : movements.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noAdjustments')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('movDate')}</th>
-                <th className="px-4 py-2 font-medium">{t('colItem')}</th>
-                <th className="px-4 py-2 font-medium">{t('colDirection')}</th>
-                <th className="px-4 py-2 font-medium">{t('colQty')}</th>
-                <th className="px-4 py-2 font-medium">{t('colReasonOnly')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {movements.map((mov) => {
-                const dir = directionOf(mov);
-                return (
-                  <tr key={mov.id} className="border-b border-gray-100">
-                    <td className="px-4 py-2 text-gray-600">{formatDateTime(mov.occurredAt)}</td>
-                    <td className="px-4 py-2 font-medium text-gray-800">
-                      {itemName(mov.itemId)}
-                    </td>
-                    <td className="px-4 py-2">
-                      <Badge tone={dir === 'OUT' ? 'red' : 'green'}>
-                        {dir === 'OUT' ? t('dirOUT') : t('dirIN')}
-                      </Badge>
-                    </td>
-                    <td className="px-4 py-2 text-gray-700">
-                      {formatNumber(Math.abs(mov.baseQty))}
-                    </td>
-                    <td className="px-4 py-2 text-gray-600">{mov.reason ?? '—'}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('movDate')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colItem')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colDirection')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colQty')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colReasonOnly')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {movements.map((mov) => {
+                  const dir = directionOf(mov);
+                  return (
+                    <tr key={mov.id} className="border-b border-gray-100">
+                      <td className="px-4 py-2 text-gray-600">{formatDateTime(mov.occurredAt)}</td>
+                      <td className="px-4 py-2 font-medium text-gray-800">
+                        {itemName(mov.itemId)}
+                      </td>
+                      <td className="px-4 py-2">
+                        <Badge tone={dir === 'OUT' ? 'red' : 'green'}>
+                          {dir === 'OUT' ? t('dirOUT') : t('dirIN')}
+                        </Badge>
+                      </td>
+                      <td className="px-4 py-2 text-gray-700">
+                        {formatNumber(Math.abs(mov.baseQty))}
+                      </td>
+                      <td className="px-4 py-2 text-gray-600">{mov.reason ?? '—'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

@@ -104,7 +104,7 @@ export function ItemsManager() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold text-gray-900">{t('itemsTitle')}</h1>
+      <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('itemsTitle')}</h1>
 
       <div className="flex flex-wrap items-center gap-2">
         <input
@@ -158,66 +158,68 @@ export function ItemsManager() {
         ) : items.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noItems')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('colName')}</th>
-                <th className="px-4 py-2 font-medium">{t('colKind')}</th>
-                <th className="px-4 py-2 font-medium">{t('colBaseUnit')}</th>
-                <th className="px-4 py-2 font-medium">{t('colCategory')}</th>
-                <th className="px-4 py-2 font-medium">{t('colTrackExpiry')}</th>
-                <th className="px-4 py-2 font-medium">{t('colThreshold')}</th>
-                <th className="px-4 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((item) => (
-                <tr key={item.id} className="border-b border-gray-100">
-                  <td className="px-4 py-2 font-medium text-gray-800">
-                    {itemDisplayName(item, locale)}
-                    {item.sku && <span className="ml-2 text-xs text-gray-400">{item.sku}</span>}
-                  </td>
-                  <td className="px-4 py-2">
-                    <KindBadge kind={item.kind} />
-                  </td>
-                  <td className="px-4 py-2 text-gray-600">
-                    {BASE_UNIT_ABBR[item.baseUnit as BaseUnit] ?? item.baseUnit}
-                  </td>
-                  <td className="px-4 py-2 text-gray-600">{categoryName(item.categoryId)}</td>
-                  <td className="px-4 py-2 text-gray-600">
-                    {item.trackExpiry ? tc('yes') : tc('no')}
-                  </td>
-                  <td className="px-4 py-2 text-gray-600">
-                    {item.lowStockThresholdBase == null
-                      ? '—'
-                      : `${formatNumber(item.lowStockThresholdBase)} ${
-                          BASE_UNIT_ABBR[item.baseUnit as BaseUnit] ?? item.baseUnit
-                        }`}
-                  </td>
-                  <td className="px-4 py-2">
-                    {canManage && (
-                      <div className="flex justify-end gap-1">
-                        <Button size="sm" variant="secondary" onClick={() => openEdit(item)}>
-                          {tc('edit')}
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          onClick={() => setConsumptionItem(item)}
-                          title={t('consumptionLocationTitle')}
-                        >
-                          {t('consumptionLocationAction')}
-                        </Button>
-                        <Button size="sm" variant="ghost" onClick={() => onDelete(item)}>
-                          {tc('delete')}
-                        </Button>
-                      </div>
-                    )}
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('colName')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colKind')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colBaseUnit')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colCategory')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colTrackExpiry')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colThreshold')}</th>
+                  <th className="px-4 py-2" />
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {items.map((item) => (
+                  <tr key={item.id} className="border-b border-gray-100">
+                    <td className="px-4 py-2 font-medium text-gray-800">
+                      {itemDisplayName(item, locale)}
+                      {item.sku && <span className="ml-2 text-xs text-gray-400">{item.sku}</span>}
+                    </td>
+                    <td className="px-4 py-2">
+                      <KindBadge kind={item.kind} />
+                    </td>
+                    <td className="px-4 py-2 text-gray-600">
+                      {BASE_UNIT_ABBR[item.baseUnit as BaseUnit] ?? item.baseUnit}
+                    </td>
+                    <td className="px-4 py-2 text-gray-600">{categoryName(item.categoryId)}</td>
+                    <td className="px-4 py-2 text-gray-600">
+                      {item.trackExpiry ? tc('yes') : tc('no')}
+                    </td>
+                    <td className="px-4 py-2 text-gray-600">
+                      {item.lowStockThresholdBase == null
+                        ? '—'
+                        : `${formatNumber(item.lowStockThresholdBase)} ${
+                            BASE_UNIT_ABBR[item.baseUnit as BaseUnit] ?? item.baseUnit
+                          }`}
+                    </td>
+                    <td className="px-4 py-2">
+                      {canManage && (
+                        <div className="flex justify-end gap-1">
+                          <Button size="sm" variant="secondary" onClick={() => openEdit(item)}>
+                            {tc('edit')}
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            onClick={() => setConsumptionItem(item)}
+                            title={t('consumptionLocationTitle')}
+                          >
+                            {t('consumptionLocationAction')}
+                          </Button>
+                          <Button size="sm" variant="ghost" onClick={() => onDelete(item)}>
+                            {tc('delete')}
+                          </Button>
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

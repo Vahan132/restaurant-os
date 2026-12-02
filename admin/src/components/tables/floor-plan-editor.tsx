@@ -511,7 +511,7 @@ export function FloorPlanEditor({
   const fixtureLabel = (f: LayoutFixture) => f.label ?? '';
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-white">
+    <div className="fixed inset-0 z-50 flex h-[100dvh] flex-col bg-white">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-4 py-2">
         <div className="min-w-0">
@@ -556,9 +556,9 @@ export function FloorPlanEditor({
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1">
+      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         {/* Left: room + palette + unplaced tables */}
-        <aside className="w-60 shrink-0 space-y-5 overflow-y-auto border-r border-gray-200 p-3">
+        <aside className="max-h-[28dvh] w-full shrink-0 space-y-5 overflow-y-auto border-b border-gray-200 p-3 md:max-h-none md:w-60 md:border-b-0 md:border-r">
           <section className="space-y-2">
             <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500">{t('room')}</h3>
             <div className="grid grid-cols-3 gap-1">
@@ -675,7 +675,7 @@ export function FloorPlanEditor({
           </section>
 
           <section className="space-y-2">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                 {t('notPlaced', { count: unplaced.length })}
               </h3>
@@ -711,7 +711,7 @@ export function FloorPlanEditor({
         {/* Canvas */}
         <div
           ref={viewportRef}
-          className="relative min-w-0 flex-1 overflow-auto bg-gray-100 p-3"
+          className="relative min-h-[40dvh] min-w-0 flex-1 overflow-auto bg-gray-100 p-3 md:min-h-0"
           onWheel={(e) => {
             if (!(e.ctrlKey || e.metaKey)) return;
             e.preventDefault();
@@ -746,7 +746,7 @@ export function FloorPlanEditor({
         </div>
 
         {/* Inspector */}
-        <aside className="w-64 shrink-0 space-y-3 overflow-y-auto border-l border-gray-200 p-3">
+        <aside className="max-h-[32dvh] w-full shrink-0 space-y-3 overflow-y-auto border-t border-gray-200 p-3 md:max-h-none md:w-64 md:border-l md:border-t-0">
           {selTable && selected?.type === 'table' ? (
             <>
               <div>

@@ -46,29 +46,31 @@ export function TransferDetailDrawer({
           {transfer.slices.length === 0 ? (
             <p className="py-4 text-center text-sm text-gray-500">{t('trNoSlices')}</p>
           ) : (
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                  <th className="px-3 py-2 font-medium">{t('trSliceQty')}</th>
-                  <th className="px-3 py-2 font-medium">{t('trSliceCost')}</th>
-                  <th className="px-3 py-2 font-medium">{t('trSliceLayer')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {transfer.slices.map((slice, i) => (
-                  <tr key={slice.destinationLayerId ?? i} className="border-b border-gray-100">
-                    <td className="px-3 py-2 text-gray-700">{formatNumber(slice.baseQty)}</td>
-                    <td className="px-3 py-2 text-gray-700">
-                      {formatMoney(slice.cost_amount, currency)}
-                    </td>
-                    <td className="px-3 py-2 font-mono text-xs text-gray-500">
-                      {(slice.sourceLayerId ?? '—').slice(0, 8)} →{' '}
-                      {slice.destinationLayerId.slice(0, 8)}
-                    </td>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                    <th className="px-3 py-2 font-medium">{t('trSliceQty')}</th>
+                    <th className="px-3 py-2 font-medium">{t('trSliceCost')}</th>
+                    <th className="px-3 py-2 font-medium">{t('trSliceLayer')}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {transfer.slices.map((slice, i) => (
+                    <tr key={slice.destinationLayerId ?? i} className="border-b border-gray-100">
+                      <td className="px-3 py-2 text-gray-700">{formatNumber(slice.baseQty)}</td>
+                      <td className="px-3 py-2 text-gray-700">
+                        {formatMoney(slice.cost_amount, currency)}
+                      </td>
+                      <td className="px-3 py-2 font-mono text-xs text-gray-500">
+                        {(slice.sourceLayerId ?? '—').slice(0, 8)} →{' '}
+                        {slice.destinationLayerId.slice(0, 8)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </div>
       </div>

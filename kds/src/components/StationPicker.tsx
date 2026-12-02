@@ -70,7 +70,7 @@ export function StationPicker() {
   const showBranchStep = branches.length > 1;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-10 px-8 py-12">
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-6 px-4 py-8 sm:gap-10 sm:px-8 sm:py-12">
       <div className="text-center">
         <h1 className="text-kiosk-xl font-bold">{t('title')}</h1>
         <p className="mt-2 text-kiosk text-kiosk-muted">
@@ -149,7 +149,7 @@ function Tile({
 
 function Centered({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex h-screen flex-col items-center justify-center gap-6 px-8 text-center text-kiosk-lg text-kiosk-muted">
+    <div className="flex h-dvh flex-col items-center justify-center gap-6 px-4 sm:px-8 text-center text-kiosk-lg text-kiosk-muted">
       {children}
     </div>
   );

@@ -236,7 +236,7 @@ export function StaffLogin({
         <p className="text-kiosk text-kiosk-muted">{loading ? t('checking') : ' '}</p>
       )}
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-3 gap-3 sm:gap-4">
         {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
           <PadKey key={d} disabled={locked || loading} onClick={() => pressDigit(d)}>
             {d}
@@ -248,7 +248,7 @@ export function StaffLogin({
         <PadKey disabled={locked || loading} onClick={() => pressDigit('0')}>
           0
         </PadKey>
-        <span className="h-24 w-24" />
+        <span className="h-20 w-20 sm:h-24 sm:w-24" />
       </div>
     </Screen>
   );
@@ -256,7 +256,7 @@ export function StaffLogin({
 
 function Screen({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center gap-10 px-8 py-12">
+    <div className="relative flex min-h-dvh flex-col items-center justify-center gap-6 px-4 py-8 sm:gap-10 sm:px-8 sm:py-12">
       {children}
     </div>
   );
@@ -303,7 +303,7 @@ function PadKey({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="h-24 w-24 rounded-2xl border-4 border-kiosk-border bg-kiosk-panel text-kiosk-xl font-bold text-kiosk-text transition-colors hover:border-status-sent disabled:opacity-40 disabled:hover:border-kiosk-border"
+      className="h-20 w-20 rounded-2xl border-4 sm:h-24 sm:w-24 border-kiosk-border bg-kiosk-panel text-kiosk-xl font-bold text-kiosk-text transition-colors hover:border-status-sent disabled:opacity-40 disabled:hover:border-kiosk-border"
     >
       {children}
     </button>

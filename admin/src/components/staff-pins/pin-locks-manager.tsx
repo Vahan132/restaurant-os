@@ -90,7 +90,7 @@ export function PinLocksManager() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+          <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
           <p className="text-sm text-gray-500">{t('subtitle')}</p>
         </div>
         <label className="flex items-center gap-2 text-sm text-gray-600">

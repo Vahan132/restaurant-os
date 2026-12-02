@@ -140,33 +140,35 @@ export function StockOnHandReport() {
         ) : rows.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('repNoStock')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('repItemCol')}</th>
-                <th className="px-4 py-2 font-medium">{t('repOnHand')}</th>
-                <th className="px-4 py-2 text-right font-medium">{t('repValue')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[...grouped.entries()].map(([bId, locs]) => {
-                const branchTotal = [...locs.values()]
-                  .flat()
-                  .reduce((s, r) => s + r.valuation_amount, 0);
-                return (
-                  <BranchGroup
-                    key={bId}
-                    showBranch={isOwner}
-                    branchLabel={branchName(bId)}
-                    branchTotal={branchTotal}
-                    locs={locs}
-                    currency={currency}
-                    t={t}
-                  />
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('repItemCol')}</th>
+                  <th className="px-4 py-2 font-medium">{t('repOnHand')}</th>
+                  <th className="px-4 py-2 text-right font-medium">{t('repValue')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[...grouped.entries()].map(([bId, locs]) => {
+                  const branchTotal = [...locs.values()]
+                    .flat()
+                    .reduce((s, r) => s + r.valuation_amount, 0);
+                  return (
+                    <BranchGroup
+                      key={bId}
+                      showBranch={isOwner}
+                      branchLabel={branchName(bId)}
+                      branchTotal={branchTotal}
+                      locs={locs}
+                      currency={currency}
+                      t={t}
+                    />
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

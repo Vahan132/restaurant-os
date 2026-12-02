@@ -100,50 +100,52 @@ export function LowStockReport() {
         ) : sorted.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('repNoLowStock')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('repItemCol')}</th>
-                {isOwner && <th className="px-4 py-2 font-medium">{t('repBranch')}</th>}
-                <th className="px-4 py-2 font-medium">{t('repLocation')}</th>
-                <th className="px-4 py-2 font-medium">{t('repOnHand')}</th>
-                <th className="px-4 py-2 font-medium">{t('repThreshold')}</th>
-                <th className="px-4 py-2 font-medium">{t('repShortfall')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sorted.map((r) => {
-                const abbr = BASE_UNIT_ABBR[r.baseUnit as BaseUnit] ?? r.baseUnit;
-                const threshold = r.lowStockThresholdBase ?? 0;
-                const shortfall = Math.max(0, threshold - r.quantity);
-                return (
-                  <tr key={`${r.itemId}-${r.locationId}`} className="border-b border-gray-100">
-                    <td className="px-4 py-2 font-medium text-gray-800">
-                      {itemDisplayName(r, locale)}
-                      {r.quantity < 0 && (
-                        <span className="ml-2">
-                          <Badge tone="red">{t('repNegative')}</Badge>
-                        </span>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('repItemCol')}</th>
+                  {isOwner && <th className="px-4 py-2 font-medium">{t('repBranch')}</th>}
+                  <th className="px-4 py-2 font-medium">{t('repLocation')}</th>
+                  <th className="px-4 py-2 font-medium">{t('repOnHand')}</th>
+                  <th className="px-4 py-2 font-medium">{t('repThreshold')}</th>
+                  <th className="px-4 py-2 font-medium">{t('repShortfall')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sorted.map((r) => {
+                  const abbr = BASE_UNIT_ABBR[r.baseUnit as BaseUnit] ?? r.baseUnit;
+                  const threshold = r.lowStockThresholdBase ?? 0;
+                  const shortfall = Math.max(0, threshold - r.quantity);
+                  return (
+                    <tr key={`${r.itemId}-${r.locationId}`} className="border-b border-gray-100">
+                      <td className="px-4 py-2 font-medium text-gray-800">
+                        {itemDisplayName(r, locale)}
+                        {r.quantity < 0 && (
+                          <span className="ml-2">
+                            <Badge tone="red">{t('repNegative')}</Badge>
+                          </span>
+                        )}
+                      </td>
+                      {isOwner && (
+                        <td className="px-4 py-2 text-gray-600">{branchName(r.branchId)}</td>
                       )}
-                    </td>
-                    {isOwner && (
-                      <td className="px-4 py-2 text-gray-600">{branchName(r.branchId)}</td>
-                    )}
-                    <td className="px-4 py-2 text-gray-600">{r.locationName}</td>
-                    <td className={`px-4 py-2 ${r.quantity < 0 ? 'text-red-600' : 'text-gray-700'}`}>
-                      {formatNumber(r.quantity)} {abbr}
-                    </td>
-                    <td className="px-4 py-2 text-gray-600">
-                      {formatNumber(threshold)} {abbr}
-                    </td>
-                    <td className="px-4 py-2 font-medium text-amber-700">
-                      {shortfall > 0 ? `${formatNumber(shortfall)} ${abbr}` : '—'}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      <td className="px-4 py-2 text-gray-600">{r.locationName}</td>
+                      <td className={`px-4 py-2 ${r.quantity < 0 ? 'text-red-600' : 'text-gray-700'}`}>
+                        {formatNumber(r.quantity)} {abbr}
+                      </td>
+                      <td className="px-4 py-2 text-gray-600">
+                        {formatNumber(threshold)} {abbr}
+                      </td>
+                      <td className="px-4 py-2 font-medium text-amber-700">
+                        {shortfall > 0 ? `${formatNumber(shortfall)} ${abbr}` : '—'}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

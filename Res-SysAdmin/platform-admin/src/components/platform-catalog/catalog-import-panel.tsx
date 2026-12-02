@@ -238,59 +238,61 @@ export function CatalogImportPanel({ open, onClose }: { open: boolean; onClose: 
 
             {/* Row table */}
             <div className="max-h-80 overflow-y-auto rounded-md border border-gray-200">
-              <table className="w-full text-sm">
-                <thead className="sticky top-0 bg-gray-50 text-left text-xs font-medium text-gray-500">
-                  <tr>
-                    <th className="w-14 px-3 py-2">{STRINGS.rowLine}</th>
-                    <th className="px-3 py-2">{STRINGS.rowSlug}</th>
-                    <th className="w-28 px-3 py-2">{STRINGS.rowAction}</th>
-                    <th className="px-3 py-2">{STRINGS.rowMessages}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100">
-                  {result && result.rows.length > 0 ? (
-                    result.rows.map((row, i) => (
-                      <tr key={`${row.line}-${i}`} className="align-top">
-                        <td className="px-3 py-2 font-mono text-xs text-gray-500">{row.line}</td>
-                        <td className="px-3 py-2 font-mono text-xs text-gray-700">{row.slug}</td>
-                        <td className="px-3 py-2">
-                          <span
-                            className={
-                              "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium " +
-                              badgeTone[actionTone(row.action)]
-                            }
-                          >
-                            {row.action}
-                          </span>
-                        </td>
-                        <td className="px-3 py-2">
-                          {row.messages.length > 0 ? (
-                            <ul className="space-y-0.5">
-                              {row.messages.map((m, j) => (
-                                <li key={j} className="text-xs text-gray-600">
-                                  <span className="font-mono font-medium text-gray-800">{m.code}</span>
-                                  {m.field ? (
-                                    <span className="text-gray-400"> · {m.field}</span>
-                                  ) : null}
-                                  <span className="text-gray-500"> — {m.detail}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          ) : (
-                            <span className="text-xs text-gray-300">—</span>
-                          )}
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className="sticky top-0 bg-gray-50 text-left text-xs font-medium text-gray-500">
+                    <tr>
+                      <th className="w-14 px-3 py-2">{STRINGS.rowLine}</th>
+                      <th className="px-3 py-2">{STRINGS.rowSlug}</th>
+                      <th className="w-28 px-3 py-2">{STRINGS.rowAction}</th>
+                      <th className="px-3 py-2">{STRINGS.rowMessages}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100">
+                    {result && result.rows.length > 0 ? (
+                      result.rows.map((row, i) => (
+                        <tr key={`${row.line}-${i}`} className="align-top">
+                          <td className="px-3 py-2 font-mono text-xs text-gray-500">{row.line}</td>
+                          <td className="px-3 py-2 font-mono text-xs text-gray-700">{row.slug}</td>
+                          <td className="px-3 py-2">
+                            <span
+                              className={
+                                "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium " +
+                                badgeTone[actionTone(row.action)]
+                              }
+                            >
+                              {row.action}
+                            </span>
+                          </td>
+                          <td className="px-3 py-2">
+                            {row.messages.length > 0 ? (
+                              <ul className="space-y-0.5">
+                                {row.messages.map((m, j) => (
+                                  <li key={j} className="text-xs text-gray-600">
+                                    <span className="font-mono font-medium text-gray-800">{m.code}</span>
+                                    {m.field ? (
+                                      <span className="text-gray-400"> · {m.field}</span>
+                                    ) : null}
+                                    <span className="text-gray-500"> — {m.detail}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : (
+                              <span className="text-xs text-gray-300">—</span>
+                            )}
+                          </td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colSpan={4} className="px-3 py-6 text-center text-sm text-gray-400">
+                          {STRINGS.noRows}
                         </td>
                       </tr>
-                    ))
-                  ) : (
-                    <tr>
-                      <td colSpan={4} className="px-3 py-6 text-center text-sm text-gray-400">
-                        {STRINGS.noRows}
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
+                    )}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         ) : null}

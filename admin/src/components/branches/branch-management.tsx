@@ -81,8 +81,8 @@ export function BranchManagement() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
         <Can permission={PERMISSIONS.BRANCH_MANAGE} scope="restaurant">
           <Button
             variant="primary"
@@ -108,79 +108,81 @@ export function BranchManagement() {
         ) : branches.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noBranches')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('branchName')}</th>
-                <th className="px-4 py-2 font-medium">{t('status')}</th>
-                <th className="px-4 py-2 font-medium">{t('default')}</th>
-                <th className="px-4 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {branches.map((branch) => {
-                const inactive = branch.status === BranchResponseStatus.INACTIVE;
-                const isLastActive = !inactive && activeCount <= 1;
-                // Backend rule: cannot disable the default or the last active branch.
-                const disableBlocked = branch.isDefault || isLastActive || inactive;
-                const disableReason = branch.isDefault
-                  ? t('cannotDisableDefault')
-                  : isLastActive
-                    ? t('cannotDisableLast')
-                    : undefined;
-                return (
-                  <tr key={branch.id} className="border-b border-gray-100">
-                    <td className="px-4 py-2 font-medium text-gray-800">{branch.name}</td>
-                    <td className="px-4 py-2">
-                      {inactive ? (
-                        <Badge tone="gray">{t('inactive')}</Badge>
-                      ) : (
-                        <Badge tone="green">{t('active')}</Badge>
-                      )}
-                    </td>
-                    <td className="px-4 py-2">
-                      {branch.isDefault ? <Badge tone="blue">{t('default')}</Badge> : null}
-                    </td>
-                    <td className="px-4 py-2">
-                      <Can permission={PERMISSIONS.BRANCH_MANAGE} scope="restaurant">
-                        <div className="flex justify-end gap-1">
-                          <Button
-                            size="sm"
-                            variant="secondary"
-                            onClick={() => {
-                              setEditing(branch);
-                              setFormOpen(true);
-                            }}
-                          >
-                            {tc('edit')}
-                          </Button>
-                          {!branch.isDefault && !inactive && (
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('branchName')}</th>
+                  <th className="px-4 py-2 font-medium">{t('status')}</th>
+                  <th className="px-4 py-2 font-medium">{t('default')}</th>
+                  <th className="px-4 py-2" />
+                </tr>
+              </thead>
+              <tbody>
+                {branches.map((branch) => {
+                  const inactive = branch.status === BranchResponseStatus.INACTIVE;
+                  const isLastActive = !inactive && activeCount <= 1;
+                  // Backend rule: cannot disable the default or the last active branch.
+                  const disableBlocked = branch.isDefault || isLastActive || inactive;
+                  const disableReason = branch.isDefault
+                    ? t('cannotDisableDefault')
+                    : isLastActive
+                      ? t('cannotDisableLast')
+                      : undefined;
+                  return (
+                    <tr key={branch.id} className="border-b border-gray-100">
+                      <td className="px-4 py-2 font-medium text-gray-800">{branch.name}</td>
+                      <td className="px-4 py-2">
+                        {inactive ? (
+                          <Badge tone="gray">{t('inactive')}</Badge>
+                        ) : (
+                          <Badge tone="green">{t('active')}</Badge>
+                        )}
+                      </td>
+                      <td className="px-4 py-2">
+                        {branch.isDefault ? <Badge tone="blue">{t('default')}</Badge> : null}
+                      </td>
+                      <td className="px-4 py-2">
+                        <Can permission={PERMISSIONS.BRANCH_MANAGE} scope="restaurant">
+                          <div className="flex justify-end gap-1">
+                            <Button
+                              size="sm"
+                              variant="secondary"
+                              onClick={() => {
+                                setEditing(branch);
+                                setFormOpen(true);
+                              }}
+                            >
+                              {tc('edit')}
+                            </Button>
+                            {!branch.isDefault && !inactive && (
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                onClick={() => onMakeDefault(branch)}
+                                disabled={makeDefault.isPending}
+                              >
+                                {t('makeDefault')}
+                              </Button>
+                            )}
                             <Button
                               size="sm"
                               variant="ghost"
-                              onClick={() => onMakeDefault(branch)}
-                              disabled={makeDefault.isPending}
+                              onClick={() => onDisable(branch)}
+                              disabled={disableBlocked || disable.isPending}
+                              title={disableReason}
                             >
-                              {t('makeDefault')}
+                              {t('disable')}
                             </Button>
-                          )}
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => onDisable(branch)}
-                            disabled={disableBlocked || disable.isPending}
-                            title={disableReason}
-                          >
-                            {t('disable')}
-                          </Button>
-                        </div>
-                      </Can>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                          </div>
+                        </Can>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

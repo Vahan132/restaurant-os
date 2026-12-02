@@ -37,14 +37,14 @@ export function PlatformShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <header className="flex items-center justify-between border-b border-gray-200 bg-white px-6 py-3">
-        <div className="flex items-center gap-6">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-gray-200 bg-white px-3 py-3 sm:px-6">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2">
           <span className="flex items-center gap-2 text-base font-semibold text-gray-900">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={brandMark.src} alt="" className="h-6 w-auto" />
             {t('title')}
           </span>
-          <nav className="flex gap-4 text-sm">
+          <nav className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
             {NAV.map((n) => (
               <Link
                 key={n.key}
@@ -61,14 +61,14 @@ export function PlatformShell({ children }: { children: ReactNode }) {
           </nav>
         </div>
         <div className="flex items-center gap-3">
-          {email && <span className="text-sm text-gray-500">{email}</span>}
+          {email && <span className="hidden max-w-[14rem] truncate text-sm text-gray-500 sm:inline">{email}</span>}
           <LanguageSwitcher />
           <Button size="sm" variant="secondary" onClick={onLogout} disabled={logoutMut.isPending}>
             {t('logout')}
           </Button>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-6 py-6">{children}</main>
+      <main className="mx-auto max-w-6xl px-3 py-4 sm:px-6 sm:py-6">{children}</main>
     </div>
   );
 }

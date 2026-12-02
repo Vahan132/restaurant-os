@@ -92,50 +92,52 @@ export function ProfitReport({
         ) : q.isError || !totals ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('loadError')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 text-left font-medium">{t('metric')}</th>
-                <th className="px-4 py-2 text-right font-medium">{t('amount')}</th>
-                <th className="px-4 py-2 text-right font-medium">{t('share')}</th>
-              </tr>
-            </thead>
-            <tbody className="tabular-nums">
-              {LINES.map((l) => {
-                const v = totals[l.key];
-                const isNet = l.key === 'netProfitAmount';
-                return (
-                  <tr
-                    key={l.key}
-                    className={`border-b border-gray-100 ${
-                      isNet ? 'bg-gray-100' : l.strong ? 'bg-gray-50' : ''
-                    }`}
-                  >
-                    <td
-                      className={`px-4 py-2 ${
-                        l.strong ? 'font-semibold text-gray-900' : 'pl-8 text-gray-700'
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 text-left font-medium">{t('metric')}</th>
+                  <th className="px-4 py-2 text-right font-medium">{t('amount')}</th>
+                  <th className="px-4 py-2 text-right font-medium">{t('share')}</th>
+                </tr>
+              </thead>
+              <tbody className="tabular-nums">
+                {LINES.map((l) => {
+                  const v = totals[l.key];
+                  const isNet = l.key === 'netProfitAmount';
+                  return (
+                    <tr
+                      key={l.key}
+                      className={`border-b border-gray-100 ${
+                        isNet ? 'bg-gray-100' : l.strong ? 'bg-gray-50' : ''
                       }`}
                     >
-                      {l.sign === -1 ? '− ' : ''}
-                      {t(`line.${l.key}`)}
-                    </td>
-                    <td
-                      className={`px-4 py-2 text-right ${l.strong ? 'font-semibold' : ''} ${
-                        l.strong && v < 0
-                          ? 'text-red-600'
-                          : isNet
-                            ? 'text-green-700'
-                            : 'text-gray-800'
-                      }`}
-                    >
-                      {money(v)}
-                    </td>
-                    <td className="px-4 py-2 text-right text-gray-500">{share(v)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      <td
+                        className={`px-4 py-2 ${
+                          l.strong ? 'font-semibold text-gray-900' : 'pl-8 text-gray-700'
+                        }`}
+                      >
+                        {l.sign === -1 ? '− ' : ''}
+                        {t(`line.${l.key}`)}
+                      </td>
+                      <td
+                        className={`px-4 py-2 text-right ${l.strong ? 'font-semibold' : ''} ${
+                          l.strong && v < 0
+                            ? 'text-red-600'
+                            : isNet
+                              ? 'text-green-700'
+                              : 'text-gray-800'
+                        }`}
+                      >
+                        {money(v)}
+                      </td>
+                      <td className="px-4 py-2 text-right text-gray-500">{share(v)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
       <p className="text-xs text-gray-400">{t('footnote')}</p>

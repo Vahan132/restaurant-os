@@ -44,38 +44,40 @@ export function ImportHistory() {
       ) : batches.length === 0 ? (
         <p className="py-8 text-center text-sm text-gray-500">{t('history.empty')}</p>
       ) : (
-        <table className="w-full border-collapse text-sm">
-          <thead>
-            <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-              <th className="py-2 font-medium">{t('history.file')}</th>
-              <th className="py-2 font-medium">{t('history.date')}</th>
-              <th className="py-2 font-medium">{t('history.by')}</th>
-              <th className="py-2 text-right font-medium">{t('history.total')}</th>
-              <th className="py-2 text-right font-medium">{t('history.imported')}</th>
-              <th className="py-2 text-right font-medium">{t('history.failed')}</th>
-              <th className="py-2 font-medium">{t('history.status')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {batches.map((b) => (
-              <tr key={b.id} className="border-b border-gray-100">
-                <td className="py-2 pr-3 font-medium text-gray-800">{b.fileName}</td>
-                <td className="py-2 pr-3 text-gray-600">
-                  {formatDateTimeInTz(b.createdAt, timezone)}
-                </td>
-                <td className="py-2 pr-3 text-gray-600">{whom(b)}</td>
-                <td className="py-2 pr-3 text-right tabular-nums text-gray-700">{b.rowCount}</td>
-                <td className="py-2 pr-3 text-right tabular-nums text-green-700">
-                  {b.successCount}
-                </td>
-                <td className="py-2 pr-3 text-right tabular-nums text-red-700">{b.errorCount}</td>
-                <td className="py-2">
-                  <Badge tone={STATUS_TONE[b.status] ?? 'gray'}>{t(`status.${b.status}`)}</Badge>
-                </td>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                <th className="py-2 font-medium">{t('history.file')}</th>
+                <th className="py-2 font-medium">{t('history.date')}</th>
+                <th className="py-2 font-medium">{t('history.by')}</th>
+                <th className="py-2 text-right font-medium">{t('history.total')}</th>
+                <th className="py-2 text-right font-medium">{t('history.imported')}</th>
+                <th className="py-2 text-right font-medium">{t('history.failed')}</th>
+                <th className="py-2 font-medium">{t('history.status')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {batches.map((b) => (
+                <tr key={b.id} className="border-b border-gray-100">
+                  <td className="py-2 pr-3 font-medium text-gray-800">{b.fileName}</td>
+                  <td className="py-2 pr-3 text-gray-600">
+                    {formatDateTimeInTz(b.createdAt, timezone)}
+                  </td>
+                  <td className="py-2 pr-3 text-gray-600">{whom(b)}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums text-gray-700">{b.rowCount}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums text-green-700">
+                    {b.successCount}
+                  </td>
+                  <td className="py-2 pr-3 text-right tabular-nums text-red-700">{b.errorCount}</td>
+                  <td className="py-2">
+                    <Badge tone={STATUS_TONE[b.status] ?? 'gray'}>{t(`status.${b.status}`)}</Badge>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

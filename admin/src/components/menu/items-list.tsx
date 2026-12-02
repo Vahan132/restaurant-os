@@ -182,74 +182,76 @@ export function ItemsList({
         ) : items.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noItems')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="py-2 pr-3 font-medium">{t('itemName')}</th>
-                <th className="py-2 pr-3 font-medium">{t('price')}</th>
-                <th className="py-2 pr-3 font-medium">{t('prepStation')}</th>
-                <th className="py-2 pr-3 font-medium">{t('status')}</th>
-                <th className="py-2 pr-3 font-medium">{t('availability')}</th>
-                <th className="py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((item) => (
-                <tr key={item.id} className="border-b border-gray-100">
-                  <td className="py-2 pr-3 font-medium text-gray-800">{item.name}</td>
-                  <td className="py-2 pr-3 tabular-nums text-gray-700">
-                    {formatMoney(item.priceAmount, currency)}
-                  </td>
-                  <td className="py-2 pr-3 text-gray-600">
-                    {t(`station.${item.preparationStation}`)}
-                  </td>
-                  <td className="py-2 pr-3">
-                    {item.status === MenuItemResponseStatus.ACTIVE ? (
-                      <Badge tone="green">{t('active')}</Badge>
-                    ) : (
-                      <Badge tone="gray">{t('inactive')}</Badge>
-                    )}
-                  </td>
-                  <td className="py-2 pr-3">
-                    {item.availability === MenuItemResponseAvailability.AVAILABLE ? (
-                      <Badge tone="blue">{t('available')}</Badge>
-                    ) : (
-                      <Badge tone="amber">{t('unavailable')}</Badge>
-                    )}
-                  </td>
-                  <td className="py-2">
-                    <div className="flex justify-end gap-1">
-                      <Button size="sm" variant="secondary" onClick={() => onEditItem(item)}>
-                        {tc('edit')}
-                      </Button>
-                      {/* Stop-list toggle has its own right (iiko F_EM). */}
-                      <Can permission={PERMISSIONS.MENU_STOP_LIST}>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => toggleAvailability(item)}
-                        >
-                          {item.availability === MenuItemResponseAvailability.AVAILABLE
-                            ? t('unavailable')
-                            : t('available')}
-                        </Button>
-                      </Can>
-                      <Can permission={PERMISSIONS.MENU_MANAGE}>
-                        <Button size="sm" variant="ghost" onClick={() => toggleStatus(item)}>
-                          {item.status === MenuItemResponseStatus.ACTIVE
-                            ? t('deactivate')
-                            : t('activate')}
-                        </Button>
-                        <Button size="sm" variant="ghost" onClick={() => onDelete(item)}>
-                          {tc('delete')}
-                        </Button>
-                      </Can>
-                    </div>
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="py-2 pr-3 font-medium">{t('itemName')}</th>
+                  <th className="py-2 pr-3 font-medium">{t('price')}</th>
+                  <th className="py-2 pr-3 font-medium">{t('prepStation')}</th>
+                  <th className="py-2 pr-3 font-medium">{t('status')}</th>
+                  <th className="py-2 pr-3 font-medium">{t('availability')}</th>
+                  <th className="py-2" />
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {items.map((item) => (
+                  <tr key={item.id} className="border-b border-gray-100">
+                    <td className="py-2 pr-3 font-medium text-gray-800">{item.name}</td>
+                    <td className="py-2 pr-3 tabular-nums text-gray-700">
+                      {formatMoney(item.priceAmount, currency)}
+                    </td>
+                    <td className="py-2 pr-3 text-gray-600">
+                      {t(`station.${item.preparationStation}`)}
+                    </td>
+                    <td className="py-2 pr-3">
+                      {item.status === MenuItemResponseStatus.ACTIVE ? (
+                        <Badge tone="green">{t('active')}</Badge>
+                      ) : (
+                        <Badge tone="gray">{t('inactive')}</Badge>
+                      )}
+                    </td>
+                    <td className="py-2 pr-3">
+                      {item.availability === MenuItemResponseAvailability.AVAILABLE ? (
+                        <Badge tone="blue">{t('available')}</Badge>
+                      ) : (
+                        <Badge tone="amber">{t('unavailable')}</Badge>
+                      )}
+                    </td>
+                    <td className="py-2">
+                      <div className="flex justify-end gap-1">
+                        <Button size="sm" variant="secondary" onClick={() => onEditItem(item)}>
+                          {tc('edit')}
+                        </Button>
+                        {/* Stop-list toggle has its own right (iiko F_EM). */}
+                        <Can permission={PERMISSIONS.MENU_STOP_LIST}>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => toggleAvailability(item)}
+                          >
+                            {item.availability === MenuItemResponseAvailability.AVAILABLE
+                              ? t('unavailable')
+                              : t('available')}
+                          </Button>
+                        </Can>
+                        <Can permission={PERMISSIONS.MENU_MANAGE}>
+                          <Button size="sm" variant="ghost" onClick={() => toggleStatus(item)}>
+                            {item.status === MenuItemResponseStatus.ACTIVE
+                              ? t('deactivate')
+                              : t('activate')}
+                          </Button>
+                          <Button size="sm" variant="ghost" onClick={() => onDelete(item)}>
+                            {tc('delete')}
+                          </Button>
+                        </Can>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

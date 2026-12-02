@@ -56,13 +56,13 @@ export function MenuManager() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+      <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
 
-      <div className="flex h-[calc(100vh-9rem)] overflow-hidden rounded-lg border border-gray-200 bg-white">
-        <div className="w-72 shrink-0 border-r border-gray-200">
+      <div className="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white md:h-[calc(100dvh-9rem)] md:flex-row">
+        <div className="h-64 w-full shrink-0 border-b border-gray-200 md:h-auto md:w-72 md:border-b-0 md:border-r">
           <CategoriesPanel selectedId={selectedCategoryId} onSelect={setSelectedCategoryId} />
         </div>
-        <div className="min-w-0 flex-1">
+        <div className="min-h-[60dvh] min-w-0 flex-1 md:min-h-0">
           {selectedCategoryId ? (
             <ItemsList categoryId={selectedCategoryId} onEditItem={openEditor} />
           ) : (

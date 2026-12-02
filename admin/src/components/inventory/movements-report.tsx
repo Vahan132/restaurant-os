@@ -151,42 +151,44 @@ export function MovementsReport() {
         ) : movements.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('repNoMovements')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('movDate')}</th>
-                <th className="px-4 py-2 font-medium">{t('repType')}</th>
-                <th className="px-4 py-2 font-medium">{t('repItemCol')}</th>
-                <th className="px-4 py-2 font-medium">{t('repLocation')}</th>
-                <th className="px-4 py-2 font-medium">{t('repQty')}</th>
-                <th className="px-4 py-2 font-medium">{t('repValue')}</th>
-                <th className="px-4 py-2 font-medium">{t('colReasonOnly')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {movements.map((mov: StockMovementResponse) => {
-                const out = isOut(mov.type);
-                return (
-                  <tr key={mov.id} className="border-b border-gray-100">
-                    <td className="px-4 py-2 text-gray-600">{formatDateTime(mov.occurredAt)}</td>
-                    <td className="px-4 py-2">
-                      <Badge tone={out ? 'red' : 'green'}>{typeLabel(mov.type)}</Badge>
-                    </td>
-                    <td className="px-4 py-2 font-medium text-gray-800">{itemName(mov.itemId)}</td>
-                    <td className="px-4 py-2 text-gray-600">{locationName(mov.locationId)}</td>
-                    <td className={`px-4 py-2 ${mov.baseQty < 0 ? 'text-red-600' : 'text-gray-700'}`}>
-                      {mov.baseQty > 0 ? '+' : ''}
-                      {formatNumber(mov.baseQty)} {itemUnit(mov.itemId)}
-                    </td>
-                    <td className="px-4 py-2 text-gray-600">
-                      {formatMoney(mov.costAmount, currency)}
-                    </td>
-                    <td className="px-4 py-2 text-gray-500">{mov.reason ?? '—'}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('movDate')}</th>
+                  <th className="px-4 py-2 font-medium">{t('repType')}</th>
+                  <th className="px-4 py-2 font-medium">{t('repItemCol')}</th>
+                  <th className="px-4 py-2 font-medium">{t('repLocation')}</th>
+                  <th className="px-4 py-2 font-medium">{t('repQty')}</th>
+                  <th className="px-4 py-2 font-medium">{t('repValue')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colReasonOnly')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {movements.map((mov: StockMovementResponse) => {
+                  const out = isOut(mov.type);
+                  return (
+                    <tr key={mov.id} className="border-b border-gray-100">
+                      <td className="px-4 py-2 text-gray-600">{formatDateTime(mov.occurredAt)}</td>
+                      <td className="px-4 py-2">
+                        <Badge tone={out ? 'red' : 'green'}>{typeLabel(mov.type)}</Badge>
+                      </td>
+                      <td className="px-4 py-2 font-medium text-gray-800">{itemName(mov.itemId)}</td>
+                      <td className="px-4 py-2 text-gray-600">{locationName(mov.locationId)}</td>
+                      <td className={`px-4 py-2 ${mov.baseQty < 0 ? 'text-red-600' : 'text-gray-700'}`}>
+                        {mov.baseQty > 0 ? '+' : ''}
+                        {formatNumber(mov.baseQty)} {itemUnit(mov.itemId)}
+                      </td>
+                      <td className="px-4 py-2 text-gray-600">
+                        {formatMoney(mov.costAmount, currency)}
+                      </td>
+                      <td className="px-4 py-2 text-gray-500">{mov.reason ?? '—'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

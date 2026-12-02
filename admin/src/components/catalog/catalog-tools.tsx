@@ -34,7 +34,7 @@ export function CatalogTools() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+      <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
 
       {!allowed ? (
         <p className="rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center text-sm text-gray-500">
@@ -50,13 +50,13 @@ export function CatalogTools() {
             {t('activeBranchNotice', { branch: activeBranch.name })}
           </p>
 
-          <div className="flex gap-1 border-b border-gray-200">
+          <div className="no-scrollbar flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_0_#e5e7eb]">
             {tabs.map((item) => (
               <button
                 key={item.key}
                 type="button"
                 onClick={() => setTab(item.key)}
-                className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
+                className={`shrink-0 whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
                   tab === item.key
                     ? 'border-brand text-brand'
                     : 'border-transparent text-gray-500 hover:text-gray-700'

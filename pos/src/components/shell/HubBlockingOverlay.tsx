@@ -22,8 +22,8 @@ export function HubBlockingOverlay() {
   const isMismatch = state === 'mismatch';
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-gray-900/80 p-6">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-xl">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-gray-900/80 p-4 sm:p-6">
+      <div className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain w-full max-w-md rounded-2xl bg-white p-6 sm:p-8 text-center shadow-xl">
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-100">
           <span className="inline-block h-3.5 w-3.5 rounded-full bg-red-500" />
         </div>

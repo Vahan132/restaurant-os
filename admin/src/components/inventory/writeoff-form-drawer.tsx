@@ -80,7 +80,7 @@ function DishLineFields({
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <Field label={t('woDish')}>
           <select
             className={inputClass}
@@ -215,7 +215,7 @@ export function WriteOffFormDrawer({ onClose }: { onClose: () => void }) {
       }
     >
       <div className="space-y-5">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('woReasonField')} required>
             <select
               className={inputClass}
@@ -243,7 +243,7 @@ export function WriteOffFormDrawer({ onClose }: { onClose: () => void }) {
         </Field>
 
         <div className="space-y-3">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-semibold text-gray-700">{t('woLines')}</h3>
             <div className="flex gap-2">
               <Button size="sm" variant="secondary" onClick={() => setLines((r) => [...r, itemLine()])}>
@@ -260,7 +260,7 @@ export function WriteOffFormDrawer({ onClose }: { onClose: () => void }) {
             const units = item ? unitOptions(item.baseUnit, item.alternateUnits) : [];
             return (
               <div key={i} className="space-y-2 rounded-md border border-gray-200 p-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <select
                     className={`${inputClass} w-auto`}
                     value={line.kind}
@@ -277,7 +277,7 @@ export function WriteOffFormDrawer({ onClose }: { onClose: () => void }) {
                 </div>
 
                 {line.kind === 'ITEM' ? (
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     <Field label={t('woItem')}>
                       <select
                         className={inputClass}

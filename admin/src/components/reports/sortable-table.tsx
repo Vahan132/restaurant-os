@@ -111,39 +111,41 @@ export function SortableTable<T>({
       ) : rows.length === 0 ? (
         <p className="py-8 text-center text-sm text-gray-500">{emptyText}</p>
       ) : (
-        <table className="w-full border-collapse text-sm">
-          <thead>
-            <tr className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
-              {columns.map((c) => (
-                <th
-                  key={c.key}
-                  className={`py-2 font-medium ${c.align === 'right' ? 'text-right' : 'text-left'} ${
-                    c.sort ? 'cursor-pointer select-none hover:text-gray-700' : ''
-                  }`}
-                  onClick={() => toggleSort(c)}
-                >
-                  {c.label}
-                  {sortKey === c.key ? (dir === 'asc' ? ' ↑' : ' ↓') : ''}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {sorted.map((row, i) => (
-              <tr key={i} className="border-b border-gray-100">
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
                 {columns.map((c) => (
-                  <td
+                  <th
                     key={c.key}
-                    className={`py-2 ${c.align === 'right' ? 'text-right tabular-nums' : 'text-left'} text-gray-700`}
+                    className={`py-2 font-medium ${c.align === 'right' ? 'text-right' : 'text-left'} ${
+                      c.sort ? 'cursor-pointer select-none hover:text-gray-700' : ''
+                    }`}
+                    onClick={() => toggleSort(c)}
                   >
-                    {c.cell(row)}
-                  </td>
+                    {c.label}
+                    {sortKey === c.key ? (dir === 'asc' ? ' ↑' : ' ↓') : ''}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-          {footer && <tfoot>{footer}</tfoot>}
-        </table>
+            </thead>
+            <tbody>
+              {sorted.map((row, i) => (
+                <tr key={i} className="border-b border-gray-100">
+                  {columns.map((c) => (
+                    <td
+                      key={c.key}
+                      className={`py-2 ${c.align === 'right' ? 'text-right tabular-nums' : 'text-left'} text-gray-700`}
+                    >
+                      {c.cell(row)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+            {footer && <tfoot>{footer}</tfoot>}
+          </table>
+        </div>
       )}
     </div>
   );

@@ -28,14 +28,15 @@ export function Modal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-black/40 p-4 sm:items-center">
+    <div className="fixed inset-0 z-40 flex items-end justify-center sm:items-center sm:p-4">
+      <div className="absolute inset-0 bg-black/40" aria-hidden />
       <div
-        className={`w-full ${widthClass} rounded-lg bg-white shadow-xl`}
+        className={`relative flex max-h-[92dvh] w-full flex-col rounded-t-lg bg-white shadow-xl sm:max-h-[calc(100dvh-2rem)] sm:rounded-lg ${widthClass}`}
         role="dialog"
         aria-modal="true"
       >
-        <div className="flex items-center justify-between border-b border-gray-100 px-5 py-3">
-          <h2 className="text-base font-semibold text-gray-900">{title}</h2>
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-gray-100 px-4 py-3 sm:px-5">
+          <h2 className="min-w-0 truncate text-base font-semibold text-gray-900">{title}</h2>
           <button
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600"
@@ -44,7 +45,7 @@ export function Modal({
             ✕
           </button>
         </div>
-        <div className="px-5 py-4">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-5">{children}</div>
       </div>
     </div>
   );
@@ -73,7 +74,7 @@ export function ConfirmDialog({
     <Modal open={open} onClose={onCancel} title={title} widthClass="max-w-md">
       <div className="space-y-4">
         <div className="text-sm text-gray-600">{message}</div>
-        <div className="flex justify-end gap-2">
+        <div className="flex flex-wrap justify-end gap-2">
           <Button variant="secondary" onClick={onCancel} disabled={loading}>
             Cancel
           </Button>

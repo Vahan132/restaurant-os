@@ -480,7 +480,7 @@ export function FiscalConfigManager() {
 
           {/* Cert (write-only) */}
           <section className="space-y-3 rounded-xl border border-gray-200 bg-white p-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-gray-900">{t('certSection')}</h2>
               {status?.certConfigured ? (
                 <Badge tone="green">{t('certConfigured')}</Badge>
@@ -526,7 +526,7 @@ export function FiscalConfigManager() {
 
           {/* Physical-HDM device (write-only password, mirrors cert) */}
           <section className="space-y-3 rounded-xl border border-gray-200 bg-white p-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-gray-900">{t('deviceSection')}</h2>
               {status?.deviceConfigured ? (
                 <Badge tone="green">{t('deviceConfigured')}</Badge>
@@ -691,7 +691,7 @@ export function FiscalConfigManager() {
             <h2 className="text-sm font-semibold text-gray-900">{t('healthSection')}</h2>
             <div className="space-y-2 text-sm">
               {/* e-HDM connection (SRC), from the test-connection result */}
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="text-gray-600">{t('healthEhdm')}</span>
                 {status?.lastCheckConnectionAt == null ? (
                   <Badge tone="gray">{t('healthNotChecked')}</Badge>
@@ -703,7 +703,7 @@ export function FiscalConfigManager() {
               </div>
               {/* Physical device — "Configured", NOT "Connected": the cloud
                   cannot live-ping the LAN device. */}
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="text-gray-600">
                   {t('healthDevice')}
                   {status?.deviceConfigured && status.deviceHost ? (

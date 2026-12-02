@@ -8,11 +8,11 @@ import { Topbar } from "@/components/layout/topbar";
 export function AppShell({ children }: { children: ReactNode }) {
   return (
     <AuthGuard>
-      <div className="flex h-screen overflow-hidden bg-gray-50">
+      <div className="flex h-[100dvh] overflow-hidden bg-gray-50">
         <Sidebar />
-        <div className="flex flex-1 flex-col overflow-hidden">
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
           <Topbar />
-          <main className="flex-1 overflow-y-auto p-6">{children}</main>
+          <main className="flex-1 overflow-y-auto p-3 sm:p-4 lg:p-6">{children}</main>
         </div>
       </div>
     </AuthGuard>
@@ -30,8 +30,8 @@ export function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex items-start justify-between gap-4">
-      <div>
+    <div className="mb-4 flex flex-wrap items-start justify-between gap-3 sm:mb-6 sm:gap-4">
+      <div className="min-w-0">
         <h1 className="text-xl font-semibold text-gray-900">{title}</h1>
         {description ? <p className="mt-1 text-sm text-gray-500">{description}</p> : null}
       </div>

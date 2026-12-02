@@ -141,36 +141,38 @@ export function ProcessCalculationPanel({
         <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
           1 · {t('calcIn')}
         </p>
-        <table className="mt-1 w-full text-xs">
-          <thead className="text-gray-400">
-            <tr>
-              <th className="py-1 text-left font-normal">{t('calcItem')}</th>
-              <th className="py-1 text-right font-normal">{t('calcQty')}</th>
-              <th className="py-1 text-right font-normal">{t('calcUnitCost')}</th>
-              <th className="py-1 text-right font-normal">{t('calcCost')}</th>
-            </tr>
-          </thead>
-          <tbody className="text-gray-700">
-            {calc.ins.map((i, idx) => {
-              const it = itemById.get(i.itemId);
-              const pu = perUnit(it);
-              return (
-                <tr key={idx} className="border-t border-gray-200">
-                  <td className="py-1">{name(i.itemId)}</td>
-                  <td className="py-1 text-right">{qtyLabel(i.qty, it)}</td>
-                  <td className="py-1 text-right text-gray-500">
-                    {i.unitCost > 0 ? (
-                      `${formatMoney(i.unitCost * pu.factor, currency)} / ${pu.label}`
-                    ) : (
-                      <span className="text-amber-600">{t('calcNoCost')}</span>
-                    )}
-                  </td>
-                  <td className="py-1 text-right">{formatMoney(i.cost, currency)}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div className="overflow-x-auto">
+          <table className="mt-1 w-full text-xs">
+            <thead className="text-gray-400">
+              <tr>
+                <th className="py-1 text-left font-normal">{t('calcItem')}</th>
+                <th className="py-1 text-right font-normal">{t('calcQty')}</th>
+                <th className="py-1 text-right font-normal">{t('calcUnitCost')}</th>
+                <th className="py-1 text-right font-normal">{t('calcCost')}</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-700">
+              {calc.ins.map((i, idx) => {
+                const it = itemById.get(i.itemId);
+                const pu = perUnit(it);
+                return (
+                  <tr key={idx} className="border-t border-gray-200">
+                    <td className="py-1">{name(i.itemId)}</td>
+                    <td className="py-1 text-right">{qtyLabel(i.qty, it)}</td>
+                    <td className="py-1 text-right text-gray-500">
+                      {i.unitCost > 0 ? (
+                        `${formatMoney(i.unitCost * pu.factor, currency)} / ${pu.label}`
+                      ) : (
+                        <span className="text-amber-600">{t('calcNoCost')}</span>
+                      )}
+                    </td>
+                    <td className="py-1 text-right">{formatMoney(i.cost, currency)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       {/* 2. Batch cost */}

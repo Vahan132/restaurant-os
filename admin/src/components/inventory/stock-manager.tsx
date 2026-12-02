@@ -71,7 +71,7 @@ export function StockManager() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold text-gray-900">{t('stockTitle')}</h1>
+      <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('stockTitle')}</h1>
 
       <div className="flex flex-wrap items-center gap-2">
         <input
@@ -127,52 +127,54 @@ export function StockManager() {
         ) : rows.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noStock')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('colItem')}</th>
-                <th className="px-4 py-2 font-medium">{t('colKind')}</th>
-                <th className="px-4 py-2 font-medium">{t('colOnHand')}</th>
-                <th className="px-4 py-2 font-medium">{t('colValuation')}</th>
-                <th className="px-4 py-2 font-medium">{t('colExpiry')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => {
-                const qty = formatBaseQty(row.onHandBase, row.baseUnit, []);
-                return (
-                  <tr
-                    key={row.itemId}
-                    className="cursor-pointer border-b border-gray-100 hover:bg-gray-50"
-                    onClick={() => setSelected(row)}
-                  >
-                    <td className="px-4 py-2">
-                      <div className="flex items-center gap-2">
-                        <span className="font-medium text-gray-800">
-                          {itemDisplayName(row, locale)}
-                        </span>
-                        {row.lowStock && <LowStockBadge />}
-                      </div>
-                      {categoryName(row.categoryId) && (
-                        <span className="text-xs text-gray-400">{categoryName(row.categoryId)}</span>
-                      )}
-                    </td>
-                    <td className="px-4 py-2">
-                      <KindBadge kind={row.kind} />
-                    </td>
-                    <td className="px-4 py-2 text-gray-700">
-                      <span>{qty.base}</span>
-                      {qty.alt && <span className="ml-1 text-gray-400">({qty.alt})</span>}
-                    </td>
-                    <td className="px-4 py-2 text-gray-700">
-                      {formatMoney(row.valuation_amount, currency)}
-                    </td>
-                    <td className="px-4 py-2 text-gray-600">{formatDate(row.earliestExpiry)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('colItem')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colKind')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colOnHand')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colValuation')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colExpiry')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => {
+                  const qty = formatBaseQty(row.onHandBase, row.baseUnit, []);
+                  return (
+                    <tr
+                      key={row.itemId}
+                      className="cursor-pointer border-b border-gray-100 hover:bg-gray-50"
+                      onClick={() => setSelected(row)}
+                    >
+                      <td className="px-4 py-2">
+                        <div className="flex items-center gap-2">
+                          <span className="font-medium text-gray-800">
+                            {itemDisplayName(row, locale)}
+                          </span>
+                          {row.lowStock && <LowStockBadge />}
+                        </div>
+                        {categoryName(row.categoryId) && (
+                          <span className="text-xs text-gray-400">{categoryName(row.categoryId)}</span>
+                        )}
+                      </td>
+                      <td className="px-4 py-2">
+                        <KindBadge kind={row.kind} />
+                      </td>
+                      <td className="px-4 py-2 text-gray-700">
+                        <span>{qty.base}</span>
+                        {qty.alt && <span className="ml-1 text-gray-400">({qty.alt})</span>}
+                      </td>
+                      <td className="px-4 py-2 text-gray-700">
+                        {formatMoney(row.valuation_amount, currency)}
+                      </td>
+                      <td className="px-4 py-2 text-gray-600">{formatDate(row.earliestExpiry)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

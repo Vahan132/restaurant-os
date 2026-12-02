@@ -105,7 +105,7 @@ export function ModifierGroupLibrary() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">{t('modifierLibrary')}</h1>
+          <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('modifierLibrary')}</h1>
           <p className="text-sm text-gray-500">{t('modifierLibraryDesc')}</p>
         </div>
         <Can permission={PERMISSIONS.MENU_MANAGE}>
@@ -147,69 +147,71 @@ export function ModifierGroupLibrary() {
         ) : groups.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noGroupsLibrary')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('groupName')}</th>
-                <th className="px-4 py-2 font-medium">{t('selectionType')}</th>
-                <th className="px-4 py-2 font-medium">{t('required')}</th>
-                <th className="px-4 py-2 font-medium">{t('status')}</th>
-                <th className="px-4 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {groups.map((group) => {
-                const archived = group.status === ModifierGroupResponseStatus.INACTIVE;
-                return (
-                  <tr key={group.id} className="border-b border-gray-100">
-                    <td className="px-4 py-2 font-medium text-gray-800">{group.name}</td>
-                    <td className="px-4 py-2 text-gray-600">{ruleLabel(group, t)}</td>
-                    <td className="px-4 py-2">
-                      {group.required ? (
-                        <Badge tone="amber">{t('required')}</Badge>
-                      ) : (
-                        <span className="text-gray-400">—</span>
-                      )}
-                    </td>
-                    <td className="px-4 py-2">
-                      {archived ? (
-                        <Badge tone="gray">{t('archived')}</Badge>
-                      ) : (
-                        <Badge tone="green">{t('active')}</Badge>
-                      )}
-                    </td>
-                    <td className="px-4 py-2">
-                      <div className="flex justify-end gap-1">
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          onClick={() => setOptionsGroup(group)}
-                        >
-                          {t('manageOptions')}
-                        </Button>
-                        <Can permission={PERMISSIONS.MENU_MANAGE}>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('groupName')}</th>
+                  <th className="px-4 py-2 font-medium">{t('selectionType')}</th>
+                  <th className="px-4 py-2 font-medium">{t('required')}</th>
+                  <th className="px-4 py-2 font-medium">{t('status')}</th>
+                  <th className="px-4 py-2" />
+                </tr>
+              </thead>
+              <tbody>
+                {groups.map((group) => {
+                  const archived = group.status === ModifierGroupResponseStatus.INACTIVE;
+                  return (
+                    <tr key={group.id} className="border-b border-gray-100">
+                      <td className="px-4 py-2 font-medium text-gray-800">{group.name}</td>
+                      <td className="px-4 py-2 text-gray-600">{ruleLabel(group, t)}</td>
+                      <td className="px-4 py-2">
+                        {group.required ? (
+                          <Badge tone="amber">{t('required')}</Badge>
+                        ) : (
+                          <span className="text-gray-400">—</span>
+                        )}
+                      </td>
+                      <td className="px-4 py-2">
+                        {archived ? (
+                          <Badge tone="gray">{t('archived')}</Badge>
+                        ) : (
+                          <Badge tone="green">{t('active')}</Badge>
+                        )}
+                      </td>
+                      <td className="px-4 py-2">
+                        <div className="flex justify-end gap-1">
                           <Button
                             size="sm"
-                            variant="ghost"
-                            onClick={() => setFormGroup({ group })}
+                            variant="secondary"
+                            onClick={() => setOptionsGroup(group)}
                           >
-                            {tc('edit')}
+                            {t('manageOptions')}
                           </Button>
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => toggleArchive(group)}
-                          >
-                            {archived ? t('restoreGroup') : t('archiveGroup')}
-                          </Button>
-                        </Can>
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                          <Can permission={PERMISSIONS.MENU_MANAGE}>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => setFormGroup({ group })}
+                            >
+                              {tc('edit')}
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => toggleArchive(group)}
+                            >
+                              {archived ? t('restoreGroup') : t('archiveGroup')}
+                            </Button>
+                          </Can>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

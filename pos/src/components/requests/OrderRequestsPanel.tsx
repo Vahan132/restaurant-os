@@ -30,7 +30,7 @@ export function OrderRequestsPanel({ onClose }: { onClose: () => void }) {
     <div className="fixed inset-0 z-[60] flex justify-end bg-black/40" onClick={onClose}>
       <aside
         data-testid="requests-panel"
-        className="flex h-full w-full max-w-md flex-col bg-gray-100 shadow-xl"
+        className="flex h-[100dvh] w-full max-w-md flex-col bg-gray-100 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <header className="flex items-center justify-between border-b border-gray-200 bg-white px-4 py-3">
@@ -88,7 +88,7 @@ export function OrderRequestsPanel({ onClose }: { onClose: () => void }) {
           onClick={() => setOpenPrompt(null)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl"
+            className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain w-full max-w-sm rounded-2xl bg-white p-5 sm:p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-xl font-bold text-gray-900">{t('confirmedTitle')}</h3>

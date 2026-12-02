@@ -112,41 +112,43 @@ export function WriteOffDetailDrawer({
             )}
           </dl>
 
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="py-2 pr-3 font-medium">{t('woLineKind')}</th>
-                <th className="py-2 pr-3 font-medium">{t('woLineName')}</th>
-                <th className="py-2 pr-3 font-medium">{t('woLineQty')}</th>
-                <th className="py-2 font-medium">{t('woLineCost')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {writeOff.lines.map((line) => (
-                <tr key={line.id} className="border-b border-gray-100">
-                  <td className="py-2 pr-3">
-                    <Badge tone={line.kind === 'DISH' ? 'blue' : 'gray'}>
-                      {line.kind === 'DISH' ? t('kindDISH') : t('kindITEM')}
-                    </Badge>
-                  </td>
-                  <td className="py-2 pr-3 text-gray-800">
-                    {line.kind === 'DISH' ? (line.menuItemId ?? '—') : itemName(line.itemId)}
-                    {line.modifierOptionIds && line.modifierOptionIds.length > 0 && (
-                      <span className="block text-xs text-gray-400">
-                        {line.modifierOptionIds.join(', ')}
-                      </span>
-                    )}
-                  </td>
-                  <td className="py-2 pr-3 text-gray-700">
-                    {line.kind === 'DISH'
-                      ? `×${formatNumber(line.units ?? 0)}`
-                      : `${formatNumber(line.enteredQty ?? 0)}${line.enteredUnit ? ` ${line.enteredUnit}` : ''}`}
-                  </td>
-                  <td className="py-2 text-gray-700">{formatMoney(line.cost_amount, currency)}</td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="py-2 pr-3 font-medium">{t('woLineKind')}</th>
+                  <th className="py-2 pr-3 font-medium">{t('woLineName')}</th>
+                  <th className="py-2 pr-3 font-medium">{t('woLineQty')}</th>
+                  <th className="py-2 font-medium">{t('woLineCost')}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {writeOff.lines.map((line) => (
+                  <tr key={line.id} className="border-b border-gray-100">
+                    <td className="py-2 pr-3">
+                      <Badge tone={line.kind === 'DISH' ? 'blue' : 'gray'}>
+                        {line.kind === 'DISH' ? t('kindDISH') : t('kindITEM')}
+                      </Badge>
+                    </td>
+                    <td className="py-2 pr-3 text-gray-800">
+                      {line.kind === 'DISH' ? (line.menuItemId ?? '—') : itemName(line.itemId)}
+                      {line.modifierOptionIds && line.modifierOptionIds.length > 0 && (
+                        <span className="block text-xs text-gray-400">
+                          {line.modifierOptionIds.join(', ')}
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-2 pr-3 text-gray-700">
+                      {line.kind === 'DISH'
+                        ? `×${formatNumber(line.units ?? 0)}`
+                        : `${formatNumber(line.enteredQty ?? 0)}${line.enteredUnit ? ` ${line.enteredUnit}` : ''}`}
+                    </td>
+                    <td className="py-2 text-gray-700">{formatMoney(line.cost_amount, currency)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
       {dialog}

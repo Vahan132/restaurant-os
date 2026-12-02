@@ -123,7 +123,7 @@ export function MenuCostingManager() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">{t('costingTitle')}</h1>
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('costingTitle')}</h1>
         <p className="mt-1 text-sm text-gray-500">{t('costingFifoHint')}</p>
       </div>
 
@@ -177,91 +177,93 @@ export function MenuCostingManager() {
         ) : filtered.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noCostingRows')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('colDish')}</th>
-                <th className="px-4 py-2 font-medium">{t('colEstCost')}</th>
-                <th className="px-4 py-2 font-medium">{t('colSellPrice')}</th>
-                <th className="px-4 py-2 font-medium">{t('colMargin')}</th>
-                <th className="px-4 py-2 font-medium">{t('colLastCostChange')}</th>
-                <th className="px-4 py-2 font-medium">{t('colFlags')}</th>
-                <th className="px-4 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((r) => (
-                <tr key={r.item.id} className="border-b border-gray-100">
-                  <td className="px-4 py-2 font-medium text-gray-800">{r.item.name}</td>
-                  <td className="px-4 py-2 text-gray-700">
-                    {r.cost != null ? formatMoney(r.cost, currency) : '—'}
-                  </td>
-                  <td className="px-4 py-2 text-gray-700">
-                    {r.hasPrice ? formatMoney(r.price, currency) : '—'}
-                  </td>
-                  <td className="px-4 py-2 text-gray-700">
-                    {r.margin != null ? (
-                      <span className={r.margin < 0 ? 'text-red-600' : ''}>
-                        {formatMoney(r.margin, currency)}
-                        {r.marginPct != null && (
-                          <span className="text-gray-400"> ({r.marginPct.toFixed(1)}%)</span>
-                        )}
-                      </span>
-                    ) : (
-                      '—'
-                    )}
-                  </td>
-                  <td className="px-4 py-2 text-xs">
-                    {r.costing?.lastChange ? (
-                      <div>
-                        <span
-                          className={
-                            r.costing.lastChange.oldCost_amount != null &&
-                            r.costing.lastChange.newCost_amount >
-                              r.costing.lastChange.oldCost_amount
-                              ? 'text-red-600'
-                              : 'text-green-700'
-                          }
-                        >
-                          {r.costing.lastChange.oldCost_amount != null
-                            ? formatMoney(r.costing.lastChange.oldCost_amount, currency)
-                            : '—'}{' '}
-                          → {formatMoney(r.costing.lastChange.newCost_amount, currency)}
-                        </span>
-                        <span className="block text-gray-400">
-                          {new Date(r.costing.lastChange.occurredAt).toLocaleDateString()}
-                          {r.costing.lastChange.causeItemId &&
-                            invItemById.get(r.costing.lastChange.causeItemId) &&
-                            ` · ${itemDisplayName(
-                              invItemById.get(r.costing.lastChange.causeItemId)!,
-                              locale,
-                            )}`}
-                        </span>
-                      </div>
-                    ) : (
-                      <span className="text-gray-400">—</span>
-                    )}
-                  </td>
-                  <td className="px-4 py-2">
-                    <div className="flex flex-wrap gap-1">
-                      {r.costing?.hasUncostedIngredient && (
-                        <Badge tone="amber">{t('uncostedFlag')}</Badge>
-                      )}
-                      {!r.hasRec && <Badge tone="amber">{t('noRecipeFlag')}</Badge>}
-                      {!r.hasPrice && <Badge tone="red">{t('noPriceFlag')}</Badge>}
-                    </div>
-                  </td>
-                  <td className="px-4 py-2 text-right">
-                    <Link href={`/menu?itemId=${r.item.id}&tab=recipe`}>
-                      <Button size="sm" variant="secondary">
-                        {t('openEditor')}
-                      </Button>
-                    </Link>
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('colDish')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colEstCost')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colSellPrice')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colMargin')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colLastCostChange')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colFlags')}</th>
+                  <th className="px-4 py-2" />
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {filtered.map((r) => (
+                  <tr key={r.item.id} className="border-b border-gray-100">
+                    <td className="px-4 py-2 font-medium text-gray-800">{r.item.name}</td>
+                    <td className="px-4 py-2 text-gray-700">
+                      {r.cost != null ? formatMoney(r.cost, currency) : '—'}
+                    </td>
+                    <td className="px-4 py-2 text-gray-700">
+                      {r.hasPrice ? formatMoney(r.price, currency) : '—'}
+                    </td>
+                    <td className="px-4 py-2 text-gray-700">
+                      {r.margin != null ? (
+                        <span className={r.margin < 0 ? 'text-red-600' : ''}>
+                          {formatMoney(r.margin, currency)}
+                          {r.marginPct != null && (
+                            <span className="text-gray-400"> ({r.marginPct.toFixed(1)}%)</span>
+                          )}
+                        </span>
+                      ) : (
+                        '—'
+                      )}
+                    </td>
+                    <td className="px-4 py-2 text-xs">
+                      {r.costing?.lastChange ? (
+                        <div>
+                          <span
+                            className={
+                              r.costing.lastChange.oldCost_amount != null &&
+                              r.costing.lastChange.newCost_amount >
+                                r.costing.lastChange.oldCost_amount
+                                ? 'text-red-600'
+                                : 'text-green-700'
+                            }
+                          >
+                            {r.costing.lastChange.oldCost_amount != null
+                              ? formatMoney(r.costing.lastChange.oldCost_amount, currency)
+                              : '—'}{' '}
+                            → {formatMoney(r.costing.lastChange.newCost_amount, currency)}
+                          </span>
+                          <span className="block text-gray-400">
+                            {new Date(r.costing.lastChange.occurredAt).toLocaleDateString()}
+                            {r.costing.lastChange.causeItemId &&
+                              invItemById.get(r.costing.lastChange.causeItemId) &&
+                              ` · ${itemDisplayName(
+                                invItemById.get(r.costing.lastChange.causeItemId)!,
+                                locale,
+                              )}`}
+                          </span>
+                        </div>
+                      ) : (
+                        <span className="text-gray-400">—</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-2">
+                      <div className="flex flex-wrap gap-1">
+                        {r.costing?.hasUncostedIngredient && (
+                          <Badge tone="amber">{t('uncostedFlag')}</Badge>
+                        )}
+                        {!r.hasRec && <Badge tone="amber">{t('noRecipeFlag')}</Badge>}
+                        {!r.hasPrice && <Badge tone="red">{t('noPriceFlag')}</Badge>}
+                      </div>
+                    </td>
+                    <td className="px-4 py-2 text-right">
+                      <Link href={`/menu?itemId=${r.item.id}&tab=recipe`}>
+                        <Button size="sm" variant="secondary">
+                          {t('openEditor')}
+                        </Button>
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

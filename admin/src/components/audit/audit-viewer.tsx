@@ -145,7 +145,7 @@ export function AuditViewer() {
   if (!canView) {
     return (
       <div className="space-y-4">
-        <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
         <p className="rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center text-sm text-gray-500">
           {t('restricted')}
         </p>
@@ -155,8 +155,8 @@ export function AuditViewer() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
         <Button variant="secondary" onClick={onExport} disabled={isExporting || isLoading}>
           {isExporting ? t('exporting') : t('export')}
         </Button>
@@ -174,63 +174,65 @@ export function AuditViewer() {
         ) : logs.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('empty')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('timestamp')}</th>
-                <th className="px-4 py-2 font-medium">{t('actor')}</th>
-                <th className="px-4 py-2 font-medium">{t('role')}</th>
-                <th className="px-4 py-2 font-medium">{t('branch')}</th>
-                <th className="px-4 py-2 font-medium">{t('action')}</th>
-                <th className="px-4 py-2 font-medium">{t('entity')}</th>
-                <th className="px-4 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {logs.map((log) => {
-                const open = expanded === log.id;
-                return (
-                  <Fragment key={log.id}>
-                    <tr
-                      className="cursor-pointer border-b border-gray-100 hover:bg-gray-50"
-                      onClick={() => setExpanded(open ? null : log.id)}
-                    >
-                      <td className="px-4 py-2 tabular-nums text-gray-700">
-                        {formatDateTimeInTz(log.createdAt, timezone)}
-                      </td>
-                      <td className="px-4 py-2">
-                        <span className="flex items-center gap-2">
-                          <span className="text-gray-800">{log.actorName ?? '—'}</span>
-                          <Badge tone={actorTone(log.actorType)}>
-                            {t(`actorType.${log.actorType}`)}
-                          </Badge>
-                        </span>
-                      </td>
-                      <td className="px-4 py-2 text-gray-600">
-                        {log.actorRoleCode ? roleLabel(log.actorRoleCode) : '—'}
-                      </td>
-                      <td className="px-4 py-2 text-gray-600">{branchName(log.branchId)}</td>
-                      <td className="px-4 py-2 text-gray-700">{actionLabel(log.action)}</td>
-                      <td className="px-4 py-2 text-gray-600">
-                        <span>{log.entityType}</span>
-                        <span className="ml-1 font-mono text-xs text-gray-400">
-                          {log.entityId.slice(0, 8)}
-                        </span>
-                      </td>
-                      <td className="px-4 py-2 text-right text-gray-400">{open ? '▾' : '▸'}</td>
-                    </tr>
-                    {open && (
-                      <tr>
-                        <td colSpan={COLUMN_COUNT} className="p-0">
-                          <AuditRowDetail log={log} currency={currency} />
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('timestamp')}</th>
+                  <th className="px-4 py-2 font-medium">{t('actor')}</th>
+                  <th className="px-4 py-2 font-medium">{t('role')}</th>
+                  <th className="px-4 py-2 font-medium">{t('branch')}</th>
+                  <th className="px-4 py-2 font-medium">{t('action')}</th>
+                  <th className="px-4 py-2 font-medium">{t('entity')}</th>
+                  <th className="px-4 py-2" />
+                </tr>
+              </thead>
+              <tbody>
+                {logs.map((log) => {
+                  const open = expanded === log.id;
+                  return (
+                    <Fragment key={log.id}>
+                      <tr
+                        className="cursor-pointer border-b border-gray-100 hover:bg-gray-50"
+                        onClick={() => setExpanded(open ? null : log.id)}
+                      >
+                        <td className="px-4 py-2 tabular-nums text-gray-700">
+                          {formatDateTimeInTz(log.createdAt, timezone)}
                         </td>
+                        <td className="px-4 py-2">
+                          <span className="flex items-center gap-2">
+                            <span className="text-gray-800">{log.actorName ?? '—'}</span>
+                            <Badge tone={actorTone(log.actorType)}>
+                              {t(`actorType.${log.actorType}`)}
+                            </Badge>
+                          </span>
+                        </td>
+                        <td className="px-4 py-2 text-gray-600">
+                          {log.actorRoleCode ? roleLabel(log.actorRoleCode) : '—'}
+                        </td>
+                        <td className="px-4 py-2 text-gray-600">{branchName(log.branchId)}</td>
+                        <td className="px-4 py-2 text-gray-700">{actionLabel(log.action)}</td>
+                        <td className="px-4 py-2 text-gray-600">
+                          <span>{log.entityType}</span>
+                          <span className="ml-1 font-mono text-xs text-gray-400">
+                            {log.entityId.slice(0, 8)}
+                          </span>
+                        </td>
+                        <td className="px-4 py-2 text-right text-gray-400">{open ? '▾' : '▸'}</td>
                       </tr>
-                    )}
-                  </Fragment>
-                );
-              })}
-            </tbody>
-          </table>
+                      {open && (
+                        <tr>
+                          <td colSpan={COLUMN_COUNT} className="p-0">
+                            <AuditRowDetail log={log} currency={currency} />
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

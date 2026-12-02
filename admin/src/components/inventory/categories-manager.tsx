@@ -57,8 +57,8 @@ export function CategoriesManager() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900">{t('categoriesTitle')}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('categoriesTitle')}</h1>
         {canManage && (
           <Button
             variant="primary"
@@ -84,40 +84,42 @@ export function CategoriesManager() {
         ) : categories.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noCategories')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('cName')}</th>
-                <th className="px-4 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {categories.map((category) => (
-                <tr key={category.id} className="border-b border-gray-100">
-                  <td className="px-4 py-2 font-medium text-gray-800">{category.name}</td>
-                  <td className="px-4 py-2">
-                    {canManage && (
-                      <div className="flex justify-end gap-1">
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          onClick={() => {
-                            setEditing(category);
-                            setFormOpen(true);
-                          }}
-                        >
-                          {tc('edit')}
-                        </Button>
-                        <Button size="sm" variant="ghost" onClick={() => onDelete(category)}>
-                          {tc('delete')}
-                        </Button>
-                      </div>
-                    )}
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('cName')}</th>
+                  <th className="px-4 py-2" />
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {categories.map((category) => (
+                  <tr key={category.id} className="border-b border-gray-100">
+                    <td className="px-4 py-2 font-medium text-gray-800">{category.name}</td>
+                    <td className="px-4 py-2">
+                      {canManage && (
+                        <div className="flex justify-end gap-1">
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            onClick={() => {
+                              setEditing(category);
+                              setFormOpen(true);
+                            }}
+                          >
+                            {tc('edit')}
+                          </Button>
+                          <Button size="sm" variant="ghost" onClick={() => onDelete(category)}>
+                            {tc('delete')}
+                          </Button>
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

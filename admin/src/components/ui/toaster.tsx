@@ -13,7 +13,7 @@ export function Toaster() {
   const dismiss = useToastStore((s) => s.dismiss);
 
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-50 flex w-80 flex-col gap-2">
+    <div className="pointer-events-none fixed bottom-4 left-4 right-4 z-50 flex flex-col sm:left-auto sm:w-80 gap-2">
       {toasts.map((t) => (
         <div
           key={t.id}

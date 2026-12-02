@@ -62,8 +62,8 @@ export function ReceiptsManager() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900">{t('receiptsTitle')}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('receiptsTitle')}</h1>
         {canCreate && (
           <Button variant="primary" onClick={() => setCreateOpen(true)}>
             + {t('addReceipt')}
@@ -116,34 +116,36 @@ export function ReceiptsManager() {
         ) : receipts.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noReceipts')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('colReceivedAt')}</th>
-                <th className="px-4 py-2 font-medium">{t('colSupplier')}</th>
-                <th className="px-4 py-2 font-medium">{t('colReference')}</th>
-                <th className="px-4 py-2 font-medium">{t('colLineCount')}</th>
-                <th className="px-4 py-2 font-medium">{t('colTotalCost')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {receipts.map((receipt) => (
-                <tr
-                  key={receipt.id}
-                  className="cursor-pointer border-b border-gray-100 hover:bg-gray-50"
-                  onClick={() => setDetailId(receipt.id)}
-                >
-                  <td className="px-4 py-2 text-gray-700">{formatDate(receipt.receivedAt)}</td>
-                  <td className="px-4 py-2 text-gray-700">{supplierName(receipt.supplierId)}</td>
-                  <td className="px-4 py-2 text-gray-600">{receipt.reference ?? '—'}</td>
-                  <td className="px-4 py-2 text-gray-600">{lineCountOf(receipt)}</td>
-                  <td className="px-4 py-2 text-gray-700">
-                    {formatMoney(totalOf(receipt), currency)}
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('colReceivedAt')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colSupplier')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colReference')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colLineCount')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colTotalCost')}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {receipts.map((receipt) => (
+                  <tr
+                    key={receipt.id}
+                    className="cursor-pointer border-b border-gray-100 hover:bg-gray-50"
+                    onClick={() => setDetailId(receipt.id)}
+                  >
+                    <td className="px-4 py-2 text-gray-700">{formatDate(receipt.receivedAt)}</td>
+                    <td className="px-4 py-2 text-gray-700">{supplierName(receipt.supplierId)}</td>
+                    <td className="px-4 py-2 text-gray-600">{receipt.reference ?? '—'}</td>
+                    <td className="px-4 py-2 text-gray-600">{lineCountOf(receipt)}</td>
+                    <td className="px-4 py-2 text-gray-700">
+                      {formatMoney(totalOf(receipt), currency)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

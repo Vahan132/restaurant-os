@@ -185,12 +185,12 @@ function ConfirmChange({
       onClick={onCancel}
     >
       <div
-        className="w-full max-w-sm rounded-2xl border border-line bg-paper p-6 shadow-lg"
+        className="max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-2xl border border-line bg-paper p-5 shadow-lg sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <h3 className="font-display text-xl text-ink">{t("dialogTitle", { plan: planName })}</h3>
         <p className="mt-2 text-sm text-muted">{t("dialogBody")}</p>
-        <div className="mt-6 flex justify-end gap-3">
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
           <Button variant="ghost" size="sm" onClick={onCancel} type="button" disabled={busy}>
             {t("cancel")}
           </Button>

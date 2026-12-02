@@ -37,8 +37,8 @@ export function BranchSwitcher() {
   if (!hasMultiple) {
     return (
       <div className="flex items-center gap-2 rounded-md border border-gray-200 px-2.5 py-1 text-sm text-gray-700">
-        <span className="text-xs text-gray-400">{t('label')}</span>
-        <span className="max-w-[12rem] truncate font-medium">{label}</span>
+        <span className="hidden text-xs text-gray-400 sm:inline">{t('label')}</span>
+        <span className="max-w-[7rem] truncate font-medium sm:max-w-[12rem]">{label}</span>
       </div>
     );
   }
@@ -53,8 +53,8 @@ export function BranchSwitcher() {
         aria-expanded={open}
         title={t('switchTooltip')}
       >
-        <span className="text-xs text-gray-400">{t('label')}</span>
-        <span className="max-w-[12rem] truncate font-medium">{label}</span>
+        <span className="hidden text-xs text-gray-400 sm:inline">{t('label')}</span>
+        <span className="max-w-[7rem] truncate font-medium sm:max-w-[12rem]">{label}</span>
         <span aria-hidden className="text-gray-400">
           ▾
         </span>
@@ -63,7 +63,7 @@ export function BranchSwitcher() {
       {open && (
         <div
           role="listbox"
-          className="absolute right-0 z-20 mt-1 max-h-80 w-64 overflow-auto rounded-md border border-gray-200 bg-white py-1 shadow-lg"
+          className="absolute right-0 z-20 mt-1 max-h-80 w-64 max-w-[calc(100vw-1.5rem)] overflow-auto rounded-md border border-gray-200 bg-white py-1 shadow-lg"
         >
           {accessibleBranches.map((branch) => {
             const selected = branch.id === activeBranchId;

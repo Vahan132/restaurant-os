@@ -77,53 +77,57 @@ export function RunDetailDrawer({
           {/* Consumed inputs */}
           <div>
             <h3 className="mb-2 text-sm font-semibold text-gray-700">{t('rdConsumed')}</h3>
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                  <th className="py-2 pr-3 font-medium">{t('rdItem')}</th>
-                  <th className="py-2 pr-3 font-medium">{t('rdQty')}</th>
-                  <th className="py-2 font-medium">{t('rdCost')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {runDetail.consumed.map((c, i) => (
-                  <tr key={`${c.itemId}-${i}`} className="border-b border-gray-100">
-                    <td className="py-2 pr-3 font-medium text-gray-800">{itemName(c.itemId)}</td>
-                    <td className="py-2 pr-3 text-gray-700">{formatNumber(Math.abs(c.baseQty))}</td>
-                    <td className="py-2 text-gray-700">{formatMoney(Math.abs(c.costAmount), currency)}</td>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                    <th className="py-2 pr-3 font-medium">{t('rdItem')}</th>
+                    <th className="py-2 pr-3 font-medium">{t('rdQty')}</th>
+                    <th className="py-2 font-medium">{t('rdCost')}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {runDetail.consumed.map((c, i) => (
+                    <tr key={`${c.itemId}-${i}`} className="border-b border-gray-100">
+                      <td className="py-2 pr-3 font-medium text-gray-800">{itemName(c.itemId)}</td>
+                      <td className="py-2 pr-3 text-gray-700">{formatNumber(Math.abs(c.baseQty))}</td>
+                      <td className="py-2 text-gray-700">{formatMoney(Math.abs(c.costAmount), currency)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           {/* Produced outputs */}
           <div>
             <h3 className="mb-2 text-sm font-semibold text-gray-700">{t('rdProduced')}</h3>
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                  <th className="py-2 pr-3 font-medium">{t('rdItem')}</th>
-                  <th className="py-2 pr-3 font-medium">{t('rdQty')}</th>
-                  <th className="py-2 pr-3 font-medium">{t('rdAllocated')}</th>
-                  <th className="py-2 font-medium">{t('rdUnitCost')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {runDetail.produced.map((o, i) => (
-                  <tr key={`${o.itemId}-${i}`} className="border-b border-gray-100">
-                    <td className="py-2 pr-3 font-medium text-gray-800">{itemName(o.itemId)}</td>
-                    <td className="py-2 pr-3 text-gray-700">{formatNumber(Math.abs(o.baseQty))}</td>
-                    <td className="py-2 pr-3 text-gray-700">
-                      {formatMoney(Math.abs(o.costAmount), currency)}
-                    </td>
-                    <td className="py-2 text-gray-700">
-                      {o.baseQty !== 0 ? formatMoney(Math.abs(o.costAmount / o.baseQty), currency) : '—'}
-                    </td>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                    <th className="py-2 pr-3 font-medium">{t('rdItem')}</th>
+                    <th className="py-2 pr-3 font-medium">{t('rdQty')}</th>
+                    <th className="py-2 pr-3 font-medium">{t('rdAllocated')}</th>
+                    <th className="py-2 font-medium">{t('rdUnitCost')}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {runDetail.produced.map((o, i) => (
+                    <tr key={`${o.itemId}-${i}`} className="border-b border-gray-100">
+                      <td className="py-2 pr-3 font-medium text-gray-800">{itemName(o.itemId)}</td>
+                      <td className="py-2 pr-3 text-gray-700">{formatNumber(Math.abs(o.baseQty))}</td>
+                      <td className="py-2 pr-3 text-gray-700">
+                        {formatMoney(Math.abs(o.costAmount), currency)}
+                      </td>
+                      <td className="py-2 text-gray-700">
+                        {o.baseQty !== 0 ? formatMoney(Math.abs(o.costAmount / o.baseQty), currency) : '—'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}

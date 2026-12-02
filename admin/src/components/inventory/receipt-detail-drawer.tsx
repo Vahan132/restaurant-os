@@ -63,34 +63,36 @@ export function ReceiptDetailDrawer({
 
           <div>
             <h3 className="mb-2 text-sm font-semibold text-gray-700">{t('rLines')}</h3>
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                  <th className="py-2 pr-3 font-medium">{t('rItem')}</th>
-                  <th className="py-2 pr-3 font-medium">{t('rQty')}</th>
-                  <th className="py-2 pr-3 font-medium">{t('rLineTotal')}</th>
-                  <th className="py-2 pr-3 font-medium">{t('layerUnitCost')}</th>
-                  <th className="py-2 font-medium">{t('rExpiry')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {receipt.lines.map((line) => (
-                  <tr key={line.id} className="border-b border-gray-100">
-                    <td className="py-2 pr-3 font-medium text-gray-800">{itemName(line.itemId)}</td>
-                    <td className="py-2 pr-3 text-gray-700">
-                      {formatNumber(line.enteredQty)} {line.enteredUnit}
-                    </td>
-                    <td className="py-2 pr-3 text-gray-700">
-                      {formatMoney(line.lineTotalCost_amount, currency)}
-                    </td>
-                    <td className="py-2 pr-3 text-gray-600">
-                      {line.baseQty > 0 ? formatMoney(line.lineTotalCost_amount / line.baseQty, currency) : '—'}
-                    </td>
-                    <td className="py-2 text-gray-600">{formatDate(line.expiryDate)}</td>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                    <th className="py-2 pr-3 font-medium">{t('rItem')}</th>
+                    <th className="py-2 pr-3 font-medium">{t('rQty')}</th>
+                    <th className="py-2 pr-3 font-medium">{t('rLineTotal')}</th>
+                    <th className="py-2 pr-3 font-medium">{t('layerUnitCost')}</th>
+                    <th className="py-2 font-medium">{t('rExpiry')}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {receipt.lines.map((line) => (
+                    <tr key={line.id} className="border-b border-gray-100">
+                      <td className="py-2 pr-3 font-medium text-gray-800">{itemName(line.itemId)}</td>
+                      <td className="py-2 pr-3 text-gray-700">
+                        {formatNumber(line.enteredQty)} {line.enteredUnit}
+                      </td>
+                      <td className="py-2 pr-3 text-gray-700">
+                        {formatMoney(line.lineTotalCost_amount, currency)}
+                      </td>
+                      <td className="py-2 pr-3 text-gray-600">
+                        {line.baseQty > 0 ? formatMoney(line.lineTotalCost_amount / line.baseQty, currency) : '—'}
+                      </td>
+                      <td className="py-2 text-gray-600">{formatDate(line.expiryDate)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}

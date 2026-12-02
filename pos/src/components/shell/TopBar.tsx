@@ -60,7 +60,7 @@ export function TopBar() {
   }
 
   return (
-    <header className="flex h-16 items-center justify-between gap-4 border-b border-gray-200 bg-white px-4 shadow-sm">
+    <header className="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-gray-200 bg-white px-3 py-2 shadow-sm sm:px-4">
       <div className="flex min-w-0 items-center gap-3">
         {isHub ? (
           <HubStatusBadge />
@@ -78,7 +78,7 @@ export function TopBar() {
         <BranchMenu />
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="ml-auto flex flex-wrap items-center justify-end gap-2 sm:gap-3">
         {me?.user.fullName ? (
           <span className="hidden truncate text-base font-medium text-gray-600 sm:inline">
             {me.user.fullName}
@@ -89,7 +89,7 @@ export function TopBar() {
           <button
             type="button"
             onClick={() => router.push('/reports')}
-            className="min-h-tap select-none rounded-xl border border-gray-300 bg-white px-5 text-base font-semibold text-gray-700 active:scale-95"
+            className="min-h-tap select-none rounded-xl border border-gray-300 bg-white px-3 text-base font-semibold text-gray-700 active:scale-95 sm:px-5"
           >
             {t('shiftReport')}
           </button>
@@ -102,14 +102,14 @@ export function TopBar() {
         <button
           type="button"
           onClick={() => setSwitching(true)}
-          className="min-h-tap select-none rounded-xl border border-gray-300 bg-white px-5 text-base font-semibold text-gray-700 active:scale-95"
+          className="min-h-tap select-none rounded-xl border border-gray-300 bg-white px-3 text-base font-semibold text-gray-700 active:scale-95 sm:px-5"
         >
           {t('switchUser')}
         </button>
         <button
           type="button"
           onClick={logout}
-          className="min-h-tap select-none rounded-xl bg-gray-900 px-5 text-base font-semibold text-white active:scale-95"
+          className="min-h-tap select-none rounded-xl bg-gray-900 px-3 text-base font-semibold text-white active:scale-95 sm:px-5"
         >
           {t('signOut')}
         </button>

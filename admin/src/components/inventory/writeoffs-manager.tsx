@@ -77,8 +77,8 @@ export function WriteOffsManager() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900">{t('woTitle')}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('woTitle')}</h1>
         {canCreate && tab === 'list' && (
           <Button variant="primary" onClick={() => setCreateOpen(true)}>
             + {t('addWriteOff')}
@@ -86,13 +86,13 @@ export function WriteOffsManager() {
         )}
       </div>
 
-      <div className="flex gap-1 border-b border-gray-200">
+      <div className="no-scrollbar flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_0_#e5e7eb]">
         {tabs.map((item) => (
           <button
             key={item.key}
             type="button"
             onClick={() => setTab(item.key)}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
+            className={`shrink-0 whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
               tab === item.key
                 ? 'border-brand text-brand'
                 : 'border-transparent text-gray-500 hover:text-gray-700'
@@ -163,40 +163,42 @@ export function WriteOffsManager() {
             ) : writeOffs.length === 0 ? (
               <p className="py-10 text-center text-sm text-gray-500">{t('noWriteOffs')}</p>
             ) : (
-              <table className="w-full border-collapse text-sm">
-                <thead>
-                  <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                    <th className="px-4 py-2 font-medium">{t('colOccurredAt')}</th>
-                    <th className="px-4 py-2 font-medium">{t('colReason')}</th>
-                    <th className="px-4 py-2 font-medium">{t('colLines')}</th>
-                    <th className="px-4 py-2 font-medium">{t('colTotalCostWo')}</th>
-                    <th className="px-4 py-2 font-medium">{t('colVoided')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {writeOffs.map((w) => (
-                    <tr
-                      key={w.id}
-                      className="cursor-pointer border-b border-gray-100 hover:bg-gray-50"
-                      onClick={() => setDetailId(w.id)}
-                    >
-                      <td className="px-4 py-2 text-gray-700">{formatDateTime(w.occurredAt)}</td>
-                      <td className="px-4 py-2">
-                        <ReasonBadge reason={w.reason} />
-                      </td>
-                      <td className="px-4 py-2 text-gray-600">
-                        {lineSummary(w.lines.filter((l) => l.kind === 'ITEM').length, w.lines.filter((l) => l.kind === 'DISH').length)}
-                      </td>
-                      <td className={`px-4 py-2 ${w.voidedAt ? 'text-gray-400 line-through' : 'text-gray-700'}`}>
-                        {formatMoney(w.totalCost_amount, currency)}
-                      </td>
-                      <td className="px-4 py-2">
-                        {w.voidedAt && <Badge tone="gray">{t('voidedBadge')}</Badge>}
-                      </td>
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                      <th className="px-4 py-2 font-medium">{t('colOccurredAt')}</th>
+                      <th className="px-4 py-2 font-medium">{t('colReason')}</th>
+                      <th className="px-4 py-2 font-medium">{t('colLines')}</th>
+                      <th className="px-4 py-2 font-medium">{t('colTotalCostWo')}</th>
+                      <th className="px-4 py-2 font-medium">{t('colVoided')}</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {writeOffs.map((w) => (
+                      <tr
+                        key={w.id}
+                        className="cursor-pointer border-b border-gray-100 hover:bg-gray-50"
+                        onClick={() => setDetailId(w.id)}
+                      >
+                        <td className="px-4 py-2 text-gray-700">{formatDateTime(w.occurredAt)}</td>
+                        <td className="px-4 py-2">
+                          <ReasonBadge reason={w.reason} />
+                        </td>
+                        <td className="px-4 py-2 text-gray-600">
+                          {lineSummary(w.lines.filter((l) => l.kind === 'ITEM').length, w.lines.filter((l) => l.kind === 'DISH').length)}
+                        </td>
+                        <td className={`px-4 py-2 ${w.voidedAt ? 'text-gray-400 line-through' : 'text-gray-700'}`}>
+                          {formatMoney(w.totalCost_amount, currency)}
+                        </td>
+                        <td className="px-4 py-2">
+                          {w.voidedAt && <Badge tone="gray">{t('voidedBadge')}</Badge>}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </div>
 

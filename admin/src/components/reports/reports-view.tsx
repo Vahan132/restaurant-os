@@ -132,7 +132,7 @@ export function ReportsView() {
   if (!canView) {
     return (
       <div className="space-y-4">
-        <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
         <p className="rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center text-sm text-gray-500">
           {t('restricted')}
         </p>
@@ -158,7 +158,7 @@ export function ReportsView() {
           <div className="space-y-3 rounded-lg border border-gray-200 bg-white p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+                <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
                 <label className="flex items-center gap-2 text-sm text-gray-600 md:hidden">
                   <span>{t('viewLabel')}</span>
                   <select

@@ -91,26 +91,28 @@ export function ImportResult({ result }: { result: ImportResultResponse }) {
         {problemRows.length === 0 ? (
           <p className="py-6 text-center text-sm text-gray-500">{t('result.allImported')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="py-2 font-medium">{t('result.row')}</th>
-                <th className="py-2 font-medium">{t('result.status')}</th>
-                <th className="py-2 font-medium">{t('result.reason')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {problemRows.map((r) => (
-                <tr key={r.row} className="border-b border-gray-100 align-top">
-                  <td className="py-2 pr-3 tabular-nums text-gray-700">{r.row}</td>
-                  <td className="py-2 pr-3">
-                    <Badge tone={ROW_TONE[r.status] ?? 'gray'}>{t(`rowStatus.${r.status}`)}</Badge>
-                  </td>
-                  <td className="py-2 text-gray-700">{r.message ?? '—'}</td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="py-2 font-medium">{t('result.row')}</th>
+                  <th className="py-2 font-medium">{t('result.status')}</th>
+                  <th className="py-2 font-medium">{t('result.reason')}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {problemRows.map((r) => (
+                  <tr key={r.row} className="border-b border-gray-100 align-top">
+                    <td className="py-2 pr-3 tabular-nums text-gray-700">{r.row}</td>
+                    <td className="py-2 pr-3">
+                      <Badge tone={ROW_TONE[r.status] ?? 'gray'}>{t(`rowStatus.${r.status}`)}</Badge>
+                    </td>
+                    <td className="py-2 text-gray-700">{r.message ?? '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

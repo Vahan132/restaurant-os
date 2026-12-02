@@ -168,7 +168,7 @@ export function TableFormModal({
         <Field label={venue.w('tableName')} required error={errors.name}>
           <input className={inputClass} value={name} onChange={(e) => setName(e.target.value)} autoFocus />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('floor')}>
             <select
               className={inputClass}
@@ -203,7 +203,7 @@ export function TableFormModal({
         {kind === 'ROOM' && (
           <div className="space-y-3 rounded-md border border-gray-200 bg-gray-50 p-3">
             <p className="text-xs text-gray-600">{t('room.hint')}</p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label={t('room.rate', { currency })} required error={errors.rate}>
                 <input
                   type="number"
@@ -228,7 +228,7 @@ export function TableFormModal({
             </div>
             <span className="block text-xs text-gray-500">{t('room.graceHint')}</span>
             {features.has('FISCAL_HDM') && (
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Field label={t('room.adgCode')}>
                   <input
                     className={inputClass}

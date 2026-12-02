@@ -62,36 +62,38 @@ export function WasteSummary() {
         ) : rows.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noSummary')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('sumReason')}</th>
-                <th className="px-4 py-2 font-medium">{t('sumLineCount')}</th>
-                <th className="px-4 py-2 font-medium">{t('sumTotal')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.reason} className="border-b border-gray-100">
-                  <td className="px-4 py-2">
-                    <ReasonBadge reason={r.reason} />
-                  </td>
-                  <td className="px-4 py-2 text-gray-600">{r.lineCount}</td>
-                  <td className="px-4 py-2 text-gray-700">{formatMoney(r.totalCost_amount, currency)}</td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('sumReason')}</th>
+                  <th className="px-4 py-2 font-medium">{t('sumLineCount')}</th>
+                  <th className="px-4 py-2 font-medium">{t('sumTotal')}</th>
                 </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr className="border-t border-gray-200 font-medium">
-                <td className="px-4 py-2 text-gray-800" colSpan={2}>
-                  {t('sumOverall')}
-                </td>
-                <td className="px-4 py-2 text-gray-900">
-                  {formatMoney(summary?.overallTotalCost_amount ?? 0, currency)}
-                </td>
-              </tr>
-            </tfoot>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.reason} className="border-b border-gray-100">
+                    <td className="px-4 py-2">
+                      <ReasonBadge reason={r.reason} />
+                    </td>
+                    <td className="px-4 py-2 text-gray-600">{r.lineCount}</td>
+                    <td className="px-4 py-2 text-gray-700">{formatMoney(r.totalCost_amount, currency)}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr className="border-t border-gray-200 font-medium">
+                  <td className="px-4 py-2 text-gray-800" colSpan={2}>
+                    {t('sumOverall')}
+                  </td>
+                  <td className="px-4 py-2 text-gray-900">
+                    {formatMoney(summary?.overallTotalCost_amount ?? 0, currency)}
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
         )}
       </div>
 

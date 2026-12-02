@@ -56,13 +56,13 @@ export function KioskShell({
   const pinned = Boolean(branchName && station);
 
   return (
-    <div className="flex h-screen flex-col">
-      <header className="flex items-center justify-between gap-4 border-b border-kiosk-border bg-kiosk-panel px-6 py-3">
-        <div className="flex items-center gap-4">
+    <div className="flex h-dvh flex-col">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-kiosk-border bg-kiosk-panel px-3 py-3 sm:px-6">
+        <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={brandMark.src} alt="ArtRestOS" className="h-8 w-auto shrink-0" />
           {pinned ? (
-            <span className="flex items-baseline gap-2">
+            <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
               <span className="text-kiosk-lg font-bold">{branchName}</span>
               <span className="text-kiosk-muted">·</span>
               <span className="text-kiosk-lg font-bold text-status-sent">
@@ -84,8 +84,8 @@ export function KioskShell({
           <ConnectionIndicator status={status} />
         </div>
 
-        <div className="flex items-center gap-3">
-          {user && <span className="text-base text-kiosk-muted">{user.fullName}</span>}
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2 sm:gap-3">
+          {user && <span className="hidden text-base text-kiosk-muted sm:inline">{user.fullName}</span>}
           <button
             type="button"
             onClick={() => setSwitching(true)}
@@ -108,7 +108,7 @@ export function KioskShell({
 
       <ConnectionBanner status={status} />
 
-      <main className="flex-1 overflow-auto p-6">{children}</main>
+      <main className="min-h-0 flex-1 overflow-auto p-3 sm:p-6">{children}</main>
 
       {switching && (
         <div className="fixed inset-0 z-50 overflow-auto bg-kiosk-bg">

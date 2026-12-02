@@ -42,9 +42,9 @@ export function ShiftReportScreen() {
 
   return (
     <div className="mx-auto w-full max-w-2xl">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">{t('title')}</h1>
+          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">{t('title')}</h1>
           <p className="mt-1 text-base text-gray-500">
             {data ? t('forDay', { date: data.date }) : t('subtitle')}
           </p>
@@ -58,7 +58,7 @@ export function ShiftReportScreen() {
         </button>
       </div>
 
-      <div className="mt-6 rounded-2xl bg-white p-6 shadow-sm">
+      <div className="mt-4 rounded-2xl bg-white p-4 shadow-sm sm:mt-6 sm:p-6">
         {isLoading ? (
           <p className="text-lg text-gray-500">{tCommon('loading')}</p>
         ) : isError ? (

@@ -73,8 +73,8 @@ export function OrderBuilder({ orderId }: { orderId: string }) {
       {/* ROOMS-1: hourly room clock (rooms only). */}
       <RoomTimerForTable tableId={order.tableId} />
 
-      <div className="grid flex-1 grid-cols-1 overflow-hidden md:grid-cols-[1.4fr_1fr]">
-        <section className="min-h-0 overflow-hidden border-r border-gray-200 bg-white">
+      <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,3fr)_minmax(0,2fr)] overflow-hidden md:grid-cols-[1.4fr_1fr] md:grid-rows-1">
+        <section className="min-h-0 overflow-hidden border-b border-gray-200 bg-white md:border-b-0 md:border-r">
           <MenuPane disabled={!builder.canCreate} onPick={handlePick} />
         </section>
         <section className="min-h-0 overflow-hidden">

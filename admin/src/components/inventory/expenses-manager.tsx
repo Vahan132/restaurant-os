@@ -117,7 +117,7 @@ function ExpenseFormModal({
             autoFocus
           />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={`${t('expAmount')} (${currency})`} required>
             <input
               className={inputClass}
@@ -497,59 +497,61 @@ export function ExpensesManager() {
           ) : rows.length === 0 ? (
             <p className="py-10 text-center text-sm text-gray-500">{t('expEmpty')}</p>
           ) : (
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                  <th className="px-4 py-2 font-medium">{t('expDate')}</th>
-                  <th className="px-4 py-2 font-medium">{t('expCategory')}</th>
-                  <th className="px-4 py-2 font-medium">{t('expDescription')}</th>
-                  <th className="px-4 py-2 text-right font-medium">{t('expAmount')}</th>
-                  <th className="px-4 py-2 font-medium">{t('expAddedBy')}</th>
-                  <th className="px-4 py-2" />
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((e) => (
-                  <tr key={e.id} className="border-b border-gray-100 align-top">
-                    <td className="whitespace-nowrap px-4 py-2 text-gray-700">
-                      {fmtDay(e.occurredAt)}
-                    </td>
-                    <td className="px-4 py-2 text-gray-600">
-                      {e.categoryName ?? <span className="text-gray-400">—</span>}
-                    </td>
-                    <td className="px-4 py-2 text-gray-800">
-                      {e.description}
-                      {e.note && <span className="block text-xs text-gray-400">{e.note}</span>}
-                    </td>
-                    <td className="px-4 py-2 text-right tabular-nums text-gray-800">
-                      {money(e.amount)}
-                    </td>
-                    <td className="px-4 py-2 text-xs text-gray-500">{e.createdByName ?? '—'}</td>
-                    <td className="whitespace-nowrap px-4 py-2 text-right">
-                      {canWrite && (
-                        <Button size="sm" variant="ghost" onClick={() => setEditing(e)}>
-                          {tc('edit')}
-                        </Button>
-                      )}
-                      {canDelete && (
-                        <Button size="sm" variant="ghost" onClick={() => void onDelete(e)}>
-                          {tc('delete')}
-                        </Button>
-                      )}
-                    </td>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                    <th className="px-4 py-2 font-medium">{t('expDate')}</th>
+                    <th className="px-4 py-2 font-medium">{t('expCategory')}</th>
+                    <th className="px-4 py-2 font-medium">{t('expDescription')}</th>
+                    <th className="px-4 py-2 text-right font-medium">{t('expAmount')}</th>
+                    <th className="px-4 py-2 font-medium">{t('expAddedBy')}</th>
+                    <th className="px-4 py-2" />
                   </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr className="bg-gray-50 font-semibold text-gray-900">
-                  <td className="px-4 py-2" colSpan={3}>
-                    {t('dailyXlsxTotal')}
-                  </td>
-                  <td className="px-4 py-2 text-right tabular-nums">{money(total)}</td>
-                  <td colSpan={2} />
-                </tr>
-              </tfoot>
-            </table>
+                </thead>
+                <tbody>
+                  {rows.map((e) => (
+                    <tr key={e.id} className="border-b border-gray-100 align-top">
+                      <td className="whitespace-nowrap px-4 py-2 text-gray-700">
+                        {fmtDay(e.occurredAt)}
+                      </td>
+                      <td className="px-4 py-2 text-gray-600">
+                        {e.categoryName ?? <span className="text-gray-400">—</span>}
+                      </td>
+                      <td className="px-4 py-2 text-gray-800">
+                        {e.description}
+                        {e.note && <span className="block text-xs text-gray-400">{e.note}</span>}
+                      </td>
+                      <td className="px-4 py-2 text-right tabular-nums text-gray-800">
+                        {money(e.amount)}
+                      </td>
+                      <td className="px-4 py-2 text-xs text-gray-500">{e.createdByName ?? '—'}</td>
+                      <td className="whitespace-nowrap px-4 py-2 text-right">
+                        {canWrite && (
+                          <Button size="sm" variant="ghost" onClick={() => setEditing(e)}>
+                            {tc('edit')}
+                          </Button>
+                        )}
+                        {canDelete && (
+                          <Button size="sm" variant="ghost" onClick={() => void onDelete(e)}>
+                            {tc('delete')}
+                          </Button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr className="bg-gray-50 font-semibold text-gray-900">
+                    <td className="px-4 py-2" colSpan={3}>
+                      {t('dailyXlsxTotal')}
+                    </td>
+                    <td className="px-4 py-2 text-right tabular-nums">{money(total)}</td>
+                    <td colSpan={2} />
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
           )}
         </div>
 

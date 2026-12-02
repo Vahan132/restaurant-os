@@ -336,15 +336,15 @@ export function ProcessFormDrawer({
 
           {/* Inputs */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-gray-700">{t('pInputs')}</h3>
               <Button size="sm" variant="secondary" onClick={() => setInputs((r) => [...r, emptyInput()])}>
                 + {t('pAddInput')}
               </Button>
             </div>
             {inputs.map((row, i) => (
-              <div key={i} className="flex items-end gap-2">
-                <div className="flex-1">
+              <div key={i} className="flex flex-wrap items-end gap-2 sm:flex-nowrap">
+                <div className="min-w-0 flex-1 basis-full sm:basis-auto">
                   <select
                     className={inputClass}
                     value={row.itemId}
@@ -358,7 +358,7 @@ export function ProcessFormDrawer({
                     ))}
                   </select>
                 </div>
-                <div className="w-48">
+                <div className="w-32 shrink-0 sm:w-48">
                   <div className="flex items-center gap-1">
                     <input
                       type="number"
@@ -389,7 +389,7 @@ export function ProcessFormDrawer({
 
           {/* Outputs */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-gray-700">{t('pOutputs')}</h3>
               <Button size="sm" variant="secondary" onClick={() => setOutputs((r) => [...r, emptyOutput()])}>
                 + {t('pAddOutput')}
@@ -398,7 +398,7 @@ export function ProcessFormDrawer({
             {outputs.map((row, i) => (
               <div key={i} className="space-y-2 rounded-md border border-gray-200 p-3">
                 <div className="flex items-end gap-2">
-                  <div className="flex-1">
+                  <div className="min-w-0 flex-1 basis-full sm:basis-auto">
                     <select
                       className={inputClass}
                       value={row.itemId}
@@ -412,7 +412,7 @@ export function ProcessFormDrawer({
                       ))}
                     </select>
                   </div>
-                  <div className="w-48">
+                  <div className="w-32 shrink-0 sm:w-48">
                     <div className="flex items-center gap-1">
                       <input
                         type="number"

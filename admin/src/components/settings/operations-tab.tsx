@@ -187,7 +187,7 @@ export function OperationsTab() {
           }}
           onUploaded={(key) => setLogoKey(key)}
         />
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('phone')}>
             <input className={inputClass} value={phone} disabled={disabled} onChange={(e) => setPhone(e.target.value)} />
           </Field>

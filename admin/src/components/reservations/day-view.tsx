@@ -154,77 +154,79 @@ export function DayView({ timezone, writesEnabled }: { timezone: string; writesE
         ) : shown.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noReservations')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('time')}</th>
-                <th className="px-4 py-2 font-medium">{t('customer')}</th>
-                <th className="px-4 py-2 font-medium">{t('guests')}</th>
-                <th className="px-4 py-2 font-medium">{t('table')}</th>
-                <th className="px-4 py-2 font-medium">{t('statusCol')}</th>
-                <th className="px-4 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {shown.map((r) => {
-                const newRequest = r.status === 'PENDING' && r.source === 'PUBLIC';
-                return (
-                  <tr
-                    key={r.id}
-                    className={`border-b border-gray-100 align-top ${
-                      newRequest ? 'bg-amber-50' : ''
-                    }`}
-                  >
-                    <td className="px-4 py-2 tabular-nums text-gray-800">
-                      {formatTimeInTz(r.reservedAt, timezone)}
-                    </td>
-                    <td className="px-4 py-2">
-                      <div className="flex items-center gap-2">
-                        <span className="font-medium text-gray-800">{r.customerName}</span>
-                        {newRequest && (
-                          <Badge tone="amber">{t('newRequest')}</Badge>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('time')}</th>
+                  <th className="px-4 py-2 font-medium">{t('customer')}</th>
+                  <th className="px-4 py-2 font-medium">{t('guests')}</th>
+                  <th className="px-4 py-2 font-medium">{t('table')}</th>
+                  <th className="px-4 py-2 font-medium">{t('statusCol')}</th>
+                  <th className="px-4 py-2" />
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map((r) => {
+                  const newRequest = r.status === 'PENDING' && r.source === 'PUBLIC';
+                  return (
+                    <tr
+                      key={r.id}
+                      className={`border-b border-gray-100 align-top ${
+                        newRequest ? 'bg-amber-50' : ''
+                      }`}
+                    >
+                      <td className="px-4 py-2 tabular-nums text-gray-800">
+                        {formatTimeInTz(r.reservedAt, timezone)}
+                      </td>
+                      <td className="px-4 py-2">
+                        <div className="flex items-center gap-2">
+                          <span className="font-medium text-gray-800">{r.customerName}</span>
+                          {newRequest && (
+                            <Badge tone="amber">{t('newRequest')}</Badge>
+                          )}
+                        </div>
+                        <div className="text-xs text-gray-500">{r.customerPhone}</div>
+                      </td>
+                      <td className="px-4 py-2 text-gray-700">{r.guestCount}</td>
+                      <td className="px-4 py-2 text-gray-600">
+                        {tableName(r.tableId) ?? (
+                          <span className="text-gray-400">{t('unassigned')}</span>
                         )}
-                      </div>
-                      <div className="text-xs text-gray-500">{r.customerPhone}</div>
-                    </td>
-                    <td className="px-4 py-2 text-gray-700">{r.guestCount}</td>
-                    <td className="px-4 py-2 text-gray-600">
-                      {tableName(r.tableId) ?? (
-                        <span className="text-gray-400">{t('unassigned')}</span>
-                      )}
-                    </td>
-                    <td className="px-4 py-2">
-                      <div className="flex flex-col gap-1">
-                        <Badge tone={badgeTone(r.status)}>{t(`status.${r.status}`)}</Badge>
-                        <SourceBadge source={r.source} />
-                      </div>
-                    </td>
-                    <td className="px-4 py-2">
-                      <div className="flex flex-col items-end gap-1">
-                        {newRequest && (
-                          <Can permission={PERMISSIONS.RESERVATION_MANAGE}>
-                            <Button
-                              size="sm"
-                              variant="primary"
-                              disabled={!writesEnabled || actionPending}
-                              onClick={() => void runAction('confirm', r.id)}
-                            >
-                              {t('confirmRequest')}
-                            </Button>
-                          </Can>
-                        )}
-                        <ReservationStatusActions
-                          reservation={r}
-                          writesEnabled={writesEnabled}
-                          onEdit={openEdit}
-                        />
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      </td>
+                      <td className="px-4 py-2">
+                        <div className="flex flex-col gap-1">
+                          <Badge tone={badgeTone(r.status)}>{t(`status.${r.status}`)}</Badge>
+                          <SourceBadge source={r.source} />
+                        </div>
+                      </td>
+                      <td className="px-4 py-2">
+                        <div className="flex flex-col items-end gap-1">
+                          {newRequest && (
+                            <Can permission={PERMISSIONS.RESERVATION_MANAGE}>
+                              <Button
+                                size="sm"
+                                variant="primary"
+                                disabled={!writesEnabled || actionPending}
+                                onClick={() => void runAction('confirm', r.id)}
+                              >
+                                {t('confirmRequest')}
+                              </Button>
+                            </Can>
+                          )}
+                          <ReservationStatusActions
+                            reservation={r}
+                            writesEnabled={writesEnabled}
+                            onEdit={openEdit}
+                          />
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

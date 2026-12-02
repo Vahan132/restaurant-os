@@ -179,43 +179,45 @@ export function DevicesPanel() {
         ) : devices.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noDevices')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('devName')}</th>
-                <th className="px-4 py-2 font-medium">{t('devLastSeen')}</th>
-                <th className="px-4 py-2 font-medium">{t('devStatus')}</th>
-                <th className="px-4 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {devices.map((d) => (
-                <tr key={d.id} className="border-b border-gray-100">
-                  <td className="px-4 py-2 font-medium text-gray-800">{d.name}</td>
-                  <td className="px-4 py-2 text-gray-600">{formatSeen(d.lastSeenAt, t('devNever'))}</td>
-                  <td className="px-4 py-2">
-                    <Badge tone={d.status === 'ACTIVE' ? 'green' : 'gray'}>
-                      {d.status === 'ACTIVE' ? t('devStatusACTIVE') : t('devStatusREVOKED')}
-                    </Badge>
-                  </td>
-                  <td className="px-4 py-2 text-right">
-                    {d.status === 'ACTIVE' && (
-                      <Can permission={PERMISSIONS.RESERVATION_MANAGE}>
-                        <Button
-                          size="sm"
-                          variant="danger"
-                          disabled={revoke.isPending}
-                          onClick={() => void onRevoke(d.id)}
-                        >
-                          {t('revoke')}
-                        </Button>
-                      </Can>
-                    )}
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('devName')}</th>
+                  <th className="px-4 py-2 font-medium">{t('devLastSeen')}</th>
+                  <th className="px-4 py-2 font-medium">{t('devStatus')}</th>
+                  <th className="px-4 py-2" />
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {devices.map((d) => (
+                  <tr key={d.id} className="border-b border-gray-100">
+                    <td className="px-4 py-2 font-medium text-gray-800">{d.name}</td>
+                    <td className="px-4 py-2 text-gray-600">{formatSeen(d.lastSeenAt, t('devNever'))}</td>
+                    <td className="px-4 py-2">
+                      <Badge tone={d.status === 'ACTIVE' ? 'green' : 'gray'}>
+                        {d.status === 'ACTIVE' ? t('devStatusACTIVE') : t('devStatusREVOKED')}
+                      </Badge>
+                    </td>
+                    <td className="px-4 py-2 text-right">
+                      {d.status === 'ACTIVE' && (
+                        <Can permission={PERMISSIONS.RESERVATION_MANAGE}>
+                          <Button
+                            size="sm"
+                            variant="danger"
+                            disabled={revoke.isPending}
+                            onClick={() => void onRevoke(d.id)}
+                          >
+                            {t('revoke')}
+                          </Button>
+                        </Can>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

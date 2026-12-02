@@ -45,7 +45,7 @@ export function RunsManager() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold text-gray-900">{t('runsTitle')}</h1>
+      <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('runsTitle')}</h1>
 
       <div className="flex flex-wrap items-center gap-2">
         <select
@@ -92,34 +92,36 @@ export function RunsManager() {
         ) : runs.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noRuns')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('colRunAt')}</th>
-                <th className="px-4 py-2 font-medium">{t('colProcess')}</th>
-                <th className="px-4 py-2 font-medium">{t('colMultiplier')}</th>
-                <th className="px-4 py-2 font-medium">{t('colTotalCost')}</th>
-                <th className="px-4 py-2 font-medium">{t('colWentNegative')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {runs.map((r) => (
-                <tr
-                  key={r.id}
-                  className="cursor-pointer border-b border-gray-100 hover:bg-gray-50"
-                  onClick={() => setDetailId(r.id)}
-                >
-                  <td className="px-4 py-2 text-gray-700">{formatDateTime(r.runAt)}</td>
-                  <td className="px-4 py-2 font-medium text-gray-800">{processName(r.processId)}</td>
-                  <td className="px-4 py-2 text-gray-600">×{r.multiplier}</td>
-                  <td className="px-4 py-2 text-gray-700">{formatMoney(r.totalCost_amount, currency)}</td>
-                  <td className="px-4 py-2">
-                    {r.wentNegative && <Badge tone="amber">{t('wentNegativeBadge')}</Badge>}
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('colRunAt')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colProcess')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colMultiplier')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colTotalCost')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colWentNegative')}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {runs.map((r) => (
+                  <tr
+                    key={r.id}
+                    className="cursor-pointer border-b border-gray-100 hover:bg-gray-50"
+                    onClick={() => setDetailId(r.id)}
+                  >
+                    <td className="px-4 py-2 text-gray-700">{formatDateTime(r.runAt)}</td>
+                    <td className="px-4 py-2 font-medium text-gray-800">{processName(r.processId)}</td>
+                    <td className="px-4 py-2 text-gray-600">×{r.multiplier}</td>
+                    <td className="px-4 py-2 text-gray-700">{formatMoney(r.totalCost_amount, currency)}</td>
+                    <td className="px-4 py-2">
+                      {r.wentNegative && <Badge tone="amber">{t('wentNegativeBadge')}</Badge>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

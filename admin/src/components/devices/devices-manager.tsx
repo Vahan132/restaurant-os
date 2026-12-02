@@ -147,7 +147,7 @@ export function DevicesManager() {
   if (!canManage) {
     return (
       <div className="space-y-4">
-        <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
         <p className="rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center text-sm text-gray-500">
           {t('restricted')}
         </p>
@@ -157,8 +157,8 @@ export function DevicesManager() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
         <Button variant="primary" onClick={openEnroll} disabled={!activeBranchId}>
           + {t('enrollThisDevice')}
         </Button>
@@ -205,69 +205,71 @@ export function DevicesManager() {
         ) : devices.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noDevices')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('colLabel')}</th>
-                <th className="px-4 py-2 font-medium">{t('colSurface')}</th>
-                <th className="px-4 py-2 font-medium">{t('colBranch')}</th>
-                <th className="px-4 py-2 font-medium">{t('colStatus')}</th>
-                <th className="px-4 py-2 font-medium">{t('colLastSeen')}</th>
-                <th className="px-4 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {devices.map((device) => {
-                const revoked = device.status === DeviceResponseStatus.REVOKED;
-                const isThis = admin?.deviceId === device.id;
-                return (
-                  <tr key={device.id} className="border-b border-gray-100 align-top">
-                    <td className="px-4 py-2 font-medium text-gray-800">
-                      {device.label}
-                      {isThis && (
-                        <span className="ml-2 align-middle">
-                          <Badge tone="blue">{t('thisDeviceTag')}</Badge>
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-4 py-2">
-                      <Badge tone={surfaceTone[device.surface] ?? 'gray'}>
-                        {t(`surface.${device.surface}`)}
-                      </Badge>
-                    </td>
-                    <td className="px-4 py-2 text-gray-600">{branchName(device.branchId)}</td>
-                    <td className="px-4 py-2">
-                      {revoked ? (
-                        <Badge tone="gray">{t('statusRevoked')}</Badge>
-                      ) : (
-                        <Badge tone="green">{t('statusActive')}</Badge>
-                      )}
-                    </td>
-                    <td className="px-4 py-2 text-gray-600">
-                      <div>{formatSeen(device.lastSeenAt)}</div>
-                      {device.lastSeenIp && (
-                        <div className="text-xs text-gray-400">{device.lastSeenIp}</div>
-                      )}
-                    </td>
-                    <td className="px-4 py-2">
-                      <div className="flex justify-end">
-                        {!revoked && (
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => onRevoke(device)}
-                            disabled={revoke.isPending}
-                          >
-                            {t('revoke')}
-                          </Button>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('colLabel')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colSurface')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colBranch')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colStatus')}</th>
+                  <th className="px-4 py-2 font-medium">{t('colLastSeen')}</th>
+                  <th className="px-4 py-2" />
+                </tr>
+              </thead>
+              <tbody>
+                {devices.map((device) => {
+                  const revoked = device.status === DeviceResponseStatus.REVOKED;
+                  const isThis = admin?.deviceId === device.id;
+                  return (
+                    <tr key={device.id} className="border-b border-gray-100 align-top">
+                      <td className="px-4 py-2 font-medium text-gray-800">
+                        {device.label}
+                        {isThis && (
+                          <span className="ml-2 align-middle">
+                            <Badge tone="blue">{t('thisDeviceTag')}</Badge>
+                          </span>
                         )}
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      </td>
+                      <td className="px-4 py-2">
+                        <Badge tone={surfaceTone[device.surface] ?? 'gray'}>
+                          {t(`surface.${device.surface}`)}
+                        </Badge>
+                      </td>
+                      <td className="px-4 py-2 text-gray-600">{branchName(device.branchId)}</td>
+                      <td className="px-4 py-2">
+                        {revoked ? (
+                          <Badge tone="gray">{t('statusRevoked')}</Badge>
+                        ) : (
+                          <Badge tone="green">{t('statusActive')}</Badge>
+                        )}
+                      </td>
+                      <td className="px-4 py-2 text-gray-600">
+                        <div>{formatSeen(device.lastSeenAt)}</div>
+                        {device.lastSeenIp && (
+                          <div className="text-xs text-gray-400">{device.lastSeenIp}</div>
+                        )}
+                      </td>
+                      <td className="px-4 py-2">
+                        <div className="flex justify-end">
+                          {!revoked && (
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => onRevoke(device)}
+                              disabled={revoke.isPending}
+                            >
+                              {t('revoke')}
+                            </Button>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

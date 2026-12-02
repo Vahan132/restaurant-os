@@ -77,55 +77,57 @@ export function RolesTab() {
         ) : roles.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noRoles')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('name')}</th>
-                <th className="px-4 py-2 font-medium">{t('code')}</th>
-                <th className="px-4 py-2 font-medium">{t('permissions')}</th>
-                <th className="px-4 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {roles.map((role) => (
-                <tr key={role.id} className="border-b border-gray-100">
-                  <td className="px-4 py-2 font-medium text-gray-800">
-                    <span className="flex items-center gap-2">
-                      {roleLabel(role)}
-                      {role.isSystem && <Badge tone="blue">{t('system')}</Badge>}
-                    </span>
-                  </td>
-                  <td className="px-4 py-2 font-mono text-xs text-gray-600">{role.code}</td>
-                  <td className="px-4 py-2 text-gray-600">
-                    {t('permissionCount', { count: role.permissions.length })}
-                  </td>
-                  <td className="px-4 py-2">
-                    <div className={canCustomize ? 'flex justify-end gap-1' : 'hidden'}>
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        onClick={() => {
-                          setEditing(role);
-                          setFormOpen(true);
-                        }}
-                      >
-                        {tc('edit')}
-                      </Button>
-                      {role.isSystem ? (
-                        <Button size="sm" variant="ghost" disabled title={t('systemRoleTooltip')}>
-                          {tc('delete')}
-                        </Button>
-                      ) : (
-                        <Button size="sm" variant="ghost" onClick={() => onDelete(role)}>
-                          {tc('delete')}
-                        </Button>
-                      )}
-                    </div>
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('name')}</th>
+                  <th className="px-4 py-2 font-medium">{t('code')}</th>
+                  <th className="px-4 py-2 font-medium">{t('permissions')}</th>
+                  <th className="px-4 py-2" />
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {roles.map((role) => (
+                  <tr key={role.id} className="border-b border-gray-100">
+                    <td className="px-4 py-2 font-medium text-gray-800">
+                      <span className="flex items-center gap-2">
+                        {roleLabel(role)}
+                        {role.isSystem && <Badge tone="blue">{t('system')}</Badge>}
+                      </span>
+                    </td>
+                    <td className="px-4 py-2 font-mono text-xs text-gray-600">{role.code}</td>
+                    <td className="px-4 py-2 text-gray-600">
+                      {t('permissionCount', { count: role.permissions.length })}
+                    </td>
+                    <td className="px-4 py-2">
+                      <div className={canCustomize ? 'flex justify-end gap-1' : 'hidden'}>
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          onClick={() => {
+                            setEditing(role);
+                            setFormOpen(true);
+                          }}
+                        >
+                          {tc('edit')}
+                        </Button>
+                        {role.isSystem ? (
+                          <Button size="sm" variant="ghost" disabled title={t('systemRoleTooltip')}>
+                            {tc('delete')}
+                          </Button>
+                        ) : (
+                          <Button size="sm" variant="ghost" onClick={() => onDelete(role)}>
+                            {tc('delete')}
+                          </Button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

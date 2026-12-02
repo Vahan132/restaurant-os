@@ -311,13 +311,13 @@ export function ItemEditorDrawer({
         </div>
       ) : (
         <>
-          <div className="mb-4 flex gap-1 border-b border-gray-200">
+          <div className="no-scrollbar mb-4 flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_0_#e5e7eb]">
             {(['details', 'recipe'] as const).map((key) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => setTab(key)}
-                className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
+                className={`shrink-0 whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
                   tab === key
                     ? 'border-brand text-brand'
                     : 'border-transparent text-gray-500 hover:text-gray-700'
@@ -367,7 +367,7 @@ export function ItemEditorDrawer({
               multiline
               disabled={!canManage}
             />
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label={t('category')} required error={errors.category}>
                 <select
                   className={inputClass}
@@ -401,7 +401,7 @@ export function ItemEditorDrawer({
                 )}
               </Field>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label={t('prepStation')}>
                 <select
                   className={inputClass}
@@ -489,7 +489,7 @@ export function ItemEditorDrawer({
               }}
               onUploaded={(key) => setImageKey(key)}
             />
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label={t('status')}>
                 <select
                   className={inputClass}

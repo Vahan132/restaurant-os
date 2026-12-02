@@ -109,18 +109,20 @@ export function ValuationReport() {
             {byBranch.length === 0 ? (
               <p className="py-8 text-center text-sm text-gray-500">{t('repNoData')}</p>
             ) : (
-              <table className="w-full border-collapse text-sm">
-                <tbody>
-                  {byBranch.map((b) => (
-                    <tr key={b.branchId} className="border-b border-gray-100">
-                      <td className="px-4 py-2 text-gray-800">{branchName(b.branchId)}</td>
-                      <td className="px-4 py-2 text-right text-gray-700">
-                        {formatMoney(b.valuation_amount, currency)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-sm">
+                  <tbody>
+                    {byBranch.map((b) => (
+                      <tr key={b.branchId} className="border-b border-gray-100">
+                        <td className="px-4 py-2 text-gray-800">{branchName(b.branchId)}</td>
+                        <td className="px-4 py-2 text-right text-gray-700">
+                          {formatMoney(b.valuation_amount, currency)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </div>
 
@@ -132,25 +134,27 @@ export function ValuationReport() {
             {byLocation.length === 0 ? (
               <p className="py-8 text-center text-sm text-gray-500">{t('repNoData')}</p>
             ) : (
-              <table className="w-full border-collapse text-sm">
-                <tbody>
-                  {byLocation.map((l) => (
-                    <tr key={`${l.branchId}-${l.locationId}`} className="border-b border-gray-100">
-                      <td className="px-4 py-2 text-gray-800">
-                        {l.locationName ?? l.locationId}
-                        {isOwner && (
-                          <span className="ml-2">
-                            <Badge tone="gray">{branchName(l.branchId)}</Badge>
-                          </span>
-                        )}
-                      </td>
-                      <td className="px-4 py-2 text-right text-gray-700">
-                        {formatMoney(l.valuation_amount, currency)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-sm">
+                  <tbody>
+                    {byLocation.map((l) => (
+                      <tr key={`${l.branchId}-${l.locationId}`} className="border-b border-gray-100">
+                        <td className="px-4 py-2 text-gray-800">
+                          {l.locationName ?? l.locationId}
+                          {isOwner && (
+                            <span className="ml-2">
+                              <Badge tone="gray">{branchName(l.branchId)}</Badge>
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-4 py-2 text-right text-gray-700">
+                          {formatMoney(l.valuation_amount, currency)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </div>
         </div>

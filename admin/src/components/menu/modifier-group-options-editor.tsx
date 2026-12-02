@@ -103,7 +103,7 @@ export function ModifierGroupOptionsEditor({
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="text-sm font-semibold text-gray-900">{t('options')}</h4>
         <Can permission={PERMISSIONS.MENU_MANAGE}>
           <Button size="sm" variant="secondary" onClick={() => setOptionModal({ option: null })}>

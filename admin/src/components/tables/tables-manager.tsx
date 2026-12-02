@@ -21,15 +21,15 @@ export function TablesManager() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold text-gray-900">{venue.w('title')}</h1>
+      <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{venue.w('title')}</h1>
 
-      <div className="flex gap-1 border-b border-gray-200">
+      <div className="no-scrollbar flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_0_#e5e7eb]">
         {tabs.map((tabItem) => (
           <button
             key={tabItem.key}
             type="button"
             onClick={() => setTab(tabItem.key)}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
+            className={`shrink-0 whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
               tab === tabItem.key
                 ? 'border-brand text-brand'
                 : 'border-transparent text-gray-500 hover:text-gray-700'

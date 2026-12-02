@@ -254,7 +254,7 @@ export function RecipeCostPanel({
 
       {/* Recipe lines */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h4 className="text-sm font-semibold text-gray-700">{t('recipeLines')}</h4>
           {canManage && (
             <Button
@@ -286,7 +286,7 @@ export function RecipeCostPanel({
 
       {/* Modifier consumption mappings */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h4 className="text-sm font-semibold text-gray-700">{t('modMappings')}</h4>
           {canManage && modifierOptions.length > 0 && (
             <Button

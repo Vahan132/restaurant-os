@@ -127,8 +127,8 @@ export function TableSelectHome() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-2xl font-bold text-gray-900">{tRoot(venueKey('title', 'home.title'))}</h2>
-        <div className="flex items-center gap-2">
+        <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">{tRoot(venueKey('title', 'home.title'))}</h2>
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setMine((v) => !v)}
@@ -175,7 +175,7 @@ export function TableSelectHome() {
           <h3 className="mb-3 text-lg font-semibold text-amber-700">
             {tRoot('venue.runningNow')} · {running.length}
           </h3>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-3 sm:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] sm:gap-4">
             {running.map((table) => (
               <TableTile
                 key={`run-${table.id}`}
@@ -197,7 +197,7 @@ export function TableSelectHome() {
         visibleFloors.map((floor) => (
           <section key={floor.id}>
             <h3 className="mb-3 text-lg font-semibold text-gray-700">{floor.name}</h3>
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-3 sm:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] sm:gap-4">
               {ordered(floor.tables).map((table) => (
                 <TableTile
                   key={table.id}

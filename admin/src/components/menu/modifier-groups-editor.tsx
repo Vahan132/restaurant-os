@@ -125,7 +125,7 @@ export function ModifierGroupsEditor({
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-semibold text-gray-900">{t('attachedGroups')}</h3>
       </div>
 
@@ -407,7 +407,7 @@ function OverrideEditor({
         </select>
       </Field>
       {isMultiple && (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('minOverride')}>
             <input
               type="number"

@@ -58,21 +58,21 @@ export function CheckoutScreen({ orderId }: { orderId: string }) {
 
   return (
     <div className="flex min-h-dvh flex-col bg-gray-100">
-      <header className="flex items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 py-3">
-        <div className="flex items-center gap-3">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 bg-white px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => router.push(closed || cancelled ? '/' : `/orders/${orderId}`)}
-            className="flex h-12 w-12 items-center justify-center rounded-xl border border-gray-300 text-xl active:scale-95"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 border border-gray-300 text-xl active:scale-95"
             aria-label="back"
           >
             ←
           </button>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="truncate text-xl font-bold text-gray-900 sm:text-2xl">
             {t('title')} · #{order.orderNumber}
           </h1>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
           {closed ? (
             <button
               type="button"
@@ -99,7 +99,7 @@ export function CheckoutScreen({ orderId }: { orderId: string }) {
           homeLabel={t('backHome')}
         />
       ) : (
-        <div className="grid flex-1 grid-cols-1 gap-4 p-4 md:grid-cols-2">
+        <div className="grid flex-1 grid-cols-1 gap-3 p-3 sm:gap-4 sm:p-4 md:grid-cols-2">
           {/* Left: bill */}
           <section className="rounded-2xl bg-white p-4 shadow-sm">
             <BillSummary

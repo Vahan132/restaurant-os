@@ -13,7 +13,7 @@ export default function LoginPage() {
     <RedirectIfAuthed>
       <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
         <div className="w-full max-w-sm space-y-6 rounded-xl border border-gray-200 bg-white p-8 shadow-sm">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={brandLogo.src} alt={tc('appName')} className="h-8 w-auto" />
             <LanguageSwitcher />
