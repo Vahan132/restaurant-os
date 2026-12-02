@@ -617,5 +617,17 @@
     "stopBody": "{hours} ч ({amount}) будет добавлено в этот счёт.",
     "discardTitle": "Отменить таймер без оплаты?",
     "discardBody": "Только если таймер запустили по ошибке. В счёт ничего не добавится."
+  },
+  "venue": {
+    "ENTERTAINMENT": {
+      "title": "Выберите комнату или станцию",
+      "seats": "{count, plural, one {# игрок} few {# игрока} other {# игроков}}"
+    },
+    "MIXED": {
+      "title": "Выберите стол или комнату",
+      "seats": "{count, plural, one {# место} few {# места} other {# мест}}"
+    },
+    "runningNow": "Сейчас идут",
+    "freeNow": "Свободны"
   }
 }

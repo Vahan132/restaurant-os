@@ -7,6 +7,7 @@ import { OperationsTab } from '@/components/settings/operations-tab';
 import { PaymentsTab } from '@/components/settings/payments-tab';
 import { FiscalTab } from '@/components/settings/fiscal-tab';
 import { ProfileTab } from '@/components/settings/profile-tab';
+import { BusinessTypeCard } from '@/components/settings/business-type-card';
 import { SecurityTab } from '@/components/settings/security-tab';
 import { Can } from '@/components/auth/can';
 import { useEdgeMode } from '@/lib/edge/use-edge-mode';
@@ -69,7 +70,12 @@ export function SettingsManager() {
         ))}
       </div>
 
-      {tab === 'profile' && <ProfileTab />}
+      {tab === 'profile' && (
+        <div className="space-y-4">
+          <ProfileTab />
+          <BusinessTypeCard />
+        </div>
+      )}
       {tab === 'operations' && <OperationsTab />}
       {tab === 'payments' && features.has('ONLINE_PAYMENTS') && <PaymentsTab />}
       {tab === 'fiscal' && features.has('FISCAL_HDM') && <FiscalTab />}

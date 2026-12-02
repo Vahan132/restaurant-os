@@ -199,6 +199,30 @@
         "avgCheck": "Avg. check",
         "topItem": "Top item"
       }
+    },
+    "venues": {
+      "eyebrow": "For every kind of place",
+      "title": "Restaurants, bars and entertainment venues",
+      "intro": "Tell us what kind of place you run — ArtRestOS adapts its wording, home screen and features to fit.",
+      "cta": "Start with this",
+      "types": {
+        "RESTAURANT": {
+          "name": "Restaurant / café",
+          "body": "Tables, kitchen display, QR menu and fiscal receipts."
+        },
+        "BAR": {
+          "name": "Bar / lounge",
+          "body": "Open tabs fast, bar and kitchen tickets, split bills."
+        },
+        "ENTERTAINMENT": {
+          "name": "Entertainment venue",
+          "body": "Game hubs, PlayStation clubs, karaoke, billiards — rooms and stations charged by the hour, with food and drinks on the same bill."
+        },
+        "MIXED": {
+          "name": "Mixed",
+          "body": "A restaurant with VIP rooms, or a lounge with consoles — tables and hourly rooms together."
+        }
+      }
     }
   },
   "pricing": {
@@ -443,7 +467,9 @@
       "currency": "Currency",
       "language": "Language",
       "timezone": "Timezone",
-      "placeholder": "your-place"
+      "placeholder": "your-place",
+      "businessType": "What kind of place is it?",
+      "businessTypeHint": "You can change it later in Settings."
     },
     "slug": {
       "checking": "Checking availability…",

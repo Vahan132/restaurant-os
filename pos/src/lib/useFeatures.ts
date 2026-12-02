@@ -24,20 +24,35 @@ export type FeatureCode =
   | 'CUSTOM_ROLES'
   | 'CONSUMER_APP';
 
+/** BIZTYPE-1 — kind of business (wording + home layout; not limits). */
+export type BusinessType = 'RESTAURANT' | 'BAR' | 'ENTERTAINMENT' | 'MIXED';
+
 export function useFeatures() {
   const accessToken = useAuthStore((s) => s.accessToken);
   const query = useQuery({
     queryKey: ['features'],
     enabled: Boolean(accessToken),
     staleTime: 60_000,
-    queryFn: () => apiRequest<{ enabled: string[] }>({ url: '/features', method: 'GET' }),
+    queryFn: () =>
+      apiRequest<{ enabled: string[]; businessType?: BusinessType }>({ url: '/features', method: 'GET' }),
   });
   const enabled = query.data ? new Set(query.data.enabled) : null;
   /** Unknown (loading / older hub) counts as on, so nothing flickers away. */
   const has = (code: FeatureCode) => enabled === null || enabled.has(code);
-  return { ...query, has };
+  const businessType: BusinessType = query.data?.businessType ?? 'RESTAURANT';
+  return { ...query, has, businessType };
 }
 
 export function useFeature(code: FeatureCode): boolean {
   return useFeatures().has(code);
+}
+
+/**
+ * BIZTYPE-1 — message key for the venue: `venue.<TYPE>.<key>` for entertainment
+ * and mixed places, else the given default key.
+ */
+export function useVenueKey(): (key: 'title' | 'seats', fallback: string) => string {
+  const { businessType } = useFeatures();
+  return (key, fallback) =>
+    businessType === 'ENTERTAINMENT' || businessType === 'MIXED' ? `venue.${businessType}.${key}` : fallback;
 }

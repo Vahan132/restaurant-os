@@ -14,7 +14,7 @@ import { ConnectionDot } from '@/components/ConnectionDot';
 import { colors, radii, space, tableStatusColor } from '@/theme';
 import { useRouter } from 'expo-router';
 import type { ApiError } from '@/api/mutator';
-import { useFeature } from '@/lib/useFeatures';
+import { useFeature, useFeatures, useVenueKey } from '@/lib/useFeatures';
 import {
   elapsedLabel,
   isRoom,
@@ -52,6 +52,17 @@ export default function TablesScreen() {
   const tr = useTranslations('rooms');
   const router = useRouter();
   const now = useNow(30_000);
+  // BIZTYPE-1: wording + home emphasis by kind of business.
+  const { businessType } = useFeatures();
+  const venueKey = useVenueKey();
+  const tRoot = useTranslations();
+  const timedVenue = roomsOn && (businessType === 'ENTERTAINMENT' || businessType === 'MIXED');
+  const running = timedVenue ? allFloors.flatMap((f) => f.tables).filter((tb) => timers.has(tb.id)) : [];
+  /** Entertainment: free spaces first. */
+  const ordered = (tables: TableResponse[]) =>
+    businessType === 'ENTERTAINMENT' && roomsOn
+      ? [...tables].sort((a, b) => Number(b.status === 'AVAILABLE') - Number(a.status === 'AVAILABLE'))
+      : tables;
 
   async function startRoom(table: TableResponse) {
     try {
@@ -93,7 +104,7 @@ export default function TablesScreen() {
       <View style={{ padding: space.lg, paddingBottom: space.sm, gap: space.sm }}>
         <Row style={{ justifyContent: 'space-between' }}>
           <View style={{ flex: 1 }}>
-            <H1>{t('title')}</H1>
+            <H1>{tRoot(venueKey('title', 'home.title'))}</H1>
             {branch ? <P numberOfLines={1}>{branch.name}</P> : null}
           </View>
           <ConnectionDot />
@@ -139,6 +150,27 @@ export default function TablesScreen() {
           }
         >
           {allFloors.length === 0 ? <P>{t('noFloors')}</P> : null}
+          {running.length > 0 ? (
+            <View style={{ gap: space.sm }}>
+              <Text style={{ color: colors.warn, fontWeight: '700', fontSize: 13, textTransform: 'uppercase' }}>
+                {tRoot('venue.runningNow')} · {running.length}
+              </Text>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
+                {running.map((table) => (
+                  <TableTile
+                    key={`run-${table.id}`}
+                    width={tileWidth}
+                    table={table}
+                    order={orders.ordersByTableId.get(table.id)}
+                    busy={flow.isBusy(table.id)}
+                    timer={timers.get(table.id)}
+                    now={now}
+                    onPress={() => onSelect(table)}
+                  />
+                ))}
+              </View>
+            </View>
+          ) : null}
           {visible.map((floor) => (
             <View key={floor.id} style={{ gap: space.sm }}>
               {allFloors.length > 1 ? (
@@ -147,7 +179,7 @@ export default function TablesScreen() {
                 </Text>
               ) : null}
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
-                {floor.tables.map((table) => (
+                {ordered(floor.tables).map((table) => (
                   <TableTile
                     key={table.id}
                     width={tileWidth}
@@ -205,6 +237,8 @@ function TableTile({
   const t = useTranslations('home');
   const tt = useTranslations('table');
   const trm = useTranslations('rooms');
+  const tRoot = useTranslations();
+  const venueKey = useVenueKey();
   const { format } = useMoney();
   const color = tableStatusColor[table.status] ?? colors.textFaint;
   const room = isRoom(table);
@@ -245,7 +279,9 @@ function TableTile({
         </View>
       ) : (
         <Text style={{ color: colors.textMuted, fontSize: 12 }}>
-          {room ? trm('perHour', { rate: format(roomRate(table)) }) : t('seats', { count: table.seatCapacity })}
+          {room
+            ? trm('perHour', { rate: format(roomRate(table)) })
+            : tRoot(venueKey('seats', 'home.seats'), { count: table.seatCapacity })}
         </Text>
       )}
       <Text style={{ color, fontSize: 11, fontWeight: '800', textTransform: 'uppercase' }}>

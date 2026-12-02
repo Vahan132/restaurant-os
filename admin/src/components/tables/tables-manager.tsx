@@ -5,11 +5,13 @@ import { useState } from 'react';
 
 import { FloorPlanView } from '@/components/tables/floor-plan-view';
 import { ManageView } from '@/components/tables/manage-view';
+import { useVenueWords } from '@/lib/features/venue';
 
 type Tab = 'floorPlan' | 'manage';
 
 export function TablesManager() {
   const t = useTranslations('tables');
+  const venue = useVenueWords();
   const [tab, setTab] = useState<Tab>('floorPlan');
 
   const tabs: { key: Tab; label: string }[] = [
@@ -19,7 +21,7 @@ export function TablesManager() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+      <h1 className="text-2xl font-semibold text-gray-900">{venue.w('title')}</h1>
 
       <div className="flex gap-1 border-b border-gray-200">
         {tabs.map((tabItem) => (

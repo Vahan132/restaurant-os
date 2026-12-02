@@ -21,6 +21,7 @@ import {
   useTables,
   useTablesInvalidation,
 } from '@/lib/tables/use-tables-data';
+import { useVenueWords } from '@/lib/features/venue';
 
 function TableTile({
   table,
@@ -34,6 +35,7 @@ function TableTile({
   onChanged: () => void | Promise<void>;
 }) {
   const t = useTranslations('tables');
+  const venue = useVenueWords();
   const style = STATUS_STYLE[table.status as TableStatus];
   return (
     <div className={`flex flex-col gap-2 rounded-lg border p-3 ${style.tile}`}>
@@ -41,7 +43,7 @@ function TableTile({
         <div className="min-w-0">
           <p className={`truncate font-semibold ${style.text}`}>{table.name}</p>
           <p className="text-xs text-gray-600">
-            {table.seatCapacity} {t('seats')}
+            {table.seatCapacity} {venue.w('seats')}
           </p>
         </div>
         <span className={`shrink-0 text-xs font-medium ${style.text}`}>

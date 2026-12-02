@@ -6,7 +6,9 @@
     "reservations": "Брони",
     "requests": "Запросы",
     "more": "Ещё",
-    "kitchen": "Кухня"
+    "kitchen": "Кухня",
+    "tablesEntertainment": "Комнаты",
+    "tablesMixed": "Столы и комнаты"
   },
   "enroll": {
     "title": "Настройка устройства",

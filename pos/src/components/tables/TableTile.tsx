@@ -6,6 +6,7 @@ import { STATUS_TILE } from './statusColors';
 import { useMoney } from '@/lib/useMoney';
 import { orderItemCount } from '@/lib/orders';
 import { elapsedLabel, isRoom, liveHours, roomRate, type RoomTimer } from '@/lib/useRoomTimers';
+import { useVenueKey } from '@/lib/useFeatures';
 
 interface TableTileProps {
   table: TableResponse;
@@ -23,6 +24,7 @@ interface TableTileProps {
 export function TableTile({ table, order, busy, timer, now, onSelect }: TableTileProps) {
   const t = useTranslations();
   const { format } = useMoney();
+  const venueKey = useVenueKey();
 
   return (
     <button
@@ -45,7 +47,7 @@ export function TableTile({ table, order, busy, timer, now, onSelect }: TableTil
       <span className="text-sm font-medium opacity-90">
         {isRoom(table)
           ? t('rooms.perHour', { rate: format(roomRate(table)) })
-          : t('home.seats', { count: table.seatCapacity })}
+          : t(venueKey('seats', 'home.seats'), { count: table.seatCapacity })}
       </span>
       {timer ? (
         <span

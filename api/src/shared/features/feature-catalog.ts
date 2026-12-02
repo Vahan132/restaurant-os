@@ -124,18 +124,43 @@ export const CORE_FEATURES = [
   'STAFF_PIN',
 ] as const;
 
+/**
+ * BIZTYPE-1 — kinds of business. The type only switches OFF features that kind
+ * of place doesn't need by default (defaults, not limits): the plan still caps
+ * everything and a super-admin override still wins. MIXED keeps everything.
+ */
+export const BUSINESS_TYPES = ['RESTAURANT', 'BAR', 'ENTERTAINMENT', 'MIXED'] as const;
+export type BusinessType = (typeof BUSINESS_TYPES)[number];
+
+export const BUSINESS_TYPE_DEFAULT_OFF: Readonly<Record<BusinessType, readonly FeatureCode[]>> = {
+  RESTAURANT: ['ROOMS'],
+  BAR: ['ROOMS'],
+  ENTERTAINMENT: [],
+  MIXED: [],
+};
+
+export function isBusinessType(v: unknown): v is BusinessType {
+  return typeof v === 'string' && (BUSINESS_TYPES as readonly string[]).includes(v);
+}
+
 export function isFeatureCode(v: string): v is FeatureCode {
   return (FEATURE_CODES as readonly string[]).includes(v);
 }
 
-/** Effective codes: an override wins; otherwise the plan's list decides. */
+/**
+ * Effective codes: an override wins; otherwise the plan must include it and the
+ * business type must not switch it off by default.
+ */
 export function resolveFeatures(
   planModules: readonly string[] | null,
   overrides: Readonly<Record<string, boolean>>,
+  businessType: BusinessType = 'MIXED',
 ): FeatureCode[] {
+  const typeOff = BUSINESS_TYPE_DEFAULT_OFF[businessType] ?? [];
   return FEATURE_CODES.filter((code) => {
     const o = overrides[code];
     if (typeof o === 'boolean') return o;
+    if (typeOff.includes(code)) return false;
     // No subscription/plan → everything on (legacy and internal accounts).
     return planModules === null ? true : planModules.includes(code);
   });

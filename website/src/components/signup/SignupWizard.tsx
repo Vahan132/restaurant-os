@@ -40,7 +40,12 @@ type Data = {
   defaultLanguage: string;
   timezone: string;
   agreeTerms: boolean;
+  /** BIZTYPE-1: kind of place (defaults + wording in the apps). */
+  businessType: BusinessType;
 };
+
+type BusinessType = "RESTAURANT" | "BAR" | "ENTERTAINMENT" | "MIXED";
+const BUSINESS_TYPES: BusinessType[] = ["RESTAURANT", "BAR", "ENTERTAINMENT", "MIXED"];
 
 const EMAIL_FORMAT = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -63,6 +68,7 @@ export function SignupWizard() {
   const signup = useSignup();
   const { message: errorMessage, toastError } = useApiError();
 
+  const tv2 = useTranslations("home.venues");
   const STEPS = [t("steps.account"), t("steps.plan"), t("steps.restaurant")];
 
   const accountSchema = useMemo(
@@ -100,6 +106,8 @@ export function SignupWizard() {
     defaultLanguage: "en",
     timezone: "UTC",
     agreeTerms: false,
+    businessType:
+      BUSINESS_TYPES.find((b) => b === params.get("type")?.toUpperCase()) ?? "RESTAURANT",
   }));
 
   const set = (patch: Partial<Data>) => {
@@ -229,6 +237,8 @@ export function SignupWizard() {
           defaultLanguage: data.defaultLanguage,
           timezone: data.timezone,
           locale: (["hy", "ru", "en"] as const).find((l) => l === locale),
+          // Sent beside the generated DTO fields (the client predates it).
+          ...({ businessType: data.businessType } as object),
         },
       });
       toast.success(t("toastSuccess"), { description: t("toastSuccessDesc") });
@@ -420,6 +430,28 @@ export function SignupWizard() {
           {step === 2 && (
             <div className="flex flex-col gap-5">
               <h1 className="font-display text-2xl">{t("restaurant.title")}</h1>
+              <div className="flex flex-col gap-2">
+                <span className="text-sm font-medium">{t("restaurant.businessType")}</span>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {BUSINESS_TYPES.map((b) => (
+                    <button
+                      key={b}
+                      type="button"
+                      onClick={() => set({ businessType: b })}
+                      aria-pressed={data.businessType === b}
+                      className={`rounded-xl border p-3 text-left transition-colors ${
+                        data.businessType === b
+                          ? "border-terracotta bg-terracotta-soft/40"
+                          : "border-line hover:border-terracotta/40"
+                      }`}
+                    >
+                      <span className="block font-medium">{tv2(`types.${b}.name`)}</span>
+                      <span className="block text-xs text-muted">{tv2(`types.${b}.body`)}</span>
+                    </button>
+                  ))}
+                </div>
+                <span className="text-xs text-muted">{t("restaurant.businessTypeHint")}</span>
+              </div>
               <Field
                 label={t("restaurant.name")}
                 htmlFor="restaurantName"

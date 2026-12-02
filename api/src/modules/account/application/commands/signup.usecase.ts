@@ -1,5 +1,7 @@
 import { BadRequestException, ConflictException, Inject, Injectable, Logger } from '@nestjs/common';
 import { UseCase } from '../../../../shared/application/use-case';
+import { FeatureAccessService } from '../../../../shared/features/feature-access.service';
+import type { BusinessType } from '../../../../shared/features/feature-catalog';
 import { SendEmailVerificationUseCase } from '../../../identity/application/commands/send-email-verification.usecase';
 import { ProvisionOrganizationUseCase } from '../../../platform/application/commands/provision-organization.usecase';
 import { ACCOUNT_QUERY, AccountQuery } from '../ports/account-query.port';
@@ -18,6 +20,8 @@ export interface SignupInput {
   timezone?: string;
   /** Website locale (hy / ru / en) for the confirmation email. */
   locale?: string;
+  /** BIZTYPE-1: kind of business chosen at signup. */
+  businessType?: BusinessType;
 }
 export interface SignupResult {
   email: string;
@@ -37,6 +41,7 @@ export class SignupUseCase implements UseCase<SignupInput, SignupResult> {
 
   constructor(
     private readonly provision: ProvisionOrganizationUseCase,
+    private readonly features: FeatureAccessService,
     private readonly sendVerification: SendEmailVerificationUseCase,
     @Inject(ACCOUNT_QUERY) private readonly query: AccountQuery,
   ) {}
@@ -79,6 +84,11 @@ export class SignupUseCase implements UseCase<SignupInput, SignupResult> {
       // (subscription PENDING) until the owner confirms the email.
       pendingActivation: true,
     });
+
+    // BIZTYPE-1: kind of business → default features + app wording.
+    if (input.businessType && input.businessType !== 'RESTAURANT') {
+      await this.features.setBusinessType(result.organizationId, input.businessType);
+    }
 
     // The account exists from here on (slug reserved); login stays blocked until
     // the emailed link is opened. A failed send is not fatal — the website offers

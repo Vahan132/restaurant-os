@@ -16,9 +16,12 @@ import {
   ApiPropertyOptional,
   ApiTags,
 } from '@nestjs/swagger';
-import { IsObject } from 'class-validator';
+import { IsIn, IsObject, IsOptional } from 'class-validator';
 import { Public } from '../../../../shared/auth/public.decorator';
 import {
+  BUSINESS_TYPE_DEFAULT_OFF,
+  BUSINESS_TYPES,
+  BusinessType,
   CORE_FEATURES,
   FEATURE_CATALOG,
   FEATURE_CODES,
@@ -40,11 +43,20 @@ export class FeatureCatalogResponse {
   @ApiProperty({ type: [FeatureDefinitionResponse] }) features!: FeatureDefinitionResponse[];
   @ApiProperty({ type: [String], description: 'Always-on features (not switchable).' })
   core!: string[];
+  @ApiProperty({ enum: BUSINESS_TYPES, isArray: true }) businessTypes!: string[];
+  @ApiProperty({
+    type: 'object',
+    additionalProperties: { type: 'array', items: { type: 'string' } },
+    description: 'BIZTYPE-1: features each business type switches off by default.',
+  })
+  businessTypeDefaultOff!: Record<string, string[]>;
 }
 
 export class OrganizationFeatureRow {
   @ApiProperty() code!: string;
   @ApiProperty({ description: 'Included in the subscription plan.' }) inPlan!: boolean;
+  @ApiProperty({ description: 'BIZTYPE-1: on by default for the business type.' })
+  typeDefault!: boolean;
   @ApiPropertyOptional({
     type: Boolean,
     nullable: true,
@@ -56,6 +68,7 @@ export class OrganizationFeatureRow {
 
 export class OrganizationFeaturesResponse {
   @ApiPropertyOptional({ type: String, nullable: true }) planName!: string | null;
+  @ApiProperty({ enum: BUSINESS_TYPES }) businessType!: string;
   @ApiProperty({ type: [OrganizationFeatureRow] }) features!: OrganizationFeatureRow[];
 }
 
@@ -66,16 +79,28 @@ export class SetOrganizationFeaturesDto {
     description: 'Feature code → true (force on), false (force off) or null (follow the plan).',
     example: { ROOMS: true, INVENTORY: false, KDS: null },
   })
+  @IsOptional()
   @IsObject()
-  overrides!: Record<string, boolean | null>;
+  overrides?: Record<string, boolean | null>;
+
+  @ApiPropertyOptional({
+    enum: BUSINESS_TYPES,
+    description: 'BIZTYPE-1: change the kind of business.',
+  })
+  @IsOptional()
+  @IsIn(BUSINESS_TYPES)
+  businessType?: BusinessType;
 }
 
 function toResponse(st: OrganizationFeatureState): OrganizationFeaturesResponse {
+  const typeOff = BUSINESS_TYPE_DEFAULT_OFF[st.businessType] ?? [];
   return {
     planName: st.planName,
+    businessType: st.businessType,
     features: FEATURE_CODES.map((code) => ({
       code,
       inPlan: st.planModules === null ? true : st.planModules.includes(code),
+      typeDefault: !typeOff.includes(code),
       override: typeof st.overrides[code] === 'boolean' ? st.overrides[code]! : null,
       enabled: st.effective.includes(code),
     })),
@@ -95,7 +120,14 @@ export class PlatformFeaturesController {
   @ApiOperation({ summary: 'Switchable features (plan modules that the apps enforce).' })
   @ApiOkResponse({ type: FeatureCatalogResponse })
   catalog(): FeatureCatalogResponse {
-    return { features: FEATURE_CATALOG.map((f) => ({ ...f })), core: [...CORE_FEATURES] };
+    return {
+      features: FEATURE_CATALOG.map((f) => ({ ...f })),
+      core: [...CORE_FEATURES],
+      businessTypes: [...BUSINESS_TYPES],
+      businessTypeDefaultOff: Object.fromEntries(
+        BUSINESS_TYPES.map((t) => [t, [...BUSINESS_TYPE_DEFAULT_OFF[t]]]),
+      ),
+    };
   }
 
   @Get('organizations/:id/features')
@@ -129,6 +161,9 @@ export class PlatformFeaturesController {
         });
       }
       changes[code] = v;
+    }
+    if (dto.businessType) {
+      if (!(await this.features.setBusinessType(id, dto.businessType))) throw this.notFound();
     }
     const st = await this.features.setOverrides(id, changes);
     if (!st) throw this.notFound();

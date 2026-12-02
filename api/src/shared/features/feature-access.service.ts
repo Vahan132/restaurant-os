@@ -3,9 +3,11 @@ import { Prisma } from '@prisma/client';
 import { EdgeConfigService } from '../edge/edge-config.service';
 import { PrismaService } from '../infrastructure/prisma/prisma.service';
 import {
+  BusinessType,
   CORE_FEATURES,
   FEATURE_CODES,
   FeatureCode,
+  isBusinessType,
   parseCodeList,
   parseOverrides,
   resolveFeatures,
@@ -19,7 +21,14 @@ export interface OrganizationFeatureState {
   planModules: string[] | null;
   planName: string | null;
   overrides: Record<string, boolean>;
+  businessType: BusinessType;
   effective: FeatureCode[];
+}
+
+/** What the apps need: enabled codes + the business type (wording, home layout). */
+export interface FeatureProfile {
+  codes: Set<string>;
+  businessType: BusinessType;
 }
 
 /**
@@ -33,7 +42,7 @@ export interface OrganizationFeatureState {
 @Injectable()
 export class FeatureAccessService {
   private readonly logger = new Logger(FeatureAccessService.name);
-  private readonly cache = new Map<string, { codes: Set<string>; at: number }>();
+  private readonly cache = new Map<string, FeatureProfile & { at: number }>();
   private readonly restaurantOrg = new Map<string, string>();
 
   constructor(
@@ -43,22 +52,30 @@ export class FeatureAccessService {
 
   /** Enabled codes (switchable ones that are on + the core ones). */
   async enabled(organizationId: string): Promise<Set<string>> {
-    const hit = this.cache.get(organizationId);
-    if (hit && Date.now() - hit.at < TTL_MS) return hit.codes;
+    return (await this.profile(organizationId)).codes;
+  }
 
+  /** Enabled codes + business type (cached 30 s). */
+  async profile(organizationId: string): Promise<FeatureProfile> {
+    const hit = this.cache.get(organizationId);
+    if (hit && Date.now() - hit.at < TTL_MS) return hit;
+
+    const org = await this.prisma.organization.findUnique({
+      where: { id: organizationId },
+      select: { enabledFeatures: true, businessType: true },
+    });
+    const businessType: BusinessType = isBusinessType(org?.businessType)
+      ? org!.businessType
+      : 'RESTAURANT';
     let list: string[];
     if (this.edge.isEdge) {
-      const org = await this.prisma.organization.findUnique({
-        where: { id: organizationId },
-        select: { enabledFeatures: true },
-      });
       list = parseCodeList(org?.enabledFeatures) ?? [...FEATURE_CODES];
     } else {
       list = await this.recompute(organizationId);
     }
-    const codes = new Set<string>([...CORE_FEATURES, ...list]);
-    this.cache.set(organizationId, { codes, at: Date.now() });
-    return codes;
+    const profile = { codes: new Set<string>([...CORE_FEATURES, ...list]), businessType };
+    this.cache.set(organizationId, { ...profile, at: Date.now() });
+    return profile;
   }
 
   async isEnabled(organizationId: string, feature: FeatureCode): Promise<boolean> {
@@ -91,6 +108,7 @@ export class FeatureAccessService {
       where: { id: organizationId },
       select: {
         featureOverrides: true,
+        businessType: true,
         subscription: { select: { plan: { select: { name: true, features: true } } } },
       },
     });
@@ -100,11 +118,15 @@ export class FeatureAccessService {
       ? (parseCodeList((plan.features as Record<string, unknown> | null)?.enabledModules) ?? [])
       : null;
     const overrides = parseOverrides(org.featureOverrides);
+    const businessType: BusinessType = isBusinessType(org.businessType)
+      ? org.businessType
+      : 'RESTAURANT';
     return {
       planModules,
       planName: plan?.name ?? null,
       overrides,
-      effective: resolveFeatures(planModules, overrides),
+      businessType,
+      effective: resolveFeatures(planModules, overrides, businessType),
     };
   }
 
@@ -168,6 +190,20 @@ export class FeatureAccessService {
       where: { id: organizationId },
       data: { featureOverrides: next as Prisma.InputJsonValue },
     });
+    await this.recompute(organizationId);
+    return this.state(organizationId);
+  }
+
+  /** BIZTYPE-1: change the kind of business (owner settings / Platform Admin). CLOUD only. */
+  async setBusinessType(
+    organizationId: string,
+    businessType: BusinessType,
+  ): Promise<OrganizationFeatureState | null> {
+    const updated = await this.prisma.organization.updateMany({
+      where: { id: organizationId },
+      data: { businessType },
+    });
+    if (updated.count === 0) return null;
     await this.recompute(organizationId);
     return this.state(organizationId);
   }

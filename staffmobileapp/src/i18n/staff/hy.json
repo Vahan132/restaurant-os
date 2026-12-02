@@ -6,7 +6,9 @@
     "reservations": "Ամրագրումներ",
     "requests": "Հարցումներ",
     "more": "Ավելին",
-    "kitchen": "Խոհանոց"
+    "kitchen": "Խոհանոց",
+    "tablesEntertainment": "Սենյակներ",
+    "tablesMixed": "Սեղաններ և սենյակներ"
   },
   "enroll": {
     "title": "Կարգավորել սարքը",

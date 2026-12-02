@@ -58,7 +58,17 @@ export default function PosLayout() {
     >
       <Tabs.Screen
         name="tables"
-        options={{ title: ts('tables'), tabBarIcon: ({ color, size }) => <Ionicons name="grid-outline" color={color} size={size} /> }}
+        options={{
+          // BIZTYPE-1: "Rooms" for entertainment venues, "Tables & rooms" for mixed.
+          title: ts(
+            features.businessType === 'ENTERTAINMENT'
+              ? 'tablesEntertainment'
+              : features.businessType === 'MIXED'
+                ? 'tablesMixed'
+                : 'tables',
+          ),
+          tabBarIcon: ({ color, size }) => <Ionicons name="grid-outline" color={color} size={size} />,
+        }}
       />
       <Tabs.Screen
         name="orders"

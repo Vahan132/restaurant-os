@@ -22,6 +22,13 @@ export class SignupDto {
   @IsOptional()
   @IsIn(['hy', 'ru', 'en'])
   locale?: string;
+  @ApiPropertyOptional({
+    enum: ['RESTAURANT', 'BAR', 'ENTERTAINMENT', 'MIXED'],
+    description: 'BIZTYPE-1: kind of business (default RESTAURANT).',
+  })
+  @IsOptional()
+  @IsIn(['RESTAURANT', 'BAR', 'ENTERTAINMENT', 'MIXED'])
+  businessType?: 'RESTAURANT' | 'BAR' | 'ENTERTAINMENT' | 'MIXED';
 }
 
 export class ChangePlanDto {

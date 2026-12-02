@@ -21,3 +21,16 @@ describe('resolveFeatures (FEATURES-1)', () => {
     expect(parseOverrides({ KDS: false, NOPE: true, ROOMS: 'yes' })).toEqual({ KDS: false });
   });
 });
+
+describe('business type defaults (BIZTYPE-1)', () => {
+  it('a restaurant starts without rooms; entertainment and mixed keep them', () => {
+    expect(resolveFeatures(['ROOMS', 'KDS'], {}, 'RESTAURANT')).not.toContain('ROOMS');
+    expect(resolveFeatures(['ROOMS', 'KDS'], {}, 'BAR')).not.toContain('ROOMS');
+    expect(resolveFeatures(['ROOMS', 'KDS'], {}, 'ENTERTAINMENT')).toContain('ROOMS');
+    expect(resolveFeatures(['ROOMS', 'KDS'], {}, 'MIXED')).toContain('ROOMS');
+  });
+  it('the plan still limits and an override still wins', () => {
+    expect(resolveFeatures(['KDS'], {}, 'ENTERTAINMENT')).not.toContain('ROOMS');
+    expect(resolveFeatures(['KDS'], { ROOMS: true }, 'RESTAURANT')).toContain('ROOMS');
+  });
+});

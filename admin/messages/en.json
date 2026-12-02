@@ -72,7 +72,9 @@
     "invReports": "Reports",
     "consumerListing": "Consumer Listing",
     "menuFiscalCodes": "Fiscal codes",
-    "staffPins": "Staff PINs"
+    "staffPins": "Staff PINs",
+    "tablesEntertainment": "Rooms & stations",
+    "tablesMixed": "Tables & rooms"
   },
   "topbar": {
     "userMenu": "Account",
@@ -583,6 +585,26 @@
       "adgCode": "Fiscal ATG code (room time)",
       "dep": "Fiscal department (room time)",
       "tag": "Room · {rate}/h"
+    },
+    "venue": {
+      "ENTERTAINMENT": {
+        "title": "Rooms & stations",
+        "tables": "Rooms & stations",
+        "addTable": "Add room / station",
+        "editTable": "Edit room / station",
+        "tableName": "Name (e.g. PS-5, Room 2)",
+        "seatCapacity": "Players / capacity",
+        "seats": "players"
+      },
+      "MIXED": {
+        "title": "Tables & rooms",
+        "tables": "Tables & rooms",
+        "addTable": "Add table / room",
+        "editTable": "Edit table / room",
+        "tableName": "Name (e.g. T1, Room 2)",
+        "seatCapacity": "Seats / capacity",
+        "seats": "seats"
+      }
     }
   },
   "users": {
@@ -1350,7 +1372,31 @@
       "6": "Sunday"
     },
     "paymentsTab": "Online payments",
-    "fiscalTab": "HDM (fiscal)"
+    "fiscalTab": "HDM (fiscal)",
+    "businessType": {
+      "title": "Type of business",
+      "hint": "Adapts the wording, the POS home screen and the default features. Your plan still decides what is available.",
+      "saved": "Business type saved",
+      "changeNote": "Wording and defaults change for the whole team within a minute.",
+      "types": {
+        "RESTAURANT": {
+          "name": "Restaurant / café",
+          "body": "Tables, kitchen display, QR menu."
+        },
+        "BAR": {
+          "name": "Bar / lounge",
+          "body": "Tabs first, bar and kitchen tickets."
+        },
+        "ENTERTAINMENT": {
+          "name": "Entertainment venue",
+          "body": "Game hub, PlayStation club, karaoke, billiards — rooms and stations by the hour."
+        },
+        "MIXED": {
+          "name": "Mixed",
+          "body": "Tables and hourly rooms in one place."
+        }
+      }
+    }
   },
   "audit": {
     "title": "Audit log",

@@ -107,11 +107,22 @@ enum TableStatus {
 }
 
 // ── Account / billing ───────────────────────────────────────────────────────
+// BIZTYPE-1: the account's kind of business (defaults + wording, not limits).
+enum BusinessType {
+  RESTAURANT
+  BAR
+  ENTERTAINMENT
+  MIXED
+}
+
 model Organization {
   id        String             @id @default(cuid())
   name      String
   slug      String             @unique
   status    OrganizationStatus @default(ACTIVE)
+  // BIZTYPE-1: what kind of place this is. Sets default features (the plan and
+  // super-admin overrides still win) and the wording/home layout of the apps.
+  businessType BusinessType @default(RESTAURANT)
   // FEATURES-1: super-admin per-feature overrides { "<FEATURE_CODE>": true|false }.
   // A code absent here follows the subscription plan's enabledModules.
   featureOverrides Json @default("{}")

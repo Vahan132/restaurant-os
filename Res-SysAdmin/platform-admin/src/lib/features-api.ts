@@ -12,11 +12,25 @@ export interface FeatureDefinition {
 export interface FeatureCatalog {
   features: FeatureDefinition[];
   core: string[];
+  businessTypes?: string[];
+  businessTypeDefaultOff?: Record<string, string[]>;
 }
+
+/** BIZTYPE-1 — kind of business (defaults + wording; the plan still limits). */
+export type BusinessType = "RESTAURANT" | "BAR" | "ENTERTAINMENT" | "MIXED";
+
+export const BUSINESS_TYPE_LABELS: Record<BusinessType, string> = {
+  RESTAURANT: "Restaurant / café",
+  BAR: "Bar / lounge",
+  ENTERTAINMENT: "Entertainment venue",
+  MIXED: "Mixed",
+};
 
 export interface OrganizationFeatureRow {
   code: string;
   inPlan: boolean;
+  /** BIZTYPE-1: on by default for the business type. */
+  typeDefault?: boolean;
   /** null = follow the plan. */
   override: boolean | null;
   enabled: boolean;
@@ -24,6 +38,7 @@ export interface OrganizationFeatureRow {
 
 export interface OrganizationFeatures {
   planName: string | null;
+  businessType?: BusinessType;
   features: OrganizationFeatureRow[];
 }
 
@@ -51,11 +66,11 @@ export function useOrganizationFeatures(orgId: string) {
 export function useSetOrganizationFeatures(orgId: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (overrides: Record<string, boolean | null>) =>
+    mutationFn: (body: { overrides?: Record<string, boolean | null>; businessType?: BusinessType }) =>
       customInstance<OrganizationFeatures>({
         url: `/platform/organizations/${orgId}/features`,
         method: "PUT",
-        data: { overrides },
+        data: body,
       }),
     onSuccess: (r) => qc.setQueryData(orgKey(orgId), r),
   });

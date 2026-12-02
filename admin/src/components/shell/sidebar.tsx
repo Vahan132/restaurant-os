@@ -9,6 +9,7 @@ import { NAV_ITEMS, EDGE_ALLOWED_NAV_KEYS } from '@/components/shell/nav-config'
 import { useEdgeMode } from '@/lib/edge/use-edge-mode';
 import { useAnyPermission } from '@/lib/auth/use-permission';
 import { useFeatures } from '@/lib/features/use-features';
+import { useVenueWords } from '@/lib/features/venue';
 
 function NavLink({
   href,
@@ -38,7 +39,10 @@ function GatedNavLink({ item }: { item: (typeof NAV_ITEMS)[number] }) {
   const t = useTranslations('nav');
   const allowed = useAnyPermission(item.anyOf, item.scope ?? 'branch');
   const features = useFeatures();
+  const venue = useVenueWords();
   if (!allowed || !features.has(item.feature)) return null;
+  // BIZTYPE-1: "Tables" reads "Rooms & stations" for entertainment venues.
+  const label = item.key === 'tables' ? t(venue.navKey) : t(item.key);
 
   // Section with sub-navigation (e.g. Inventory).
   if (item.children && item.children.length > 0) {
@@ -56,7 +60,7 @@ function GatedNavLink({ item }: { item: (typeof NAV_ITEMS)[number] }) {
     );
   }
 
-  return <NavLink href={item.href} label={t(item.key)} />;
+  return <NavLink href={item.href} label={label} />;
 }
 
 export function Sidebar() {

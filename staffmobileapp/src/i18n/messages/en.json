@@ -617,5 +617,17 @@
     "stopBody": "{hours} h ({amount}) will be added to this bill.",
     "discardTitle": "Cancel the timer without charging?",
     "discardBody": "Use this only if the timer was started by mistake. Nothing is added to the bill."
+  },
+  "venue": {
+    "ENTERTAINMENT": {
+      "title": "Select a room or station",
+      "seats": "{count, plural, one {# player} other {# players}}"
+    },
+    "MIXED": {
+      "title": "Select a table or room",
+      "seats": "{count, plural, one {# seat} other {# seats}}"
+    },
+    "runningNow": "Running now",
+    "freeNow": "Free now"
   }
 }

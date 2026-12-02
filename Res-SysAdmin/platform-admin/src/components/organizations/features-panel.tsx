@@ -7,6 +7,8 @@ import {
   useFeatureCatalog,
   useOrganizationFeatures,
   useSetOrganizationFeatures,
+  BUSINESS_TYPE_LABELS,
+  type BusinessType,
   type FeatureDefinition,
   type OrganizationFeatureRow,
 } from "@/lib/features-api";
@@ -53,9 +55,17 @@ export function FeaturesPanel({ orgId }: { orgId: string }) {
   async function setChoice(code: string, choice: Choice) {
     const value = choice === "plan" ? null : choice === "on";
     try {
-      await save.mutateAsync({ [code]: value });
+      await save.mutateAsync({ overrides: { [code]: value } });
     } catch (err) {
       toast.error("Couldn't change the feature", getErrorMessage(err));
+    }
+  }
+
+  async function setType(businessType: BusinessType) {
+    try {
+      await save.mutateAsync({ businessType });
+    } catch (err) {
+      toast.error("Couldn't change the business type", getErrorMessage(err));
     }
   }
 
@@ -93,6 +103,25 @@ export function FeaturesPanel({ orgId }: { orgId: string }) {
               QR menu and the mobile apps, and the API refuses it. Core features (POS, orders, tables,
               menu, payments, staff) are always on.
             </p>
+            <div className="flex flex-wrap items-center gap-3 rounded-md bg-gray-50 px-3 py-2">
+              <span className="text-sm font-medium text-gray-700">Type of business</span>
+              <select
+                className="rounded-md border border-gray-300 bg-white px-2 py-1 text-sm"
+                value={state.data?.businessType ?? "RESTAURANT"}
+                disabled={save.isPending}
+                onChange={(e) => void setType(e.target.value as BusinessType)}
+              >
+                {(Object.keys(BUSINESS_TYPE_LABELS) as BusinessType[]).map((b) => (
+                  <option key={b} value={b}>
+                    {BUSINESS_TYPE_LABELS[b]}
+                  </option>
+                ))}
+              </select>
+              <span className="text-xs text-gray-500">
+                Sets wording, the POS home and default features (restaurants and bars start without
+                Rooms). The plan still limits; On/Off below still wins.
+              </span>
+            </div>
             {groups.map(([group, defs]) => (
               <div key={group}>
                 <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
@@ -118,6 +147,7 @@ export function FeaturesPanel({ orgId }: { orgId: string }) {
                             {f.description}{" "}
                             <span className="text-gray-400">
                               · plan: {row.inPlan ? "included" : "not included"}
+                              {row.inPlan && row.typeDefault === false ? " · off for this business type" : ""}
                             </span>
                           </p>
                         </div>

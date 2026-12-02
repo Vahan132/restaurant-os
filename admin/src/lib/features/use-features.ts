@@ -25,8 +25,13 @@ export type FeatureCode =
   | 'CUSTOM_ROLES'
   | 'CONSUMER_APP';
 
+/** BIZTYPE-1 — kind of business (defaults + wording, not limits). */
+export type BusinessType = 'RESTAURANT' | 'BAR' | 'ENTERTAINMENT' | 'MIXED';
+
 interface EnabledFeaturesResponse {
   enabled: string[];
+  /** Absent on older APIs → RESTAURANT. */
+  businessType?: BusinessType;
 }
 
 /** GET /features (hand-written until the client is regenerated). */
@@ -43,6 +48,7 @@ export function useFeatures() {
   const enabled = query.data ? new Set(query.data.enabled) : null;
   return {
     ...query,
+    businessType: (query.data?.businessType ?? 'RESTAURANT') as BusinessType,
     /** Unknown (still loading / older API) counts as on, so nothing flickers away. */
     has: (code: FeatureCode | undefined) => !code || enabled === null || enabled.has(code),
   };
@@ -50,4 +56,8 @@ export function useFeatures() {
 
 export function useFeature(code: FeatureCode | undefined): boolean {
   return useFeatures().has(code);
+}
+
+export function useBusinessType(): BusinessType {
+  return useFeatures().businessType;
 }

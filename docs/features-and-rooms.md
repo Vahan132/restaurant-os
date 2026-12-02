@@ -57,3 +57,23 @@ API: `GET /rooms/timers`, `POST /rooms/:tableId/timer/start|stop|discard` (branc
 - Deploy the API (migration runs on start) **and update the local hubs with the same release** —
   older hub images can't store the new organization/table fields from the cloud sync.
 - Mobile staff app: needs a new build (`eas build`) for the room timer and hidden tabs.
+
+## Type of business (BIZTYPE-1)
+
+`Organization.businessType`: **RESTAURANT** (default), **BAR**, **ENTERTAINMENT**, **MIXED**.
+It sets defaults and wording — not limits.
+
+- **Defaults:** restaurants and bars start without Rooms; entertainment and mixed keep it.
+  Effective feature = super-admin override → else (in the plan AND not off for the type).
+  Entertainment venues create new spots as **Room** by default.
+- **Wording:** admin "Tables" → "Rooms & stations" (entertainment) / "Tables & rooms" (mixed);
+  seats → players; POS/staff-app home title and tab follow.
+- **Home emphasis:** entertainment/mixed POS + staff app show a **Running now** row first;
+  entertainment lists free spaces before the rest.
+- **Where it's set:** website signup ("What kind of place is it?", also `/signup?type=ENTERTAINMENT`),
+  Admin → Settings → Profile → Type of business (`PUT /features/business-type`, SETTINGS_MANAGE,
+  cloud only), Platform Admin → Organizations → Features (type selector).
+- `GET /features` now returns `{ enabled, businessType }`.
+- Website home has a "For every kind of place" section linking into signup with the type.
+- Migration `20261202000200_business_type`: existing accounts that already have rooms become MIXED
+  (so they keep Rooms); everyone else is RESTAURANT.

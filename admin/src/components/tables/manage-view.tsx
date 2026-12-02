@@ -29,6 +29,7 @@ import { toast } from '@/stores/toast';
 import { formatMoney } from '@/lib/money';
 import { useRestaurant } from '@/lib/restaurant/use-restaurant';
 import { roomOf } from '@/lib/tables/room';
+import { useVenueWords } from '@/lib/features/venue';
 
 function FloorsPanel({
   selectedId,
@@ -217,6 +218,7 @@ function FloorsPanel({
 
 function TablesPanel({ floorId, floors }: { floorId: string; floors: FloorResponse[] }) {
   const t = useTranslations('tables');
+  const venue = useVenueWords();
   const tc = useTranslations('common');
   const invalidate = useTablesInvalidation();
   const { ask, dialog } = useConfirm();
@@ -247,7 +249,7 @@ function TablesPanel({ floorId, floors }: { floorId: string; floors: FloorRespon
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
-        <h2 className="text-sm font-semibold text-gray-900">{t('tables')}</h2>
+        <h2 className="text-sm font-semibold text-gray-900">{venue.w('tables')}</h2>
         <Can permission={PERMISSIONS.TABLE_MANAGE}>
           <Button
             size="sm"
@@ -257,7 +259,7 @@ function TablesPanel({ floorId, floors }: { floorId: string; floors: FloorRespon
               setFormOpen(true);
             }}
           >
-            + {t('addTable')}
+            + {venue.w('addTable')}
           </Button>
         </Can>
       </div>
@@ -275,8 +277,8 @@ function TablesPanel({ floorId, floors }: { floorId: string; floors: FloorRespon
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="py-2 pr-3 font-medium">{t('tableName')}</th>
-                <th className="py-2 pr-3 font-medium">{t('seatCapacity')}</th>
+                <th className="py-2 pr-3 font-medium">{venue.w('tableName')}</th>
+                <th className="py-2 pr-3 font-medium">{venue.w('seatCapacity')}</th>
                 <th className="py-2 pr-3 font-medium">{t('status')}</th>
                 <th className="py-2 pr-3 font-medium">{t('qrIdentifier')}</th>
                 <th className="py-2" />

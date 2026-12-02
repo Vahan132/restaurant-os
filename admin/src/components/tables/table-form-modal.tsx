@@ -13,6 +13,7 @@ import { Field, inputClass } from '@/components/ui/form';
 import { Modal } from '@/components/ui/modal';
 import { getErrorMessage } from '@/lib/api-error';
 import { useFeatures } from '@/lib/features/use-features';
+import { useVenueWords } from '@/lib/features/venue';
 import { minorToInput, toMinor } from '@/lib/money';
 import { useRestaurant } from '@/lib/restaurant/use-restaurant';
 import { roomOf } from '@/lib/tables/room';
@@ -45,7 +46,11 @@ export function TableFormModal({
   const features = useFeatures();
   const currency = useRestaurant().data?.currency ?? 'AMD';
   const initialRoom = roomOf(table);
-  const [kind, setKind] = useState<'TABLE' | 'ROOM'>(initialRoom.kind);
+  // BIZTYPE-1: entertainment venues create timed rooms/stations by default.
+  const venue = useVenueWords();
+  const [kind, setKind] = useState<'TABLE' | 'ROOM'>(
+    table ? initialRoom.kind : venue.type === 'ENTERTAINMENT' && features.has('ROOMS') ? 'ROOM' : 'TABLE',
+  );
   const [rate, setRate] = useState(
     initialRoom.hourlyRateAmount !== null
       ? minorToInput(initialRoom.hourlyRateAmount, currency)
@@ -130,7 +135,7 @@ export function TableFormModal({
   return (
     <Modal
       open={open}
-      title={isEdit ? t('editTable') : t('addTable')}
+      title={isEdit ? venue.w('editTable') : venue.w('addTable')}
       onClose={onClose}
       footer={
         <>
@@ -160,7 +165,7 @@ export function TableFormModal({
             ))}
           </div>
         )}
-        <Field label={t('tableName')} required error={errors.name}>
+        <Field label={venue.w('tableName')} required error={errors.name}>
           <input className={inputClass} value={name} onChange={(e) => setName(e.target.value)} autoFocus />
         </Field>
         <div className="grid grid-cols-2 gap-3">
@@ -177,7 +182,7 @@ export function TableFormModal({
               ))}
             </select>
           </Field>
-          <Field label={t('seatCapacity')} required error={errors.seats}>
+          <Field label={venue.w('seatCapacity')} required error={errors.seats}>
             <input
               type="number"
               min={1}

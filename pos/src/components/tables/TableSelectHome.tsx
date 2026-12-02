@@ -14,7 +14,7 @@ import { TableTile } from './TableTile';
 import { StatusLegend } from './StatusLegend';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import type { ApiError } from '@/api/mutator';
-import { useFeature } from '@/lib/useFeatures';
+import { useFeature, useFeatures, useVenueKey } from '@/lib/useFeatures';
 import { isRoom, useNow, useRoomTimerActions, useRoomTimers } from '@/lib/useRoomTimers';
 
 type PendingConfirm = { kind: 'reserved' | 'cleaning'; table: TableResponse } | null;
@@ -62,6 +62,22 @@ export function TableSelectHome() {
     () => (activeFloorId === 'all' ? allFloors : allFloors.filter((f) => f.id === activeFloorId)),
     [allFloors, activeFloorId],
   );
+
+  // BIZTYPE-1: wording + home emphasis by kind of business.
+  const { businessType } = useFeatures();
+  const venueKey = useVenueKey();
+  const tRoot = useTranslations();
+  const timedVenue = roomsOn && (businessType === 'ENTERTAINMENT' || businessType === 'MIXED');
+  const running = timedVenue
+    ? allFloors.flatMap((f) => f.tables).filter((tbl) => timers.has(tbl.id))
+    : [];
+  /** Entertainment: free spaces first, then the rest (stable within a group). */
+  const ordered = (tables: TableResponse[]) =>
+    businessType === 'ENTERTAINMENT' && roomsOn
+      ? [...tables].sort(
+          (a, b) => Number(b.status === 'AVAILABLE') - Number(a.status === 'AVAILABLE'),
+        )
+      : tables;
 
   function handleSelect(table: TableResponse) {
     switch (table.status) {
@@ -111,7 +127,7 @@ export function TableSelectHome() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-2xl font-bold text-gray-900">{t('title')}</h2>
+        <h2 className="text-2xl font-bold text-gray-900">{tRoot(venueKey('title', 'home.title'))}</h2>
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -153,6 +169,28 @@ export function TableSelectHome() {
 
       <StatusLegend />
 
+      {/* BIZTYPE-1: entertainment/mixed — running rooms & stations first. */}
+      {running.length > 0 ? (
+        <section data-testid="running-now">
+          <h3 className="mb-3 text-lg font-semibold text-amber-700">
+            {tRoot('venue.runningNow')} · {running.length}
+          </h3>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
+            {running.map((table) => (
+              <TableTile
+                key={`run-${table.id}`}
+                table={table}
+                order={ordersByTableId.get(table.id)}
+                busy={flow.isBusy(table.id)}
+                timer={timers.get(table.id)}
+                now={now}
+                onSelect={handleSelect}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {!allFloors.length ? (
         <p className="p-4 text-lg text-gray-500">{t('noFloors')}</p>
       ) : (
@@ -160,7 +198,7 @@ export function TableSelectHome() {
           <section key={floor.id}>
             <h3 className="mb-3 text-lg font-semibold text-gray-700">{floor.name}</h3>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
-              {floor.tables.map((table) => (
+              {ordered(floor.tables).map((table) => (
                 <TableTile
                   key={table.id}
                   table={table}

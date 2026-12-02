@@ -6,7 +6,9 @@
     "reservations": "Reservations",
     "requests": "Requests",
     "more": "More",
-    "kitchen": "Kitchen"
+    "kitchen": "Kitchen",
+    "tablesEntertainment": "Rooms",
+    "tablesMixed": "Tables & rooms"
   },
   "enroll": {
     "title": "Set up this device",

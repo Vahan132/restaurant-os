@@ -617,5 +617,17 @@
     "stopBody": "{hours} ժ ({amount}) կավելացվի այս հաշվին։",
     "discardTitle": "Չեղարկե՞լ ժամաչափը առանց գանձման",
     "discardBody": "Օգտագործեք միայն, եթե ժամաչափը սխալմամբ է սկսվել։ Հաշվին ոչինչ չի ավելացվի։"
+  },
+  "venue": {
+    "ENTERTAINMENT": {
+      "title": "Ընտրեք սենյակ կամ կայան",
+      "seats": "{count, plural, one {# խաղացող} other {# խաղացող}}"
+    },
+    "MIXED": {
+      "title": "Ընտրեք սեղան կամ սենյակ",
+      "seats": "{count, plural, one {# տեղ} other {# տեղ}}"
+    },
+    "runningNow": "Ընթացքում",
+    "freeNow": "Ազատ"
   }
 }

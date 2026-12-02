@@ -1405,8 +1405,45 @@
     "/features": {
       "get": {
         "operationId": "FeaturesController_list",
-        "summary": "Feature codes enabled for the current account.",
+        "summary": "Feature codes enabled for the current account + its business type.",
         "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnabledFeaturesResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "features"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/features/business-type": {
+      "put": {
+        "operationId": "FeaturesController_setBusinessType",
+        "summary": "BIZTYPE-1: change the kind of business. Switches type defaults (e.g. Rooms) — the plan still limits.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetBusinessTypeDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "",
@@ -18055,10 +18092,38 @@
             "items": {
               "type": "string"
             }
+          },
+          "businessType": {
+            "type": "string",
+            "enum": [
+              "RESTAURANT",
+              "BAR",
+              "ENTERTAINMENT",
+              "MIXED"
+            ],
+            "description": "BIZTYPE-1: kind of business — apps adapt wording and the home screen."
           }
         },
         "required": [
-          "enabled"
+          "enabled",
+          "businessType"
+        ]
+      },
+      "SetBusinessTypeDto": {
+        "type": "object",
+        "properties": {
+          "businessType": {
+            "type": "string",
+            "enum": [
+              "RESTAURANT",
+              "BAR",
+              "ENTERTAINMENT",
+              "MIXED"
+            ]
+          }
+        },
+        "required": [
+          "businessType"
         ]
       },
       "RestaurantResponse": {
@@ -29449,11 +29514,35 @@
             "items": {
               "type": "string"
             }
+          },
+          "businessTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "RESTAURANT",
+                "BAR",
+                "ENTERTAINMENT",
+                "MIXED"
+              ]
+            }
+          },
+          "businessTypeDefaultOff": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "BIZTYPE-1: features each business type switches off by default."
           }
         },
         "required": [
           "features",
-          "core"
+          "core",
+          "businessTypes",
+          "businessTypeDefaultOff"
         ]
       },
       "OrganizationFeatureRow": {
@@ -29465,6 +29554,10 @@
           "inPlan": {
             "type": "boolean",
             "description": "Included in the subscription plan."
+          },
+          "typeDefault": {
+            "type": "boolean",
+            "description": "BIZTYPE-1: on by default for the business type."
           },
           "override": {
             "type": "boolean",
@@ -29479,6 +29572,7 @@
         "required": [
           "code",
           "inPlan",
+          "typeDefault",
           "enabled"
         ]
       },
@@ -29489,6 +29583,15 @@
             "type": "string",
             "nullable": true
           },
+          "businessType": {
+            "type": "string",
+            "enum": [
+              "RESTAURANT",
+              "BAR",
+              "ENTERTAINMENT",
+              "MIXED"
+            ]
+          },
           "features": {
             "type": "array",
             "items": {
@@ -29497,6 +29600,7 @@
           }
         },
         "required": [
+          "businessType",
           "features"
         ]
       },
@@ -29515,6 +29619,16 @@
               "INVENTORY": false,
               "KDS": null
             }
+          },
+          "businessType": {
+            "type": "string",
+            "enum": [
+              "RESTAURANT",
+              "BAR",
+              "ENTERTAINMENT",
+              "MIXED"
+            ],
+            "description": "BIZTYPE-1: change the kind of business."
           }
         },
         "required": [
@@ -30562,6 +30676,16 @@
               "en"
             ],
             "description": "Language of the confirmation email."
+          },
+          "businessType": {
+            "type": "string",
+            "enum": [
+              "RESTAURANT",
+              "BAR",
+              "ENTERTAINMENT",
+              "MIXED"
+            ],
+            "description": "BIZTYPE-1: kind of business (default RESTAURANT)."
           }
         },
         "required": [
