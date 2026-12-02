@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { UseCase } from '../../../../shared/application/use-case';
-import { RestaurantTable } from '../../domain/entities/restaurant-table';
+import { RestaurantTable, RoomSettings } from '../../domain/entities/restaurant-table';
 import { FLOOR_REPOSITORY, FloorRepository } from '../../domain/repositories/floor.repository';
 import {
   RESTAURANT_TABLE_REPOSITORY,
@@ -21,6 +21,8 @@ export interface UpdateTableInput {
   seatCapacity?: number;
   floorId?: string;
   qrIdentifier?: string | null;
+  /** ROOMS-1: kind + hourly settings (partial on update). */
+  room?: Partial<RoomSettings>;
 }
 
 /** Update table details and/or move to another floor (same restaurant). */
@@ -54,6 +56,7 @@ export class UpdateTableUseCase implements UseCase<UpdateTableInput, RestaurantT
       seatCapacity: input.seatCapacity,
       floorId: input.floorId,
       qrIdentifier: input.qrIdentifier,
+      room: input.room,
     });
     await this.tables.update(table);
     return table;

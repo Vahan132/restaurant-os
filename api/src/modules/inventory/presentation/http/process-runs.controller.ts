@@ -14,12 +14,14 @@ import {
 } from '../../application/dto/process-responses';
 import { GetProcessRunUseCase } from '../../application/queries/get-process-run.usecase';
 import { ListProcessRunsUseCase } from '../../application/queries/list-process-runs.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 
 @ApiTags('inventory-process-runs')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/process-runs')
 export class ProcessRunsController {
   constructor(

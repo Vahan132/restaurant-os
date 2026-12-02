@@ -20,12 +20,14 @@ import { MarkOrderItemReadyUseCase } from '../../../orders/application/commands/
 import { MarkOrderReadyUseCase } from '../../../orders/application/commands/mark-order-ready.usecase';
 import { GetStationTicketsUseCase } from '../../application/queries/get-station-tickets.usecase';
 import { KdsTicketResponse } from '../../application/dto/responses';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const P = PERMISSIONS;
 
 @ApiTags('kds')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('KDS')
 @Controller('kds')
 export class KdsController {
   constructor(

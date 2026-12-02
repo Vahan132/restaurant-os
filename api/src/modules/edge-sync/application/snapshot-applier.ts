@@ -87,6 +87,17 @@ function groupByKey<T>(rows: T[], key: (row: T) => string): Map<string, T[]> {
  * The whole apply runs in ONE interactive transaction so a partial pull never
  * leaves the edge half-seeded.
  */
+/**
+ * FEATURES-1: Organization.enabledFeatures is a nullable Json column — a null
+ * from the cloud must be written as Prisma.DbNull.
+ */
+function orgData(raw: unknown): Prisma.OrganizationUncheckedCreateInput {
+  const o = raw as Prisma.OrganizationUncheckedCreateInput & { enabledFeatures?: unknown };
+  return 'enabledFeatures' in o && o.enabledFeatures == null
+    ? { ...o, enabledFeatures: Prisma.DbNull }
+    : o;
+}
+
 @Injectable()
 export class SnapshotApplier {
   constructor(private readonly prisma: PrismaService) {}
@@ -95,7 +106,7 @@ export class SnapshotApplier {
     await this.prisma.$transaction(
       async (tx) => {
         // ── identity / tenant root ────────────────────────────────────────────
-        const org = s.meta.organization as unknown as Prisma.OrganizationUncheckedCreateInput;
+        const org = orgData(s.meta.organization);
         await tx.organization.upsert({
           where: { id: s.meta.organization.id },
           create: org,
@@ -311,7 +322,7 @@ export class SnapshotApplier {
       async (tx) => {
         // ── meta (only when present) ──────────────────────────────────────────
         if (ch.organization) {
-          const data = ch.organization as unknown as Prisma.OrganizationUncheckedCreateInput;
+          const data = orgData(ch.organization);
           await tx.organization.upsert({
             where: { id: ch.organization.id },
             create: data,

@@ -18,6 +18,7 @@ import { SUBSCRIPTION_STATUSES, type SubscriptionStatus } from "@/lib/constants"
 import { toList, formatDate, formatDateTime } from "@/lib/format";
 import { pickString } from "@/lib/obj";
 import { getErrorMessage } from "@/lib/errors";
+import { invalidateOrganizationFeatures } from "@/lib/features-api";
 import { useApproveSignup, useSignupReview } from "@/lib/signup-approval-api";
 
 export function SubscriptionPanel({
@@ -79,6 +80,8 @@ export function SubscriptionPanel({
       });
       toast.success("Subscription updated");
       void queryClient.invalidateQueries({ queryKey: getOrganizationsControllerGetQueryKey(orgId) });
+      // FEATURES-1: a new plan brings new default features.
+      void invalidateOrganizationFeatures(queryClient, orgId);
       void queryClient.invalidateQueries({
         queryKey: getPlatformAdminControllerSubscriptionHistoryQueryKey(orgId),
       });

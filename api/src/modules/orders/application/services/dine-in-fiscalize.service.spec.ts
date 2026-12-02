@@ -8,6 +8,7 @@ import { FatalFiscalError } from '../../../fiscalization/application/ports/fisca
 import { FiscalizationResult } from '../../../fiscalization/application/ports/fiscalization.port';
 import { OrderRepository } from '../../domain/repositories/order.repository';
 import { DineInFiscalizeService } from './dine-in-fiscalize.service';
+import { FeatureAccessService } from '../../../../shared/features/feature-access.service';
 import { FiscalizeOrderService } from './fiscalize-order.service';
 
 /**
@@ -105,6 +106,7 @@ function build(opts: {
     fiscalize as unknown as FiscalizeOrderService,
     edge,
     events,
+    { isEnabledForRestaurant: async () => true } as unknown as FeatureAccessService,
   );
   return { service, repo, fiscalize };
 }

@@ -26,6 +26,7 @@ import {
 } from '../../application/dto/category.dto';
 import { InventoryCategoryResponse } from '../../application/dto/responses';
 import { ListInventoryCategoriesUseCase } from '../../application/queries/list-inventory-categories.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 const MANAGE = PERMISSIONS.INVENTORY_ITEM_MANAGE;
@@ -33,6 +34,7 @@ const MANAGE = PERMISSIONS.INVENTORY_ITEM_MANAGE;
 @ApiTags('inventory-categories')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/categories')
 export class InventoryCategoriesController {
   constructor(

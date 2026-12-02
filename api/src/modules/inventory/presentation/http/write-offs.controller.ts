@@ -31,6 +31,7 @@ import { WriteOffLineKind } from '../../domain/enums';
 import { GetWriteOffSummaryUseCase } from '../../application/queries/get-write-off-summary.usecase';
 import { GetWriteOffUseCase } from '../../application/queries/get-write-off.usecase';
 import { ListWriteOffsUseCase } from '../../application/queries/list-write-offs.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 const CREATE = PERMISSIONS.INVENTORY_WRITEOFF_CREATE;
@@ -39,6 +40,7 @@ const VOID = PERMISSIONS.INVENTORY_WRITEOFF_VOID;
 @ApiTags('inventory-write-offs')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/write-offs')
 export class WriteOffsController {
   constructor(

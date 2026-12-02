@@ -8,6 +8,7 @@ import { useRealtimeEvent } from '@/lib/realtime/useRealtimeEvent';
 import { useRequestSound } from '@/lib/requestSound';
 import { toast, playNotificationSound } from '@/lib/toast';
 import { OrderRequestsPanel } from './OrderRequestsPanel';
+import { useFeature } from '@/lib/useFeatures';
 
 /**
  * Top-bar bell + PENDING badge for incoming customer order requests. Present on
@@ -16,7 +17,7 @@ import { OrderRequestsPanel } from './OrderRequestsPanel';
  * "order_request.updated" refetches so handled requests drop off. Hidden entirely
  * for users without ORDER_CREATE or ORDER_EDIT.
  */
-export function OrderRequestsBell() {
+function OrderRequestsBellInner() {
   const t = useTranslations('requests');
   const perms = useEffectivePermissions();
   const visible = perms.includes(PERMISSIONS.ORDER_CREATE) || perms.includes(PERMISSIONS.ORDER_EDIT);
@@ -69,4 +70,10 @@ export function OrderRequestsBell() {
       {open ? <OrderRequestsPanel onClose={() => setOpen(false)} /> : null}
     </>
   );
+}
+
+/** FEATURES-1: nothing (and no polling) when QR_MENU is off for the account. */
+export function OrderRequestsBell() {
+  const on = useFeature('QR_MENU');
+  return on ? <OrderRequestsBellInner /> : null;
 }

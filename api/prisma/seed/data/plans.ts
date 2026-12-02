@@ -12,8 +12,9 @@
  *
  * `features` keeps EXACTLY the four PlanFeaturesDto keys (the API validates with
  * forbidNonWhitelisted, so extra keys would break editing in Platform Admin).
- * enabledModules are the feature flags from the package matrix; nothing in the
- * API gates on them yet (open decision "plan enforcement in code").
+ * enabledModules are the feature flags from the package matrix. FEATURES-1: the
+ * codes in api/src/shared/features/feature-catalog.ts are ENFORCED (API + apps);
+ * Platform Admin can override any of them per organization.
  */
 
 export type PlanInterval = 'MONTH' | 'YEAR';
@@ -53,6 +54,8 @@ const START_MODULES = [
   'RESERVATIONS',
   'SALES_REPORTS',
   'EXCEL_EXPORT_SALES',
+  'ROOMS',
+  'CONSUMER_APP',
 ];
 
 /** Pro = control food cost, stock and profit. */

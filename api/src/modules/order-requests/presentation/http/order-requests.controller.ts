@@ -23,12 +23,14 @@ import {
   RejectOrderRequestDto,
 } from '../../application/dto/order-request.dto';
 import { StaffOrderRequestResponse } from '../../application/dto/responses';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const P = PERMISSIONS;
 
 @ApiTags('order-requests')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('QR_MENU')
 @Controller('order-requests')
 export class OrderRequestsController {
   constructor(

@@ -7,6 +7,7 @@ import { Can, PERMISSIONS } from '@/lib/permissions';
 import { useFiscal } from '@/lib/useFiscal';
 import { isDeviceSyncCode, fiscalHintKey } from '@/lib/fiscal';
 import { FiscalReceiptModal } from './FiscalReceiptModal';
+import { useFeature } from '@/lib/useFeatures';
 
 /**
  * Status-driven fiscal control for a paid order. Purely reacts to
@@ -18,7 +19,7 @@ import { FiscalReceiptModal } from './FiscalReceiptModal';
  *
  * Gated on PAYMENT_PROCESS, mirroring the payment column.
  */
-export function FiscalControl({ order }: { order: OrderResponse }) {
+function FiscalControlGated({ order }: { order: OrderResponse }) {
   const status = order.fiscalStatus ?? null;
 
   // Nothing to show on a non-fiscal branch. Return before the permission gate so
@@ -109,4 +110,10 @@ function FiscalControlInner({ order }: { order: OrderResponse }) {
       ) : null}
     </div>
   );
+}
+
+/** FEATURES-1: nothing (and no polling) when FISCAL_HDM is off for the account. */
+export function FiscalControl({ order }: { order: OrderResponse }) {
+  const on = useFeature('FISCAL_HDM');
+  return on ? <FiscalControlGated order={order} /> : null;
 }

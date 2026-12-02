@@ -18,6 +18,7 @@ import {
   PublicReservationConfirmationResponse,
   PublicReservationsInfoResponse,
 } from '../../application/dto/public-reservation.dto';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 /**
  * PUBLIC, UNAUTHENTICATED request-to-book — per BRANCH (BR-9). Restaurant + branch
@@ -31,6 +32,7 @@ import {
 @UseGuards(ThrottlerGuard, PublicRestaurantResolverGuard)
 @ApiParam({ name: 'restaurantSlug', description: 'Restaurant slug.' })
 @ApiParam({ name: 'branchSlug', description: 'Branch slug within the restaurant.' })
+@RequiresFeature('RESERVATIONS')
 @Controller('public/:restaurantSlug/branch/:branchSlug/reservations')
 export class PublicReservationsController {
   constructor(

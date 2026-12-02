@@ -21,6 +21,7 @@ import { BrandLogo } from '@/components/BrandLogo';
 import { ConnectionDot } from '@/components/ConnectionDot';
 import { Avatar, StaffLoginScreen } from '@/components/gates/StaffLoginScreen';
 import { colors, radii, space } from '@/theme';
+import { useFeature } from '@/lib/useFeatures';
 
 /** Settings / account screen shared by POS and Kitchen devices. */
 export function MoreScreen() {
@@ -41,7 +42,9 @@ export function MoreScreen() {
   const [switching, setSwitching] = useState(false);
 
   const canShift = perms.includes(PERMISSIONS.REPORTS_SHIFT_VIEW);
-  const canFiscal = perms.includes(PERMISSIONS.FISCAL_RECEIPT_PRINT);
+  // FEATURES-1: HDM tools only when fiscal receipts are part of the plan.
+  const fiscalOn = useFeature('FISCAL_HDM');
+  const canFiscal = perms.includes(PERMISSIONS.FISCAL_RECEIPT_PRINT) && fiscalOn;
   const canZ = perms.includes(PERMISSIONS.REPORTS_VIEW);
 
   async function hdm(fn: () => Promise<unknown>) {

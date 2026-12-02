@@ -37,6 +37,7 @@ import {
   AnalyticsRequest,
   ImportedSalesAnalyticsService,
 } from '../../application/services/imported-sales-analytics.service';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 /** Minimal multer file shape (avoids a hard dependency on @types/multer). */
 interface UploadedCsvFile {
@@ -50,6 +51,7 @@ const P = PERMISSIONS;
 
 @ApiTags('sales-import')
 @ApiBearerAuth('access-token')
+@RequiresFeature('SALES_IMPORT')
 @Controller('sales-import')
 export class SalesImportController {
   constructor(

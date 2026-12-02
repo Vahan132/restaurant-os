@@ -32,6 +32,7 @@ import { CurrentUserContext, TenantContext } from '../../../../shared/tenancy/te
 import { PERMISSIONS } from '../../../identity/domain/permissions.catalog';
 import { FiscalConfigStatus } from '../../application/ports/fiscal-config-store.port';
 import { BranchFiscalSettingsService } from '../../application/services/branch-fiscal-settings.service';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 export class SaveBranchHdmDto {
   @ApiProperty({ description: 'Print fiscal receipts for this branch through the HDM.' })
@@ -192,6 +193,7 @@ function restaurantOf(tenant: TenantContext): string {
 @ApiTags('fiscal')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('FISCAL_HDM')
 @Controller('fiscal/settings')
 export class BranchFiscalSettingsController {
   constructor(

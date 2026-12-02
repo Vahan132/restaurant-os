@@ -9,12 +9,14 @@ import { PERMISSIONS } from '../../../identity/domain/permissions.catalog';
 import { RelatedItemsResponse } from '../../application/dto/process-responses';
 import { GetRelatedItemsUseCase } from '../../application/queries/get-related-items.usecase';
 import { InventoryItemNameResolver } from '../../application/services/inventory-item-name.resolver';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 
 @ApiTags('inventory-items')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/items')
 export class RelatedItemsController {
   constructor(

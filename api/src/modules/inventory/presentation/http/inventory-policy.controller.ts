@@ -18,6 +18,7 @@ import {
 } from '../../application/commands/manage-policy.usecase';
 import { UpdateBranchPolicyDto } from '../../application/dto/location.dto';
 import { BranchInventoryPolicyResponse } from '../../application/dto/location-responses';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 const MANAGE = PERMISSIONS.INVENTORY_POLICY_MANAGE;
@@ -25,6 +26,7 @@ const MANAGE = PERMISSIONS.INVENTORY_POLICY_MANAGE;
 @ApiTags('inventory-policy')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/policy')
 export class InventoryPolicyController {
   constructor(

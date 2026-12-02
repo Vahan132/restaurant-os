@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useConfirm } from '@/components/ui/use-confirm';
 import { getErrorMessage } from '@/lib/api-error';
+import { useFeature } from '@/lib/features/use-features';
 import { useRoleLabel } from '@/lib/users/role-label';
 import { useRoles, useRolesInvalidation } from '@/lib/users/use-users-data';
 import { toast } from '@/stores/toast';
@@ -25,6 +26,8 @@ export function RolesTab() {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<RoleResponse | null>(null);
   const remove = useRolesControllerRemove();
+  // FEATURES-1: without CUSTOM_ROLES the roles are read-only (the default ones).
+  const canCustomize = useFeature('CUSTOM_ROLES');
 
   const onDelete = async (role: RoleResponse) => {
     const ok = await ask({
@@ -47,7 +50,12 @@ export function RolesTab() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-end">
+      {!canCustomize && (
+        <p className="rounded-md border border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-500">
+          {t('customRolesOff')}
+        </p>
+      )}
+      <div className={canCustomize ? 'flex items-center justify-end' : 'hidden'}>
         <Button
           variant="primary"
           onClick={() => {
@@ -92,7 +100,7 @@ export function RolesTab() {
                     {t('permissionCount', { count: role.permissions.length })}
                   </td>
                   <td className="px-4 py-2">
-                    <div className="flex justify-end gap-1">
+                    <div className={canCustomize ? 'flex justify-end gap-1' : 'hidden'}>
                       <Button
                         size="sm"
                         variant="secondary"

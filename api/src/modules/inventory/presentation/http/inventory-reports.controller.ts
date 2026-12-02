@@ -31,6 +31,7 @@ import {
   GetStockOnHandReportUseCase,
   GetValuationSummaryUseCase,
 } from '../../application/queries/stock-reports.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 
@@ -41,6 +42,7 @@ const READ = PERMISSIONS.INVENTORY_READ;
  */
 @ApiTags('inventory-reports')
 @ApiBearerAuth('access-token')
+@RequiresFeature('INVENTORY')
 @Controller('inventory/reports')
 export class InventoryReportsController {
   constructor(

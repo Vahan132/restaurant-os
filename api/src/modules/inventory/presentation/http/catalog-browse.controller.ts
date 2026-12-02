@@ -12,6 +12,7 @@ import {
   CatalogBrowseCategoryOptionResponse,
   CatalogBrowseItemResponse,
 } from '../../application/dto/catalog-browse.dto';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 
@@ -23,6 +24,7 @@ const READ = PERMISSIONS.INVENTORY_READ;
 @ApiTags('catalog-browse')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('catalog/items')
 export class CatalogBrowseController {
   constructor(

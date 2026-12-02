@@ -8,6 +8,7 @@ import { usePathname } from 'next/navigation';
 import { NAV_ITEMS, EDGE_ALLOWED_NAV_KEYS } from '@/components/shell/nav-config';
 import { useEdgeMode } from '@/lib/edge/use-edge-mode';
 import { useAnyPermission } from '@/lib/auth/use-permission';
+import { useFeatures } from '@/lib/features/use-features';
 
 function NavLink({
   href,
@@ -36,7 +37,8 @@ function NavLink({
 function GatedNavLink({ item }: { item: (typeof NAV_ITEMS)[number] }) {
   const t = useTranslations('nav');
   const allowed = useAnyPermission(item.anyOf, item.scope ?? 'branch');
-  if (!allowed) return null;
+  const features = useFeatures();
+  if (!allowed || !features.has(item.feature)) return null;
 
   // Section with sub-navigation (e.g. Inventory).
   if (item.children && item.children.length > 0) {
@@ -45,9 +47,11 @@ function GatedNavLink({ item }: { item: (typeof NAV_ITEMS)[number] }) {
         <p className="px-3 pt-1 text-xs font-semibold uppercase tracking-wide text-gray-400">
           {t(item.key)}
         </p>
-        {item.children.map((child) => (
-          <NavLink key={child.href} href={child.href} label={t(child.key)} nested />
-        ))}
+        {item.children
+          .filter((child) => features.has(child.feature))
+          .map((child) => (
+            <NavLink key={child.href} href={child.href} label={t(child.key)} nested />
+          ))}
       </div>
     );
   }

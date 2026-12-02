@@ -1,5 +1,6 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { EdgeConfigService } from '../../../../shared/edge/edge-config.service';
+import { FeatureAccessService } from '../../../../shared/features/feature-access.service';
 import { DomainEventPublisher } from '../../../../shared/infrastructure/events/domain-event-publisher';
 import {
   FISCAL_PRINT_MODE_READER,
@@ -48,6 +49,7 @@ export class DineInFiscalizeService {
     private readonly fiscalize: FiscalizeOrderService,
     private readonly edge: EdgeConfigService,
     private readonly events: DomainEventPublisher,
+    private readonly features: FeatureAccessService,
   ) {}
 
   /**
@@ -58,6 +60,10 @@ export class DineInFiscalizeService {
   async onOrderPaid(restaurantId: string, branchId: string, orderId: string): Promise<void> {
     // The physical device is hub-only; on cloud, dine-in POS does nothing fiscal.
     if (!this.edge.isEdge) {
+      return;
+    }
+    // FEATURES-1: fiscal receipts switched off for this account → nothing fiscal.
+    if (!(await this.features.isEnabledForRestaurant(restaurantId, 'FISCAL_HDM'))) {
       return;
     }
     const mode = await this.printMode.getPrintMode(restaurantId, branchId);

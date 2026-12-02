@@ -30,6 +30,7 @@ import {
 import { IssuePairingCodeDto, PairingCodeResponse } from '../../application/dto/pairing.dto';
 import { ProvisionHubDto, ProvisionHubResponse } from '../../application/dto/provision.dto';
 import { buildHubBundle } from '../../application/hub-bundle.builder';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 /**
  * Edge node registry — RESTAURANT-LEVEL admin surface (NOT @BranchScoped). Gated
@@ -37,6 +38,7 @@ import { buildHubBundle } from '../../application/hub-bundle.builder';
  * verified JWT; branchId is supplied in the body and validated server-side.
  */
 @ApiTags('edge-nodes')
+@RequiresFeature('EDGE_HUB')
 @Controller('edge-nodes')
 @RequirePermissions(PERMISSIONS.EDGE_MANAGE)
 export class EdgeNodesController {

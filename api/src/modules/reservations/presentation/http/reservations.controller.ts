@@ -37,12 +37,14 @@ import { ReservationResponse, TableAvailabilityResponse } from '../../applicatio
 import { GetReservationUseCase } from '../../application/queries/get-reservation.usecase';
 import { GetTableAvailabilityUseCase } from '../../application/queries/get-table-availability.usecase';
 import { ListReservationsUseCase } from '../../application/queries/list-reservations.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const P = PERMISSIONS;
 
 @ApiTags('reservations')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('RESERVATIONS')
 @Controller('reservations')
 export class ReservationsController {
   constructor(

@@ -2,7 +2,7 @@ import { Prisma, Floor as PrismaFloor, RestaurantTable as PrismaTable } from '@p
 import { readStoredFloorLayout } from '../../domain/floor-layout';
 import { Floor } from '../../domain/entities/floor';
 import { RestaurantTable } from '../../domain/entities/restaurant-table';
-import { TableStatus, ZoneStatus } from '../../domain/enums';
+import { TableKind, TableStatus, ZoneStatus } from '../../domain/enums';
 
 export class FloorMapper {
   static toDomain(r: PrismaFloor): Floor {
@@ -64,6 +64,11 @@ export class TableMapper {
       seatCapacity: r.seatCapacity,
       status: r.status as TableStatus,
       qrIdentifier: r.qrIdentifier,
+      kind: r.kind as TableKind,
+      hourlyRateAmount: r.hourlyRateAmount,
+      graceMinutes: r.graceMinutes,
+      timeAdgCode: r.timeAdgCode,
+      timeDep: r.timeDep,
       createdAt: r.createdAt,
       updatedAt: r.updatedAt,
       deletedAt: r.deletedAt,
@@ -80,6 +85,7 @@ export class TableMapper {
       seatCapacity: t.seatCapacity,
       status: t.status as TableStatus,
       qrIdentifier: t.qrIdentifier,
+      ...TableMapper.room(t),
       createdAt: t.createdAt,
       updatedAt: t.updatedAt,
       deletedAt: t.deletedAt,
@@ -93,8 +99,19 @@ export class TableMapper {
       seatCapacity: t.seatCapacity,
       status: t.status as TableStatus,
       qrIdentifier: t.qrIdentifier,
+      ...TableMapper.room(t),
       updatedAt: t.updatedAt,
       deletedAt: t.deletedAt,
+    };
+  }
+
+  static room(t: RestaurantTable) {
+    return {
+      kind: t.kind,
+      hourlyRateAmount: t.hourlyRateAmount,
+      graceMinutes: t.graceMinutes,
+      timeAdgCode: t.timeAdgCode,
+      timeDep: t.timeDep,
     };
   }
 }

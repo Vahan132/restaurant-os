@@ -28,6 +28,7 @@ import {
 } from '../../application/dto/location-responses';
 import { GetLocationOnHandUseCase } from '../../application/queries/get-location-on-hand.usecase';
 import { ListLocationsUseCase } from '../../application/queries/list-locations.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 const MANAGE = PERMISSIONS.INVENTORY_LOCATION_MANAGE;
@@ -35,6 +36,7 @@ const MANAGE = PERMISSIONS.INVENTORY_LOCATION_MANAGE;
 @ApiTags('inventory-locations')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/locations')
 export class InventoryLocationsController {
   constructor(

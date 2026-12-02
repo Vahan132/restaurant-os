@@ -10,6 +10,7 @@ import { useHasPermission, STAFF_PERMISSIONS } from '@/lib/permissions';
 import { usePendingOrderRequests, useOrderRequestsInvalidator } from '@/lib/useOrderRequests';
 import { useFloorRealtimeSync, usePermissionsRealtimeSync } from '@/lib/realtime/useFloorRealtimeSync';
 import { useRealtimeEvent } from '@/lib/realtime/useRealtimeEvent';
+import { useFeatures } from '@/lib/useFeatures';
 
 /** Bottom tabs for the POS / waiter / host device. */
 export default function PosLayout() {
@@ -18,7 +19,10 @@ export default function PosLayout() {
   const tr = useTranslations('requests');
   const surface = useDeviceStore((s) => s.surface);
   const me = useAuthStore((s) => s.user);
-  const canReservations = useHasPermission(STAFF_PERMISSIONS.RESERVATION_MANAGE);
+  // FEATURES-1: switched-off features lose their tab.
+  const features = useFeatures();
+  const canReservations =
+    useHasPermission(STAFF_PERMISSIONS.RESERVATION_MANAGE) && features.has('RESERVATIONS');
   const { count, canList } = usePendingOrderRequests();
   const invalidateRequests = useOrderRequestsInvalidator();
 

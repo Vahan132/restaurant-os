@@ -37,6 +37,7 @@ import {
 import { GetRecipeUseCase } from '../../application/queries/get-recipe.usecase';
 import { toLocale } from '../../application/services/dish-projection.resolver';
 import { ListRecipesUseCase } from '../../application/queries/list-recipes.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 const MANAGE = PERMISSIONS.INVENTORY_RECIPE_MANAGE;
@@ -44,6 +45,7 @@ const MANAGE = PERMISSIONS.INVENTORY_RECIPE_MANAGE;
 @ApiTags('inventory-recipes')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/recipes')
 export class RecipesController {
   constructor(

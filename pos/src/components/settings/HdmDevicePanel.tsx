@@ -7,6 +7,7 @@ import { hdmDevice, type HdmProbeResult } from '@/lib/hdmDevice';
 import { PERMISSIONS, usePermission } from '@/lib/permissions';
 import { toast } from '@/lib/toast';
 import { useEndpointStore } from '@/stores/endpoint';
+import { useFeature } from '@/lib/useFeatures';
 
 type Action = 'probe' | 'login' | 'copy' | 'x' | 'z' | 'sync';
 
@@ -16,7 +17,7 @@ type Action = 'probe' | 'login' | 'copy' | 'x' | 'z' | 'sync';
  * through the LOCAL HUB (the HDM is on the LAN); on the cloud target we show a
  * hint instead of failing silently.
  */
-export function HdmDeviceButton() {
+function HdmDeviceButtonInner() {
   const t = useTranslations('hdm');
   const [open, setOpen] = useState(false);
   return (
@@ -195,4 +196,10 @@ function ProbeResult({ probe }: { probe: HdmProbeResult }) {
       </p>
     </div>
   );
+}
+
+/** FEATURES-1: nothing (and no polling) when FISCAL_HDM is off for the account. */
+export function HdmDeviceButton() {
+  const on = useFeature('FISCAL_HDM');
+  return on ? <HdmDeviceButtonInner /> : null;
 }

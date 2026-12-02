@@ -112,6 +112,13 @@ model Organization {
   name      String
   slug      String             @unique
   status    OrganizationStatus @default(ACTIVE)
+  // FEATURES-1: super-admin per-feature overrides { "<FEATURE_CODE>": true|false }.
+  // A code absent here follows the subscription plan's enabledModules.
+  featureOverrides Json @default("{}")
+  // FEATURES-1: effective toggleable feature codes (plan defaults + overrides),
+  // recomputed by FeatureAccessService. Null = not computed yet. Stored on the
+  // organization row so EDGE hubs receive it with the config snapshot.
+  enabledFeatures  Json?
   createdAt DateTime           @default(now())
   updatedAt DateTime           @updatedAt
   deletedAt DateTime?
@@ -740,6 +747,12 @@ model Floor {
   @@map("floors")
 }
 
+// ROOMS-1: a ROOM is rented by the hour (game hubs, karaoke, VIP rooms).
+enum TableKind {
+  TABLE
+  ROOM
+}
+
 model RestaurantTable {
   id           String      @id @default(cuid())
   restaurantId String
@@ -749,6 +762,14 @@ model RestaurantTable {
   seatCapacity Int
   status       TableStatus @default(AVAILABLE)
   qrIdentifier String?     @unique
+  // ROOMS-1: TABLE (default) or ROOM. Rooms carry an hourly rate (minor units),
+  // charged per STARTED hour; graceMinutes over a full hour are not charged.
+  // timeAdgCode/timeDep: fiscal ATG code + department for the room-time line.
+  kind             TableKind @default(TABLE)
+  hourlyRateAmount Int?
+  graceMinutes     Int       @default(0)
+  timeAdgCode      String?
+  timeDep          String?
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
   deletedAt    DateTime?
@@ -764,6 +785,36 @@ model RestaurantTable {
   @@index([floorId])
   @@index([restaurantId, branchId])
   @@map("restaurant_tables")
+}
+
+// ROOMS-1: one timer run on a ROOM, attached to the room's open order. Stopping
+// it adds a "room time" line (hours x rate) to that order. At most one running
+// timer (stoppedAt IS NULL) per table — partial unique index in the migration.
+model RoomTimer {
+  id               String    @id @default(cuid())
+  restaurantId     String
+  branchId         String
+  tableId          String
+  orderId          String
+  startedAt        DateTime  @default(now())
+  startedById      String?
+  stoppedAt        DateTime?
+  stoppedById      String?
+  // Snapshots taken at start (a rate change later doesn't reprice this run).
+  hourlyRateAmount Int
+  graceMinutes     Int       @default(0)
+  chargedHours     Int?
+  chargedAmount    Int?
+  orderItemId      String?
+  // Stopped without charging (started by mistake).
+  discarded        Boolean   @default(false)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([restaurantId, branchId])
+  @@index([orderId])
+  @@index([tableId])
+  @@map("room_timers")
 }
 
 // ── Orders (core; tenant-scoped by restaurantId) — NO TAX ────────────────────

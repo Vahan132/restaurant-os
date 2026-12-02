@@ -36,7 +36,12 @@
         }
       ]
     ],
-    "extra": {},
-    "icon": "./assets/icon.png"
+    "extra": {
+      "eas": {
+        "projectId": "a372363f-7ae8-490a-bad9-6fce130d54d1"
+      }
+    },
+    "icon": "./assets/icon.png",
+    "owner": "vahan888"
   }
 }

@@ -23,6 +23,7 @@ import {
   UpdateExpenseDto,
 } from '../../application/dto/expense.dto';
 import { ExpensesService } from '../../application/expenses.service';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 // IIKO-PERM-1: expenses have their own finance rights (iiko B_FIN / B_ECB).
 // The migration grants them to every role that held the inventory rights they
@@ -35,6 +36,7 @@ const REMOVE = PERMISSIONS.EXPENSE_DELETE;
 @ApiTags('expenses')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('EXPENSES')
 @Controller('expenses')
 export class ExpensesController {
   constructor(private readonly expenses: ExpensesService) {}
@@ -106,6 +108,7 @@ export class ExpensesController {
 @ApiTags('expense-categories')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('EXPENSES')
 @Controller('expense-categories')
 export class ExpenseCategoriesController {
   constructor(private readonly expenses: ExpensesService) {}

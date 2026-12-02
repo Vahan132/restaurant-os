@@ -184,7 +184,9 @@
     "table": "Table {name}",
     "takeaway": "Takeaway",
     "order": "#{number}",
-    "settings": "Settings"
+    "settings": "Settings",
+    "featureOff": "Kitchen display is off",
+    "featureOffBody": "The kitchen display is not included in this restaurant’s plan. Contact ArtRestOS support to enable it."
   },
   "common": {
     "loading": "Loading…",

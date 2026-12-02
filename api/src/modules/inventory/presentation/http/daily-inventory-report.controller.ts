@@ -17,11 +17,13 @@ import {
   DailyInventoryReportResponse,
 } from '../../application/dto/daily-report.dto';
 import { GetDailyInventoryReportUseCase } from '../../application/queries/get-daily-inventory-report.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 /** DAILY-INV-1: end-of-day inventory report for the active branch. */
 @ApiTags('inventory-daily-report')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/daily-report')
 export class DailyInventoryReportController {
   constructor(private readonly report: GetDailyInventoryReportUseCase) {}

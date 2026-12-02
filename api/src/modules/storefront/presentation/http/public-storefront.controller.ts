@@ -24,6 +24,7 @@ import { GetPublicMenuUseCase } from '../../application/queries/get-public-menu.
 import { GetPublicRestaurantUseCase } from '../../application/queries/get-public-restaurant.usecase';
 import { ListPublicBranchesUseCase } from '../../application/queries/list-public-branches.usecase';
 import { ResolvePublicTableUseCase } from '../../application/queries/resolve-public-table.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 /**
  * PUBLIC, UNAUTHENTICATED storefront (QR menu). @Public() makes the tenant
@@ -34,6 +35,7 @@ import { ResolvePublicTableUseCase } from '../../application/queries/resolve-pub
 @ApiTags('public')
 @Public()
 @UseGuards(ThrottlerGuard, PublicRestaurantResolverGuard)
+@RequiresFeature('QR_MENU')
 @Controller('public')
 export class PublicStorefrontController {
   constructor(

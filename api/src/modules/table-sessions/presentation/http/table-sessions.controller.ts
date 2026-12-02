@@ -22,6 +22,7 @@ import {
   StaffTableSessionResponse,
   StaffTableSessionViewResponse,
 } from '../../application/dto/responses';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const P = PERMISSIONS;
 
@@ -41,6 +42,7 @@ class StaffTableSessionViewQuery {
 @ApiTags('table-sessions')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('QR_MENU')
 @Controller('table-sessions')
 export class TableSessionsController {
   constructor(

@@ -14,6 +14,7 @@ import { CreateOrderRequestDto } from '../../application/dto/order-request.dto';
 import { PublicOrderRequestResponse } from '../../application/dto/responses';
 import { CreateOrderRequestUseCase } from '../../application/commands/create-order-request.usecase';
 import { GetPublicOrderRequestUseCase } from '../../application/queries/get-public-order-request.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 /**
  * PUBLIC, UNAUTHENTICATED customer ordering. Restaurant resolved from host/slug
@@ -23,6 +24,7 @@ import { GetPublicOrderRequestUseCase } from '../../application/queries/get-publ
 @ApiTags('public')
 @Public()
 @UseGuards(ThrottlerGuard, PublicRestaurantResolverGuard)
+@RequiresFeature('QR_MENU')
 @Controller('public/order-requests')
 export class PublicOrderRequestsController {
   constructor(

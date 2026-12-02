@@ -39,6 +39,12 @@ export class TableResponse {
   @ApiProperty({ enum: ['AVAILABLE', 'OCCUPIED', 'RESERVED', 'CLEANING', 'DISABLED'] })
   status!: string;
   @ApiProperty({ nullable: true, type: String }) qrIdentifier!: string | null;
+  @ApiProperty({ enum: ['TABLE', 'ROOM'] }) kind!: string;
+  @ApiProperty({ nullable: true, type: Number, description: 'ROOM: minor units per started hour.' })
+  hourlyRateAmount!: number | null;
+  @ApiProperty() graceMinutes!: number;
+  @ApiProperty({ nullable: true, type: String }) timeAdgCode!: string | null;
+  @ApiProperty({ nullable: true, type: String }) timeDep!: string | null;
 
   static from(t: RestaurantTable): TableResponse {
     return {
@@ -50,6 +56,11 @@ export class TableResponse {
       seatCapacity: t.seatCapacity,
       status: t.status,
       qrIdentifier: t.qrIdentifier,
+      kind: t.kind,
+      hourlyRateAmount: t.hourlyRateAmount,
+      graceMinutes: t.graceMinutes,
+      timeAdgCode: t.timeAdgCode,
+      timeDep: t.timeDep,
     };
   }
 }

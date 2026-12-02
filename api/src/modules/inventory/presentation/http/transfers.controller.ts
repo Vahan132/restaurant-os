@@ -23,6 +23,7 @@ import {
 } from '../../application/dto/transfer-responses';
 import { GetTransferUseCase } from '../../application/queries/get-transfer.usecase';
 import { ListTransfersUseCase } from '../../application/queries/list-transfers.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 const TRANSFER_CREATE = PERMISSIONS.INVENTORY_TRANSFER_CREATE;
@@ -30,6 +31,7 @@ const TRANSFER_CREATE = PERMISSIONS.INVENTORY_TRANSFER_CREATE;
 @ApiTags('inventory-transfers')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/transfers')
 export class InventoryTransfersController {
   constructor(

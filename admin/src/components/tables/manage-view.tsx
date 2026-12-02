@@ -26,6 +26,9 @@ import { STATUS_STYLE } from '@/lib/tables/status-style';
 import type { TableStatus } from '@/lib/tables/transitions';
 import { useFloors, useTables, useTablesInvalidation } from '@/lib/tables/use-tables-data';
 import { toast } from '@/stores/toast';
+import { formatMoney } from '@/lib/money';
+import { useRestaurant } from '@/lib/restaurant/use-restaurant';
+import { roomOf } from '@/lib/tables/room';
 
 function FloorsPanel({
   selectedId,
@@ -282,7 +285,10 @@ function TablesPanel({ floorId, floors }: { floorId: string; floors: FloorRespon
             <tbody>
               {tables.map((table) => (
                 <tr key={table.id} className="border-b border-gray-100">
-                  <td className="py-2 pr-3 font-medium text-gray-800">{table.name}</td>
+                  <td className="py-2 pr-3 font-medium text-gray-800">
+                    {table.name}
+                    <RoomTag table={table} />
+                  </td>
                   <td className="py-2 pr-3 text-gray-700">{table.seatCapacity}</td>
                   <td className="py-2 pr-3">
                     <span
@@ -366,5 +372,18 @@ export function ManageView() {
         )}
       </div>
     </div>
+  );
+}
+
+/** ROOMS-1: "Room · 5,000 ֏/h" next to a room's name. */
+function RoomTag({ table }: { table: TableResponse }) {
+  const t = useTranslations('tables');
+  const currency = useRestaurant().data?.currency ?? 'AMD';
+  const room = roomOf(table);
+  if (room.kind !== 'ROOM') return null;
+  return (
+    <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800">
+      {t('room.tag', { rate: formatMoney(room.hourlyRateAmount ?? 0, currency) })}
+    </span>
   );
 }

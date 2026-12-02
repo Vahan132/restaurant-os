@@ -44,7 +44,9 @@
     "noAccessBody": "This account does not have permission to use the Kitchen Display. Ask an administrator to grant KDS access.",
     "noAccessHereBody": "This account does not have Kitchen Display access at this branch. Choose a branch where you have access, or ask an administrator.",
     "changeBranch": "Change branch",
-    "logout": "Log out"
+    "logout": "Log out",
+    "featureOffTitle": "Kitchen display is off",
+    "featureOffBody": "The kitchen display is not included in this restaurant’s plan. Contact ArtRestOS support to enable it."
   },
   "setup": {
     "title": "Set up this screen",

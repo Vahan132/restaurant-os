@@ -405,7 +405,15 @@ function effectiveListingFragment(): Prisma.BranchWhereInput {
       consumerListingSuppressed: false,
       status: 'ACTIVE',
       deletedAt: null,
-      organization: { status: { not: 'SUSPENDED' }, deletedAt: null },
+      organization: {
+        status: { not: 'SUSPENDED' },
+        deletedAt: null,
+        // FEATURES-1: the CONSUMER_APP feature must be on (null = not computed yet → on).
+        OR: [
+          { enabledFeatures: { equals: Prisma.DbNull } },
+          { enabledFeatures: { array_contains: ['CONSUMER_APP'] } },
+        ],
+      },
     },
   };
 }

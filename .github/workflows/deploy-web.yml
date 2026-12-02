@@ -27,6 +27,7 @@ on:
       - 'mobile-reservation/**'
       - 'ArtRestOS-logo-kit/**'
       - 'docs/mobile-apps-build.md'
+      - '.github/workflows/mobile-build.yml'
   workflow_dispatch: {}
 
 permissions:

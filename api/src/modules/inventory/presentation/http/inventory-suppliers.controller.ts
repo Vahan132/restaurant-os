@@ -26,6 +26,7 @@ import {
 } from '../../application/dto/supplier.dto';
 import { SupplierResponse } from '../../application/dto/responses';
 import { ListSuppliersUseCase } from '../../application/queries/list-suppliers.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 // IIKO-PERM-1: suppliers have their own right (iiko B_CTR / B_SUPP).
@@ -34,6 +35,7 @@ const MANAGE = PERMISSIONS.INVENTORY_SUPPLIER_MANAGE;
 @ApiTags('inventory-suppliers')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/suppliers')
 export class InventorySuppliersController {
   constructor(

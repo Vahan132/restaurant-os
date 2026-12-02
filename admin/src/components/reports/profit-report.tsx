@@ -7,6 +7,7 @@ import { useReportExportControllerGetProfit } from '@/api/generated/reports/repo
 import type { ProfitTotalsResponse } from '@/api/generated/model';
 import { useReportExport } from '@/components/reports/export-context';
 import { Button } from '@/components/ui/button';
+import { useFeatures } from '@/lib/features/use-features';
 import { formatMoney } from '@/lib/money';
 import { downloadProfitXlsx } from '@/lib/reports/xlsx-export';
 
@@ -38,6 +39,9 @@ export function ProfitReport({
   currency: string;
 }) {
   const t = useTranslations('reports.profit');
+  // FEATURES-1: expenses live under Inventory → Write-offs.
+  const features = useFeatures();
+  const hasExpenses = features.has('EXPENSES') && features.has('INVENTORY');
   const exporter = useReportExport();
   const q = useReportExportControllerGetProfit(
     { from, to, branchId: exporter?.branchId },
@@ -58,12 +62,14 @@ export function ProfitReport({
           <p className="text-xs text-gray-500">{t('hint')}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link
-            href="/inventory/write-offs?tab=expenses"
-            className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-50"
-          >
-            {t('manageExpenses')}
-          </Link>
+          {hasExpenses && (
+            <Link
+              href="/inventory/write-offs?tab=expenses"
+              className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-50"
+            >
+              {t('manageExpenses')}
+            </Link>
+          )}
           <Button
             variant="primary"
             disabled={!exporter || exporter.busy}

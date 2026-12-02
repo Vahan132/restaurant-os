@@ -10,6 +10,7 @@ import { ProfileTab } from '@/components/settings/profile-tab';
 import { SecurityTab } from '@/components/settings/security-tab';
 import { Can } from '@/components/auth/can';
 import { useEdgeMode } from '@/lib/edge/use-edge-mode';
+import { useFeatures } from '@/lib/features/use-features';
 import { PERMISSIONS } from '@/lib/permissions';
 
 // Branch management moved to its own screen (/branches, gated BRANCH_MANAGE).
@@ -29,7 +30,14 @@ export function SettingsManager() {
   ];
   // HDM-EDGE-1: on the local hub only the HDM tab is available (the hub talks to
   // the device; everything else is cloud-only).
-  const tabs = isEdge ? allTabs.filter((x) => x.key === 'fiscal') : allTabs;
+  // FEATURES-1: switched-off features lose their tab.
+  const features = useFeatures();
+  const featureTabs = allTabs.filter(
+    (x) =>
+      (x.key !== 'payments' || features.has('ONLINE_PAYMENTS')) &&
+      (x.key !== 'fiscal' || features.has('FISCAL_HDM')),
+  );
+  const tabs = isEdge ? featureTabs.filter((x) => x.key === 'fiscal') : featureTabs;
   const tab: Tab = isEdge ? 'fiscal' : selected;
 
   return (
@@ -63,8 +71,8 @@ export function SettingsManager() {
 
       {tab === 'profile' && <ProfileTab />}
       {tab === 'operations' && <OperationsTab />}
-      {tab === 'payments' && <PaymentsTab />}
-      {tab === 'fiscal' && <FiscalTab />}
+      {tab === 'payments' && features.has('ONLINE_PAYMENTS') && <PaymentsTab />}
+      {tab === 'fiscal' && features.has('FISCAL_HDM') && <FiscalTab />}
       {tab === 'security' && <SecurityTab />}
     </div>
   );

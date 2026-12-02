@@ -22,6 +22,7 @@ import { SetCountedOnHandDto } from '../../application/dto/location.dto';
 import { AdjustmentResultResponse, StockMovementResponse } from '../../application/dto/responses';
 import { CountAdjustmentResultResponse } from '../../application/dto/location-responses';
 import { ListAdjustmentsUseCase } from '../../application/queries/list-adjustments.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 const ADJUSTMENT_CREATE = PERMISSIONS.INVENTORY_ADJUSTMENT_CREATE;
@@ -29,6 +30,7 @@ const ADJUSTMENT_CREATE = PERMISSIONS.INVENTORY_ADJUSTMENT_CREATE;
 @ApiTags('inventory-adjustments')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/adjustments')
 export class AdjustmentsController {
   constructor(

@@ -15,6 +15,7 @@ import { SplitEvenControl } from './SplitEvenControl';
 import { SplitItemsSheet } from './SplitItemsSheet';
 import { Receipt } from './Receipt';
 import { FiscalControl } from './FiscalControl';
+import { RoomTimerForTable } from '@/components/rooms/RoomTimerForTable';
 
 /** Core checkout screen: bill summary + payments + splits + close + receipt. */
 export function CheckoutScreen({ orderId }: { orderId: string }) {
@@ -84,6 +85,9 @@ export function CheckoutScreen({ orderId }: { orderId: string }) {
           <OrderRequestsBell />
         </div>
       </header>
+
+      {/* ROOMS-1: stop the room clock before closing (the API refuses otherwise). */}
+      {!closed && !cancelled ? <RoomTimerForTable tableId={order.tableId} compact /> : null}
 
       {cancelled ? (
         <Notice text={t('orderCancelledNotice')} onHome={() => router.push('/')} homeLabel={t('backHome')} />

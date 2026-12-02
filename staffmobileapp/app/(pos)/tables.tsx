@@ -12,6 +12,19 @@ import { useActiveBranch } from '@/lib/useBranches';
 import { Button, Chip, ErrorState, H1, Loading, P, Row, Screen } from '@/components/ui';
 import { ConnectionDot } from '@/components/ConnectionDot';
 import { colors, radii, space, tableStatusColor } from '@/theme';
+import { useRouter } from 'expo-router';
+import type { ApiError } from '@/api/mutator';
+import { useFeature } from '@/lib/useFeatures';
+import {
+  elapsedLabel,
+  isRoom,
+  liveHours,
+  roomRate,
+  useNow,
+  useRoomTimerActions,
+  useRoomTimers,
+  type RoomTimer,
+} from '@/lib/useRoomTimers';
 
 /** Table select home (mobile port of TableSelectHome). */
 export default function TablesScreen() {
@@ -32,10 +45,28 @@ export default function TablesScreen() {
   const allFloors = useMemo(() => floors ?? [], [floors]);
   const visible = floorId === 'all' ? allFloors : allFloors.filter((f) => f.id === floorId);
 
+  // ROOMS-1: running room clocks; tapping a free room starts its clock.
+  const roomsOn = useFeature('ROOMS');
+  const { byTable: timers } = useRoomTimers();
+  const roomActions = useRoomTimerActions();
+  const tr = useTranslations('rooms');
+  const router = useRouter();
+  const now = useNow(30_000);
+
+  async function startRoom(table: TableResponse) {
+    try {
+      const timer = await roomActions.start.mutateAsync(table.id);
+      router.push(`/orders/${timer.orderId}`);
+    } catch (e) {
+      toast.error(tr('failed'), (e as ApiError)?.message);
+    }
+  }
+
   function onSelect(table: TableResponse) {
     switch (table.status) {
       case 'AVAILABLE':
-        void flow.openDineIn(table.id);
+        if (roomsOn && isRoom(table)) void startRoom(table);
+        else void flow.openDineIn(table.id);
         break;
       case 'OCCUPIED':
         void flow.resume(table.id, orders.ordersByTableId.get(table.id));
@@ -122,7 +153,9 @@ export default function TablesScreen() {
                     width={tileWidth}
                     table={table}
                     order={orders.ordersByTableId.get(table.id)}
-                    busy={flow.isBusy(table.id)}
+                    busy={flow.isBusy(table.id) || (roomActions.start.isPending && roomActions.start.variables === table.id)}
+                    timer={timers.get(table.id)}
+                    now={now}
                     dimmed={mine && table.status === 'OCCUPIED' && !orders.ordersByTableId.get(table.id)}
                     onPress={() => onSelect(table)}
                   />
@@ -156,19 +189,25 @@ function TableTile({
   busy,
   dimmed,
   width,
+  timer,
+  now,
   onPress,
 }: {
   table: TableResponse;
   order?: OrderResponse;
   busy: boolean;
+  timer?: RoomTimer;
+  now: number;
   dimmed?: boolean;
   width: number;
   onPress: () => void;
 }) {
   const t = useTranslations('home');
   const tt = useTranslations('table');
+  const trm = useTranslations('rooms');
   const { format } = useMoney();
   const color = tableStatusColor[table.status] ?? colors.textFaint;
+  const room = isRoom(table);
   return (
     <Pressable
       onPress={onPress}
@@ -191,6 +230,12 @@ function TableTile({
         </Text>
         {busy ? <ActivityIndicator size="small" color={colors.text} /> : null}
       </Row>
+      {timer ? (
+        <Text style={{ color: colors.warn, fontSize: 14, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+          ⏱ {elapsedLabel(timer.startedAt, now)} ·{' '}
+          {format(liveHours(timer.startedAt, timer.graceMinutes, now) * timer.hourlyRateAmount)}
+        </Text>
+      ) : null}
       {order ? (
         <View>
           <Text style={{ color: colors.text, fontSize: 13, fontWeight: '700' }}>
@@ -199,7 +244,9 @@ function TableTile({
           <Text style={{ color: colors.text, fontSize: 13 }}>{format(order.totals.totalAmount)}</Text>
         </View>
       ) : (
-        <Text style={{ color: colors.textMuted, fontSize: 12 }}>{t('seats', { count: table.seatCapacity })}</Text>
+        <Text style={{ color: colors.textMuted, fontSize: 12 }}>
+          {room ? trm('perHour', { rate: format(roomRate(table)) }) : t('seats', { count: table.seatCapacity })}
+        </Text>
       )}
       <Text style={{ color, fontSize: 11, fontWeight: '800', textTransform: 'uppercase' }}>
         {tt(`status.${table.status}`)}

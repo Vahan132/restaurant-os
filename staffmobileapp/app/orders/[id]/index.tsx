@@ -18,6 +18,7 @@ import { OrderPane } from '@/components/order/OrderPane';
 import { ModifierSheet } from '@/components/order/ModifierSheet';
 import { ActionsSheet, DiscountSheet, MoveTableSheet, ReasonSheet, type ActionKey } from '@/components/order/Sheets';
 import { colors, space } from '@/theme';
+import { RoomTimerForTable } from '@/components/rooms/RoomTimerBar';
 
 /** Order builder: menu + current order (side-by-side on tablets, tabs on phones). */
 export default function OrderScreen() {
@@ -141,6 +142,8 @@ export default function OrderScreen() {
           ) : null}
         </Row>
       </View>
+      {/* ROOMS-1: hourly room clock (rooms only). */}
+      {open ? <RoomTimerForTable tableId={order.tableId} /> : null}
       <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column', padding: space.lg, paddingTop: space.sm, gap: space.lg }}>
         {open && (wide || tab === 'menu') ? (
           <View style={{ flex: wide ? 3 : 1 }}>

@@ -105,6 +105,72 @@
         ]
       }
     },
+    "/auth/verify-email": {
+      "post": {
+        "operationId": "AuthController_verifyEmail",
+        "summary": "Confirm a signup email address with the emailed token.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyEmailDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyEmailResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/auth/resend-verification": {
+      "post": {
+        "operationId": "AuthController_resendVerification",
+        "summary": "Email the signup confirmation link again (always 200; never reveals existence).",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResendVerificationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "success": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/auth/reset-password": {
       "post": {
         "operationId": "AuthController_resetPassword",
@@ -961,6 +1027,90 @@
         ]
       }
     },
+    "/staff-pins/{userId}/pin": {
+      "get": {
+        "operationId": "StaffPinsController_reveal",
+        "summary": "Show a staff member's current PIN (audited).",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "description": "The staff user whose current PIN to show.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "pin": "482913"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing staff.pin.manage permission."
+          }
+        },
+        "tags": [
+          "staff-pins"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/staff-pins/{userId}/unlock": {
+      "post": {
+        "operationId": "StaffPinsController_unlock",
+        "summary": "Unlock a locked-out staff PIN (keeps the same PIN).",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "description": "The staff user whose PIN lockout to clear.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "success": true
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing staff.pin.manage permission."
+          }
+        },
+        "tags": [
+          "staff-pins"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
     "/staff-pins/{userId}": {
       "post": {
         "operationId": "StaffPinsController_create",
@@ -1083,6 +1233,39 @@
         ]
       }
     },
+    "/staff-pins/status": {
+      "get": {
+        "operationId": "StaffPinStatusController_status",
+        "summary": "This branch's staff and their PIN status (locked / failed attempts).",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": [
+                    {
+                      "userId": "u1",
+                      "fullName": "Ann",
+                      "locked": true
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "staff-pins"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
     "/auth/staff-picker": {
       "get": {
         "operationId": "PinAuthController_staffPicker",
@@ -1193,6 +1376,56 @@
         },
         "tags": [
           "edge"
+        ]
+      }
+    },
+    "/edge/device-key": {
+      "get": {
+        "operationId": "EdgeController_deviceKey",
+        "parameters": [
+          {
+            "name": "surface",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Baked hub device secret for a POS/KDS surface (EDGE only)."
+          }
+        },
+        "tags": [
+          "edge"
+        ]
+      }
+    },
+    "/features": {
+      "get": {
+        "operationId": "FeaturesController_list",
+        "summary": "Feature codes enabled for the current account.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnabledFeaturesResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "features"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
         ]
       }
     },
@@ -3361,6 +3594,55 @@
         ]
       }
     },
+    "/floors/{id}/layout": {
+      "put": {
+        "operationId": "FloorsController_setLayout",
+        "summary": "Save (or clear with null) the floor room plan.",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetFloorLayoutDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FloorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing TABLE_MANAGE permission."
+          }
+        },
+        "tags": [
+          "floors"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
     "/floors/{id}/status": {
       "patch": {
         "operationId": "FloorsController_status",
@@ -3881,6 +4163,168 @@
         ]
       }
     },
+    "/fiscal/device/probe": {
+      "post": {
+        "operationId": "FiscalDeviceController_probe",
+        "summary": "Test the HDM connection (fn 1, prints nothing): operators + departments.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HdmProbeResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "fiscal"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/fiscal/device/test-login": {
+      "post": {
+        "operationId": "FiscalDeviceController_testLogin",
+        "summary": "Verify the HDM operator code + PIN (login → logout, prints nothing).",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HdmOkResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "fiscal"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/fiscal/device/print-last-copy": {
+      "post": {
+        "operationId": "FiscalDeviceController_printLastCopy",
+        "summary": "Reprint a copy of the last fiscal receipt on the HDM.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HdmOkResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "fiscal"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/fiscal/device/report/x": {
+      "post": {
+        "operationId": "FiscalDeviceController_xReport",
+        "summary": "Print an X report (interim, does not close the shift) on the HDM.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HdmOkResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "fiscal"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/fiscal/device/report/z": {
+      "post": {
+        "operationId": "FiscalDeviceController_zReport",
+        "summary": "Print a Z report (CLOSES the fiscal shift) on the HDM. Manager only.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HdmOkResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "fiscal"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/fiscal/device/sync": {
+      "post": {
+        "operationId": "FiscalDeviceController_sync",
+        "summary": "Synchronise the HDM with the tax service (fixes errors 155/156).",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HdmOkResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "fiscal"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
     "/fiscal/departments": {
       "get": {
         "operationId": "TenantFiscalController_departments",
@@ -3903,6 +4347,433 @@
         },
         "tags": [
           "fiscal"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/fiscal/settings": {
+      "get": {
+        "operationId": "BranchFiscalSettingsController_get",
+        "summary": "This branch's HDM settings (secrets never returned).",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BranchFiscalSettingsResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "fiscal"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/fiscal/settings/hdm": {
+      "put": {
+        "operationId": "BranchFiscalSettingsController_saveHdm",
+        "summary": "Save this branch's HDM device (IP/port/password/operator/PIN, print mode).",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveBranchHdmDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BranchFiscalSettingsResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "fiscal"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/fiscal/settings/departments": {
+      "put": {
+        "operationId": "BranchFiscalSettingsController_saveDepartments",
+        "summary": "Replace this branch's HDM departments (used by menu items).",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveBranchFiscalDepartmentsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BranchFiscalSettingsResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "fiscal"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/audit-logs": {
+      "get": {
+        "operationId": "AuditController_list",
+        "summary": "List audit logs (branch-scoped; newest first; combinable filters).",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "From timestamp (ISO 8601, inclusive). Must be <= `to`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "To timestamp (ISO 8601, inclusive). Must be >= `from`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "action",
+            "required": false,
+            "in": "query",
+            "description": "Action type filter (validated against recorded actions).",
+            "schema": {
+              "enum": [
+                "USER_LOGGED_IN",
+                "USER_CREATED",
+                "USER_BLOCKED",
+                "USER_UNBLOCKED",
+                "MENU_ITEM_CREATED",
+                "MENU_ITEM_PRICE_CHANGED",
+                "MENU_ITEM_DELETED",
+                "ORDER_CANCELLED",
+                "ORDER_ITEM_CANCELLED",
+                "DISCOUNT_APPLIED",
+                "DISCOUNT_STEP_UP_AUTHORIZED",
+                "DISCOUNT_STEP_UP_FAILED",
+                "PAYMENT_RECORDED",
+                "ORDER_CLOSED",
+                "RESERVATION_CANCELLED",
+                "RESERVATION_NO_SHOW",
+                "ORGANIZATION_PROVISIONED",
+                "ORGANIZATION_SUSPENDED",
+                "SUBSCRIPTION_STATUS_CHANGED",
+                "DEVICE_ENROLLED",
+                "DEVICE_REVOKED",
+                "STAFF_PIN_CREATED",
+                "STAFF_PIN_RESET",
+                "STAFF_PIN_REVOKED",
+                "STAFF_PIN_LOCKED_OUT",
+                "BRANCH_IP_POLICY_CHANGED",
+                "ADMIN_LOGIN_POLICY_CHANGED",
+                "INVENTORY_COUNT_ADJUSTED",
+                "INVENTORY_TRANSFERRED",
+                "INVENTORY_PROCESS_RUN"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "role",
+            "required": false,
+            "in": "query",
+            "description": "Actor's role code filter (system role codes).",
+            "schema": {
+              "enum": [
+                "OWNER",
+                "MANAGER",
+                "WAITER",
+                "CASHIER",
+                "KITCHEN_STAFF",
+                "CHEF",
+                "SOUS_CHEF",
+                "RECEPTIONIST",
+                "BRANCH_SCOPED"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "branchId",
+            "required": false,
+            "in": "query",
+            "description": "Branch id filter (within the caller’s reachable scope).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "actorId",
+            "required": false,
+            "in": "query",
+            "description": "Actor (employee) id filter.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entityType",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entityId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuditLogResponse"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing AUDIT_VIEW permission, or branch out of scope."
+          }
+        },
+        "tags": [
+          "audit"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/audit-logs/export": {
+      "get": {
+        "operationId": "AuditController_export",
+        "summary": "Export audit logs as CSV (same filters as the list — what you see is what you export).",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "From timestamp (ISO 8601, inclusive). Must be <= `to`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "To timestamp (ISO 8601, inclusive). Must be >= `from`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "action",
+            "required": false,
+            "in": "query",
+            "description": "Action type filter (validated against recorded actions).",
+            "schema": {
+              "enum": [
+                "USER_LOGGED_IN",
+                "USER_CREATED",
+                "USER_BLOCKED",
+                "USER_UNBLOCKED",
+                "MENU_ITEM_CREATED",
+                "MENU_ITEM_PRICE_CHANGED",
+                "MENU_ITEM_DELETED",
+                "ORDER_CANCELLED",
+                "ORDER_ITEM_CANCELLED",
+                "DISCOUNT_APPLIED",
+                "DISCOUNT_STEP_UP_AUTHORIZED",
+                "DISCOUNT_STEP_UP_FAILED",
+                "PAYMENT_RECORDED",
+                "ORDER_CLOSED",
+                "RESERVATION_CANCELLED",
+                "RESERVATION_NO_SHOW",
+                "ORGANIZATION_PROVISIONED",
+                "ORGANIZATION_SUSPENDED",
+                "SUBSCRIPTION_STATUS_CHANGED",
+                "DEVICE_ENROLLED",
+                "DEVICE_REVOKED",
+                "STAFF_PIN_CREATED",
+                "STAFF_PIN_RESET",
+                "STAFF_PIN_REVOKED",
+                "STAFF_PIN_LOCKED_OUT",
+                "BRANCH_IP_POLICY_CHANGED",
+                "ADMIN_LOGIN_POLICY_CHANGED",
+                "INVENTORY_COUNT_ADJUSTED",
+                "INVENTORY_TRANSFERRED",
+                "INVENTORY_PROCESS_RUN"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "role",
+            "required": false,
+            "in": "query",
+            "description": "Actor's role code filter (system role codes).",
+            "schema": {
+              "enum": [
+                "OWNER",
+                "MANAGER",
+                "WAITER",
+                "CASHIER",
+                "KITCHEN_STAFF",
+                "CHEF",
+                "SOUS_CHEF",
+                "RECEPTIONIST",
+                "BRANCH_SCOPED"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "branchId",
+            "required": false,
+            "in": "query",
+            "description": "Branch id filter (within the caller’s reachable scope).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "actorId",
+            "required": false,
+            "in": "query",
+            "description": "Actor (employee) id filter.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entityType",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entityId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV file of the filtered audit logs."
+          },
+          "403": {
+            "description": "Missing AUDIT_VIEW permission, or branch out of scope."
+          }
+        },
+        "tags": [
+          "audit"
         ],
         "security": [
           {
@@ -5027,6 +5898,47 @@
         ]
       }
     },
+    "/public/qr/orders/{orderId}/start-payment": {
+      "post": {
+        "operationId": "PublicQrOrdersController_startPayment",
+        "summary": "Begin online payment (PAYNET-1): REDIRECT → send the buyer to checkoutUrl; CONFIRM → call confirm-payment now.",
+        "parameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartOnlinePaymentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartOnlinePaymentResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "public"
+        ]
+      }
+    },
     "/public/qr/orders/{orderId}/confirm-payment": {
       "post": {
         "operationId": "PublicQrOrdersController_confirm",
@@ -5231,6 +6143,153 @@
         "security": [
           {
             "bearer": []
+          }
+        ]
+      }
+    },
+    "/rooms/timers": {
+      "get": {
+        "operationId": "RoomTimersController_running",
+        "summary": "Running room timers of the active branch (live hours + amount).",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RoomTimerResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "rooms"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/rooms/{tableId}/timer/start": {
+      "post": {
+        "operationId": "RoomTimersController_startTimer",
+        "summary": "Start a room's timer (opens the room's tab if there is none).",
+        "parameters": [
+          {
+            "name": "tableId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoomTimerResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing ORDER_CREATE permission."
+          }
+        },
+        "tags": [
+          "rooms"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/rooms/{tableId}/timer/stop": {
+      "post": {
+        "operationId": "RoomTimersController_stopTimer",
+        "summary": "Stop the timer and add the hours to the room tab.",
+        "parameters": [
+          {
+            "name": "tableId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoomTimerResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing ORDER_EDIT permission."
+          }
+        },
+        "tags": [
+          "rooms"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/rooms/{tableId}/timer/discard": {
+      "post": {
+        "operationId": "RoomTimersController_discardTimer",
+        "summary": "Stop the timer WITHOUT charging (started by mistake).",
+        "parameters": [
+          {
+            "name": "tableId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoomTimerResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing ORDER_CANCEL permission."
+          }
+        },
+        "tags": [
+          "rooms"
+        ],
+        "security": [
+          {
+            "access-token": []
           }
         ]
       }
@@ -5516,6 +6575,46 @@
         ]
       }
     },
+    "/inventory/items/adopt-bulk": {
+      "post": {
+        "operationId": "InventoryItemsController_adoptBulk",
+        "summary": "Adopt many catalog items into this branch (selected ids, or all matching). Already-adopted items are skipped.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkAdoptCatalogItemsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkAdoptCatalogItemsResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing inventory:item:manage permission."
+          }
+        },
+        "tags": [
+          "inventory-items"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
     "/inventory/items/{id}/consumption-location": {
       "patch": {
         "operationId": "InventoryItemsController_setConsumptionLocationRoute",
@@ -5731,6 +6830,36 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/CatalogBrowseItemResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "catalog-browse"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/catalog/items/categories": {
+      "get": {
+        "operationId": "CatalogBrowseController_categories",
+        "summary": "Catalog categories (for the browse filter), in display order.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CatalogBrowseCategoryOptionResponse"
                   }
                 }
               }
@@ -8503,6 +9632,132 @@
         ]
       }
     },
+    "/payments/settings": {
+      "get": {
+        "operationId": "PaymentSettingsController_get",
+        "summary": "This branch's online payment (Paynet) settings — never returns secrets.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentSettingsResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "payments"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "PaymentSettingsController_save",
+        "summary": "Save Paynet settings (secret key + webhook secret are write-only).",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePaymentSettingsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentSettingsResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "payments"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/payments/settings/check": {
+      "post": {
+        "operationId": "PaymentSettingsController_check",
+        "summary": "Check the saved Paynet key against Paynet (harmless read).",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentCheckResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "payments"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
+    "/payments/settings/test-payment": {
+      "post": {
+        "operationId": "PaymentSettingsController_testPayment",
+        "summary": "Create a SANDBOX payment (sk_test_ keys only) and return its checkout URL.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestPaymentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestPaymentResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "payments"
+        ],
+        "security": [
+          {
+            "access-token": []
+          }
+        ]
+      }
+    },
     "/consumer/auth/google": {
       "post": {
         "operationId": "ConsumerAuthController_signInWithGoogle",
@@ -11247,332 +12502,6 @@
         ]
       }
     },
-    "/audit-logs": {
-      "get": {
-        "operationId": "AuditController_list",
-        "summary": "List audit logs (branch-scoped; newest first; combinable filters).",
-        "parameters": [
-          {
-            "name": "page",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "minimum": 1,
-              "default": 1,
-              "type": "number"
-            }
-          },
-          {
-            "name": "limit",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "minimum": 1,
-              "maximum": 100,
-              "default": 20,
-              "type": "number"
-            }
-          },
-          {
-            "name": "from",
-            "required": false,
-            "in": "query",
-            "description": "From timestamp (ISO 8601, inclusive). Must be <= `to`.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "to",
-            "required": false,
-            "in": "query",
-            "description": "To timestamp (ISO 8601, inclusive). Must be >= `from`.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "action",
-            "required": false,
-            "in": "query",
-            "description": "Action type filter (validated against recorded actions).",
-            "schema": {
-              "enum": [
-                "USER_LOGGED_IN",
-                "USER_CREATED",
-                "USER_BLOCKED",
-                "USER_UNBLOCKED",
-                "MENU_ITEM_CREATED",
-                "MENU_ITEM_PRICE_CHANGED",
-                "MENU_ITEM_DELETED",
-                "ORDER_CANCELLED",
-                "ORDER_ITEM_CANCELLED",
-                "DISCOUNT_APPLIED",
-                "DISCOUNT_STEP_UP_AUTHORIZED",
-                "DISCOUNT_STEP_UP_FAILED",
-                "PAYMENT_RECORDED",
-                "ORDER_CLOSED",
-                "RESERVATION_CANCELLED",
-                "RESERVATION_NO_SHOW",
-                "ORGANIZATION_PROVISIONED",
-                "ORGANIZATION_SUSPENDED",
-                "SUBSCRIPTION_STATUS_CHANGED",
-                "DEVICE_ENROLLED",
-                "DEVICE_REVOKED",
-                "STAFF_PIN_CREATED",
-                "STAFF_PIN_RESET",
-                "STAFF_PIN_REVOKED",
-                "STAFF_PIN_LOCKED_OUT",
-                "BRANCH_IP_POLICY_CHANGED",
-                "ADMIN_LOGIN_POLICY_CHANGED",
-                "INVENTORY_COUNT_ADJUSTED",
-                "INVENTORY_TRANSFERRED",
-                "INVENTORY_PROCESS_RUN"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "role",
-            "required": false,
-            "in": "query",
-            "description": "Actor's role code filter (system role codes).",
-            "schema": {
-              "enum": [
-                "OWNER",
-                "MANAGER",
-                "WAITER",
-                "CASHIER",
-                "KITCHEN_STAFF",
-                "CHEF",
-                "SOUS_CHEF",
-                "RECEPTIONIST",
-                "BRANCH_SCOPED"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "branchId",
-            "required": false,
-            "in": "query",
-            "description": "Branch id filter (within the caller’s reachable scope).",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "actorId",
-            "required": false,
-            "in": "query",
-            "description": "Actor (employee) id filter.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "entityType",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "entityId",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/AuditLogResponse"
-                  }
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Missing AUDIT_VIEW permission, or branch out of scope."
-          }
-        },
-        "tags": [
-          "audit"
-        ],
-        "security": [
-          {
-            "access-token": []
-          }
-        ]
-      }
-    },
-    "/audit-logs/export": {
-      "get": {
-        "operationId": "AuditController_export",
-        "summary": "Export audit logs as CSV (same filters as the list — what you see is what you export).",
-        "parameters": [
-          {
-            "name": "page",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "minimum": 1,
-              "default": 1,
-              "type": "number"
-            }
-          },
-          {
-            "name": "limit",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "minimum": 1,
-              "maximum": 100,
-              "default": 20,
-              "type": "number"
-            }
-          },
-          {
-            "name": "from",
-            "required": false,
-            "in": "query",
-            "description": "From timestamp (ISO 8601, inclusive). Must be <= `to`.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "to",
-            "required": false,
-            "in": "query",
-            "description": "To timestamp (ISO 8601, inclusive). Must be >= `from`.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "action",
-            "required": false,
-            "in": "query",
-            "description": "Action type filter (validated against recorded actions).",
-            "schema": {
-              "enum": [
-                "USER_LOGGED_IN",
-                "USER_CREATED",
-                "USER_BLOCKED",
-                "USER_UNBLOCKED",
-                "MENU_ITEM_CREATED",
-                "MENU_ITEM_PRICE_CHANGED",
-                "MENU_ITEM_DELETED",
-                "ORDER_CANCELLED",
-                "ORDER_ITEM_CANCELLED",
-                "DISCOUNT_APPLIED",
-                "DISCOUNT_STEP_UP_AUTHORIZED",
-                "DISCOUNT_STEP_UP_FAILED",
-                "PAYMENT_RECORDED",
-                "ORDER_CLOSED",
-                "RESERVATION_CANCELLED",
-                "RESERVATION_NO_SHOW",
-                "ORGANIZATION_PROVISIONED",
-                "ORGANIZATION_SUSPENDED",
-                "SUBSCRIPTION_STATUS_CHANGED",
-                "DEVICE_ENROLLED",
-                "DEVICE_REVOKED",
-                "STAFF_PIN_CREATED",
-                "STAFF_PIN_RESET",
-                "STAFF_PIN_REVOKED",
-                "STAFF_PIN_LOCKED_OUT",
-                "BRANCH_IP_POLICY_CHANGED",
-                "ADMIN_LOGIN_POLICY_CHANGED",
-                "INVENTORY_COUNT_ADJUSTED",
-                "INVENTORY_TRANSFERRED",
-                "INVENTORY_PROCESS_RUN"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "role",
-            "required": false,
-            "in": "query",
-            "description": "Actor's role code filter (system role codes).",
-            "schema": {
-              "enum": [
-                "OWNER",
-                "MANAGER",
-                "WAITER",
-                "CASHIER",
-                "KITCHEN_STAFF",
-                "CHEF",
-                "SOUS_CHEF",
-                "RECEPTIONIST",
-                "BRANCH_SCOPED"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "branchId",
-            "required": false,
-            "in": "query",
-            "description": "Branch id filter (within the caller’s reachable scope).",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "actorId",
-            "required": false,
-            "in": "query",
-            "description": "Actor (employee) id filter.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "entityType",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "entityId",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "CSV file of the filtered audit logs."
-          },
-          "403": {
-            "description": "Missing AUDIT_VIEW permission, or branch out of scope."
-          }
-        },
-        "tags": [
-          "audit"
-        ],
-        "security": [
-          {
-            "access-token": []
-          }
-        ]
-      }
-    },
     "/public/restaurant": {
       "get": {
         "operationId": "PublicStorefrontController_restaurant",
@@ -12595,6 +13524,43 @@
         ]
       }
     },
+    "/platform/auth/change-password": {
+      "post": {
+        "operationId": "PlatformAuthController_changePassword",
+        "summary": "Change own password (needs the current one); signs out other sessions.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlatformChangePasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformTokensResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "platform-auth"
+        ],
+        "security": [
+          {
+            "platform-token": []
+          }
+        ]
+      }
+    },
     "/platform/auth/me": {
       "get": {
         "operationId": "PlatformAuthController_me",
@@ -12614,6 +13580,105 @@
         },
         "tags": [
           "platform-auth"
+        ],
+        "security": [
+          {
+            "platform-token": []
+          }
+        ]
+      }
+    },
+    "/platform/email-settings": {
+      "get": {
+        "operationId": "PlatformEmailController_get",
+        "summary": "Current email settings (never returns the API key).",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailSettingsResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Platform Email"
+        ],
+        "security": [
+          {
+            "platform-token": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "PlatformEmailController_update",
+        "summary": "Update email settings; a blank apiKey keeps the saved one.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEmailSettingsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailSettingsResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Platform Email"
+        ],
+        "security": [
+          {
+            "platform-token": []
+          }
+        ]
+      }
+    },
+    "/platform/email-settings/test": {
+      "post": {
+        "operationId": "PlatformEmailController_test",
+        "summary": "Send a test email from the support address.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendTestEmailDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendTestEmailResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Platform Email"
         ],
         "security": [
           {
@@ -12761,6 +13826,78 @@
         },
         "tags": [
           "platform-plans"
+        ],
+        "security": [
+          {
+            "platform-token": []
+          }
+        ]
+      }
+    },
+    "/platform/organizations/{id}/signup-review": {
+      "get": {
+        "operationId": "OrganizationsController_signupReview",
+        "summary": "Self-serve signup review: owner, email confirmation, plan, status.",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignupReviewResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "platform-organizations"
+        ],
+        "security": [
+          {
+            "platform-token": []
+          }
+        ]
+      }
+    },
+    "/platform/organizations/{id}/approve": {
+      "post": {
+        "operationId": "OrganizationsController_approve",
+        "summary": "Approve a pending self-serve signup: start the trial of the chosen plan and email the owner.",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignupReviewResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "platform-organizations"
         ],
         "security": [
           {
@@ -14017,7 +15154,7 @@
     "/platform/fiscal-config/{restaurantId}/{branchId}/device": {
       "post": {
         "operationId": "PlatformFiscalConfigController_setDeviceConfig",
-        "summary": "Set the physical-HDM device (host/port/password; password write-only).",
+        "summary": "Set the physical-HDM device (host/port/password/operator/PIN; secrets write-only).",
         "parameters": [
           {
             "name": "restaurantId",
@@ -14294,6 +15431,113 @@
         },
         "tags": [
           "Platform Fiscal Config"
+        ],
+        "security": [
+          {
+            "platform-token": []
+          }
+        ]
+      }
+    },
+    "/platform/features": {
+      "get": {
+        "operationId": "PlatformFeaturesController_catalog",
+        "summary": "Switchable features (plan modules that the apps enforce).",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeatureCatalogResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "platform-features"
+        ],
+        "security": [
+          {
+            "platform-token": []
+          }
+        ]
+      }
+    },
+    "/platform/organizations/{id}/features": {
+      "get": {
+        "operationId": "PlatformFeaturesController_get",
+        "summary": "An account's features: plan default, override, effective.",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationFeaturesResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "platform-features"
+        ],
+        "security": [
+          {
+            "platform-token": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "PlatformFeaturesController_set",
+        "summary": "Force features on/off for one account (null = follow the plan).",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetOrganizationFeaturesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationFeaturesResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "platform-features"
         ],
         "security": [
           {
@@ -15375,7 +16619,7 @@
     "/public/signup": {
       "post": {
         "operationId": "PublicAccountController_createAccount",
-        "summary": "Self-serve signup — provisions an account and auto-logs in the owner.",
+        "summary": "Self-serve signup — provisions the account and emails the owner a confirmation link.",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -15715,6 +16959,38 @@
         ]
       }
     },
+    "/edge-nodes/provision": {
+      "post": {
+        "operationId": "EdgeNodesController_provision",
+        "summary": "Provision a hub for a branch: register the node and return a ready-to-run bundle (filled .env.edge + run scripts). Secrets are shown ONCE.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProvisionHubDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProvisionHubResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "edge-nodes"
+        ]
+      }
+    },
     "/edge-nodes/pairing-code": {
       "post": {
         "operationId": "EdgeNodesController_pairingCode",
@@ -15766,6 +17042,30 @@
         ],
         "responses": {
           "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "edge-nodes"
+        ]
+      }
+    },
+    "/edge-nodes/{id}/update": {
+      "post": {
+        "operationId": "EdgeNodesController_requestHubUpdate",
+        "summary": "Ask a hub to update itself now (delivered via heartbeat).",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
             "description": ""
           }
         },
@@ -15921,6 +17221,100 @@
           }
         ]
       }
+    },
+    "/edge-sync/fiscal-kek": {
+      "post": {
+        "operationId": "EdgeHubFiscalController_fiscalKek",
+        "summary": "Deliver this hub's per-hub fiscal KEK (minted on first call).",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Missing, invalid, or revoked node token."
+          }
+        },
+        "tags": [
+          "edge-sync"
+        ],
+        "security": [
+          {
+            "edge-node-token": []
+          }
+        ]
+      }
+    },
+    "/edge-sync/fiscal-settings/hdm": {
+      "put": {
+        "operationId": "EdgeHubFiscalController_saveHdm",
+        "summary": "Save the hub branch's HDM device (relayed from the hub admin).",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HubSaveBranchHdmDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BranchFiscalSettingsResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "edge-sync"
+        ],
+        "security": [
+          {
+            "edge-node-token": []
+          }
+        ]
+      }
+    },
+    "/edge-sync/fiscal-settings/departments": {
+      "put": {
+        "operationId": "EdgeHubFiscalController_saveDepartments",
+        "summary": "Replace the hub branch's HDM departments (relayed from the hub).",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HubSaveBranchDepartmentsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BranchFiscalSettingsResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "edge-sync"
+        ],
+        "security": [
+          {
+            "edge-node-token": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -16061,6 +17455,60 @@
         "properties": {
           "email": {
             "type": "string"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "hy",
+              "ru",
+              "en"
+            ],
+            "description": "Language of the email + link."
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "VerifyEmailDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "VerifyEmailResponse": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "alreadyVerified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "email",
+          "alreadyVerified"
+        ]
+      },
+      "ResendVerificationDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "hy",
+              "ru",
+              "en"
+            ]
           }
         },
         "required": [
@@ -16596,6 +18044,21 @@
           "user",
           "branchId",
           "mustRotate"
+        ]
+      },
+      "EnabledFeaturesResponse": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "Enabled feature codes (core + switched on).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "enabled"
         ]
       },
       "RestaurantResponse": {
@@ -18338,6 +19801,11 @@
               "ACTIVE",
               "INACTIVE"
             ]
+          },
+          "layout": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true
           }
         },
         "required": [
@@ -18347,7 +19815,8 @@
           "name",
           "description",
           "displayOrder",
-          "status"
+          "status",
+          "layout"
         ]
       },
       "CreateFloorDto": {
@@ -18415,6 +19884,20 @@
           }
         }
       },
+      "SetFloorLayoutDto": {
+        "type": "object",
+        "properties": {
+          "layout": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true,
+            "description": "Room plan: { width, height, grid, room: { points: [{x,y}], color }, fixtures: [...], tables: { [tableId]: { x, y, w, h, rotation, shape } } } in cm. null clears it."
+          }
+        },
+        "required": [
+          "layout"
+        ]
+      },
       "SetFloorStatusDto": {
         "type": "object",
         "properties": {
@@ -18464,6 +19947,29 @@
           "qrIdentifier": {
             "type": "string",
             "nullable": true
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "TABLE",
+              "ROOM"
+            ]
+          },
+          "hourlyRateAmount": {
+            "type": "number",
+            "nullable": true,
+            "description": "ROOM: minor units per started hour."
+          },
+          "graceMinutes": {
+            "type": "number"
+          },
+          "timeAdgCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "timeDep": {
+            "type": "string",
+            "nullable": true
           }
         },
         "required": [
@@ -18474,7 +19980,12 @@
           "name",
           "seatCapacity",
           "status",
-          "qrIdentifier"
+          "qrIdentifier",
+          "kind",
+          "hourlyRateAmount",
+          "graceMinutes",
+          "timeAdgCode",
+          "timeDep"
         ]
       },
       "CreateTableDto": {
@@ -18496,6 +20007,33 @@
           "qrIdentifier": {
             "type": "string",
             "description": "QR identifier (unique; future QR menu)."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "TABLE",
+              "ROOM"
+            ],
+            "description": "ROOMS-1: TABLE (default) or ROOM (rented by the hour)."
+          },
+          "hourlyRateAmount": {
+            "type": "number",
+            "description": "ROOM: price per started hour, minor units.",
+            "minimum": 0
+          },
+          "graceMinutes": {
+            "type": "number",
+            "description": "ROOM: minutes over a full hour that are not charged.",
+            "minimum": 0,
+            "maximum": 59
+          },
+          "timeAdgCode": {
+            "type": "string",
+            "description": "ROOM: fiscal ATG code for the room-time line."
+          },
+          "timeDep": {
+            "type": "string",
+            "description": "ROOM: fiscal department for the room-time line."
           }
         },
         "required": [
@@ -18520,6 +20058,33 @@
           },
           "qrIdentifier": {
             "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "TABLE",
+              "ROOM"
+            ],
+            "description": "ROOMS-1: TABLE (default) or ROOM (rented by the hour)."
+          },
+          "hourlyRateAmount": {
+            "type": "number",
+            "description": "ROOM: price per started hour, minor units.",
+            "minimum": 0
+          },
+          "graceMinutes": {
+            "type": "number",
+            "description": "ROOM: minutes over a full hour that are not charged.",
+            "minimum": 0,
+            "maximum": 59
+          },
+          "timeAdgCode": {
+            "type": "string",
+            "description": "ROOM: fiscal ATG code for the room-time line."
+          },
+          "timeDep": {
+            "type": "string",
+            "description": "ROOM: fiscal department for the room-time line."
           }
         }
       },
@@ -18781,6 +20346,134 @@
           "orders"
         ]
       },
+      "HdmOperatorDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "deps": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "deps"
+        ]
+      },
+      "HdmDepartmentDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "number",
+            "description": "Taxation type reported by the HDM."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type"
+        ]
+      },
+      "HdmProbeDataDto": {
+        "type": "object",
+        "properties": {
+          "operators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HdmOperatorDto"
+            }
+          },
+          "departments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HdmDepartmentDto"
+            }
+          }
+        },
+        "required": [
+          "operators",
+          "departments"
+        ]
+      },
+      "HdmProbeResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "host": {
+            "type": "string"
+          },
+          "port": {
+            "type": "number"
+          },
+          "device": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HdmProbeDataDto"
+              }
+            ]
+          },
+          "operatorFound": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "errorCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "errorMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "responseHeaderHex": {
+            "type": "string",
+            "nullable": true
+          },
+          "hubAddresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "durationMs": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "ok",
+          "host",
+          "port",
+          "hubAddresses",
+          "durationMs"
+        ]
+      },
+      "HdmOkResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      },
       "FiscalDepartmentItemResponse": {
         "type": "object",
         "properties": {
@@ -18822,6 +20515,275 @@
         "required": [
           "fiscalActive",
           "departments"
+        ]
+      },
+      "BranchFiscalDepartmentResponse": {
+        "type": "object",
+        "properties": {
+          "dep": {
+            "type": "string"
+          },
+          "taxRegime": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "dep",
+          "taxRegime"
+        ]
+      },
+      "BranchFiscalSettingsView": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "crn": {
+            "type": "string"
+          },
+          "deviceHost": {
+            "type": "string",
+            "nullable": true
+          },
+          "devicePort": {
+            "type": "number",
+            "nullable": true
+          },
+          "deviceConfigured": {
+            "type": "boolean",
+            "description": "A device password is saved (never returned)."
+          },
+          "deviceCashierId": {
+            "type": "number",
+            "nullable": true
+          },
+          "devicePinConfigured": {
+            "type": "boolean",
+            "description": "An operator PIN is saved (never returned)."
+          },
+          "deviceUseExtPos": {
+            "type": "boolean"
+          },
+          "fiscalPrintMode": {
+            "type": "string",
+            "enum": [
+              "AUTO",
+              "MANUAL"
+            ]
+          },
+          "departments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BranchFiscalDepartmentResponse"
+            }
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "active",
+          "crn",
+          "deviceConfigured",
+          "devicePinConfigured",
+          "deviceUseExtPos",
+          "fiscalPrintMode",
+          "departments",
+          "updatedAt"
+        ]
+      },
+      "BranchFiscalSettingsResponse": {
+        "type": "object",
+        "properties": {
+          "settings": {
+            "nullable": true,
+            "description": "null = HDM not set up for this branch yet.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BranchFiscalSettingsView"
+              }
+            ]
+          }
+        }
+      },
+      "SaveBranchHdmDto": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean",
+            "description": "Print fiscal receipts for this branch through the HDM."
+          },
+          "crn": {
+            "type": "string",
+            "nullable": true,
+            "description": "HDM registration number (optional)."
+          },
+          "host": {
+            "type": "string",
+            "description": "HDM IP address on the restaurant LAN (\"ՀԴՄ IP հասցե\")."
+          },
+          "port": {
+            "type": "number",
+            "description": "HDM port (\"Պորտ\"), usually 8080.",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "password": {
+            "type": "string",
+            "description": "Integration password (\"ՀԴՄ գաղտնաբառ\"). Write-only; omit to keep."
+          },
+          "cashierId": {
+            "type": "number",
+            "nullable": true,
+            "description": "HDM operator (cashier) code."
+          },
+          "pin": {
+            "type": "string",
+            "description": "Operator PIN. Write-only; omit to keep."
+          },
+          "useExtPos": {
+            "type": "boolean",
+            "description": "Cards are taken on a separate bank terminal (default true)."
+          },
+          "printMode": {
+            "type": "string",
+            "enum": [
+              "AUTO",
+              "MANUAL"
+            ],
+            "description": "AUTO = print on payment; MANUAL = waiter presses Fiscalize."
+          }
+        },
+        "required": [
+          "active",
+          "host",
+          "port"
+        ]
+      },
+      "BranchFiscalDepartmentDto": {
+        "type": "object",
+        "properties": {
+          "dep": {
+            "type": "string",
+            "description": "HDM department number (as on the device)."
+          },
+          "taxRegime": {
+            "type": "string",
+            "description": "Tax regime / type as on the device (e.g. 1 = VAT)."
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "dep",
+          "taxRegime"
+        ]
+      },
+      "SaveBranchFiscalDepartmentsDto": {
+        "type": "object",
+        "properties": {
+          "departments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BranchFiscalDepartmentDto"
+            }
+          }
+        },
+        "required": [
+          "departments"
+        ]
+      },
+      "AuditLogResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string",
+            "nullable": true
+          },
+          "restaurantId": {
+            "type": "string",
+            "nullable": true
+          },
+          "branchId": {
+            "type": "string",
+            "nullable": true
+          },
+          "actorType": {
+            "type": "string",
+            "enum": [
+              "USER",
+              "PLATFORM_USER",
+              "SYSTEM"
+            ]
+          },
+          "actorId": {
+            "type": "string",
+            "nullable": true
+          },
+          "actorName": {
+            "type": "string",
+            "nullable": true
+          },
+          "actorRoleCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "action": {
+            "type": "string"
+          },
+          "entityType": {
+            "type": "string"
+          },
+          "entityId": {
+            "type": "string"
+          },
+          "oldValue": {
+            "type": "object",
+            "nullable": true
+          },
+          "newValue": {
+            "type": "object",
+            "nullable": true
+          },
+          "ip": {
+            "type": "string",
+            "nullable": true
+          },
+          "userAgent": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "organizationId",
+          "restaurantId",
+          "branchId",
+          "actorType",
+          "actorId",
+          "actorName",
+          "actorRoleCode",
+          "action",
+          "entityType",
+          "entityId",
+          "oldValue",
+          "newValue",
+          "ip",
+          "userAgent",
+          "createdAt"
         ]
       },
       "CreateOrderDto": {
@@ -19761,6 +21723,38 @@
           "paymentStatus"
         ]
       },
+      "StartOnlinePaymentDto": {
+        "type": "object",
+        "properties": {
+          "returnUrl": {
+            "type": "string",
+            "description": "Absolute URL of the customer page Paynet returns the buyer to."
+          }
+        },
+        "required": [
+          "returnUrl"
+        ]
+      },
+      "StartOnlinePaymentResponse": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "REDIRECT",
+              "CONFIRM"
+            ]
+          },
+          "checkoutUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Set when mode = REDIRECT."
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
       "OrderReceiptFiscalResponse": {
         "type": "object",
         "properties": {
@@ -19858,6 +21852,58 @@
         "required": [
           "qr",
           "lines"
+        ]
+      },
+      "RoomTimerResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tableId": {
+            "type": "string"
+          },
+          "orderId": {
+            "type": "string",
+            "description": "The room tab the time is charged to."
+          },
+          "startedAt": {
+            "type": "string"
+          },
+          "stoppedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "hourlyRateAmount": {
+            "type": "number",
+            "description": "Minor units per started hour (snapshot at start)."
+          },
+          "graceMinutes": {
+            "type": "number"
+          },
+          "hours": {
+            "type": "number",
+            "description": "Hours charged so far (running) or charged (stopped)."
+          },
+          "amount": {
+            "type": "number",
+            "description": "hours x rate, minor units."
+          },
+          "discarded": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "tableId",
+          "orderId",
+          "startedAt",
+          "stoppedAt",
+          "hourlyRateAmount",
+          "graceMinutes",
+          "hours",
+          "amount",
+          "discarded"
         ]
       },
       "CatalogNameView": {
@@ -20098,7 +22144,7 @@
               "MILLILITER",
               "PIECE"
             ],
-            "description": "Base unit (catalog has none)."
+            "description": "Base unit. Omit to use the catalog item's own unit."
           },
           "alternateUnits": {
             "type": "array",
@@ -20114,8 +22160,60 @@
           }
         },
         "required": [
-          "catalogItemId",
-          "baseUnit"
+          "catalogItemId"
+        ]
+      },
+      "BulkAdoptCatalogItemsDto": {
+        "type": "object",
+        "properties": {
+          "catalogItemIds": {
+            "maxItems": 2000,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "all": {
+            "type": "boolean",
+            "description": "Adopt every ACTIVE catalog item matching the filters."
+          },
+          "search": {
+            "type": "string",
+            "description": "With all=true: search over slug + names."
+          },
+          "catalogCategoryId": {
+            "type": "string",
+            "description": "With all=true: limit to one CATALOG category."
+          },
+          "categoryId": {
+            "type": "string",
+            "description": "Inventory category to put the new items in."
+          }
+        }
+      },
+      "BulkAdoptCatalogItemsResponse": {
+        "type": "object",
+        "properties": {
+          "requested": {
+            "type": "number"
+          },
+          "adopted": {
+            "type": "number"
+          },
+          "skipped": {
+            "type": "number",
+            "description": "Already adopted in this branch."
+          },
+          "unavailable": {
+            "type": "number",
+            "description": "Archived / unknown catalog ids."
+          }
+        },
+        "required": [
+          "requested",
+          "adopted",
+          "skipped",
+          "unavailable"
         ]
       },
       "UpdateInventoryItemDto": {
@@ -20367,6 +22465,14 @@
               }
             ]
           },
+          "baseUnit": {
+            "type": "string",
+            "enum": [
+              "GRAM",
+              "MILLILITER",
+              "PIECE"
+            ]
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -20381,7 +22487,31 @@
           "name",
           "categoryId",
           "category",
+          "baseUnit",
           "status"
+        ]
+      },
+      "CatalogBrowseCategoryOptionResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "#/components/schemas/CatalogBrowseNameResponse"
+          },
+          "position": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "position"
         ]
       },
       "InventoryCategoryResponse": {
@@ -22868,6 +24998,176 @@
           "dishCostChanges"
         ]
       },
+      "PaymentProviderStatusResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "PAYNET"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "livemode": {
+            "type": "boolean",
+            "description": "true = sk_live_ key (real money), false = sandbox."
+          },
+          "apiKeyConfigured": {
+            "type": "boolean"
+          },
+          "apiKeyLast4": {
+            "type": "string",
+            "nullable": true
+          },
+          "webhookSecretConfigured": {
+            "type": "boolean"
+          },
+          "domain": {
+            "type": "string",
+            "nullable": true
+          },
+          "processor": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastCheckAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "lastCheckOk": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "lastCheckError": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "provider",
+          "enabled",
+          "livemode",
+          "apiKeyConfigured",
+          "webhookSecretConfigured",
+          "updatedAt"
+        ]
+      },
+      "PaymentSettingsResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentProviderStatusResponse"
+              }
+            ]
+          },
+          "webhookUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Paste into Paynet → Websites → webhook URL."
+          }
+        }
+      },
+      "UpdatePaymentSettingsDto": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Accept online payments through Paynet for this branch."
+          },
+          "apiKey": {
+            "type": "string",
+            "description": "Paynet secret key (sk_live_… / sk_test_…). Write-only; omit to keep."
+          },
+          "webhookSecret": {
+            "type": "string",
+            "description": "Paynet webhook secret (Websites → webhook → Reveal secret). Write-only; omit to keep."
+          },
+          "domain": {
+            "type": "string",
+            "nullable": true,
+            "description": "Verified Paynet domain (optional)."
+          },
+          "processor": {
+            "type": "string",
+            "nullable": true,
+            "description": "Pre-select a payment method (optional)."
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      },
+      "PaymentCheckResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "livemode": {
+            "type": "boolean"
+          },
+          "errorCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "errorMessage": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "ok",
+          "livemode"
+        ]
+      },
+      "TestPaymentDto": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "description": "Amount in AMD (sandbox).",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "returnUrl": {
+            "type": "string",
+            "description": "Where Paynet returns the tester (this admin page)."
+          }
+        },
+        "required": [
+          "amount",
+          "returnUrl"
+        ]
+      },
+      "TestPaymentResponse": {
+        "type": "object",
+        "properties": {
+          "checkoutUrl": {
+            "type": "string"
+          },
+          "uuid": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "checkoutUrl",
+          "uuid"
+        ]
+      },
       "GoogleSignInDto": {
         "type": "object",
         "properties": {
@@ -24640,92 +26940,6 @@
           "amount"
         ]
       },
-      "AuditLogResponse": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "organizationId": {
-            "type": "string",
-            "nullable": true
-          },
-          "restaurantId": {
-            "type": "string",
-            "nullable": true
-          },
-          "branchId": {
-            "type": "string",
-            "nullable": true
-          },
-          "actorType": {
-            "type": "string",
-            "enum": [
-              "USER",
-              "PLATFORM_USER",
-              "SYSTEM"
-            ]
-          },
-          "actorId": {
-            "type": "string",
-            "nullable": true
-          },
-          "actorName": {
-            "type": "string",
-            "nullable": true
-          },
-          "actorRoleCode": {
-            "type": "string",
-            "nullable": true
-          },
-          "action": {
-            "type": "string"
-          },
-          "entityType": {
-            "type": "string"
-          },
-          "entityId": {
-            "type": "string"
-          },
-          "oldValue": {
-            "type": "object",
-            "nullable": true
-          },
-          "newValue": {
-            "type": "object",
-            "nullable": true
-          },
-          "ip": {
-            "type": "string",
-            "nullable": true
-          },
-          "userAgent": {
-            "type": "string",
-            "nullable": true
-          },
-          "createdAt": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "organizationId",
-          "restaurantId",
-          "branchId",
-          "actorType",
-          "actorId",
-          "actorName",
-          "actorRoleCode",
-          "action",
-          "entityType",
-          "entityId",
-          "oldValue",
-          "newValue",
-          "ip",
-          "userAgent",
-          "createdAt"
-        ]
-      },
       "PublicRestaurantResponse": {
         "type": "object",
         "properties": {
@@ -25544,6 +27758,151 @@
           "refreshToken"
         ]
       },
+      "PlatformChangePasswordDto": {
+        "type": "object",
+        "properties": {
+          "currentPassword": {
+            "type": "string"
+          },
+          "newPassword": {
+            "type": "string",
+            "minLength": 8,
+            "description": "At least 8 characters with a letter and a number."
+          }
+        },
+        "required": [
+          "currentPassword",
+          "newPassword"
+        ]
+      },
+      "EmailSettingsResponse": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "RESEND"
+            ]
+          },
+          "apiKeyConfigured": {
+            "type": "boolean"
+          },
+          "apiKeyLast4": {
+            "type": "string",
+            "nullable": true
+          },
+          "encryptionAvailable": {
+            "type": "boolean"
+          },
+          "envKeyPresent": {
+            "type": "boolean"
+          },
+          "fromName": {
+            "type": "string"
+          },
+          "noReplyEmail": {
+            "type": "string"
+          },
+          "supportEmail": {
+            "type": "string"
+          },
+          "lastTestAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastTestOk": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "lastTestError": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "enabled",
+          "provider",
+          "apiKeyConfigured",
+          "apiKeyLast4",
+          "encryptionAvailable",
+          "envKeyPresent",
+          "fromName",
+          "noReplyEmail",
+          "supportEmail",
+          "lastTestAt",
+          "lastTestOk",
+          "lastTestError",
+          "updatedAt"
+        ]
+      },
+      "UpdateEmailSettingsDto": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "apiKey": {
+            "type": "string",
+            "description": "Resend API key (re_…). Omit or leave blank to keep the saved key."
+          },
+          "clearApiKey": {
+            "type": "boolean",
+            "description": "true removes the saved key."
+          },
+          "fromName": {
+            "type": "string",
+            "example": "ArtRestOS"
+          },
+          "noReplyEmail": {
+            "type": "string",
+            "example": "no-reply@artrestos.am"
+          },
+          "supportEmail": {
+            "type": "string",
+            "example": "support@artrestos.am"
+          }
+        }
+      },
+      "SendTestEmailDto": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "example": "support@artrestos.am"
+          }
+        },
+        "required": [
+          "to"
+        ]
+      },
+      "SendTestEmailResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "ok",
+          "id",
+          "error"
+        ]
+      },
       "PlanResponse": {
         "type": "object",
         "properties": {
@@ -25684,6 +28043,68 @@
             "$ref": "#/components/schemas/PlanFeaturesDto"
           }
         }
+      },
+      "SignupReviewResponse": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string"
+          },
+          "organizationName": {
+            "type": "string"
+          },
+          "subscriptionStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "planName": {
+            "type": "string",
+            "nullable": true
+          },
+          "restaurantName": {
+            "type": "string",
+            "nullable": true
+          },
+          "restaurantSlug": {
+            "type": "string",
+            "nullable": true
+          },
+          "restaurantLanguage": {
+            "type": "string",
+            "nullable": true
+          },
+          "ownerName": {
+            "type": "string",
+            "nullable": true
+          },
+          "ownerEmail": {
+            "type": "string",
+            "nullable": true
+          },
+          "ownerEmailVerified": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "null = account did not come from self-serve signup."
+          },
+          "ownerNotified": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "Set on approve: approval email sent."
+          }
+        },
+        "required": [
+          "organizationId",
+          "organizationName",
+          "subscriptionStatus",
+          "planName",
+          "restaurantName",
+          "restaurantSlug",
+          "restaurantLanguage",
+          "ownerName",
+          "ownerEmail",
+          "ownerEmailVerified",
+          "ownerNotified"
+        ]
       },
       "ProvisionOrgDto": {
         "type": "object",
@@ -25889,6 +28310,7 @@
           "status": {
             "type": "string",
             "enum": [
+              "PENDING",
               "TRIALING",
               "ACTIVE",
               "PAST_DUE",
@@ -25913,6 +28335,7 @@
           "status": {
             "type": "string",
             "enum": [
+              "PENDING",
               "TRIALING",
               "ACTIVE",
               "PAST_DUE",
@@ -26387,6 +28810,14 @@
             "type": "object",
             "nullable": true
           },
+          "baseUnit": {
+            "type": "string",
+            "enum": [
+              "GRAM",
+              "MILLILITER",
+              "PIECE"
+            ]
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -26408,6 +28839,7 @@
           "nameRu",
           "nameEn",
           "categoryId",
+          "baseUnit",
           "status",
           "createdAt",
           "updatedAt"
@@ -26433,6 +28865,15 @@
             "type": "object",
             "nullable": true,
             "description": "Catalog category id, or null."
+          },
+          "baseUnit": {
+            "type": "string",
+            "enum": [
+              "GRAM",
+              "MILLILITER",
+              "PIECE"
+            ],
+            "description": "Measurement unit (default GRAM)."
           }
         },
         "required": [
@@ -26614,6 +29055,15 @@
           "categoryId": {
             "type": "object",
             "nullable": true
+          },
+          "baseUnit": {
+            "type": "string",
+            "enum": [
+              "GRAM",
+              "MILLILITER",
+              "PIECE"
+            ],
+            "description": "Measurement unit (default GRAM)."
           }
         }
       },
@@ -26717,13 +29167,25 @@
           },
           "password": {
             "type": "string",
-            "description": "Device password. Encrypted at rest; never returned by any read."
+            "description": "Device integration password (HDM → \"ՀԴՄ գաղտնաբառ\"). Encrypted at rest; never returned. Omit to keep the stored one."
+          },
+          "cashierId": {
+            "type": "number",
+            "nullable": true,
+            "description": "HDM operator (cashier) code used to log in (fn 2)."
+          },
+          "pin": {
+            "type": "string",
+            "description": "Operator PIN. Write-only; omit to keep the stored one."
+          },
+          "useExtPos": {
+            "type": "boolean",
+            "description": "true = card payments are taken on a separate bank terminal (default); false = the HDM runs its own card app."
           }
         },
         "required": [
           "host",
-          "port",
-          "password"
+          "port"
         ]
       },
       "FiscalDepartmentResponse": {
@@ -26792,6 +29254,19 @@
             "type": "boolean",
             "description": "True once a device password is set (never exposes the material)."
           },
+          "deviceCashierId": {
+            "type": "number",
+            "nullable": true,
+            "description": "HDM operator code for login."
+          },
+          "devicePinConfigured": {
+            "type": "boolean",
+            "description": "True once an operator PIN is set (never exposes it)."
+          },
+          "deviceUseExtPos": {
+            "type": "boolean",
+            "description": "Cards on a separate bank terminal (true) vs HDM card app (false)."
+          },
           "fiscalPrintMode": {
             "type": "string",
             "enum": [
@@ -26830,6 +29305,9 @@
           "deviceHost",
           "devicePort",
           "deviceConfigured",
+          "deviceCashierId",
+          "devicePinConfigured",
+          "deviceUseExtPos",
           "fiscalPrintMode",
           "departments",
           "lastCheckConnectionAt",
@@ -26931,6 +29409,116 @@
         },
         "required": [
           "ok"
+        ]
+      },
+      "FeatureDefinitionResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "description",
+          "group"
+        ]
+      },
+      "FeatureCatalogResponse": {
+        "type": "object",
+        "properties": {
+          "features": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeatureDefinitionResponse"
+            }
+          },
+          "core": {
+            "description": "Always-on features (not switchable).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "features",
+          "core"
+        ]
+      },
+      "OrganizationFeatureRow": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "inPlan": {
+            "type": "boolean",
+            "description": "Included in the subscription plan."
+          },
+          "override": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "Super-admin override; null = follow the plan."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Effective: on for this account."
+          }
+        },
+        "required": [
+          "code",
+          "inPlan",
+          "enabled"
+        ]
+      },
+      "OrganizationFeaturesResponse": {
+        "type": "object",
+        "properties": {
+          "planName": {
+            "type": "string",
+            "nullable": true
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrganizationFeatureRow"
+            }
+          }
+        },
+        "required": [
+          "features"
+        ]
+      },
+      "SetOrganizationFeaturesDto": {
+        "type": "object",
+        "properties": {
+          "overrides": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "boolean",
+              "nullable": true
+            },
+            "description": "Feature code → true (force on), false (force off) or null (follow the plan).",
+            "example": {
+              "ROOMS": true,
+              "INVENTORY": false,
+              "KDS": null
+            }
+          }
+        },
+        "required": [
+          "overrides"
         ]
       },
       "AttributeSummaryResponse": {
@@ -27965,6 +30553,15 @@
           },
           "timezone": {
             "type": "string"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "hy",
+              "ru",
+              "en"
+            ],
+            "description": "Language of the confirmation email."
           }
         },
         "required": [
@@ -27980,20 +30577,19 @@
       "SignupResponse": {
         "type": "object",
         "properties": {
-          "accessToken": {
+          "email": {
             "type": "string"
           },
-          "refreshToken": {
-            "type": "string"
-          },
-          "user": {
-            "$ref": "#/components/schemas/UserResponse"
+          "verificationRequired": {
+            "type": "number",
+            "enum": [
+              true
+            ]
           }
         },
         "required": [
-          "accessToken",
-          "refreshToken",
-          "user"
+          "email",
+          "verificationRequired"
         ]
       },
       "AccountOrganizationSummary": {
@@ -28350,6 +30946,15 @@
             "type": "boolean",
             "description": "True if the hub is behind the cloud schema/app version."
           },
+          "updateRequestedAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "When \"Update now\" was last requested for this hub (EDGE-UPDATE-1)."
+          },
+          "expectedAppVersion": {
+            "type": "string",
+            "description": "The app version the cloud runs (the hub should match it)."
+          },
           "createdAt": {
             "type": "string"
           },
@@ -28372,8 +30977,80 @@
           "healthStatus",
           "online",
           "updateAvailable",
+          "updateRequestedAt",
+          "expectedAppVersion",
           "createdAt",
           "token"
+        ]
+      },
+      "ProvisionHubDto": {
+        "type": "object",
+        "properties": {
+          "branchId": {
+            "type": "string",
+            "description": "The branch this hub will serve."
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-friendly hub name, e.g. \"Kitchen hub\"."
+          },
+          "cloudUrl": {
+            "type": "string",
+            "description": "Cloud API base the hub syncs from, e.g. https://your-server/api. The admin sends its own origin; leave blank only if the hub will be pointed later."
+          }
+        },
+        "required": [
+          "branchId",
+          "name"
+        ]
+      },
+      "ProvisionHubFile": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "File path inside the downloaded zip."
+          },
+          "content": {
+            "type": "string",
+            "description": "Full file contents."
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ]
+      },
+      "ProvisionHubResponse": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string"
+          },
+          "branchId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "bundleName": {
+            "type": "string",
+            "description": "Suggested download file name for the zip."
+          },
+          "files": {
+            "description": "Files to place in the zip. Contain secrets — shown ONCE, not re-fetchable.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProvisionHubFile"
+            }
+          }
+        },
+        "required": [
+          "nodeId",
+          "branchId",
+          "name",
+          "bundleName",
+          "files"
         ]
       },
       "IssuePairingCodeDto": {
@@ -28475,6 +31152,15 @@
             "type": "boolean",
             "description": "True if the hub is behind the cloud schema/app version."
           },
+          "updateRequestedAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "When \"Update now\" was last requested for this hub (EDGE-UPDATE-1)."
+          },
+          "expectedAppVersion": {
+            "type": "string",
+            "description": "The app version the cloud runs (the hub should match it)."
+          },
           "createdAt": {
             "type": "string"
           }
@@ -28493,6 +31179,8 @@
           "healthStatus",
           "online",
           "updateAvailable",
+          "updateRequestedAt",
+          "expectedAppVersion",
           "createdAt"
         ]
       },
@@ -28520,7 +31208,7 @@
           },
           "fiscalKek": {
             "type": "string",
-            "description": "Per-hub fiscal KEK as 64 hex chars (32 bytes). Write VERBATIM to the FISCAL_MASTER_KEK slot (validated as 64-hex). Shown ONCE."
+            "description": "Per-hub fiscal KEK as 64 hex chars (32 bytes). Present ONLY when the platform has a master KEK configured; omitted otherwise (the hub pairs without it and fiscal is configured later per restaurant). Shown ONCE."
           },
           "organizationId": {
             "type": "string"
@@ -28535,7 +31223,6 @@
         "required": [
           "nodeId",
           "nodeToken",
-          "fiscalKek",
           "organizationId",
           "restaurantId",
           "branchId"
@@ -28643,6 +31330,82 @@
           "schemaVersion",
           "dbStatus",
           "uptimeSeconds"
+        ]
+      },
+      "HubSaveBranchHdmDto": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean",
+            "description": "Print fiscal receipts for this branch through the HDM."
+          },
+          "crn": {
+            "type": "string",
+            "nullable": true,
+            "description": "HDM registration number (optional)."
+          },
+          "host": {
+            "type": "string",
+            "description": "HDM IP address on the restaurant LAN (\"ՀԴՄ IP հասցե\")."
+          },
+          "port": {
+            "type": "number",
+            "description": "HDM port (\"Պորտ\"), usually 8080.",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "password": {
+            "type": "string",
+            "description": "Integration password (\"ՀԴՄ գաղտնաբառ\"). Write-only; omit to keep."
+          },
+          "cashierId": {
+            "type": "number",
+            "nullable": true,
+            "description": "HDM operator (cashier) code."
+          },
+          "pin": {
+            "type": "string",
+            "description": "Operator PIN. Write-only; omit to keep."
+          },
+          "useExtPos": {
+            "type": "boolean",
+            "description": "Cards are taken on a separate bank terminal (default true)."
+          },
+          "printMode": {
+            "type": "string",
+            "enum": [
+              "AUTO",
+              "MANUAL"
+            ],
+            "description": "AUTO = print on payment; MANUAL = waiter presses Fiscalize."
+          },
+          "actorId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "active",
+          "host",
+          "port"
+        ]
+      },
+      "HubSaveBranchDepartmentsDto": {
+        "type": "object",
+        "properties": {
+          "departments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BranchFiscalDepartmentDto"
+            }
+          },
+          "actorId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "departments"
         ]
       }
     }

@@ -598,5 +598,24 @@
    "hubUrlPlaceholder": "http://192.168.1.50:3001",
    "hubUrlHint": "The hub's address on the local network. All tickets and updates will come from it."
   }
- }
+ },
+  "rooms": {
+    "perHour": "{rate} / hour",
+    "hoursSoFar": "{count, plural, one {# hour} other {# hours}}",
+    "rateLine": "{rate} per started hour · since {since}",
+    "rateOnly": "{rate} per started hour",
+    "grace": "{minutes} free min",
+    "notRunning": "Timer is not running",
+    "start": "Start timer",
+    "stop": "Stop & add to bill",
+    "discard": "Cancel timer",
+    "started": "Timer started",
+    "stopped": "{hours} h added to the bill ({amount})",
+    "discarded": "Timer cancelled — nothing charged",
+    "failed": "Room timer",
+    "stopTitle": "Stop the timer?",
+    "stopBody": "{hours} h ({amount}) will be added to this bill.",
+    "discardTitle": "Cancel the timer without charging?",
+    "discardBody": "Use this only if the timer was started by mistake. Nothing is added to the bill."
+  }
 }

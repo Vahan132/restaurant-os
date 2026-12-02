@@ -10,12 +10,14 @@ import { PERMISSIONS } from '../../../identity/domain/permissions.catalog';
 import { StockRowResponse } from '../../application/dto/responses';
 import { StockQuery } from '../../application/dto/stock-query.dto';
 import { GetStockUseCase } from '../../application/queries/get-stock.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 
 @ApiTags('inventory-stock')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/stock')
 export class StockController {
   constructor(private readonly getStock: GetStockUseCase) {}

@@ -16,6 +16,14 @@ import { ORDER_REPOSITORY } from './domain/repositories/order.repository';
 import { MENU_READER } from './application/ports/menu-reader.port';
 import { ORDER_SETTINGS_READER } from './application/ports/order-settings.reader';
 import { ORDERS_TABLE_READER } from './application/ports/table-reader.port';
+import { ROOM_TIMER_REPOSITORY } from './application/ports/room-timer.repository';
+import { PrismaRoomTimerRepository } from './infrastructure/persistence/prisma-room-timer.repository';
+import {
+  ListRoomTimersUseCase,
+  StartRoomTimerUseCase,
+  StopRoomTimerUseCase,
+} from './application/commands/room-timers.usecases';
+import { RoomTimersController } from './presentation/http/room-timers.controller';
 import { ORDERS_RESERVATION_READER } from './application/ports/reservation-conflict.reader';
 import { USER_PERMISSION_READER } from './application/ports/user-permission.reader';
 import { TABLE_STATUS_GATEWAY } from './application/ports/table-status.gateway';
@@ -103,6 +111,8 @@ import { ConsumerThrottlerGuard } from './presentation/http/consumer-throttler.g
     PublicQrOrdersController,
     AppOrdersController,
     PaynetWebhookController,
+    // ROOMS-1
+    RoomTimersController,
   ],
   providers: [
     // application services
@@ -132,6 +142,10 @@ import { ConsumerThrottlerGuard } from './presentation/http/consumer-throttler.g
     ConsumerThrottlerGuard,
     // use cases
     CreateOrderUseCase,
+    // ROOMS-1: hourly room timers
+    StartRoomTimerUseCase,
+    StopRoomTimerUseCase,
+    ListRoomTimersUseCase,
     AddOrderItemUseCase,
     EditOrderItemUseCase,
     RemoveOrderItemUseCase,
@@ -163,6 +177,7 @@ import { ConsumerThrottlerGuard } from './presentation/http/consumer-throttler.g
     { provide: MENU_READER, useClass: PrismaMenuReader },
     { provide: ORDER_SETTINGS_READER, useClass: PrismaOrderSettingsReader },
     { provide: ORDERS_TABLE_READER, useClass: PrismaOrdersTableReader },
+    { provide: ROOM_TIMER_REPOSITORY, useClass: PrismaRoomTimerRepository },
     { provide: ORDERS_RESERVATION_READER, useClass: PrismaOrdersReservationReader },
     { provide: USER_PERMISSION_READER, useClass: PrismaUserPermissionReader },
     { provide: TABLE_STATUS_GATEWAY, useClass: TablesTableStatusGateway },

@@ -25,6 +25,7 @@ import {
   MissedCallResponse,
 } from '../../application/dto/missed-call.dto';
 import { ReservationResponse } from '../../application/dto/responses';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const P = PERMISSIONS;
 
@@ -36,6 +37,7 @@ const P = PERMISSIONS;
 @ApiTags('reservations')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('RESERVATIONS')
 @Controller('reservations/missed-calls')
 export class MissedCallsController {
   constructor(

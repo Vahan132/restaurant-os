@@ -27,6 +27,7 @@ import {
   PaymentSettingsService,
   PaymentSettingsView,
 } from '../../application/services/payment-settings.service';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 export class UpdatePaymentSettingsDto {
   @ApiProperty({ description: 'Accept online payments through Paynet for this branch.' })
@@ -146,6 +147,7 @@ function restaurantOf(tenant: TenantContext): string {
 @ApiTags('payments')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('ONLINE_PAYMENTS')
 @Controller('payments/settings')
 export class PaymentSettingsController {
   constructor(private readonly settings: PaymentSettingsService) {}

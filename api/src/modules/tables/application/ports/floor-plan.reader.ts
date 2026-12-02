@@ -8,6 +8,10 @@ export interface FloorPlanTable {
   seatCapacity: number;
   status: string;
   qrIdentifier: string | null;
+  /** ROOMS-1 */
+  kind: string;
+  hourlyRateAmount: number | null;
+  graceMinutes: number;
 }
 
 export interface FloorPlanFloor {

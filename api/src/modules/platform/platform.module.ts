@@ -83,6 +83,7 @@ import { GetPlatformDashboardUseCase } from './application/queries/get-platform-
  * SystemRoleSeeder + UserFactory + ID_GENERATOR for provisioning. All routes
  * live under /platform and are protected solely by PlatformAuthGuard.
  */
+import { PlatformFeaturesController } from './presentation/http/platform-features.controller';
 @Module({
   imports: [
     JwtModule.register({}),
@@ -105,6 +106,7 @@ import { GetPlatformDashboardUseCase } from './application/queries/get-platform-
     PlatformCatalogItemsController,
     PlatformCatalogTaxonomyController,
     PlatformFiscalConfigController,
+    PlatformFeaturesController,
   ],
   providers: [
     PlatformAuthGuard,

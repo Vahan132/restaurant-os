@@ -20,6 +20,7 @@ import {
 } from '../../application/dto/responses';
 import { TABLE_LOCATOR, TableLocator } from '../../application/ports/table-locator.reader';
 import { TableNotFound } from '../../application/application.errors';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 /**
  * PUBLIC, UNAUTHENTICATED QR-web ordering container surface. Restaurant resolved
@@ -30,6 +31,7 @@ import { TableNotFound } from '../../application/application.errors';
 @ApiTags('public')
 @Public()
 @UseGuards(ThrottlerGuard, PublicRestaurantResolverGuard)
+@RequiresFeature('QR_MENU')
 @Controller('public/table-sessions')
 export class PublicTableSessionsController {
   constructor(

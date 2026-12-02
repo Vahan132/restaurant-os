@@ -61,6 +61,7 @@ import {
   SetBranchReservationsPublicUseCase,
 } from '../../application/commands/set-branch-visibility.usecase';
 import { SetBranchListedUseCase } from '../../application/commands/set-branch-listed.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const SETTINGS = PERMISSIONS.SETTINGS_MANAGE;
 const RESERVATIONS = PERMISSIONS.RESERVATION_MANAGE;
@@ -75,6 +76,7 @@ const RESERVATIONS = PERMISSIONS.RESERVATION_MANAGE;
  */
 @ApiTags('Admin Consumer Listing')
 @ApiBearerAuth('access-token')
+@RequiresFeature('CONSUMER_APP')
 @Controller('admin/consumer-listing')
 export class AdminConsumerListingController {
   constructor(

@@ -34,6 +34,7 @@ import { EventsModule } from './shared/infrastructure/events/events.module';
 import { PrismaModule } from './shared/infrastructure/prisma/prisma.module';
 import { RedisModule } from './shared/infrastructure/redis/redis.module';
 import { TenancyModule } from './shared/tenancy/tenancy.module';
+import { FeaturesModule } from './shared/features/features.module';
 
 /**
  * Runtime mode is read straight from process.env at compose time (before the
@@ -90,6 +91,7 @@ const edgeOnlyModules = IS_EDGE ? [EdgeSyncModule] : [];
     TenancyModule,
     SecurityModule,
     EdgeModule,
+    FeaturesModule,
     HealthModule,
     IdentityModule,
     RestaurantModule,

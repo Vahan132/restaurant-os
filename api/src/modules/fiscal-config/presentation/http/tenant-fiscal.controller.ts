@@ -14,6 +14,7 @@ import { TenantContext } from '../../../../shared/tenancy/tenant-context';
 import { PERMISSIONS } from '../../../identity/domain/permissions.catalog';
 import { GetBranchFiscalDepartmentsUseCase } from '../../application/queries/get-branch-fiscal-departments.usecase';
 import { BranchFiscalDepartmentsResponse } from './dto/branch-fiscal-departments.response';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 /**
  * FISCAL-DEPT-3A: tenant/branch-scoped, READ-ONLY, NON-SECRET fiscal departments
@@ -26,6 +27,7 @@ import { BranchFiscalDepartmentsResponse } from './dto/branch-fiscal-departments
 @ApiTags('fiscal')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('FISCAL_HDM')
 @Controller('fiscal')
 export class TenantFiscalController {
   constructor(private readonly getDepartments: GetBranchFiscalDepartmentsUseCase) {}

@@ -42,6 +42,7 @@ import { GetItemMovementsUseCase } from '../../application/queries/get-item-move
 import { ListInventoryItemsUseCase } from '../../application/queries/list-inventory-items.usecase';
 import { InventoryItemNameResolver } from '../../application/services/inventory-item-name.resolver';
 import { InventoryItem } from '../../domain/entities/inventory-item';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 const MANAGE = PERMISSIONS.INVENTORY_ITEM_MANAGE;
@@ -49,6 +50,7 @@ const MANAGE = PERMISSIONS.INVENTORY_ITEM_MANAGE;
 @ApiTags('inventory-items')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/items')
 export class InventoryItemsController {
   constructor(

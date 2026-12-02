@@ -1,9 +1,12 @@
 import type { PermissionScope } from '@/lib/auth/use-permission';
+import type { FeatureCode } from '@/lib/features/use-features';
 import { PERMISSIONS, type PermissionKey } from '@/lib/permissions';
 
 export interface NavChild {
   key: string;
   href: string;
+  /** FEATURES-1: hidden (and the route blocked) when the account lacks it. */
+  feature?: FeatureCode;
 }
 
 export interface NavItem {
@@ -11,6 +14,8 @@ export interface NavItem {
   href: string;
   anyOf: PermissionKey[];
   scope?: PermissionScope;
+  /** FEATURES-1: hidden (and the route blocked) when the account lacks it. */
+  feature?: FeatureCode;
   children?: NavChild[];
 }
 
@@ -23,7 +28,7 @@ export const NAV_ITEMS: NavItem[] = [
     children: [
       { key: 'menuItems', href: '/menu' },
       { key: 'menuModifierGroups', href: '/menu/modifier-groups' },
-      { key: 'menuFiscalCodes', href: '/menu/fiscal-codes' },
+      { key: 'menuFiscalCodes', href: '/menu/fiscal-codes', feature: 'FISCAL_HDM' },
     ],
   },
   {
@@ -31,11 +36,12 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/tables',
     anyOf: [PERMISSIONS.TABLE_MANAGE, PERMISSIONS.TABLE_STATUS_UPDATE],
   },
-  { key: 'qr', href: '/qr-codes', anyOf: [PERMISSIONS.TABLE_MANAGE] },
+  { key: 'qr', href: '/qr-codes', anyOf: [PERMISSIONS.TABLE_MANAGE], feature: 'QR_MENU' },
   {
     key: 'reservations',
     href: '/reservations',
     anyOf: [PERMISSIONS.RESERVATION_MANAGE],
+    feature: 'RESERVATIONS',
   },
   {
     key: 'orders',
@@ -45,6 +51,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     key: 'inventory',
     href: '/inventory/stock',
+    feature: 'INVENTORY',
     anyOf: [
       PERMISSIONS.INVENTORY_READ,
       PERMISSIONS.INVENTORY_ITEM_MANAGE,
@@ -82,6 +89,7 @@ export const NAV_ITEMS: NavItem[] = [
     key: 'salesImport',
     href: '/sales-import',
     anyOf: [PERMISSIONS.SALES_IMPORT_MANAGE],
+    feature: 'SALES_IMPORT',
   },
   {
     key: 'catalogTools',
@@ -104,6 +112,7 @@ export const NAV_ITEMS: NavItem[] = [
     key: 'hubs',
     href: '/hubs',
     anyOf: [PERMISSIONS.EDGE_MANAGE],
+    feature: 'EDGE_HUB',
     scope: 'restaurant',
   },
   {
@@ -123,6 +132,7 @@ export const NAV_ITEMS: NavItem[] = [
     key: 'consumerListing',
     href: '/consumer-listing',
     anyOf: [PERMISSIONS.SETTINGS_MANAGE, PERMISSIONS.RESERVATION_MANAGE],
+    feature: 'CONSUMER_APP',
   },
   {
     key: 'settings',
@@ -134,6 +144,7 @@ export const NAV_ITEMS: NavItem[] = [
     key: 'audit',
     href: '/audit',
     anyOf: [PERMISSIONS.AUDIT_VIEW],
+    feature: 'AUDIT_LOG',
     scope: 'restaurant',
   },
 ];
@@ -158,3 +169,26 @@ export const EDGE_ALLOWED_NAV_KEYS: ReadonlySet<string> = new Set([
   // PIN-UNLOCK-1: unlocking a locked-out staff PIN must work offline on the hub.
   'staffPins',
 ]);
+
+/**
+ * FEATURES-1 — the feature a route needs, from the nav entry that owns it
+ * (longest matching href wins). Undefined = always available.
+ */
+export function featureForPath(pathname: string): FeatureCode | undefined {
+  let best: { len: number; feature?: FeatureCode } = { len: -1 };
+  for (const item of NAV_ITEMS) {
+    const entries: Array<{ href: string; feature?: FeatureCode }> = [
+      { href: item.href, feature: item.feature },
+      ...(item.children ?? []).map((c) => ({ href: c.href, feature: c.feature ?? item.feature })),
+    ];
+    for (const e of entries) {
+      if (e.href === '/') continue;
+      if ((pathname === e.href || pathname.startsWith(`${e.href}/`)) && e.href.length > best.len) {
+        best = { len: e.href.length, feature: e.feature };
+      }
+    }
+  }
+  // The whole /inventory section belongs to INVENTORY.
+  if (best.len < 0 && pathname.startsWith('/inventory')) return 'INVENTORY';
+  return best.feature;
+}

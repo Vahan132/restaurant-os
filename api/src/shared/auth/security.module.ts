@@ -7,6 +7,7 @@ import { TenantGuard } from '../tenancy/tenant.guard';
 import { BranchAccessGuard } from './branch-access.guard';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { PermissionsGuard } from './permissions.guard';
+import { FeatureGuard } from '../features/feature.guard';
 
 /**
  * SecurityModule — wires the global security pipeline.
@@ -17,6 +18,7 @@ import { PermissionsGuard } from './permissions.guard';
  *   3. BranchAccessGuard — on @BranchScoped routes, validates X-Branch-Id and
  *                          resolves effective branch permissions
  *   4. PermissionsGuard  — enforces @RequirePermissions(...)
+ *   5. FeatureGuard      — enforces @RequiresFeature(...) (FEATURES-1)
  *
  * Routes marked @Public() skip 1, 2 and 3. JwtModule is registered here so the
  * auth guard can verify tokens. IdentityModule is imported for the
@@ -33,6 +35,7 @@ import { PermissionsGuard } from './permissions.guard';
     { provide: APP_GUARD, useExisting: TenantGuard },
     { provide: APP_GUARD, useExisting: BranchAccessGuard },
     { provide: APP_GUARD, useClass: PermissionsGuard },
+    { provide: APP_GUARD, useClass: FeatureGuard },
   ],
   exports: [JwtAuthGuard, PermissionsGuard, BranchAccessGuard],
 })

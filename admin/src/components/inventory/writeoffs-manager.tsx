@@ -18,6 +18,7 @@ import { WriteOffDetailDrawer } from '@/components/inventory/writeoff-detail-dra
 import { ExpensesManager } from '@/components/inventory/expenses-manager';
 import { WasteSummary } from '@/components/inventory/waste-summary';
 import { usePermission } from '@/lib/auth/use-permission';
+import { useFeature } from '@/lib/features/use-features';
 import { usePaginatedWriteOffs } from '@/lib/inventory/use-writeoff-data';
 import { formatMoney } from '@/lib/money';
 import { useRestaurant } from '@/lib/restaurant/use-restaurant';
@@ -66,10 +67,12 @@ export function WriteOffsManager() {
     usePaginatedWriteOffs(params);
   const hasNext = pagination?.hasNext ?? writeOffs.length === PAGE_SIZE;
 
+  // FEATURES-1: the Expenses tab belongs to the EXPENSES feature.
+  const hasExpenses = useFeature('EXPENSES');
   const tabs: { key: Tab; label: string }[] = [
     { key: 'list', label: t('woTab') },
     { key: 'summary', label: t('woSummaryTab') },
-    { key: 'expenses', label: t('expTab') },
+    ...(hasExpenses ? [{ key: 'expenses' as Tab, label: t('expTab') }] : []),
   ];
 
   return (
@@ -102,7 +105,7 @@ export function WriteOffsManager() {
 
       {tab === 'summary' ? (
         <WasteSummary />
-      ) : tab === 'expenses' ? (
+      ) : tab === 'expenses' && hasExpenses ? (
         <ExpensesManager />
       ) : (
         <>

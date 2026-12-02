@@ -21,6 +21,7 @@ import { Button, Card, Centered, Chip, ErrorState, H1, H2, Loading, P, Row, Scre
 import { ConnectionDot } from '@/components/ConnectionDot';
 import { BrandLogo } from '@/components/BrandLogo';
 import { colors, radii, space } from '@/theme';
+import { useFeature } from '@/lib/useFeatures';
 
 const AGE_COLOR: Record<AgeLevel, string> = {
   fresh: colors.success,
@@ -50,7 +51,9 @@ export default function KitchenScreen() {
   const t = useTranslations('staff.kitchen');
   const station = useStationStore((s) => s.station);
   const setStation = useStationStore((s) => s.setStation);
-  const canKds = useHasPermission(STAFF_PERMISSIONS.KDS_ACCESS);
+  // FEATURES-1: the kitchen display can be switched off for the account.
+  const kdsOn = useFeature('KDS');
+  const canKds = useHasPermission(STAFF_PERMISSIONS.KDS_ACCESS) && kdsOn;
   const router = useRouter();
 
   if (!canKds) {
@@ -58,8 +61,8 @@ export default function KitchenScreen() {
       <Screen>
         <Centered>
           <Ionicons name="lock-closed-outline" size={48} color={colors.textMuted} />
-          <H2>{t('noAccess')}</H2>
-          <P style={{ textAlign: 'center' }}>{t('noAccessBody')}</P>
+          <H2>{kdsOn ? t('noAccess') : t('featureOff')}</H2>
+          <P style={{ textAlign: 'center' }}>{kdsOn ? t('noAccessBody') : t('featureOffBody')}</P>
           <Button variant="secondary" title={t('settings')} onPress={() => router.push('/settings')} />
         </Centered>
       </Screen>

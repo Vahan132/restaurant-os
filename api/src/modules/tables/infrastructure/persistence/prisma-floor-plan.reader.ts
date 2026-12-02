@@ -35,6 +35,9 @@ export class PrismaFloorPlanReader implements FloorPlanReader {
           seatCapacity: t.seatCapacity,
           status: t.status,
           qrIdentifier: t.qrIdentifier,
+          kind: t.kind,
+          hourlyRateAmount: t.hourlyRateAmount,
+          graceMinutes: t.graceMinutes,
         })),
       });
     }

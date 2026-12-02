@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { UseCase } from '../../../../shared/application/use-case';
 import { ID_GENERATOR, IdGenerator } from '../../../identity/application/ports/id-generator';
-import { RestaurantTable } from '../../domain/entities/restaurant-table';
+import { RestaurantTable, RoomSettings } from '../../domain/entities/restaurant-table';
 import { FLOOR_REPOSITORY, FloorRepository } from '../../domain/repositories/floor.repository';
 import {
   RESTAURANT_TABLE_REPOSITORY,
@@ -16,6 +16,8 @@ export interface CreateTableInput {
   name: string;
   seatCapacity: number;
   qrIdentifier?: string | null;
+  /** ROOMS-1: kind + hourly settings (partial on update). */
+  room?: Partial<RoomSettings>;
 }
 
 /** Create a table (verifies the floor belongs to the same restaurant + active branch). */
@@ -47,6 +49,7 @@ export class CreateTableUseCase implements UseCase<CreateTableInput, RestaurantT
       name: input.name,
       seatCapacity: input.seatCapacity,
       qrIdentifier: input.qrIdentifier ?? null,
+      room: input.room,
     });
     await this.tables.create(table);
     return table;

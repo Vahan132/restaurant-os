@@ -1,0 +1,159 @@
+/**
+ * FEATURES-1 — the switchable product features.
+ *
+ * Codes match the plan `enabledModules` codes (prisma/seed/data/plans.ts). A plan
+ * lists the codes it includes; a super admin can force any code on/off for one
+ * organization (Organization.featureOverrides). Only the codes below are
+ * enforced — the API refuses their endpoints with 403 FEATURE_DISABLED and the
+ * apps hide their screens. CORE features are never switchable.
+ */
+export const FEATURE_CODES = [
+  'KDS',
+  'QR_MENU',
+  'RESERVATIONS',
+  'ROOMS',
+  'FISCAL_HDM',
+  'ONLINE_PAYMENTS',
+  'EDGE_HUB',
+  'INVENTORY',
+  'EXPENSES',
+  'SALES_IMPORT',
+  'AUDIT_LOG',
+  'CUSTOM_ROLES',
+  'CONSUMER_APP',
+] as const;
+
+export type FeatureCode = (typeof FEATURE_CODES)[number];
+
+export interface FeatureDefinition {
+  code: FeatureCode;
+  name: string;
+  description: string;
+  group: 'Operations' | 'Guests' | 'Finance' | 'Back office';
+}
+
+export const FEATURE_CATALOG: readonly FeatureDefinition[] = [
+  {
+    code: 'KDS',
+    name: 'Kitchen display',
+    description: 'Kitchen/bar ticket screens (web KDS and the staff app kitchen mode).',
+    group: 'Operations',
+  },
+  {
+    code: 'ROOMS',
+    name: 'Rooms by the hour',
+    description: 'Rooms rented per hour with a timer (game hubs, karaoke, VIP rooms).',
+    group: 'Operations',
+  },
+  {
+    code: 'EDGE_HUB',
+    name: 'Local hub',
+    description: 'Offline hub in the restaurant (pairing and hub management).',
+    group: 'Operations',
+  },
+  {
+    code: 'QR_MENU',
+    name: 'QR menu & guest orders',
+    description: 'Table QR menu, guest orders/requests from the table.',
+    group: 'Guests',
+  },
+  {
+    code: 'RESERVATIONS',
+    name: 'Reservations',
+    description: 'Bookings, host screen, online booking and the missed-calls app.',
+    group: 'Guests',
+  },
+  {
+    code: 'CONSUMER_APP',
+    name: 'Guest app listing',
+    description: 'Restaurant shown and bookable in the ArtRestOS guest app.',
+    group: 'Guests',
+  },
+  {
+    code: 'FISCAL_HDM',
+    name: 'Fiscal receipts (HDM)',
+    description: 'HDM / e-HDM fiscal receipts, X/Z reports and fiscal settings.',
+    group: 'Finance',
+  },
+  {
+    code: 'ONLINE_PAYMENTS',
+    name: 'Online payments',
+    description: 'Card payment gateway settings and online prepayment.',
+    group: 'Finance',
+  },
+  {
+    code: 'EXPENSES',
+    name: 'Expenses',
+    description: 'Expense tracking and expense categories.',
+    group: 'Finance',
+  },
+  {
+    code: 'INVENTORY',
+    name: 'Inventory & recipes',
+    description: 'Stock, recipes, goods receipts, transfers, production, inventory reports.',
+    group: 'Back office',
+  },
+  {
+    code: 'SALES_IMPORT',
+    name: 'Sales import',
+    description: 'Import sales history from other systems (e.g. iiko).',
+    group: 'Back office',
+  },
+  {
+    code: 'AUDIT_LOG',
+    name: 'Audit log',
+    description: 'History of sensitive actions.',
+    group: 'Back office',
+  },
+  {
+    code: 'CUSTOM_ROLES',
+    name: 'Custom roles',
+    description: 'Create and edit staff roles (otherwise the default roles only).',
+    group: 'Back office',
+  },
+];
+
+/** Always on, not switchable. Reported to clients alongside the enabled codes. */
+export const CORE_FEATURES = [
+  'POS',
+  'ORDERS',
+  'TABLES',
+  'MENU',
+  'PAYMENTS',
+  'STAFF',
+  'STAFF_PIN',
+] as const;
+
+export function isFeatureCode(v: string): v is FeatureCode {
+  return (FEATURE_CODES as readonly string[]).includes(v);
+}
+
+/** Effective codes: an override wins; otherwise the plan's list decides. */
+export function resolveFeatures(
+  planModules: readonly string[] | null,
+  overrides: Readonly<Record<string, boolean>>,
+): FeatureCode[] {
+  return FEATURE_CODES.filter((code) => {
+    const o = overrides[code];
+    if (typeof o === 'boolean') return o;
+    // No subscription/plan → everything on (legacy and internal accounts).
+    return planModules === null ? true : planModules.includes(code);
+  });
+}
+
+/** Defensive parse of the Organization.featureOverrides JSON. */
+export function parseOverrides(raw: unknown): Record<string, boolean> {
+  const out: Record<string, boolean> = {};
+  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+    for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+      if (isFeatureCode(k) && typeof v === 'boolean') out[k] = v;
+    }
+  }
+  return out;
+}
+
+/** Defensive parse of a JSON string array (Plan.features.enabledModules, enabledFeatures). */
+export function parseCodeList(raw: unknown): string[] | null {
+  if (!Array.isArray(raw)) return null;
+  return raw.filter((x): x is string => typeof x === 'string');
+}

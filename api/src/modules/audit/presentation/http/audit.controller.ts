@@ -20,9 +20,11 @@ import { ListAuditLogsQuery } from '../../application/dto/list-audit-logs.query'
 import { AuditLogResponse } from '../../application/dto/responses';
 import { ExportAuditLogsUseCase } from '../../application/queries/export-audit-logs.usecase';
 import { ListAuditLogsUseCase } from '../../application/queries/list-audit-logs.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 @ApiTags('audit')
 @ApiBearerAuth('access-token')
+@RequiresFeature('AUDIT_LOG')
 @Controller('audit-logs')
 export class AuditController {
   constructor(

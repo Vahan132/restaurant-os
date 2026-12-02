@@ -334,6 +334,11 @@ export class Order extends AggregateRoot<string> {
     this.props.updatedAt = new Date();
   }
 
+  /** CLOSED or CANCELLED. */
+  isTerminal(): boolean {
+    return TERMINAL_ORDER_STATUSES.has(this.props.status);
+  }
+
   private assertNotTerminal(): void {
     if (TERMINAL_ORDER_STATUSES.has(this.props.status)) {
       throw new OrderNotMutableError(
@@ -387,6 +392,18 @@ export class Order extends AggregateRoot<string> {
     }
     this.props.items.push(item);
     this.recomputeTotals(serviceFeeRateBps);
+  }
+
+  /**
+   * ROOMS-1: add a room-time line (already served). Allowed in any non-terminal
+   * state — the room tab may already be SERVED when the timer stops.
+   */
+  addTimeCharge(item: OrderItem, serviceFeeRateBps: number): void {
+    this.assertNotTerminal();
+    item.markServedWithoutKitchen();
+    this.props.items.push(item);
+    this.recomputeTotals(serviceFeeRateBps);
+    this.touch();
   }
 
   editItem(

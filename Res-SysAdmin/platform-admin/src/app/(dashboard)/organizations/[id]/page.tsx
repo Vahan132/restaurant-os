@@ -35,6 +35,7 @@ import { Table, TBody, TD, TH, THead, TR, TableSkeleton } from "@/components/ui/
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import { SubscriptionPanel } from "@/components/organizations/subscription-panel";
+import { FeaturesPanel } from "@/components/organizations/features-panel";
 import { RestaurantVisibilityControl } from "@/components/organizations/suppression-control";
 import { toList, formatDateTime } from "@/lib/format";
 import { getErrorMessage } from "@/lib/errors";
@@ -94,6 +95,8 @@ export default function OrganizationDetailPage() {
             subscription={org.subscription as Record<string, unknown> | null}
             plans={toList<PlanResponse>(plansQuery.data).items}
           />
+
+          <FeaturesPanel orgId={id} />
 
           <RestaurantsSection orgId={id} />
 

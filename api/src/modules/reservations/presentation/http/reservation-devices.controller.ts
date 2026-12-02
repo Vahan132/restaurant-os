@@ -22,6 +22,7 @@ import {
   RegisterCallDeviceDto,
   RegisterCallDeviceResponse,
 } from '../../application/dto/call-device.dto';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const P = PERMISSIONS;
 
@@ -33,6 +34,7 @@ const P = PERMISSIONS;
 @ApiTags('reservations')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('RESERVATIONS')
 @Controller('reservations/devices')
 export class ReservationDevicesController {
   constructor(

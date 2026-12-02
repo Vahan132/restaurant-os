@@ -15,6 +15,7 @@ import { PERMISSIONS, useEffectivePermissions } from '@/lib/permissions';
 import { Badge, Button, Card, Chip, ErrorState, Field, H2, Loading, P, Row, Screen, Sheet } from '@/components/ui';
 import { FiscalReceiptSheet, ReceiptSheet } from '@/components/checkout/Receipts';
 import { colors, radii, space } from '@/theme';
+import { RoomTimerForTable } from '@/components/rooms/RoomTimerBar';
 
 const METHODS: RecordPaymentDtoMethod[] = ['CASH', 'CARD', 'BANK_TRANSFER', 'OTHER'];
 
@@ -90,6 +91,8 @@ export default function CheckoutScreen() {
             ) : null,
         }}
       />
+      {/* ROOMS-1: stop the room clock before closing (the API refuses otherwise). */}
+      {!cancelled && !closed ? <RoomTimerForTable tableId={order.tableId} flush /> : null}
       {cancelled || closed ? (
         <Card>
           <P muted={false}>{cancelled ? t('orderCancelledNotice') : t('orderClosedNotice')}</P>

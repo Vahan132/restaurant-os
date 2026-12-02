@@ -7,7 +7,10 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
  * EXPO_PUBLIC_API_BASE_URL is the default server (can be changed on the device
  * at enrollment). EAS_PROJECT_ID is filled by `eas init` (see BUILD.md).
  */
-const projectId = process.env.EAS_PROJECT_ID;
+// Paste the ID printed by `eas init` here (docs/mobile-apps-build.md, A3).
+// EAS_PROJECT_ID in the environment overrides it.
+const EAS_PROJECT_ID = 'c2619ad2-7697-4921-9adf-caf3e38b4b2a';
+const projectId = process.env.EAS_PROJECT_ID || EAS_PROJECT_ID || undefined;
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,

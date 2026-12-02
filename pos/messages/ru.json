@@ -455,5 +455,24 @@
     "departments": "Отделы",
     "taxType": "тип налога {type}",
     "hubIps": "IP хаба"
+  },
+  "rooms": {
+    "perHour": "{rate} / час",
+    "hoursSoFar": "{count, plural, one {# час} few {# часа} other {# часов}}",
+    "rateLine": "{rate} за начатый час · с {since}",
+    "rateOnly": "{rate} за начатый час",
+    "grace": "{minutes} бесплатных мин",
+    "notRunning": "Таймер не запущен",
+    "start": "Запустить таймер",
+    "stop": "Остановить и добавить в счёт",
+    "discard": "Отменить таймер",
+    "started": "Таймер запущен",
+    "stopped": "{hours} ч добавлено в счёт ({amount})",
+    "discarded": "Таймер отменён — ничего не начислено",
+    "failed": "Таймер комнаты",
+    "stopTitle": "Остановить таймер?",
+    "stopBody": "{hours} ч ({amount}) будет добавлено в этот счёт.",
+    "discardTitle": "Отменить таймер без оплаты?",
+    "discardBody": "Только если таймер запустили по ошибке. В счёт ничего не добавится."
   }
 }

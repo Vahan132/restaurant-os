@@ -568,6 +568,21 @@
         "drag": "Add walls, doors, windows, the bar, kitchen and zones from “Add”.",
         "keys": "Arrows move, R rotates, Delete removes, Ctrl+Z undoes."
       }
+    },
+    "room": {
+      "kind": {
+        "TABLE": "Table",
+        "ROOM": "Room (by the hour)"
+      },
+      "hint": "Charged per started hour on the room’s bill while the timer runs; food and drinks go on the same bill.",
+      "rate": "Price per hour ({currency})",
+      "grace": "Free minutes",
+      "graceHint": "Minutes over a full hour that are not charged (e.g. 10: 1 h 10 min = 1 hour).",
+      "rateRequired": "Enter the price per hour",
+      "graceRange": "Between 0 and 59 minutes",
+      "adgCode": "Fiscal ATG code (room time)",
+      "dep": "Fiscal department (room time)",
+      "tag": "Room · {rate}/h"
     }
   },
   "users": {
@@ -688,7 +703,8 @@
       "SOUS_CHEF": "Sous-chef",
       "RECEPTIONIST": "Receptionist",
       "BRANCH_SCOPED": "Branch-scoped (no restaurant-wide access)"
-    }
+    },
+    "customRolesOff": "Custom roles are not included in your plan — the default roles are used."
   },
   "perm": {
     "MENU_MANAGE": {
@@ -2485,5 +2501,9 @@
     "hidePin": "Hide",
     "resetToView": "Reset PIN to view",
     "pinNotViewable": "This PIN was issued before PINs could be viewed. Reset it once (Users → PIN) and it will show here."
+  },
+  "features": {
+    "offTitle": "Not included in your plan",
+    "offBody": "This section is turned off for your account. Contact ArtRestOS support to enable it."
   }
 }

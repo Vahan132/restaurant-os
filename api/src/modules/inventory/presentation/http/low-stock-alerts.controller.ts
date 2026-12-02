@@ -10,10 +10,12 @@ import { PERMISSIONS } from '../../../identity/domain/permissions.catalog';
 import { ListLowStockAlertsQuery } from '../../application/dto/location.dto';
 import { LowStockAlertResponse } from '../../application/dto/location-responses';
 import { ListLowStockAlertsUseCase } from '../../application/queries/list-low-stock-alerts.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 @ApiTags('inventory-alerts')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/alerts/low-stock')
 export class LowStockAlertsController {
   constructor(private readonly listAlerts: ListLowStockAlertsUseCase) {}

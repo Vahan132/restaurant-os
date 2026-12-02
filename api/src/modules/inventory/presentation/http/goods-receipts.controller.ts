@@ -23,6 +23,7 @@ import {
 import { GoodsReceiptResponse } from '../../application/dto/responses';
 import { GetGoodsReceiptUseCase } from '../../application/queries/get-goods-receipt.usecase';
 import { ListGoodsReceiptsUseCase } from '../../application/queries/list-goods-receipts.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 const RECEIPT_CREATE = PERMISSIONS.INVENTORY_RECEIPT_CREATE;
@@ -30,6 +31,7 @@ const RECEIPT_CREATE = PERMISSIONS.INVENTORY_RECEIPT_CREATE;
 @ApiTags('inventory-goods-receipts')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/goods-receipts')
 export class GoodsReceiptsController {
   constructor(

@@ -28,6 +28,7 @@ import { RunProcessDto } from '../../application/dto/process-run.dto';
 import { ProcessResponse, ProcessRunResponse } from '../../application/dto/process-responses';
 import { GetProcessUseCase } from '../../application/queries/get-process.usecase';
 import { ListProcessesUseCase } from '../../application/queries/list-processes.usecase';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 const READ = PERMISSIONS.INVENTORY_READ;
 const MANAGE = PERMISSIONS.INVENTORY_PROCESS_MANAGE;
@@ -36,6 +37,7 @@ const RUN = PERMISSIONS.INVENTORY_PROCESS_RUN;
 @ApiTags('inventory-processes')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('INVENTORY')
 @Controller('inventory/processes')
 export class ProcessesController {
   constructor(

@@ -11,7 +11,14 @@ import { useStationStore } from '@/lib/station/store';
  * denied only because of the pinned branch but have access elsewhere) it also
  * offers to clear the pin and choose a branch they can use.
  */
-export function NoKitchenAccess({ canRepin = false }: { canRepin?: boolean }) {
+export function NoKitchenAccess({
+  canRepin = false,
+  featureOff = false,
+}: {
+  canRepin?: boolean;
+  /** FEATURES-1: the kitchen display is not part of this account's plan. */
+  featureOff?: boolean;
+}) {
   const t = useTranslations('access');
   const { logout } = useAuth();
   const router = useRouter();
@@ -30,9 +37,11 @@ export function NoKitchenAccess({ canRepin = false }: { canRepin?: boolean }) {
 
   return (
     <div className="flex h-full min-h-[60vh] flex-col items-center justify-center gap-6 px-8 text-center">
-      <h1 className="text-kiosk-xl font-bold text-status-delayed">{t('noAccessTitle')}</h1>
+      <h1 className="text-kiosk-xl font-bold text-status-delayed">
+        {featureOff ? t('featureOffTitle') : t('noAccessTitle')}
+      </h1>
       <p className="max-w-2xl text-kiosk-lg text-kiosk-muted">
-        {canRepin ? t('noAccessHereBody') : t('noAccessBody')}
+        {featureOff ? t('featureOffBody') : canRepin ? t('noAccessHereBody') : t('noAccessBody')}
       </p>
       <div className="flex items-center gap-4">
         {canRepin && (

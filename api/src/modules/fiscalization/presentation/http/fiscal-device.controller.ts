@@ -18,6 +18,7 @@ import {
   FiscalDeviceOpsService,
   FiscalDeviceProbeResult,
 } from '../../application/services/fiscal-device-ops.service';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 export class HdmOperatorDto {
   @ApiProperty() id!: number;
@@ -85,6 +86,7 @@ function restaurantOf(tenant: TenantContext): string {
 @ApiTags('fiscal')
 @ApiBearerAuth('access-token')
 @BranchScoped()
+@RequiresFeature('FISCAL_HDM')
 @Controller('fiscal/device')
 export class FiscalDeviceController {
   constructor(private readonly ops: FiscalDeviceOpsService) {}

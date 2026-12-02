@@ -6,6 +6,7 @@ import {
   getOrderRequestsControllerListQueryKey,
 } from '@/api/generated/order-requests/order-requests';
 import { PERMISSIONS, useEffectivePermissions } from '@/lib/permissions';
+import { useFeature } from '@/lib/useFeatures';
 
 const PENDING_PARAMS = { status: 'PENDING' as const, limit: 100 };
 
@@ -15,7 +16,9 @@ const PENDING_PARAMS = { status: 'PENDING' as const, limit: 100 };
  */
 export function usePendingOrderRequests() {
   const permissions = useEffectivePermissions();
-  const canList = permissions.includes(PERMISSIONS.ORDER_EDIT);
+  // FEATURES-1: guest QR requests belong to the QR_MENU feature.
+  const qrOn = useFeature('QR_MENU');
+  const canList = permissions.includes(PERMISSIONS.ORDER_EDIT) && qrOn;
 
   const query = useOrderRequestsControllerList(PENDING_PARAMS, {
     query: {

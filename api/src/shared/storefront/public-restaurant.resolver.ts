@@ -1,5 +1,9 @@
 import { CanActivate, ExecutionContext, Injectable, NotFoundException } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 import { Request } from 'express';
+import type { FeatureCode } from '../features/feature-catalog';
+import { FeatureAccessService } from '../features/feature-access.service';
+import { REQUIRED_FEATURES_KEY } from '../features/requires-feature.decorator';
 import { PrismaService } from '../infrastructure/prisma/prisma.service';
 import { TenantResolverService } from '../tenancy/tenant-resolver.service';
 import { PublicContext } from './public-context';
@@ -22,6 +26,8 @@ export class PublicRestaurantResolverGuard implements CanActivate {
   constructor(
     private readonly tenantResolver: TenantResolverService,
     private readonly prisma: PrismaService,
+    private readonly reflector: Reflector,
+    private readonly features: FeatureAccessService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -84,6 +90,19 @@ export class PublicRestaurantResolverGuard implements CanActivate {
     });
     if (settings?.enableQrMenu !== true) {
       throw this.notAvailable();
+    }
+
+    // FEATURES-1: a switched-off feature looks like an unavailable restaurant.
+    const required = this.reflector.getAllAndOverride<FeatureCode[] | undefined>(
+      REQUIRED_FEATURES_KEY,
+      [context.getHandler(), context.getClass()],
+    );
+    if (required?.length) {
+      for (const f of required) {
+        if (!(await this.features.isEnabled(restaurant.organizationId, f))) {
+          throw this.notAvailable();
+        }
+      }
     }
 
     const publicContext: PublicContext = {

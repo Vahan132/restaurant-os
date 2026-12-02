@@ -32,6 +32,9 @@ import { ListTablesUseCase } from '../../application/queries/list-tables.usecase
 const TABLE_MANAGE = PERMISSIONS.TABLE_MANAGE;
 const TABLE_STATUS_UPDATE = PERMISSIONS.TABLE_STATUS_UPDATE;
 
+import { FeatureAccessService } from '../../../../shared/features/feature-access.service';
+import { RoomSettings } from '../../domain/entities/restaurant-table';
+import { TableKind } from '../../domain/enums';
 @ApiTags('tables')
 @ApiBearerAuth('access-token')
 @BranchScoped()
@@ -45,7 +48,26 @@ export class TablesController {
     private readonly updateTable: UpdateTableUseCase,
     private readonly deleteTable: DeleteTableUseCase,
     private readonly changeStatusManual: ChangeTableStatusManualUseCase,
+    private readonly features: FeatureAccessService,
   ) {}
+
+  /** ROOMS-1: room fields from the DTO; making a ROOM needs the ROOMS feature. */
+  private async roomInput(
+    tenant: TenantContext,
+    dto: CreateTableDto | UpdateTableDto,
+  ): Promise<Partial<RoomSettings> | undefined> {
+    const room: Partial<RoomSettings> = {};
+    if (dto.kind !== undefined) room.kind = dto.kind;
+    if (dto.hourlyRateAmount !== undefined) room.hourlyRateAmount = dto.hourlyRateAmount;
+    if (dto.graceMinutes !== undefined) room.graceMinutes = dto.graceMinutes;
+    if (dto.timeAdgCode !== undefined) room.timeAdgCode = dto.timeAdgCode;
+    if (dto.timeDep !== undefined) room.timeDep = dto.timeDep;
+    if (Object.keys(room).length === 0) return undefined;
+    if (dto.kind === TableKind.ROOM) {
+      await this.features.assertEnabled(tenant.organizationId, 'ROOMS');
+    }
+    return room;
+  }
 
   // NOTE: declared before ':id' so "floor-plan" is not captured as an id param.
   @Get('floor-plan')
@@ -108,6 +130,7 @@ export class TablesController {
       name: dto.name,
       seatCapacity: dto.seatCapacity,
       qrIdentifier: dto.qrIdentifier ?? null,
+      room: await this.roomInput(tenant, dto),
     });
     return TableResponse.from(table);
   }
@@ -131,6 +154,7 @@ export class TablesController {
       seatCapacity: dto.seatCapacity,
       floorId: dto.floorId,
       qrIdentifier: dto.qrIdentifier,
+      room: await this.roomInput(tenant, dto),
     });
     return TableResponse.from(table);
   }

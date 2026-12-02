@@ -157,3 +157,28 @@ export const OrderNotFiscalized = () =>
     code: 'ORDER_NOT_FISCALIZED',
     message: 'This order has no fiscal receipt yet; there is nothing to reprint.',
   });
+
+// ── ROOMS-1 ──────────────────────────────────────────────────────────────────
+export const NotARoom = () =>
+  new BadRequestException({
+    code: 'NOT_A_ROOM',
+    message: 'This table is not a room rented by the hour.',
+  });
+
+export const RoomTimerAlreadyRunning = () =>
+  new ConflictException({
+    code: 'ROOM_TIMER_RUNNING',
+    message: 'The timer is already running for this room.',
+  });
+
+export const RoomTimerNotRunning = () =>
+  new NotFoundException({
+    code: 'ROOM_TIMER_NOT_RUNNING',
+    message: 'No timer is running for this room.',
+  });
+
+export const RoomTimerRunningOnOrder = () =>
+  new ConflictException({
+    code: 'ROOM_TIMER_RUNNING',
+    message: 'Stop the room timer before closing the bill.',
+  });

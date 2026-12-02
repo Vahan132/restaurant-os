@@ -15,6 +15,7 @@ import { PLAN_INTERVALS, DEFAULT_MODULES, type PlanInterval } from "@/lib/consta
 import { toMajor, toStored, currencyDecimals } from "@/lib/money";
 import { pickNumber } from "@/lib/obj";
 import { getErrorMessage } from "@/lib/errors";
+import { useFeatureCatalog } from "@/lib/features-api";
 
 const CURRENCIES = ["USD", "EUR", "GBP", "AMD", "RUB", "JPY"];
 
@@ -56,10 +57,15 @@ export function PlanFormDialog({
   const [maxUsers, setMaxUsers] = useState<string>(String(pickNumber(features, "maxUsers") ?? 1));
   const [modules, setModules] = useState<string[]>(readModules(features));
 
+  // FEATURES-1: switchable features (enforced by the API + apps) come from the
+  // server catalog; any other module codes on the plan are labels only.
+  const catalog = useFeatureCatalog();
+  const switchable = useMemo(() => catalog.data?.features ?? [], [catalog.data]);
   const moduleOptions = useMemo(() => {
+    const enforced = new Set(switchable.map((f) => f.code));
     const set = new Set<string>([...DEFAULT_MODULES, ...modules]);
-    return Array.from(set);
-  }, [modules]);
+    return Array.from(set).filter((m) => !enforced.has(m));
+  }, [modules, switchable]);
 
   function toggleModule(m: string) {
     setModules((prev) => (prev.includes(m) ? prev.filter((x) => x !== m) : [...prev, m]));
@@ -155,7 +161,30 @@ export function PlanFormDialog({
             </Field>
           </div>
           <div className="mt-4">
-            <p className="mb-2 text-sm font-medium text-gray-700">Enabled modules</p>
+            <p className="mb-1 text-sm font-medium text-gray-700">Features in this plan</p>
+            <p className="mb-2 text-xs text-gray-500">
+              Unticked features are hidden and blocked for accounts on this plan (each account can
+              still be overridden on its page). Saving applies to all its accounts right away.
+            </p>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {switchable.map((f) => (
+                <label key={f.code} className="flex items-start gap-2 text-sm text-gray-700">
+                  <input
+                    type="checkbox"
+                    checked={modules.includes(f.code)}
+                    onChange={() => toggleModule(f.code)}
+                    className="mt-0.5 h-4 w-4 rounded border-gray-300"
+                  />
+                  <span>
+                    <span className="font-medium text-gray-900">{f.name}</span>
+                    <span className="block text-xs text-gray-500">{f.description}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <div className="mt-4">
+            <p className="mb-2 text-sm font-medium text-gray-700">Other modules (labels only)</p>
             <div className="flex flex-wrap gap-3">
               {moduleOptions.map((m) => (
                 <label key={m} className="flex items-center gap-2 text-sm text-gray-700">

@@ -13,6 +13,7 @@ import { useOrderBuilder } from '@/lib/useOrderBuilder';
 import { useOrderActions } from '@/lib/useOrderActions';
 import { useRealtimeEvent } from '@/lib/realtime/useRealtimeEvent';
 import { OrderHeader } from './OrderHeader';
+import { RoomTimerForTable } from '@/components/rooms/RoomTimerForTable';
 import { MenuPane } from './MenuPane';
 import { OrderPane } from './OrderPane';
 import { ModifierSheet } from './ModifierSheet';
@@ -69,6 +70,8 @@ export function OrderBuilder({ orderId }: { orderId: string }) {
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-gray-100">
       <OrderHeader order={order} tableName={tableName} />
+      {/* ROOMS-1: hourly room clock (rooms only). */}
+      <RoomTimerForTable tableId={order.tableId} />
 
       <div className="grid flex-1 grid-cols-1 overflow-hidden md:grid-cols-[1.4fr_1fr]">
         <section className="min-h-0 overflow-hidden border-r border-gray-200 bg-white">
