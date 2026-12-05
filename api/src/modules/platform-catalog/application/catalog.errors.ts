@@ -23,3 +23,13 @@ export const CatalogImportInvalidCsv = (detail: string) =>
     code: 'CATALOG_IMPORT_INVALID_CSV',
     message: `Invalid import CSV: ${detail}`,
   });
+
+/** CATALOG-EDIT-1 */
+export const CatalogCategoryNotFound = () =>
+  new NotFoundException({ code: 'CATALOG_CATEGORY_NOT_FOUND', message: 'Catalog category not found.' });
+
+export const CatalogCategorySlugExists = () =>
+  new ConflictException({
+    code: 'CATALOG_CATEGORY_SLUG_EXISTS',
+    message: 'A catalog category with this slug already exists.',
+  });

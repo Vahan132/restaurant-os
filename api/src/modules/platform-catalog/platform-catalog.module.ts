@@ -1,3 +1,8 @@
+import { RestoreCatalogItemUseCase } from './application/commands/restore-catalog-item.usecase';
+import { SaveCatalogCategoryUseCase } from './application/commands/save-catalog-category.usecase';
+import { CATALOG_TAXONOMY_WRITER } from './domain/repositories/catalog-taxonomy.writer';
+import { PrismaCatalogTaxonomyWriter } from './infrastructure/persistence/prisma-catalog-taxonomy.writer';
+
 import { Module } from '@nestjs/common';
 import { IdentityModule } from '../identity/identity.module';
 
@@ -38,12 +43,15 @@ import { GetCatalogBrowseItemUseCase } from './application/queries/get-catalog-b
     CreateCatalogItemUseCase,
     UpdateCatalogItemUseCase,
     ArchiveCatalogItemUseCase,
+    RestoreCatalogItemUseCase,
+    SaveCatalogCategoryUseCase,
     ImportCatalogItemsUseCase,
     GetCatalogItemUseCase,
     ListCatalogItemsUseCase,
     GetCatalogTaxonomyUseCase,
     BrowseCatalogItemsUseCase,
     GetCatalogBrowseItemUseCase,
+    { provide: CATALOG_TAXONOMY_WRITER, useClass: PrismaCatalogTaxonomyWriter },
     { provide: CATALOG_ITEM_READER, useClass: PrismaCatalogItemReader },
     { provide: CATALOG_ITEM_REPOSITORY, useClass: PrismaCatalogItemRepository },
     { provide: CATALOG_TAXONOMY_READER, useClass: PrismaCatalogTaxonomyReader },
@@ -56,6 +64,8 @@ import { GetCatalogBrowseItemUseCase } from './application/queries/get-catalog-b
     CreateCatalogItemUseCase,
     UpdateCatalogItemUseCase,
     ArchiveCatalogItemUseCase,
+    RestoreCatalogItemUseCase,
+    SaveCatalogCategoryUseCase,
     ImportCatalogItemsUseCase,
     GetCatalogItemUseCase,
     ListCatalogItemsUseCase,

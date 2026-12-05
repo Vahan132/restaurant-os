@@ -62,7 +62,7 @@ export class PlatformAiController {
     return this.service.test();
   }
 
-  @PlatformAnyOf('content.manage', 'attributes.manage', 'ai.manage')
+  @PlatformAnyOf('content.manage', 'attributes.manage', 'catalog.manage', 'ai.manage')
   @Post('translate')
   @HttpCode(200)
   @ApiOperation({ summary: 'Translate texts between languages (nothing is saved).' })

@@ -138,4 +138,14 @@ export class CatalogItem extends AggregateRoot<string> {
     this.props.deletedAt = new Date();
     this.touch();
   }
+
+  /** CATALOG-EDIT-1: bring an archived item back. Idempotent. */
+  restore(): void {
+    if (this.props.status === CatalogItemStatus.ACTIVE) {
+      return;
+    }
+    this.props.status = CatalogItemStatus.ACTIVE;
+    this.props.deletedAt = null;
+    this.touch();
+  }
 }

@@ -7,7 +7,9 @@ import {
   IsInt,
   IsOptional,
   IsString,
+  Matches,
   Max,
+  MaxLength,
   Min,
   MinLength,
   ValidateIf,
@@ -83,4 +85,37 @@ export class ListCatalogItemsQuery {
   @Transform(({ value }) => value === true || value === 'true' || value === '1')
   @IsBoolean()
   includeArchived?: boolean;
+}
+
+/* ── CATALOG-EDIT-1: categories ─────────────────────────────────────────── */
+
+export class CreateCatalogCategoryDto {
+  @ApiProperty({ description: 'Stable unique slug (lowercase-kebab).', example: 'dairy' })
+  @IsString()
+  @Matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, { message: 'Use lowercase letters, digits and dashes.' })
+  slug!: string;
+
+  @ApiProperty() @IsString() @MinLength(1) @MaxLength(120) labelHy!: string;
+  @ApiProperty() @IsString() @MinLength(1) @MaxLength(120) labelRu!: string;
+  @ApiProperty() @IsString() @MinLength(1) @MaxLength(120) labelEn!: string;
+
+  @ApiPropertyOptional({ description: 'Sort order; default = after the last one.' })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  position?: number;
+}
+
+export class UpdateCatalogCategoryDto {
+  @ApiPropertyOptional() @IsOptional() @IsString() @MinLength(1) @MaxLength(120) labelHy?: string;
+  @ApiPropertyOptional() @IsOptional() @IsString() @MinLength(1) @MaxLength(120) labelRu?: string;
+  @ApiPropertyOptional() @IsOptional() @IsString() @MinLength(1) @MaxLength(120) labelEn?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  position?: number;
 }

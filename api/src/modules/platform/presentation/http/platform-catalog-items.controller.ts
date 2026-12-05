@@ -14,6 +14,7 @@ import {
 } from '../../../platform-catalog/application/dto/import-catalog-items.dto';
 import { CreateCatalogItemUseCase } from '../../../platform-catalog/application/commands/create-catalog-item.usecase';
 import { UpdateCatalogItemUseCase } from '../../../platform-catalog/application/commands/update-catalog-item.usecase';
+import { RestoreCatalogItemUseCase } from '../../../platform-catalog/application/commands/restore-catalog-item.usecase';
 import { ArchiveCatalogItemUseCase } from '../../../platform-catalog/application/commands/archive-catalog-item.usecase';
 import { ImportCatalogItemsUseCase } from '../../../platform-catalog/application/commands/import-catalog-items.usecase';
 import { GetCatalogItemUseCase } from '../../../platform-catalog/application/queries/get-catalog-item.usecase';
@@ -39,6 +40,7 @@ export class PlatformCatalogItemsController {
     private readonly createItem: CreateCatalogItemUseCase,
     private readonly updateItem: UpdateCatalogItemUseCase,
     private readonly archiveItem: ArchiveCatalogItemUseCase,
+    private readonly restoreItem: RestoreCatalogItemUseCase,
     private readonly importItems: ImportCatalogItemsUseCase,
   ) {}
 
@@ -117,5 +119,13 @@ export class PlatformCatalogItemsController {
   @ApiOkResponse({ type: CatalogItemResponse })
   async archive(@Param('id') id: string): Promise<CatalogItemResponse> {
     return CatalogItemResponse.from(await this.archiveItem.execute({ catalogItemId: id }));
+  }
+
+  @Post(':id/restore')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'Restore an archived catalog item (CATALOG-EDIT-1).' })
+  @ApiOkResponse({ type: CatalogItemResponse })
+  async restore(@Param('id') id: string): Promise<CatalogItemResponse> {
+    return CatalogItemResponse.from(await this.restoreItem.execute({ catalogItemId: id }));
   }
 }
