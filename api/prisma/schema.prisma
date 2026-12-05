@@ -2772,8 +2772,8 @@ model PlatformEmailSettings {
   lastTestOk    Boolean?  @map("last_test_ok")
   lastTestError String?   @map("last_test_error")
 
-  // MAILBOX-1: addresses shown in Platform Admin → Mailbox (inbox filter and
-  // "From" choices) and the signature added to messages sent from there.
+  // MAILBOX-1 (superseded by MAILBOX-2 per-person mailboxes, kept for history):
+  // the old shared mailbox addresses + signature. No longer read.
   mailboxAddresses String[] @default([]) @map("mailbox_addresses")
   mailboxSignature String?  @map("mailbox_signature")
 
@@ -2782,14 +2782,28 @@ model PlatformEmailSettings {
   @@map("platform_email_settings")
 }
 
-// MAILBOX-1: which received emails (Resend ids) have been opened in Platform
-// Admin → Mailbox. Messages themselves stay in Resend; only read marks live here.
+// MAILBOX-1/2: which received emails (Resend ids) each platform admin has opened.
+// Messages themselves stay in Resend; only read marks live here.
 model PlatformMailboxRead {
-  emailId   String   @id @map("email_id")
-  readAt    DateTime @default(now()) @map("read_at")
-  readBy    String?  @map("read_by")
+  emailId String   @map("email_id")
+  /// platform user id — read marks are per person (MAILBOX-2)
+  readBy  String   @map("read_by")
+  readAt  DateTime @default(now()) @map("read_at")
 
+  @@id([emailId, readBy])
   @@map("platform_mailbox_reads")
+}
+
+// MAILBOX-2: a platform admin's mailbox. Everyone sees only mail for their own
+// login email plus the shared addresses a super admin assigned to them here.
+model PlatformMailboxProfile {
+  userId         String   @id @map("user_id")
+  /// shared addresses (e.g. support@, info@) — never another admin's login email
+  extraAddresses String[] @default([]) @map("extra_addresses")
+  signature      String?
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@map("platform_mailbox_profiles")
 }
 
 // AI-1: platform-wide AI provider (Google Gemini) used for content translation.

@@ -1,4 +1,5 @@
 import {
+  Inject,
   BadGatewayException,
   BadRequestException,
   HttpException,
@@ -10,7 +11,12 @@ import { AppConfig } from '../../../../shared/infrastructure/config/env.schema';
 import { PlatformEmailSettingsStore } from '../../../notifications/infrastructure/platform-email-settings.store';
 import { PlatformMailboxStore } from '../../infrastructure/mail/platform-mailbox.store';
 import {
+  PLATFORM_USER_REPOSITORY,
+  PlatformUserRepository,
+} from '../../domain/repositories/platform-user.repository';
+import {
   ResendAttachmentMeta,
+  ResendReceivedSummary,
   ResendMailboxClient,
   ResendMailboxError,
 } from '../../infrastructure/mail/resend-mailbox.client';
@@ -62,11 +68,33 @@ export function base64Bytes(b64: string): number {
   return Math.floor((clean.length * 3) / 4) - pad;
 }
 
+/** "Anna <anna@x.am>" → "anna@x.am" (lower-case). */
+export function bareAddress(value: string): string {
+  const m = /<([^>]+)>/.exec(value);
+  return (m?.[1] ?? value).trim().toLowerCase();
+}
+
+/** Sent-folder scan: Resend can't filter sent mail by sender, so we page through. */
+const SCAN_PAGE = 100;
+const MAX_SCAN_PAGES = 5;
+/** Resend allows ~2 requests/second per team. */
+const SCAN_PAUSE_MS = 550;
+const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** The addresses one platform admin may read and send from. */
+export interface Mailbox {
+  userId: string;
+  /** login email first, then assigned shared addresses (lower-case, unique) */
+  addresses: string[];
+  signature: string | null;
+}
+
 /**
- * MAILBOX-1 — Platform Admin → Mailbox. A thin view over Resend: received mail
- * (Resend Receiving), sent mail (every email sent with the key, automated ones
- * included) and sending from the configured mailbox addresses. Nothing but read
- * marks and mailbox settings is stored here.
+ * MAILBOX-1/2 — Platform Admin → Mailbox, a thin per-person view over Resend.
+ * Everyone — super admins included — sees ONLY mail for their own login email
+ * plus the shared addresses a super admin assigned to them (Team). Every list,
+ * message, attachment and send is checked against those addresses on the
+ * server, so a message id from someone else's mailbox can't be opened.
  */
 @Injectable()
 export class PlatformMailboxService {
@@ -74,52 +102,77 @@ export class PlatformMailboxService {
     private readonly resend: ResendMailboxClient,
     private readonly emailSettings: PlatformEmailSettingsStore,
     private readonly store: PlatformMailboxStore,
+    @Inject(PLATFORM_USER_REPOSITORY) private readonly users: PlatformUserRepository,
     private readonly config: ConfigService<AppConfig, true>,
   ) {}
 
+  /** The viewer's mailbox: their login email + assigned shared addresses. */
+  async mailboxOf(userId: string): Promise<Mailbox> {
+    const [user, profile] = await Promise.all([
+      this.users.findById(userId),
+      this.store.getProfile(userId),
+    ]);
+    if (!user) {
+      throw new NotFoundException({
+        code: 'PLATFORM_USER_NOT_FOUND',
+        message: 'Account not found.',
+      });
+    }
+    const addresses = [
+      ...new Set([user.email.value, ...profile.extraAddresses].map((a) => a.trim().toLowerCase())),
+    ];
+    return { userId, addresses, signature: profile.signature };
+  }
+
   /* ───────────────────────────── settings ───────────────────────────── */
 
-  async settings(): Promise<MailboxSettingsResponse> {
-    const [secrets, mailbox] = await Promise.all([
+  async settings(viewerId: string): Promise<MailboxSettingsResponse> {
+    const [secrets, box] = await Promise.all([
       this.emailSettings.getSecrets(),
-      this.store.getSettings(),
+      this.mailboxOf(viewerId),
     ]);
-    const addresses = mailbox.addresses.length ? mailbox.addresses : [secrets.supportEmail];
     return {
-      addresses,
-      signature: mailbox.signature,
+      addresses: box.addresses,
+      personalAddress: box.addresses[0] ?? '',
+      sharedAddresses: box.addresses.slice(1),
+      signature: box.signature,
       fromName: secrets.fromName,
-      fromChoices: [...new Set([...addresses, secrets.supportEmail])],
+      fromChoices: box.addresses,
       keyConfigured: Boolean(secrets.apiKey ?? this.envKey()),
     };
   }
 
-  async updateSettings(dto: UpdateMailboxSettingsDto): Promise<MailboxSettingsResponse> {
-    await this.store.saveSettings({
-      addresses: dto.addresses ? [...new Set(dto.addresses)] : undefined,
-      signature: dto.signature === undefined ? undefined : dto.signature?.trim() || null,
-    });
-    return this.settings();
+  /** Each admin edits only their own signature; shared addresses are set in Team. */
+  async updateSettings(
+    viewerId: string,
+    dto: UpdateMailboxSettingsDto,
+  ): Promise<MailboxSettingsResponse> {
+    if (dto.signature !== undefined) {
+      await this.store.saveProfile(viewerId, { signature: dto.signature?.trim() || null });
+    }
+    return this.settings(viewerId);
   }
 
   /* ───────────────────────────── inbox ──────────────────────────────── */
 
-  async inbox(q: MailboxListQuery): Promise<MailListView> {
-    const key = await this.key();
-    const { addresses } = await this.settings();
-    const to = q.address ? [q.address] : addresses;
+  async inbox(viewerId: string, q: MailboxListQuery): Promise<MailListView> {
+    const [key, box] = await Promise.all([this.key(), this.mailboxOf(viewerId)]);
+    if (q.address && !box.addresses.includes(q.address)) throw notYours();
+    const to = q.address ? [q.address] : box.addresses;
     const list = await this.wrap(() =>
-      this.resend.listReceived(key, {
-        limit: q.limit ?? DEFAULT_LIMIT,
-        after: q.after,
-        before: q.before,
-        to,
-      }),
+      this.resend.listReceived(key, { limit: q.limit ?? DEFAULT_LIMIT, after: q.after, to }),
     );
-    const read = await this.store.readIds(list.data.map((m) => m.id));
+    // Belt and braces: never show a message that isn't addressed to this mailbox.
+    const mine = list.data.filter((m) => addressedTo(m, box.addresses));
+    const read = await this.store.readIds(
+      viewerId,
+      mine.map((m) => m.id),
+    );
+    const last = list.data[list.data.length - 1];
     return {
       hasMore: list.has_more,
-      messages: list.data.map((m) => ({
+      nextCursor: list.has_more && last ? last.id : null,
+      messages: mine.map((m) => ({
         id: m.id,
         from: m.from,
         to: m.to ?? [],
@@ -133,8 +186,9 @@ export class PlatformMailboxService {
   }
 
   async inboxMessage(id: string, viewerId: string): Promise<MailMessageView> {
-    const key = await this.key();
+    const [key, box] = await Promise.all([this.key(), this.mailboxOf(viewerId)]);
     const m = await this.wrap(() => this.resend.getReceived(key, id));
+    if (!addressedTo(m, box.addresses)) throw notFound();
     await this.store.markRead(m.id, viewerId);
     const attachments = (m.attachments ?? []).map(toAttachment);
     return {
@@ -157,17 +211,21 @@ export class PlatformMailboxService {
   }
 
   async setRead(id: string, state: 'read' | 'unread', viewerId: string): Promise<{ ok: true }> {
+    // Read marks are per person, so they never reveal anything about other mailboxes.
     if (state === 'read') await this.store.markRead(id, viewerId);
-    else await this.store.markUnread(id);
+    else await this.store.markUnread(id, viewerId);
     return { ok: true };
   }
 
-  /** A short-lived signed download link for one received attachment. */
+  /** A short-lived signed download link for one received attachment (own mail only). */
   async attachmentUrl(
     emailId: string,
     attachmentId: string,
+    viewerId: string,
   ): Promise<{ url: string; expiresAt: string | null }> {
-    const key = await this.key();
+    const [key, box] = await Promise.all([this.key(), this.mailboxOf(viewerId)]);
+    const m = await this.wrap(() => this.resend.getReceived(key, emailId));
+    if (!addressedTo(m, box.addresses)) throw notFound();
     const list = await this.wrap(() => this.resend.listReceivedAttachments(key, emailId));
     const a = list.data.find((x) => x.id === attachmentId);
     if (!a?.download_url) {
@@ -181,33 +239,53 @@ export class PlatformMailboxService {
 
   /* ───────────────────────────── sent ───────────────────────────────── */
 
-  async sent(q: MailboxListQuery): Promise<MailListView> {
-    const key = await this.key();
-    const list = await this.wrap(() =>
-      this.resend.listSent(key, {
-        limit: q.limit ?? DEFAULT_LIMIT,
-        after: q.after,
-        before: q.before,
-      }),
-    );
-    return {
-      hasMore: list.has_more,
-      messages: list.data.map((m) => ({
-        id: m.id,
-        from: m.from,
-        to: m.to ?? [],
-        subject: m.subject ?? '',
-        createdAt: m.created_at,
-        hasAttachments: false,
-        read: true,
-        status: m.last_event ?? null,
-      })),
-    };
+  /**
+   * Mail sent FROM this mailbox. Resend's list can't filter by sender, so this
+   * scans up to MAX_SCAN_PAGES × 100 recent emails per call and returns a cursor
+   * where the scan stopped; "Older" continues from there.
+   */
+  async sent(viewerId: string, q: MailboxListQuery): Promise<MailListView> {
+    const [key, box] = await Promise.all([this.key(), this.mailboxOf(viewerId)]);
+    const limit = q.limit ?? DEFAULT_LIMIT;
+    const mine = new Set(box.addresses);
+    const out: MailListView['messages'] = [];
+    let after = q.after;
+    let more = true;
+    let cursor: string | null = null;
+
+    for (let page = 0; page < MAX_SCAN_PAGES && more && out.length < limit; page++) {
+      if (page > 0) await pause(SCAN_PAUSE_MS);
+      const list = await this.wrap(() => this.resend.listSent(key, { limit: SCAN_PAGE, after }));
+      more = list.has_more;
+      cursor = null;
+      for (const m of list.data) {
+        after = m.id;
+        if (!mine.has(bareAddress(m.from))) continue;
+        out.push({
+          id: m.id,
+          from: m.from,
+          to: m.to ?? [],
+          subject: m.subject ?? '',
+          createdAt: m.created_at,
+          hasAttachments: false,
+          read: true,
+          status: m.last_event ?? null,
+        });
+        if (out.length >= limit) {
+          cursor = m.id; // stopped mid-page: continue right after this message
+          break;
+        }
+      }
+      if (!list.data.length) more = false;
+    }
+    const hasMore = cursor !== null || more;
+    return { messages: out, hasMore, nextCursor: hasMore ? (cursor ?? after ?? null) : null };
   }
 
-  async sentMessage(id: string): Promise<MailMessageView> {
-    const key = await this.key();
+  async sentMessage(id: string, viewerId: string): Promise<MailMessageView> {
+    const [key, box] = await Promise.all([this.key(), this.mailboxOf(viewerId)]);
     const m = await this.wrap(() => this.resend.getSent(key, id));
+    if (!box.addresses.includes(bareAddress(m.from))) throw notFound();
     return {
       id: m.id,
       from: m.from,
@@ -228,13 +306,16 @@ export class PlatformMailboxService {
 
   /* ───────────────────────────── send ───────────────────────────────── */
 
-  async send(dto: SendMailDto): Promise<{ id: string }> {
-    const key = await this.key();
-    const settings = await this.settings();
-    if (!settings.fromChoices.includes(dto.from)) {
+  async send(viewerId: string, dto: SendMailDto): Promise<{ id: string }> {
+    const [key, box, secrets] = await Promise.all([
+      this.key(),
+      this.mailboxOf(viewerId),
+      this.emailSettings.getSecrets(),
+    ]);
+    if (!box.addresses.includes(dto.from)) {
       throw new BadRequestException({
         code: 'MAILBOX_FROM_NOT_ALLOWED',
-        message: `Send from one of the mailbox addresses: ${settings.fromChoices.join(', ')}.`,
+        message: `You can send from: ${box.addresses.join(', ')}.`,
       });
     }
     const attachments = dto.attachments ?? [];
@@ -246,7 +327,7 @@ export class PlatformMailboxService {
       });
     }
 
-    const body = composeBody(dto.text, settings.signature);
+    const body = composeBody(dto.text, box.signature);
     const headers: Record<string, string> = {};
     if (dto.inReplyTo) {
       headers['In-Reply-To'] = dto.inReplyTo;
@@ -256,7 +337,7 @@ export class PlatformMailboxService {
       this.resend.send(
         key,
         {
-          from: settings.fromName ? `${settings.fromName} <${dto.from}>` : dto.from,
+          from: secrets.fromName ? `${secrets.fromName} <${dto.from}>` : dto.from,
           to: dto.to,
           ...(dto.cc?.length ? { cc: dto.cc } : {}),
           ...(dto.bcc?.length ? { bcc: dto.bcc } : {}),
@@ -355,4 +436,30 @@ function toAttachment(a: ResendAttachmentMeta): MailAttachmentView {
     size: a.size,
     inline: isInline(a),
   };
+}
+
+/** True when the message was sent to (to/cc/forwarded-for) one of `addresses`. */
+function addressedTo(
+  m: ResendReceivedSummary & { received_for?: string[] | null },
+  addresses: string[],
+): boolean {
+  const mine = new Set(addresses);
+  return [...(m.to ?? []), ...(m.cc ?? []), ...(m.received_for ?? [])].some((a) =>
+    mine.has(bareAddress(a)),
+  );
+}
+
+/** Someone else's message looks exactly like a missing one. */
+function notFound(): NotFoundException {
+  return new NotFoundException({
+    code: 'MAILBOX_MESSAGE_NOT_FOUND',
+    message: 'Message not found in your mailbox.',
+  });
+}
+
+function notYours(): BadRequestException {
+  return new BadRequestException({
+    code: 'MAILBOX_ADDRESS_NOT_YOURS',
+    message: 'That address is not part of your mailbox.',
+  });
 }

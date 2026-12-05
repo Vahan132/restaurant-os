@@ -53,15 +53,8 @@ export class MailboxListQuery {
   address?: string;
 }
 
+/** MAILBOX-2 — each admin edits only their own signature (shared addresses are set in Team). */
 export class UpdateMailboxSettingsDto {
-  @ApiPropertyOptional({ type: [String], example: ['support@artrestos.am', 'info@artrestos.am'] })
-  @IsOptional()
-  @Transform(lowerTrim)
-  @IsArray()
-  @ArrayMaxSize(20)
-  @IsEmail({}, { each: true })
-  addresses?: string[];
-
   @ApiPropertyOptional({
     nullable: true,
     description: 'Plain-text signature added to sent messages.',
@@ -148,7 +141,10 @@ export class MarkReadDto {
 /* ── responses ─────────────────────────────────────────────────────────── */
 
 export class MailboxSettingsResponse {
+  /** Everything this admin can read and send from: login email first. */
   @ApiProperty({ type: [String] }) addresses!: string[];
+  @ApiProperty() personalAddress!: string;
+  @ApiProperty({ type: [String] }) sharedAddresses!: string[];
   @ApiProperty({ nullable: true, type: String }) signature!: string | null;
   @ApiProperty() fromName!: string;
   @ApiProperty({ type: [String] }) fromChoices!: string[];
@@ -179,6 +175,8 @@ export class MailSummaryView {
 export class MailListView {
   @ApiProperty({ type: [MailSummaryView] }) messages!: MailSummaryView[];
   @ApiProperty() hasMore!: boolean;
+  /** Pass as `after` to load older messages. */
+  @ApiProperty({ nullable: true, type: String }) nextCursor!: string | null;
 }
 
 export class MailMessageView extends MailSummaryView {

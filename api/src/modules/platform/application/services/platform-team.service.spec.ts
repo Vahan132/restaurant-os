@@ -38,14 +38,21 @@ function setup(users: PlatformUser[], superAdmins = 1) {
   const ids = { generate: () => 'new1' };
   const refresh = { revokeAllForUser: jest.fn() };
   const principals = { invalidate: jest.fn(), load: jest.fn() };
+  const mailbox = {
+    profiles: jest.fn(async () => new Map()),
+    getProfile: jest.fn(async () => ({ extraAddresses: [], signature: null })),
+    saveProfile: jest.fn(),
+    holdersOf: jest.fn(async (): Promise<string[]> => []),
+  };
   const svc = new PlatformTeamService(
     repo as never,
     hasher as never,
     ids as never,
     refresh as never,
     principals as never,
+    mailbox as never,
   );
-  return { svc, repo, refresh, principals, hasher };
+  return { svc, repo, refresh, principals, hasher, mailbox };
 }
 
 describe('PlatformTeamService (TEAM-1)', () => {
@@ -144,5 +151,35 @@ describe('PlatformTeamService (TEAM-1)', () => {
       expect(p).toMatch(/\d/);
       expect(p).toHaveLength(14);
     }
+  });
+
+  it("MAILBOX-2: shared addresses can never be another admin's login email", async () => {
+    const anna = member('anna', PlatformRole.SUPPORT);
+    const gor = member('gor', PlatformRole.SUPPORT);
+    const { svc, mailbox } = setup([anna, gor]);
+    await expect(
+      svc.update('anna', { mailboxAddresses: ['gor@artrestos.am'] }, 'me'),
+    ).rejects.toMatchObject({ response: { code: 'MAILBOX_ADDRESS_IS_PERSONAL' } });
+    await svc.update(
+      'anna',
+      { mailboxAddresses: [' Support@ArtRestOS.am ', 'anna@artrestos.am'] },
+      'me',
+    );
+    expect(mailbox.saveProfile).toHaveBeenCalledWith('anna', {
+      extraAddresses: ['support@artrestos.am'],
+    });
+  });
+
+  it("MAILBOX-2: a new member's login can't be someone's shared address", async () => {
+    const { svc, mailbox } = setup([]);
+    mailbox.holdersOf.mockResolvedValueOnce(['anna']);
+    await expect(
+      svc.create({
+        email: 'support@artrestos.am',
+        fullName: 'S',
+        role: 'SUPPORT',
+        permissions: ['mailbox.view'],
+      }),
+    ).rejects.toMatchObject({ response: { code: 'MAILBOX_ADDRESS_SHARED' } });
   });
 });

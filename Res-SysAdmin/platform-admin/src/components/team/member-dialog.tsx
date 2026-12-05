@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { Modal } from "@/components/ui/dialog";
-import { Button, Field, Input } from "@/components/ui/primitives";
+import { Button, Field, Input, Textarea } from "@/components/ui/primitives";
 import { PermissionMatrix } from "@/components/team/permission-matrix";
 import { getErrorMessage } from "@/lib/errors";
 import type { PermissionSection, TeamMember, TeamRole } from "@/lib/team-api";
@@ -13,6 +13,8 @@ export interface MemberFormValue {
   role: TeamRole;
   permissions: string[];
   password: string;
+  /** MAILBOX-2: shared mailbox addresses, one per line */
+  mailboxAddresses: string;
 }
 
 /** TEAM-1 — add or edit a team member: name, email, role and permissions. */
@@ -40,6 +42,7 @@ export function MemberDialog({
     role: "SUPPORT",
     permissions: [],
     password: "",
+    mailboxAddresses: "",
   });
   const [setOwnPassword, setSetOwnPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -54,6 +57,7 @@ export function MemberDialog({
       role: (member?.role as TeamRole) ?? "SUPPORT",
       permissions: member && member.role !== "SUPER_ADMIN" ? (member.permissions ?? []) : [],
       password: "",
+      mailboxAddresses: (member?.mailboxAddresses ?? []).join("\n"),
     });
   }, [open, member]);
 
@@ -171,6 +175,21 @@ export function MemberDialog({
             onChange={(permissions) => setValue({ ...value, permissions })}
           />
         ) : null}
+
+        <Field
+          label="Shared mailbox addresses"
+          htmlFor="m-mailbox"
+          hint="Optional, one per line — e.g. support@artrestos.am. Besides their own login email, they can read and send mail for these in Mailbox. Another person's login can't be shared."
+        >
+          <Textarea
+            id="m-mailbox"
+            rows={2}
+            className="font-sans text-sm"
+            value={value.mailboxAddresses}
+            onChange={(e) => setValue({ ...value, mailboxAddresses: e.target.value })}
+            placeholder="support@artrestos.am"
+          />
+        </Field>
 
         {!editing ? (
           <div className="space-y-2 rounded-md bg-gray-50 p-3">

@@ -27,6 +27,7 @@ import {
 import {
   CreateTeamMemberDto,
   ResetTeamPasswordDto,
+  TeamMemberResponse,
   TeamMemberWithPasswordResponse,
   UpdateTeamMemberDto,
 } from '../dto/team.dto';
@@ -36,6 +37,8 @@ import {
   PlatformRefreshTokenRepository,
 } from '../ports/platform-refresh-token.repository';
 import { PlatformPrincipalService } from './platform-principal.service';
+import { PlatformMailboxStore } from '../../infrastructure/mail/platform-mailbox.store';
+import { BadRequestException } from '@nestjs/common';
 
 const PASSWORD_ALPHABET = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -67,10 +70,36 @@ export class PlatformTeamService {
     @Inject(PLATFORM_REFRESH_TOKEN_REPOSITORY)
     private readonly refreshTokens: PlatformRefreshTokenRepository,
     private readonly principals: PlatformPrincipalService,
+    private readonly mailbox: PlatformMailboxStore,
   ) {}
 
-  async list(): Promise<PlatformUserResponse[]> {
-    return (await this.users.list()).map((u) => PlatformUserResponse.from(u));
+  async list(): Promise<TeamMemberResponse[]> {
+    const users = await this.users.list();
+    const profiles = await this.mailbox.profiles(users.map((u) => u.id));
+    return users.map((u) => ({
+      ...PlatformUserResponse.from(u),
+      mailboxAddresses: profiles.get(u.id)?.extraAddresses ?? [],
+    }));
+  }
+
+  /**
+   * MAILBOX-2 — shared mailbox addresses must never be another admin's login
+   * email (that would let one person read another's mail).
+   */
+  private async checkSharedAddresses(addresses: string[], ownEmail: string): Promise<string[]> {
+    const clean = [...new Set(addresses.map((a) => a.trim().toLowerCase()))].filter(
+      (a) => a !== ownEmail.toLowerCase(),
+    );
+    if (!clean.length) return clean;
+    const logins = new Set((await this.users.list()).map((u) => u.email.value.toLowerCase()));
+    const taken = clean.filter((a) => logins.has(a));
+    if (taken.length) {
+      throw new BadRequestException({
+        code: 'MAILBOX_ADDRESS_IS_PERSONAL',
+        message: `${taken.join(', ')} is someone's personal login address and can't be shared.`,
+      });
+    }
+    return clean;
   }
 
   async create(dto: CreateTeamMemberDto): Promise<TeamMemberWithPasswordResponse> {
@@ -78,6 +107,14 @@ export class PlatformTeamService {
     const unknown = unknownPermissions(permissions);
     if (unknown.length) throw PlatformUnknownPermissions(unknown);
     if (await this.users.findByEmail(dto.email)) throw PlatformEmailTaken();
+    // MAILBOX-2: a personal login can't also be someone else's shared mailbox.
+    if ((await this.mailbox.holdersOf(dto.email)).length) {
+      throw new BadRequestException({
+        code: 'MAILBOX_ADDRESS_SHARED',
+        message: `${dto.email} is assigned as a shared mailbox address. Remove it from that member in Team first.`,
+      });
+    }
+    const shared = await this.checkSharedAddresses(dto.mailboxAddresses ?? [], dto.email);
 
     const generated = dto.password ? null : generateTemporaryPassword();
     const raw = RawPassword.create(dto.password ?? (generated as string));
@@ -89,14 +126,14 @@ export class PlatformTeamService {
       permissions,
     });
     const saved = await this.users.create(user);
-    return { member: PlatformUserResponse.from(saved), temporaryPassword: generated };
+    await this.mailbox.saveProfile(saved.id, { extraAddresses: shared });
+    return {
+      member: { ...PlatformUserResponse.from(saved), mailboxAddresses: shared },
+      temporaryPassword: generated,
+    };
   }
 
-  async update(
-    id: string,
-    dto: UpdateTeamMemberDto,
-    actorId: string,
-  ): Promise<PlatformUserResponse> {
+  async update(id: string, dto: UpdateTeamMemberDto, actorId: string): Promise<TeamMemberResponse> {
     const user = await this.get(id);
     const self = user.id === actorId;
 
@@ -128,10 +165,17 @@ export class PlatformTeamService {
       user.unblock();
     }
 
+    const shared =
+      dto.mailboxAddresses !== undefined
+        ? await this.checkSharedAddresses(dto.mailboxAddresses, user.email.value)
+        : undefined;
+
     await this.users.update(user);
+    if (shared !== undefined) await this.mailbox.saveProfile(user.id, { extraAddresses: shared });
     if (blocked) await this.refreshTokens.revokeAllForUser(user.id);
     this.principals.invalidate(user.id);
-    return PlatformUserResponse.from(user);
+    const profile = await this.mailbox.getProfile(user.id);
+    return { ...PlatformUserResponse.from(user), mailboxAddresses: profile.extraAddresses };
   }
 
   async resetPassword(
@@ -147,7 +191,11 @@ export class PlatformTeamService {
     await this.users.update(user);
     await this.refreshTokens.revokeAllForUser(user.id);
     this.principals.invalidate(user.id);
-    return { member: PlatformUserResponse.from(user), temporaryPassword: generated };
+    const profile = await this.mailbox.getProfile(user.id);
+    return {
+      member: { ...PlatformUserResponse.from(user), mailboxAddresses: profile.extraAddresses },
+      temporaryPassword: generated,
+    };
   }
 
   async remove(id: string, actorId: string): Promise<void> {

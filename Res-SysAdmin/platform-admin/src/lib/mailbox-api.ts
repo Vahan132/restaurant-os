@@ -36,10 +36,15 @@ export interface MailMessage extends MailSummary {
 export interface MailList {
   messages: MailSummary[];
   hasMore: boolean;
+  /** Pass as `after` for the next (older) page. */
+  nextCursor: string | null;
 }
 
+/** MAILBOX-2: everything is per person — your login email + shared addresses assigned in Team. */
 export interface MailboxSettings {
   addresses: string[];
+  personalAddress: string;
+  sharedAddresses: string[];
   signature: string | null;
   fromName: string;
   fromChoices: string[];
@@ -71,7 +76,7 @@ export function useMailboxSettings() {
 export function useSaveMailboxSettings() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (data: { addresses?: string[]; signature?: string | null }) =>
+    mutationFn: (data: { signature?: string | null }) =>
       customInstance<MailboxSettings>({ url: "/platform/mailbox/settings", method: "PUT", data }),
     onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
   });

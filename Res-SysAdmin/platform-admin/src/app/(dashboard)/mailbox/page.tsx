@@ -114,7 +114,11 @@ export default function MailboxPage() {
         title="Mailbox"
         description={
           settings.data
-            ? `Mail for ${settings.data.addresses.join(", ")} — sent and received through Resend.`
+            ? `Your mail: ${settings.data.personalAddress}${
+                settings.data.sharedAddresses.length
+                  ? ` + shared ${settings.data.sharedAddresses.join(", ")}`
+                  : ""
+              } — sent and received through Resend.`
             : undefined
         }
         action={
@@ -234,8 +238,10 @@ export default function MailboxPage() {
                       Is receiving set up in Resend?
                     </button>
                   </>
+                ) : list.data?.hasMore ? (
+                  "None of the latest emails were sent from your addresses. Press Older → to look further back."
                 ) : (
-                  "Nothing sent yet."
+                  "Nothing sent from your addresses yet."
                 )}
               </div>
             ) : (
@@ -315,10 +321,10 @@ export default function MailboxPage() {
             <Button
               size="sm"
               variant="ghost"
-              disabled={!list.data?.hasMore || !messages.length}
+              disabled={!list.data?.hasMore || !list.data?.nextCursor}
               onClick={() => {
-                const last = messages[messages.length - 1];
-                if (last) setCursors([...cursors, last.id]);
+                const next = list.data?.nextCursor;
+                if (next) setCursors([...cursors, next]);
               }}
             >
               Older →

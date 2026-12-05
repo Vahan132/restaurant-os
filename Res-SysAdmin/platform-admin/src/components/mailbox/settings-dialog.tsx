@@ -7,7 +7,10 @@ import { useToast } from "@/components/ui/toast";
 import { getErrorMessage } from "@/lib/errors";
 import { type MailboxSettings, useSaveMailboxSettings } from "@/lib/mailbox-api";
 
-/** MAILBOX-1 — mailbox addresses, signature and the Resend setup checklist. */
+/**
+ * MAILBOX-1/2 — your mailbox addresses (read-only: your login + shared ones a
+ * super admin assigned in Team), your signature, and the Resend setup checklist.
+ */
 export function MailboxSettingsDialog({
   open,
   settings,
@@ -21,23 +24,17 @@ export function MailboxSettingsDialog({
 }) {
   const toast = useToast();
   const save = useSaveMailboxSettings();
-  const [addresses, setAddresses] = useState("");
   const [signature, setSignature] = useState("");
 
   useEffect(() => {
     if (!open || !settings) return;
-    setAddresses(settings.addresses.join("\n"));
     setSignature(settings.signature ?? "");
   }, [open, settings]);
 
   async function submit() {
-    const list = addresses
-      .split(/[\s,;]+/)
-      .map((a) => a.trim().toLowerCase())
-      .filter(Boolean);
     try {
-      await save.mutateAsync({ addresses: list, signature: signature.trim() || null });
-      toast.success("Mailbox settings saved");
+      await save.mutateAsync({ signature: signature.trim() || null });
+      toast.success("Signature saved");
       onClose();
     } catch (err) {
       toast.error("Could not save", getErrorMessage(err));
@@ -47,24 +44,24 @@ export function MailboxSettingsDialog({
   return (
     <Modal open={open} onClose={onClose} title="Mailbox settings" widthClass="max-w-2xl">
       <div className="space-y-4">
+        <div className="space-y-1 text-sm">
+          <p className="font-medium text-gray-700">Your mailbox</p>
+          <p className="text-gray-900">
+            {settings?.personalAddress}{" "}
+            <span className="text-xs text-gray-500">(your login — only you see this mail)</span>
+          </p>
+          {settings?.sharedAddresses.length ? (
+            <p className="text-gray-700">Shared: {settings.sharedAddresses.join(", ")}</p>
+          ) : null}
+          <p className="text-xs text-gray-500">
+            Shared addresses like support@ are given to people by a super admin in Team.
+          </p>
+        </div>
+
         <Field
-          label="Mailbox addresses"
-          htmlFor="mb-addresses"
-          hint="One per line. The inbox shows mail sent to these addresses, and you can send from them. Empty = the support address."
-        >
-          <Textarea
-            id="mb-addresses"
-            rows={4}
-            value={addresses}
-            disabled={!canEdit}
-            onChange={(e) => setAddresses(e.target.value)}
-            placeholder={"support@artrestos.am\ninfo@artrestos.am"}
-          />
-        </Field>
-        <Field
-          label="Signature"
+          label="Your signature"
           htmlFor="mb-signature"
-          hint="Added to the end of every message you send from here."
+          hint="Added to the end of every message you send."
         >
           <Textarea
             id="mb-signature"
@@ -73,7 +70,7 @@ export function MailboxSettingsDialog({
             value={signature}
             disabled={!canEdit}
             onChange={(e) => setSignature(e.target.value)}
-            placeholder={"ArtRestOS Support\nartrestos.am"}
+            placeholder={"Anna Petrosyan\nArtRestOS Support"}
           />
         </Field>
 
@@ -87,7 +84,8 @@ export function MailboxSettingsDialog({
             </li>
             <li>
               <strong>Receiving:</strong> in Resend → Domains → your domain, turn on Receiving and
-              add the MX record Resend shows at your DNS provider.
+              add the MX record Resend shows at your DNS provider. Each person&apos;s login address
+              must be on that domain to receive and send mail here.
             </li>
             <li>
               <strong>Careful with existing mailboxes:</strong> the MX record decides who gets the
@@ -98,8 +96,8 @@ export function MailboxSettingsDialog({
             </li>
           </ol>
           <p className="text-xs text-gray-500">
-            Messages stay stored in Resend (also visible in the Resend dashboard); this page reads
-            them from there.
+            Messages stay stored in Resend; this page reads them from there and shows each person
+            only their own.
           </p>
         </div>
 

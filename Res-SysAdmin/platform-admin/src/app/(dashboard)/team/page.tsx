@@ -48,12 +48,17 @@ export default function TeamPage() {
   const sections = catalog.data ?? [];
 
   async function submit(v: MemberFormValue) {
+    const mailboxAddresses = v.mailboxAddresses
+      .split(/[\s,;]+/)
+      .map((a) => a.trim().toLowerCase())
+      .filter(Boolean);
     if (dialog.member) {
       await update.mutateAsync({
         id: dialog.member.id,
         fullName: v.fullName.trim(),
         ...(dialog.member.id !== me?.id ? { role: v.role } : {}),
         permissions: v.role === "SUPPORT" ? v.permissions : [],
+        mailboxAddresses,
       });
       toast.success("Changes saved", "They apply to their next action.");
     } else {
@@ -62,6 +67,7 @@ export default function TeamPage() {
         fullName: v.fullName.trim(),
         role: v.role,
         permissions: v.role === "SUPPORT" ? v.permissions : [],
+        mailboxAddresses,
         ...(v.password ? { password: v.password } : {}),
       });
       toast.success(`${r.member.fullName} added`);
@@ -205,6 +211,11 @@ export default function TeamPage() {
                       ) : (
                         <p className="text-xs text-gray-600">Everything, including the team</p>
                       )}
+                      {m.mailboxAddresses?.length ? (
+                        <p className="mt-0.5 text-xs text-gray-500">
+                          Shared mail: {m.mailboxAddresses.join(", ")}
+                        </p>
+                      ) : null}
                     </TD>
                     <TD>
                       <span

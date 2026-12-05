@@ -41,6 +41,24 @@ export class CreateTeamMemberDto {
   permissions?: string[];
 
   @ApiPropertyOptional({
+    type: [String],
+    description:
+      'MAILBOX-2: shared mailbox addresses (e.g. support@) this member can read and send from, besides their login email.',
+  })
+  @IsOptional()
+  @Transform(({ value }) =>
+    Array.isArray(value)
+      ? value
+          .map((v) => (typeof v === 'string' ? v.trim().toLowerCase() : v))
+          .filter((v) => v !== '')
+      : value,
+  )
+  @IsArray()
+  @ArrayMaxSize(10)
+  @IsEmail({}, { each: true })
+  mailboxAddresses?: string[];
+
+  @ApiPropertyOptional({
     description:
       'Temporary password (8+ chars, a letter and a number). Omit to generate one; it is returned once.',
   })
@@ -72,6 +90,24 @@ export class UpdateTeamMemberDto {
   @IsString({ each: true })
   permissions?: string[];
 
+  @ApiPropertyOptional({
+    type: [String],
+    description:
+      'MAILBOX-2: shared mailbox addresses (e.g. support@) this member can read and send from, besides their login email.',
+  })
+  @IsOptional()
+  @Transform(({ value }) =>
+    Array.isArray(value)
+      ? value
+          .map((v) => (typeof v === 'string' ? v.trim().toLowerCase() : v))
+          .filter((v) => v !== '')
+      : value,
+  )
+  @IsArray()
+  @ArrayMaxSize(10)
+  @IsEmail({}, { each: true })
+  mailboxAddresses?: string[];
+
   @ApiPropertyOptional({ enum: ['ACTIVE', 'BLOCKED'] })
   @IsOptional()
   @IsIn(['ACTIVE', 'BLOCKED'])
@@ -87,8 +123,13 @@ export class ResetTeamPasswordDto {
   password?: string;
 }
 
+/** MAILBOX-2: a team member with their shared mailbox addresses. */
+export class TeamMemberResponse extends PlatformUserResponse {
+  @ApiProperty({ type: [String] }) mailboxAddresses!: string[];
+}
+
 export class TeamMemberWithPasswordResponse {
-  @ApiProperty({ type: PlatformUserResponse }) member!: PlatformUserResponse;
+  @ApiProperty({ type: TeamMemberResponse }) member!: TeamMemberResponse;
   @ApiProperty({
     nullable: true,
     type: String,

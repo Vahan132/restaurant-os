@@ -11,12 +11,12 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Public } from '../../../../shared/auth/public.decorator';
-import { PlatformUserResponse } from '../../application/dto/responses';
 import {
   CreateTeamMemberDto,
   PermissionSectionResponse,
   permissionCatalog,
   ResetTeamPasswordDto,
+  TeamMemberResponse,
   TeamMemberWithPasswordResponse,
   UpdateTeamMemberDto,
 } from '../../application/dto/team.dto';
@@ -38,8 +38,8 @@ export class PlatformTeamController {
 
   @Get()
   @ApiOperation({ summary: 'Platform admins (team members).' })
-  @ApiOkResponse({ type: [PlatformUserResponse] })
-  list(): Promise<PlatformUserResponse[]> {
+  @ApiOkResponse({ type: [TeamMemberResponse] })
+  list(): Promise<TeamMemberResponse[]> {
     return this.team.list();
   }
 
@@ -61,12 +61,12 @@ export class PlatformTeamController {
 
   @Patch(':id')
   @ApiOperation({ summary: 'Change name, role, permissions or status (block/unblock).' })
-  @ApiOkResponse({ type: PlatformUserResponse })
+  @ApiOkResponse({ type: TeamMemberResponse })
   update(
     @Param('id') id: string,
     @Body() dto: UpdateTeamMemberDto,
     @CurrentPlatformUser() me: PlatformAccessTokenPayload,
-  ): Promise<PlatformUserResponse> {
+  ): Promise<TeamMemberResponse> {
     return this.team.update(id, dto, me.sub);
   }
 

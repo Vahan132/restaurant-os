@@ -4,7 +4,8 @@ import type { PlatformUserResponse } from "@/api/generated/model";
 
 /** Hand-written hooks for TEAM-1 (platform team) — not in the orval client yet. */
 
-export type TeamMember = PlatformUserResponse;
+/** MAILBOX-2: mailboxAddresses = shared mailbox addresses besides the login email. */
+export type TeamMember = PlatformUserResponse & { mailboxAddresses?: string[] };
 export type TeamRole = "SUPER_ADMIN" | "SUPPORT";
 
 export interface PermissionSection {
@@ -56,6 +57,7 @@ export function useCreateMember() {
       role: TeamRole;
       permissions: string[];
       password?: string;
+      mailboxAddresses?: string[];
     }) => customInstance<MemberWithPassword>({ url: "/platform/team", method: "POST", data }),
     onSuccess: () => qc.invalidateQueries({ queryKey: TEAM_KEY }),
   });
@@ -73,6 +75,7 @@ export function useUpdateMember() {
       role?: TeamRole;
       permissions?: string[];
       status?: "ACTIVE" | "BLOCKED";
+      mailboxAddresses?: string[];
     }) =>
       customInstance<TeamMember>({
         url: `/platform/team/${encodeURIComponent(id)}`,
