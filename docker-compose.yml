@@ -90,6 +90,10 @@ services:
       PUBLIC_WEBSITE_URL: ${PUBLIC_WEBSITE_URL:-}
       # Fallback Resend key when none is saved in Platform Admin → Email.
       RESEND_API_KEY: ${RESEND_API_KEY:-}
+      # AI-1: fallback Gemini key (Platform Admin → AI & translation stores its own, encrypted).
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # CONTENT-1: where the API pulls the website's content list (blank → http://website:4000).
+      WEBSITE_INTERNAL_URL: ${WEBSITE_INTERNAL_URL:-}
       PAYMENT_ALLOW_STUB: ${PAYMENT_ALLOW_STUB:-false}
       PAYNET_BASE_URL: ${PAYNET_BASE_URL:-https://paynet.am}
     depends_on:
@@ -105,6 +109,9 @@ services:
   website:
     image: ghcr.io/vahan132/restaurant-os-website:${IMAGE_TAG:-develop}
     restart: unless-stopped
+    environment:
+      # CONTENT-1: server-side reads of Platform Admin content edits (docker network).
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://api:5200}
     ports:
       - '127.0.0.1:4000:4000'
     depends_on: [api]

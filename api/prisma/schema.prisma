@@ -2771,6 +2771,65 @@ model PlatformEmailSettings {
   @@map("platform_email_settings")
 }
 
+// AI-1: platform-wide AI provider (Google Gemini) used for content translation.
+// Singleton row id = "default". The API key is envelope-encrypted exactly like
+// the Resend key (DEK sealed, DEK wrapped by FISCAL_MASTER_KEK).
+model PlatformAiSettings {
+  id            String  @id @default("default")
+  provider      String  @default("GEMINI")
+  enabled       Boolean @default(false)
+  model         String  @default("gemini-2.5-flash")
+  apiKeyLast4   String? @map("api_key_last4")
+  apiKeyCipher  Bytes?  @map("api_key_cipher")
+  apiKeyIv      Bytes?  @map("api_key_iv")
+  apiKeyAuthTag Bytes?  @map("api_key_auth_tag")
+  dekCipher     Bytes?  @map("dek_cipher")
+  dekIv         Bytes?  @map("dek_iv")
+  dekAuthTag    Bytes?  @map("dek_auth_tag")
+  kekVersion    Int?    @map("kek_version")
+
+  lastTestAt    DateTime? @map("last_test_at")
+  lastTestOk    Boolean?  @map("last_test_ok")
+  lastTestError String?   @map("last_test_error")
+
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("platform_ai_settings")
+}
+
+// CONTENT-1: the bundled (shipped) content of a surface ("website", later each
+// web/mobile app), as last synced from the surface itself. One row per surface;
+// `catalog` = { defaultLocale, locales, entries: [{ key, format, values }] }.
+model SiteContentCatalog {
+  id        String   @id @default(cuid())
+  surface   String   @unique
+  catalog   Json
+  syncedAt  DateTime @default(now()) @map("synced_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("site_content_catalogs")
+}
+
+// CONTENT-1: a Platform Admin edit of one content key in one locale. Overrides
+// the bundled value at runtime; deleting the row reverts to the bundled text.
+model SiteContentOverride {
+  id        String   @id @default(cuid())
+  surface   String
+  locale    String
+  key       String
+  value     String
+  /// MANUAL (typed by an admin) | AI (Gemini translation)
+  source    String   @default("MANUAL")
+  updatedBy String?  @map("updated_by")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([surface, locale, key])
+  @@index([surface, locale])
+  @@map("site_content_overrides")
+}
+
 // SIGNUP-VERIFY-1: email verification for self-serve signups. A user with a row
 // here and verifiedAt = null cannot log in until they open the emailed link.
 // Users without a row (staff, platform-provisioned, pre-existing) are unaffected.

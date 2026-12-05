@@ -15,6 +15,8 @@ const NAV = [
   { href: "/payments", label: "Payments" },
   { href: "/attributes", label: "Attributes" },
   { href: "/catalog", label: "Catalog" },
+  { href: "/content", label: "Content" },
+  { href: "/ai", label: "AI & translation" },
   { href: "/email", label: "Email" },
 ];
 
@@ -86,7 +88,11 @@ export function Sidebar() {
       </aside>
       {mobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
-          <div className="absolute inset-0 bg-black/30" onClick={() => setMobileOpen(false)} aria-hidden />
+          <div
+            className="absolute inset-0 bg-black/30"
+            onClick={() => setMobileOpen(false)}
+            aria-hidden
+          />
           <aside className="relative flex h-[100dvh] w-64 max-w-[85vw] flex-col bg-white shadow-xl">
             {content}
           </aside>

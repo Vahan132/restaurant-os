@@ -4,6 +4,13 @@ import { ApproveSignupUseCase } from './application/commands/approve-signup.usec
 import { PrismaSignupReviewReader } from './infrastructure/persistence/prisma-signup-review.reader';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { PlatformEmailController } from './presentation/http/platform-email.controller';
+import { PlatformAiController } from './presentation/http/platform-ai.controller';
+import { PlatformSiteContentController } from './presentation/http/platform-site-content.controller';
+import { PublicSiteContentController } from './presentation/http/public-site-content.controller';
+import { PlatformAiService } from './application/services/platform-ai.service';
+import { SiteContentService } from './application/services/site-content.service';
+import { PlatformAiSettingsStore } from './infrastructure/ai/platform-ai-settings.store';
+import { GeminiClient } from './infrastructure/ai/gemini.client';
 import { PlatformChangePasswordUseCase } from './application/commands/platform-change-password.usecase';
 import { PlatformEmailSettingsService } from './application/services/platform-email-settings.service';
 import { Module } from '@nestjs/common';
@@ -98,6 +105,9 @@ import { PlatformFeaturesController } from './presentation/http/platform-feature
   controllers: [
     PlatformAuthController,
     PlatformEmailController,
+    PlatformAiController,
+    PlatformSiteContentController,
+    PublicSiteContentController,
     PlansController,
     OrganizationsController,
     SubscriptionsController,
@@ -117,6 +127,11 @@ import { PlatformFeaturesController } from './presentation/http/platform-feature
     PlatformLogoutUseCase,
     PlatformChangePasswordUseCase,
     PlatformEmailSettingsService,
+    // AI-1 / CONTENT-1: Gemini translation + editable site content
+    PlatformAiSettingsStore,
+    GeminiClient,
+    PlatformAiService,
+    SiteContentService,
     PlatformGetMeUseCase,
     // plans
     ListPlansUseCase,

@@ -1,0 +1,230 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import customInstance from "@/lib/api-client";
+
+/**
+ * Hand-written hooks for AI-1 (Gemini settings + translate) and CONTENT-1
+ * (editable app content) — the orval client isn't regenerated for these yet.
+ */
+
+/* ───────────────────────────── AI settings ───────────────────────────── */
+
+export interface AiSettings {
+  provider: "GEMINI";
+  enabled: boolean;
+  model: string;
+  apiKeyConfigured: boolean;
+  apiKeyLast4: string | null;
+  encryptionAvailable: boolean;
+  envKeyPresent: boolean;
+  ready: boolean;
+  lastTestAt: string | null;
+  lastTestOk: boolean | null;
+  lastTestError: string | null;
+  updatedAt: string | null;
+}
+
+export interface UpdateAiSettings {
+  enabled?: boolean;
+  model?: string;
+  apiKey?: string;
+  clearApiKey?: boolean;
+}
+
+export interface AiTestResult {
+  ok: boolean;
+  error: string | null;
+  sample: string | null;
+}
+
+export type ContentFormat = "text" | "icu" | "markdown";
+
+export interface TranslationError {
+  id: string;
+  locale: string;
+  message: string;
+}
+
+export interface TranslateTextsResult {
+  translations: Record<string, Record<string, string>>;
+  errors: TranslationError[];
+}
+
+const AI_KEY = ["platform", "ai-settings"] as const;
+
+export function useAiSettings() {
+  return useQuery({
+    queryKey: AI_KEY,
+    queryFn: () => customInstance<AiSettings>({ url: "/platform/ai/settings", method: "GET" }),
+    staleTime: 30_000,
+  });
+}
+
+export function useUpdateAiSettings() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (data: UpdateAiSettings) =>
+      customInstance<AiSettings>({ url: "/platform/ai/settings", method: "PUT", data }),
+    onSuccess: (s) => qc.setQueryData(AI_KEY, s),
+  });
+}
+
+export function useTestAi() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      customInstance<AiTestResult>({ url: "/platform/ai/settings/test", method: "POST" }),
+    onSettled: () => qc.invalidateQueries({ queryKey: AI_KEY }),
+  });
+}
+
+/** Translate free text (nothing saved) — used by Translate buttons in forms. */
+export function useTranslateTexts() {
+  return useMutation({
+    mutationFn: (data: {
+      sourceLocale: string;
+      targetLocales: string[];
+      texts: Record<string, string>;
+      format?: ContentFormat;
+      context?: string;
+    }) =>
+      customInstance<TranslateTextsResult>({ url: "/platform/ai/translate", method: "POST", data }),
+  });
+}
+
+/* ───────────────────────────── content ───────────────────────────── */
+
+export interface ContentValue {
+  value: string;
+  bundled: string;
+  overridden: boolean;
+  source: "MANUAL" | "AI" | null;
+  updatedAt: string | null;
+}
+
+export interface ContentEntry {
+  key: string;
+  section: string;
+  format: ContentFormat;
+  values: Record<string, ContentValue>;
+  staleLocales: string[];
+}
+
+export interface ContentSurface {
+  id: string;
+  name: string;
+  description: string;
+  synced: boolean;
+  syncedAt: string | null;
+  locales: string[];
+  defaultLocale: string | null;
+  entryCount: number;
+  overrideCount: number;
+}
+
+export interface ContentSurfaceDetail extends ContentSurface {
+  entries: ContentEntry[];
+}
+
+export interface TranslateContentResult extends TranslateTextsResult {
+  saved: number;
+}
+
+const SURFACES_KEY = ["platform", "content"] as const;
+const surfaceKey = (id: string) => ["platform", "content", id] as const;
+
+export function useContentSurfaces() {
+  return useQuery({
+    queryKey: SURFACES_KEY,
+    queryFn: () => customInstance<ContentSurface[]>({ url: "/platform/content", method: "GET" }),
+  });
+}
+
+export function useContentSurface(id: string) {
+  return useQuery({
+    queryKey: surfaceKey(id),
+    queryFn: () =>
+      customInstance<ContentSurfaceDetail>({
+        url: `/platform/content/${encodeURIComponent(id)}`,
+        method: "GET",
+      }),
+    retry: false,
+  });
+}
+
+export function useSyncContent(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      customInstance<ContentSurface>({
+        url: `/platform/content/${encodeURIComponent(id)}/sync`,
+        method: "POST",
+      }),
+    onSettled: () => {
+      qc.invalidateQueries({ queryKey: SURFACES_KEY });
+    },
+  });
+}
+
+export function useSaveContent(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (changes: Array<{ key: string; locale: string; value: string }>) =>
+      customInstance<ContentSurfaceDetail>({
+        url: `/platform/content/${encodeURIComponent(id)}/values`,
+        method: "PUT",
+        data: { changes },
+      }),
+    onSuccess: (d) => {
+      qc.setQueryData(surfaceKey(id), d);
+      qc.invalidateQueries({ queryKey: SURFACES_KEY, exact: true });
+    },
+  });
+}
+
+export function useRevertContent(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (items: Array<{ key: string; locale: string }>) =>
+      customInstance<ContentSurfaceDetail>({
+        url: `/platform/content/${encodeURIComponent(id)}/revert`,
+        method: "POST",
+        data: { items },
+      }),
+    onSuccess: (d) => {
+      qc.setQueryData(surfaceKey(id), d);
+      qc.invalidateQueries({ queryKey: SURFACES_KEY, exact: true });
+    },
+  });
+}
+
+/** Translate content keys with Gemini; the server saves them (source "AI"). */
+export function useTranslateContent(id: string) {
+  return useMutation({
+    mutationFn: (data: {
+      keys: string[];
+      sourceLocale?: string;
+      targetLocales?: string[];
+      save?: boolean;
+    }) =>
+      customInstance<TranslateContentResult>({
+        url: `/platform/content/${encodeURIComponent(id)}/translate`,
+        method: "POST",
+        data,
+      }),
+  });
+}
+
+export function useRefreshContent(id: string) {
+  const qc = useQueryClient();
+  return () => qc.invalidateQueries({ queryKey: surfaceKey(id) });
+}
+
+export const LANGUAGE_LABELS: Record<string, string> = {
+  en: "English",
+  hy: "Armenian",
+  ru: "Russian",
+};
+
+export function languageLabel(locale: string): string {
+  return LANGUAGE_LABELS[locale] ?? locale.toUpperCase();
+}

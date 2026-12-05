@@ -68,3 +68,51 @@ export const EmailEncryptionUnavailable = () =>
     message:
       'FISCAL_MASTER_KEK is not set on the server, so the API key cannot be stored encrypted. Set it in .env (openssl rand -hex 32) or use RESEND_API_KEY.',
   });
+
+/* ── AI-1 / CONTENT-1 ─────────────────────────────────────────────────────── */
+
+export const AiNotConfigured = () =>
+  new BadRequestException({
+    code: 'AI_NOT_CONFIGURED',
+    message: 'Connect Google Gemini first: Platform Admin → AI & translation.',
+  });
+
+export const AiDisabled = () =>
+  new BadRequestException({
+    code: 'AI_DISABLED',
+    message: 'Gemini translation is turned off. Turn it on in Platform Admin → AI & translation.',
+  });
+
+export const AiEncryptionUnavailable = () =>
+  new BadRequestException({
+    code: 'AI_ENCRYPTION_UNAVAILABLE',
+    message:
+      'FISCAL_MASTER_KEK is not set on the server, so the API key cannot be stored encrypted. Set it in .env (openssl rand -hex 32) or use GEMINI_API_KEY.',
+  });
+
+export const AiProviderError = (message: string) =>
+  new BadRequestException({ code: 'AI_PROVIDER_ERROR', message });
+
+export const ContentSurfaceNotFound = () =>
+  new NotFoundException({ code: 'CONTENT_SURFACE_NOT_FOUND', message: 'Unknown content surface.' });
+
+export const ContentCatalogNotSynced = (detail: string) =>
+  new ConflictException({
+    code: 'CONTENT_CATALOG_NOT_SYNCED',
+    message: `The content list hasn't been loaded from the app yet. ${detail}`,
+  });
+
+export const ContentSyncFailed = (detail: string) =>
+  new BadRequestException({ code: 'CONTENT_SYNC_FAILED', message: detail });
+
+export const ContentInvalidValue = (
+  details: Array<{ key: string; locale: string; message: string }>,
+) =>
+  new BadRequestException({
+    code: 'CONTENT_INVALID_VALUE',
+    message:
+      details.length === 1
+        ? `${details[0].key} (${details[0].locale}): ${details[0].message}`
+        : `${details.length} values are invalid.`,
+    details,
+  });
