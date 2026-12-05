@@ -36,6 +36,7 @@ import { ConfirmDialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import { SubscriptionPanel } from "@/components/organizations/subscription-panel";
 import { FeaturesPanel } from "@/components/organizations/features-panel";
+import { MenuImportPanel } from "@/components/organizations/menu-import-panel";
 import { RestaurantVisibilityControl } from "@/components/organizations/suppression-control";
 import { toList, formatDateTime } from "@/lib/format";
 import { getErrorMessage } from "@/lib/errors";
@@ -99,6 +100,8 @@ export default function OrganizationDetailPage() {
           <FeaturesPanel orgId={id} />
 
           <RestaurantsSection orgId={id} />
+
+          <MenuImportPanel orgId={id} />
 
           <OrgUsersSection orgId={id} />
         </div>

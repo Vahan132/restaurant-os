@@ -86,6 +86,10 @@ import { PlatformConsumerListingController } from './presentation/http/platform-
 import { PlatformCatalogItemsController } from './presentation/http/platform-catalog-items.controller';
 import { PlatformCatalogTaxonomyController } from './presentation/http/platform-catalog-taxonomy.controller';
 import { PLATFORM_ADMIN_QUERY } from './application/ports/platform-admin-query.port';
+import { PlatformMenuImportController } from './presentation/http/platform-menu-import.controller';
+import { ImportOrganizationMenuUseCase } from './application/commands/import-organization-menu.usecase';
+import { MENU_IMPORT_STORE } from './application/ports/menu-import.store';
+import { PrismaMenuImportStore } from './infrastructure/persistence/prisma-menu-import.store';
 import { PrismaPlatformAdminQueryService } from './infrastructure/persistence/prisma-platform-admin-query.service';
 import { GetOrgRestaurantsUseCase } from './application/queries/get-org-restaurants.usecase';
 import { GetSubscriptionHistoryUseCase } from './application/queries/get-subscription-history.usecase';
@@ -125,6 +129,7 @@ import { PlatformFeaturesController } from './presentation/http/platform-feature
     PlatformCatalogItemsController,
     PlatformCatalogTaxonomyController,
     PlatformFiscalConfigController,
+    PlatformMenuImportController,
     PlatformFeaturesController,
   ],
   providers: [
@@ -182,6 +187,8 @@ import { PlatformFeaturesController } from './presentation/http/platform-feature
     SetFiscalDeviceUseCase,
     SetFiscalPrintModeUseCase,
     ListRestaurantBranchesUseCase,
+    ImportOrganizationMenuUseCase,
+    { provide: MENU_IMPORT_STORE, useClass: PrismaMenuImportStore },
 
     // port -> implementation bindings
     { provide: PLATFORM_USER_REPOSITORY, useClass: PrismaPlatformUserRepository },

@@ -142,3 +142,28 @@ export const PlatformLastSuperAdmin = () =>
     code: 'PLATFORM_LAST_SUPER_ADMIN',
     message: 'At least one active super admin must remain.',
   });
+
+// ── MENU-UPLOAD-1 ────────────────────────────────────────────────────────────
+export const MenuImportRestaurantNotFound = () =>
+  new NotFoundException({
+    code: 'MENU_IMPORT_RESTAURANT_NOT_FOUND',
+    message: 'Restaurant not found in this organization.',
+  });
+
+export const MenuImportBranchNotFound = (ids: string[]) =>
+  new BadRequestException({
+    code: 'MENU_IMPORT_BRANCH_NOT_FOUND',
+    message: `Branch(es) not found in this restaurant: ${ids.join(', ')}.`,
+  });
+
+export const MenuImportNoBranches = () =>
+  new BadRequestException({
+    code: 'MENU_IMPORT_NO_BRANCHES',
+    message: 'Choose at least one branch.',
+  });
+
+export const MenuImportNoFile = () =>
+  new BadRequestException({ code: 'MENU_IMPORT_NO_FILE', message: 'Attach a .xlsx or .csv file.' });
+
+export const MenuImportInvalidFile = (detail: string) =>
+  new BadRequestException({ code: 'MENU_IMPORT_INVALID_FILE', message: detail });
