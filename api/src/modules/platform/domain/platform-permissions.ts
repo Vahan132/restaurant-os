@@ -67,6 +67,12 @@ export const PLATFORM_SECTIONS: readonly PlatformSectionDef[] = [
     actions: ['view', 'manage'],
   },
   {
+    id: 'mailbox',
+    label: 'Mailbox',
+    description: 'Inbox and sent mail (via Resend). Manage: send, reply and change mailbox settings.',
+    actions: ['view', 'manage'],
+  },
+  {
     id: 'email',
     label: 'Email settings',
     description: 'Outbound email (Resend). Manage: change the key and sender addresses.',

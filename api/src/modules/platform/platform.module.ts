@@ -12,6 +12,10 @@ import { SiteContentService } from './application/services/site-content.service'
 import { PlatformAiSettingsStore } from './infrastructure/ai/platform-ai-settings.store';
 import { GeminiClient } from './infrastructure/ai/gemini.client';
 import { PlatformTeamController } from './presentation/http/platform-team.controller';
+import { PlatformMailboxController } from './presentation/http/platform-mailbox.controller';
+import { PlatformMailboxService } from './application/services/platform-mailbox.service';
+import { PlatformMailboxStore } from './infrastructure/mail/platform-mailbox.store';
+import { ResendMailboxClient } from './infrastructure/mail/resend-mailbox.client';
 import { PlatformTeamService } from './application/services/platform-team.service';
 import { PlatformPrincipalService } from './application/services/platform-principal.service';
 import { PlatformChangePasswordUseCase } from './application/commands/platform-change-password.usecase';
@@ -112,6 +116,7 @@ import { PlatformFeaturesController } from './presentation/http/platform-feature
     PlatformSiteContentController,
     PublicSiteContentController,
     PlatformTeamController,
+    PlatformMailboxController,
     PlansController,
     OrganizationsController,
     SubscriptionsController,
@@ -139,6 +144,10 @@ import { PlatformFeaturesController } from './presentation/http/platform-feature
     // TEAM-1: platform team + permissions
     PlatformPrincipalService,
     PlatformTeamService,
+    // MAILBOX-1: mailbox over Resend
+    ResendMailboxClient,
+    PlatformMailboxStore,
+    PlatformMailboxService,
     PlatformGetMeUseCase,
     // plans
     ListPlansUseCase,

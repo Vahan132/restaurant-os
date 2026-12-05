@@ -2772,9 +2772,24 @@ model PlatformEmailSettings {
   lastTestOk    Boolean?  @map("last_test_ok")
   lastTestError String?   @map("last_test_error")
 
+  // MAILBOX-1: addresses shown in Platform Admin → Mailbox (inbox filter and
+  // "From" choices) and the signature added to messages sent from there.
+  mailboxAddresses String[] @default([]) @map("mailbox_addresses")
+  mailboxSignature String?  @map("mailbox_signature")
+
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("platform_email_settings")
+}
+
+// MAILBOX-1: which received emails (Resend ids) have been opened in Platform
+// Admin → Mailbox. Messages themselves stay in Resend; only read marks live here.
+model PlatformMailboxRead {
+  emailId   String   @id @map("email_id")
+  readAt    DateTime @default(now()) @map("read_at")
+  readBy    String?  @map("read_by")
+
+  @@map("platform_mailbox_reads")
 }
 
 // AI-1: platform-wide AI provider (Google Gemini) used for content translation.

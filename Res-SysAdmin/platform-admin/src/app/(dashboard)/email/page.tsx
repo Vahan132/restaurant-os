@@ -168,7 +168,7 @@ export default function EmailSettingsPage() {
             hint={
               data.apiKeyConfigured
                 ? "Leave blank to keep the saved key. Paste a new one to replace it."
-                : "Create one in Resend → API Keys (Sending access is enough). It starts with re_."
+                : "Create one in Resend → API Keys. Sending access is enough for emails; the Mailbox (reading inbox and sent mail) needs Full access. It starts with re_."
             }
           >
             <Input
