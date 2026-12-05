@@ -42,7 +42,7 @@ export function PermissionMatrix({
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-sm font-medium text-gray-700">{tr('permissions')}</span>
         <div className="flex gap-1">
           <Button size="sm" variant="ghost" onClick={() => onChange([...keys])}>

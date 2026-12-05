@@ -15,6 +15,8 @@ export class PlatformUserMapper {
       fullName: record.fullName,
       role: record.role as PlatformRole,
       status: record.status as PlatformUserStatus,
+      permissions: record.permissions ?? [],
+      mustChangePassword: record.mustChangePassword,
       lastLoginAt: record.lastLoginAt,
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
@@ -28,8 +30,11 @@ export class PlatformUserMapper {
       fullName: user.fullName,
       role: user.role as PlatformRole,
       status: user.status as PlatformUserStatus,
+      permissions: user.permissions,
+      mustChangePassword: user.mustChangePassword,
       lastLoginAt: user.lastLoginAt,
       updatedAt: user.updatedAt,
+      deletedAt: user.deletedAt,
     };
   }
 }

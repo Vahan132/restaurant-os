@@ -13,10 +13,12 @@ import { useOrderBuilder } from '@/lib/useOrderBuilder';
 import { useOrderActions } from '@/lib/useOrderActions';
 import { useRealtimeEvent } from '@/lib/realtime/useRealtimeEvent';
 import { OrderHeader } from './OrderHeader';
+import { RoomTimerForTable } from '@/components/rooms/RoomTimerForTable';
 import { MenuPane } from './MenuPane';
 import { OrderPane } from './OrderPane';
 import { ModifierSheet } from './ModifierSheet';
 import { useManagerApproval } from './ManagerApproval';
+import { useDiscountStepUp } from './ManagerPinModal';
 
 /**
  * Core POS screen: two-pane order builder. Menu on the left, current order on the
@@ -32,7 +34,8 @@ export function OrderBuilder({ orderId }: { orderId: string }) {
   });
   const builder = useOrderBuilder(orderId);
   const { requestApproval, ApprovalModal } = useManagerApproval();
-  const actions = useOrderActions(orderId, requestApproval);
+  const { requestStepUp, StepUpModal } = useDiscountStepUp();
+  const actions = useOrderActions(orderId, requestApproval, requestStepUp);
   const { data: floors } = useFloorPlan();
 
   const [picked, setPicked] = useState<MenuItemDetailResponse | null>(null);
@@ -67,9 +70,11 @@ export function OrderBuilder({ orderId }: { orderId: string }) {
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-gray-100">
       <OrderHeader order={order} tableName={tableName} />
+      {/* ROOMS-1: hourly room clock (rooms only). */}
+      <RoomTimerForTable tableId={order.tableId} />
 
-      <div className="grid flex-1 grid-cols-1 overflow-hidden md:grid-cols-[1.4fr_1fr]">
-        <section className="min-h-0 overflow-hidden border-r border-gray-200 bg-white">
+      <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,3fr)_minmax(0,2fr)] overflow-hidden md:grid-cols-[1.4fr_1fr] md:grid-rows-1">
+        <section className="min-h-0 overflow-hidden border-b border-gray-200 bg-white md:border-b-0 md:border-r">
           <MenuPane disabled={!builder.canCreate} onPick={handlePick} />
         </section>
         <section className="min-h-0 overflow-hidden">
@@ -95,6 +100,7 @@ export function OrderBuilder({ orderId }: { orderId: string }) {
       ) : null}
 
       {ApprovalModal}
+      {StepUpModal}
     </div>
   );
 }

@@ -5,6 +5,7 @@ import {
   IsArray,
   IsEnum,
   IsInt,
+  IsObject,
   IsOptional,
   IsString,
   Min,
@@ -87,4 +88,18 @@ export class ListFloorsQuery {
   @IsOptional()
   @IsString()
   includeInactive?: string;
+}
+
+/** FLOOR-PLAN-1 — validated in depth by normalizeFloorLayout (domain). */
+export class SetFloorLayoutDto {
+  @ApiProperty({
+    nullable: true,
+    type: 'object',
+    additionalProperties: true,
+    description:
+      'Room plan: { width, height, grid, room: { points: [{x,y}], color }, fixtures: [...], tables: { [tableId]: { x, y, w, h, rotation, shape } } } in cm. null clears it.',
+  })
+  @IsOptional()
+  @IsObject()
+  layout!: Record<string, unknown> | null;
 }

@@ -1,0 +1,57 @@
+# Restaurant OS — LOCAL DEV override: build images from source instead of pulling
+# from GHCR. Mirrors the edge track's docker-compose.edge.build.yml. Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+# Same paths as CI (deploy-web.yml) but on localhost: open http://localhost (website),
+# http://demo.localhost/{admin,pos,kitchen,qr-menu}, http://api.localhost.
+services:
+  api:
+    build:
+      context: ./api
+
+  website:
+    build:
+      context: ./website
+      args:
+        NEXT_PUBLIC_API_BASE_URL: /api
+        NEXT_PUBLIC_ADMIN_URL: http://{slug}.localhost/admin
+        NEXT_PUBLIC_POS_URL: http://{slug}.localhost/pos
+        NEXT_PUBLIC_KDS_URL: http://{slug}.localhost/kitchen
+        NEXT_PUBLIC_CUSTOMER_URL_TEMPLATE: http://{slug}.localhost/qr-menu?qr={qr}
+
+  admin:
+    build:
+      context: ./admin
+      args:
+        NEXT_PUBLIC_API_BASE_URL: /api
+        NEXT_PUBLIC_SOCKET_BASE_URL: ''
+        NEXT_PUBLIC_SOCKET_PATH: /socket.io
+        NEXT_PUBLIC_CUSTOMER_URL_TEMPLATE: http://{slug}.localhost/qr-menu?qr={qr}
+
+  pos:
+    build:
+      context: ./pos
+      args:
+        NEXT_PUBLIC_API_BASE_URL: /api
+        NEXT_PUBLIC_SOCKET_BASE_URL: ''
+        NEXT_PUBLIC_SOCKET_PATH: /socket.io
+
+  kds:
+    build:
+      context: ./kds
+      args:
+        NEXT_PUBLIC_API_BASE_URL: /api
+        NEXT_PUBLIC_SOCKET_BASE_URL: ''
+        NEXT_PUBLIC_SOCKET_PATH: /socket.io
+
+  customer:
+    build:
+      context: ./customer
+      args:
+        NEXT_PUBLIC_API_BASE_URL: /api
+        NEXT_PUBLIC_PLATFORM_ROOT_DOMAIN: localhost
+
+  platform-admin:
+    build:
+      context: ./Res-SysAdmin/platform-admin
+      args:
+        NEXT_PUBLIC_API_BASE_URL: /api

@@ -4,7 +4,9 @@ import { Public } from '../../../../shared/auth/public.decorator';
 import { PlatformLoginUseCase } from '../../application/commands/platform-login.usecase';
 import { PlatformLogoutUseCase } from '../../application/commands/platform-logout.usecase';
 import { PlatformRefreshUseCase } from '../../application/commands/platform-refresh.usecase';
+import { PlatformChangePasswordUseCase } from '../../application/commands/platform-change-password.usecase';
 import {
+  PlatformChangePasswordDto,
   PlatformLoginDto,
   PlatformLogoutDto,
   PlatformRefreshDto,
@@ -12,6 +14,7 @@ import {
 import { PlatformTokensResponse, PlatformUserResponse } from '../../application/dto/responses';
 import { PlatformGetMeUseCase } from '../../application/queries/platform-get-me.usecase';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformAuthenticated } from '../platform-access.decorator';
 import { CurrentPlatformUser } from '../platform-request';
 import { PlatformAccessTokenPayload } from '../../application/ports/platform-token.service';
 
@@ -22,6 +25,8 @@ import { PlatformAccessTokenPayload } from '../../application/ports/platform-tok
  */
 @ApiTags('platform-auth')
 @Public()
+// TEAM-1: own-account routes (me, logout, change-password) need only a sign-in.
+@PlatformAuthenticated()
 @Controller('platform/auth')
 export class PlatformAuthController {
   constructor(
@@ -29,6 +34,7 @@ export class PlatformAuthController {
     private readonly refreshUseCase: PlatformRefreshUseCase,
     private readonly logoutUseCase: PlatformLogoutUseCase,
     private readonly getMeUseCase: PlatformGetMeUseCase,
+    private readonly changePasswordUseCase: PlatformChangePasswordUseCase,
   ) {}
 
   @Post('login')
@@ -68,6 +74,31 @@ export class PlatformAuthController {
   async logout(@Body() dto: PlatformLogoutDto): Promise<{ success: true }> {
     await this.logoutUseCase.execute({ refreshToken: dto.refreshToken });
     return { success: true };
+  }
+
+  @Post('change-password')
+  @HttpCode(200)
+  @UseGuards(PlatformAuthGuard)
+  @ApiBearerAuth('platform-token')
+  @ApiOperation({
+    summary: 'Change own password (needs the current one); signs out other sessions.',
+  })
+  @ApiOkResponse({ type: PlatformTokensResponse })
+  async changePassword(
+    @Body() dto: PlatformChangePasswordDto,
+    @CurrentPlatformUser() principal: PlatformAccessTokenPayload,
+  ): Promise<PlatformTokensResponse> {
+    const r = await this.changePasswordUseCase.execute({
+      userId: principal.sub,
+      currentPassword: dto.currentPassword,
+      newPassword: dto.newPassword,
+    });
+    return {
+      accessToken: r.accessToken,
+      refreshToken: r.refreshToken,
+      expiresIn: r.expiresIn,
+      user: PlatformUserResponse.from(r.user),
+    };
   }
 
   @Get('me')

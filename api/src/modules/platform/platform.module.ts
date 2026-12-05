@@ -1,6 +1,42 @@
+import { ActivatePendingSubscriptionUseCase } from './application/commands/activate-pending-subscription.usecase';
+import { EmailVerifiedListener } from './application/listeners/email-verified.listener';
+import { ApproveSignupUseCase } from './application/commands/approve-signup.usecase';
+import { PrismaSignupReviewReader } from './infrastructure/persistence/prisma-signup-review.reader';
+import { NotificationsModule } from '../notifications/notifications.module';
+import { PlatformEmailController } from './presentation/http/platform-email.controller';
+import { PlatformAiController } from './presentation/http/platform-ai.controller';
+import { PlatformSiteContentController } from './presentation/http/platform-site-content.controller';
+import { PublicSiteContentController } from './presentation/http/public-site-content.controller';
+import { PlatformAiService } from './application/services/platform-ai.service';
+import { SiteContentService } from './application/services/site-content.service';
+import { PlatformAiSettingsStore } from './infrastructure/ai/platform-ai-settings.store';
+import { GeminiClient } from './infrastructure/ai/gemini.client';
+import { PlatformTeamController } from './presentation/http/platform-team.controller';
+import { PlatformMailboxController } from './presentation/http/platform-mailbox.controller';
+import { PlatformMailboxService } from './application/services/platform-mailbox.service';
+import { PlatformMailboxStore } from './infrastructure/mail/platform-mailbox.store';
+import { ResendMailboxClient } from './infrastructure/mail/resend-mailbox.client';
+import { PlatformTeamService } from './application/services/platform-team.service';
+import { PlatformPrincipalService } from './application/services/platform-principal.service';
+import { PlatformChangePasswordUseCase } from './application/commands/platform-change-password.usecase';
+import { PlatformEmailSettingsService } from './application/services/platform-email-settings.service';
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { IdentityModule } from '../identity/identity.module';
+import { ConsumerModule } from '../consumer/consumer.module';
+import { PlatformCatalogModule } from '../platform-catalog/platform-catalog.module';
+import { AuditModule } from '../audit/audit.module';
+import { FiscalConfigModule } from '../fiscal-config/fiscal-config.module';
+import { FiscalizationModule } from '../fiscalization/fiscalization.module';
+import { PlatformFiscalConfigController } from './presentation/http/platform-fiscal-config.controller';
+import { UpsertFiscalConfigUseCase } from './application/commands/upsert-fiscal-config.usecase';
+import { SetFiscalDepartmentsUseCase } from './application/commands/set-fiscal-departments.usecase';
+import { CheckFiscalConnectionUseCase } from './application/commands/check-fiscal-connection.usecase';
+import { SetFiscalCertUseCase } from './application/commands/set-fiscal-cert.usecase';
+import { SetFiscalDeviceUseCase } from './application/commands/set-fiscal-device.usecase';
+import { SetFiscalPrintModeUseCase } from './application/commands/set-fiscal-print-mode.usecase';
+import { ListRestaurantBranchesUseCase } from './application/queries/list-restaurant-branches.usecase';
+import { GetFiscalConfigStatusUseCase } from './application/queries/get-fiscal-config-status.usecase';
 import { PASSWORD_HASHER } from '../identity/application/ports/password-hasher';
 import { Argon2PasswordHasher } from '../identity/infrastructure/services/argon2-password-hasher';
 
@@ -46,7 +82,14 @@ import { PlansController } from './presentation/http/plans.controller';
 import { OrganizationsController } from './presentation/http/organizations.controller';
 import { SubscriptionsController } from './presentation/http/subscriptions.controller';
 import { PlatformAdminController } from './presentation/http/platform-admin.controller';
+import { PlatformConsumerListingController } from './presentation/http/platform-consumer-listing.controller';
+import { PlatformCatalogItemsController } from './presentation/http/platform-catalog-items.controller';
+import { PlatformCatalogTaxonomyController } from './presentation/http/platform-catalog-taxonomy.controller';
 import { PLATFORM_ADMIN_QUERY } from './application/ports/platform-admin-query.port';
+import { PlatformMenuImportController } from './presentation/http/platform-menu-import.controller';
+import { ImportOrganizationMenuUseCase } from './application/commands/import-organization-menu.usecase';
+import { MENU_IMPORT_STORE } from './application/ports/menu-import.store';
+import { PrismaMenuImportStore } from './infrastructure/persistence/prisma-menu-import.store';
 import { PrismaPlatformAdminQueryService } from './infrastructure/persistence/prisma-platform-admin-query.service';
 import { GetOrgRestaurantsUseCase } from './application/queries/get-org-restaurants.usecase';
 import { GetSubscriptionHistoryUseCase } from './application/queries/get-subscription-history.usecase';
@@ -58,14 +101,36 @@ import { GetPlatformDashboardUseCase } from './application/queries/get-platform-
  * SystemRoleSeeder + UserFactory + ID_GENERATOR for provisioning. All routes
  * live under /platform and are protected solely by PlatformAuthGuard.
  */
+import { PlatformFeaturesController } from './presentation/http/platform-features.controller';
 @Module({
-  imports: [JwtModule.register({}), IdentityModule],
+  imports: [
+    JwtModule.register({}),
+    IdentityModule,
+    ConsumerModule,
+    PlatformCatalogModule,
+    AuditModule,
+    FiscalConfigModule,
+    FiscalizationModule,
+    NotificationsModule,
+  ],
   controllers: [
     PlatformAuthController,
+    PlatformEmailController,
+    PlatformAiController,
+    PlatformSiteContentController,
+    PublicSiteContentController,
+    PlatformTeamController,
+    PlatformMailboxController,
     PlansController,
     OrganizationsController,
     SubscriptionsController,
     PlatformAdminController,
+    PlatformConsumerListingController,
+    PlatformCatalogItemsController,
+    PlatformCatalogTaxonomyController,
+    PlatformFiscalConfigController,
+    PlatformMenuImportController,
+    PlatformFeaturesController,
   ],
   providers: [
     PlatformAuthGuard,
@@ -74,6 +139,20 @@ import { GetPlatformDashboardUseCase } from './application/queries/get-platform-
     PlatformLoginUseCase,
     PlatformRefreshUseCase,
     PlatformLogoutUseCase,
+    PlatformChangePasswordUseCase,
+    PlatformEmailSettingsService,
+    // AI-1 / CONTENT-1: Gemini translation + editable site content
+    PlatformAiSettingsStore,
+    GeminiClient,
+    PlatformAiService,
+    SiteContentService,
+    // TEAM-1: platform team + permissions
+    PlatformPrincipalService,
+    PlatformTeamService,
+    // MAILBOX-1: mailbox over Resend
+    ResendMailboxClient,
+    PlatformMailboxStore,
+    PlatformMailboxService,
     PlatformGetMeUseCase,
     // plans
     ListPlansUseCase,
@@ -89,12 +168,27 @@ import { GetPlatformDashboardUseCase } from './application/queries/get-platform-
     // subscriptions
     ChangePlanUseCase,
     SetSubscriptionStatusUseCase,
+    ActivatePendingSubscriptionUseCase,
+    ApproveSignupUseCase,
+    PrismaSignupReviewReader,
+    EmailVerifiedListener,
     SubscriptionHistoryAppender,
     // admin read panel
     GetOrgRestaurantsUseCase,
     GetSubscriptionHistoryUseCase,
     ListPlatformUsersUseCase,
     GetPlatformDashboardUseCase,
+    // fiscal config (FISCAL-4)
+    UpsertFiscalConfigUseCase,
+    SetFiscalDepartmentsUseCase,
+    CheckFiscalConnectionUseCase,
+    GetFiscalConfigStatusUseCase,
+    SetFiscalCertUseCase,
+    SetFiscalDeviceUseCase,
+    SetFiscalPrintModeUseCase,
+    ListRestaurantBranchesUseCase,
+    ImportOrganizationMenuUseCase,
+    { provide: MENU_IMPORT_STORE, useClass: PrismaMenuImportStore },
 
     // port -> implementation bindings
     { provide: PLATFORM_USER_REPOSITORY, useClass: PrismaPlatformUserRepository },

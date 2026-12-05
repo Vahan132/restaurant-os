@@ -7,6 +7,8 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
+import { ActiveBranchId } from '../../../../shared/auth/active-branch.decorator';
+import { BranchScoped } from '../../../../shared/auth/branch-scoped.decorator';
 import { RequirePermissions } from '../../../../shared/auth/permissions.decorator';
 import { PERMISSIONS } from '../../../identity/domain/permissions.catalog';
 import { CurrentTenant } from '../../../../shared/tenancy/current-tenant.decorator';
@@ -30,8 +32,12 @@ import { ListTablesUseCase } from '../../application/queries/list-tables.usecase
 const TABLE_MANAGE = PERMISSIONS.TABLE_MANAGE;
 const TABLE_STATUS_UPDATE = PERMISSIONS.TABLE_STATUS_UPDATE;
 
+import { FeatureAccessService } from '../../../../shared/features/feature-access.service';
+import { RoomSettings } from '../../domain/entities/restaurant-table';
+import { TableKind } from '../../domain/enums';
 @ApiTags('tables')
 @ApiBearerAuth('access-token')
+@BranchScoped()
 @Controller('tables')
 export class TablesController {
   constructor(
@@ -42,14 +48,36 @@ export class TablesController {
     private readonly updateTable: UpdateTableUseCase,
     private readonly deleteTable: DeleteTableUseCase,
     private readonly changeStatusManual: ChangeTableStatusManualUseCase,
+    private readonly features: FeatureAccessService,
   ) {}
+
+  /** ROOMS-1: room fields from the DTO; making a ROOM needs the ROOMS feature. */
+  private async roomInput(
+    tenant: TenantContext,
+    dto: CreateTableDto | UpdateTableDto,
+  ): Promise<Partial<RoomSettings> | undefined> {
+    const room: Partial<RoomSettings> = {};
+    if (dto.kind !== undefined) room.kind = dto.kind;
+    if (dto.hourlyRateAmount !== undefined) room.hourlyRateAmount = dto.hourlyRateAmount;
+    if (dto.graceMinutes !== undefined) room.graceMinutes = dto.graceMinutes;
+    if (dto.timeAdgCode !== undefined) room.timeAdgCode = dto.timeAdgCode;
+    if (dto.timeDep !== undefined) room.timeDep = dto.timeDep;
+    if (Object.keys(room).length === 0) return undefined;
+    if (dto.kind === TableKind.ROOM) {
+      await this.features.assertEnabled(tenant.organizationId, 'ROOMS');
+    }
+    return room;
+  }
 
   // NOTE: declared before ':id' so "floor-plan" is not captured as an id param.
   @Get('floor-plan')
   @ApiOperation({ summary: 'Get the floor plan (floors -> tables with status).' })
   @ApiOkResponse({ description: 'Active floors with their tables.' })
-  floorPlan(@CurrentTenant() tenant: TenantContext): Promise<FloorPlanFloor[]> {
-    return this.getFloorPlan.execute({ restaurantId: tenant.restaurantId });
+  floorPlan(
+    @CurrentTenant() tenant: TenantContext,
+    @ActiveBranchId() branchId: string,
+  ): Promise<FloorPlanFloor[]> {
+    return this.getFloorPlan.execute({ restaurantId: tenant.restaurantId, branchId });
   }
 
   @Get()
@@ -57,10 +85,12 @@ export class TablesController {
   @ApiOkResponse({ type: [TableResponse] })
   async list(
     @CurrentTenant() tenant: TenantContext,
+    @ActiveBranchId() branchId: string,
     @Query() query: ListTablesQuery,
   ): Promise<TableResponse[]> {
     const tables = await this.listTables.execute({
       restaurantId: tenant.restaurantId,
+      branchId,
       floorId: query.floorId,
       status: query.status,
     });
@@ -72,9 +102,14 @@ export class TablesController {
   @ApiOkResponse({ type: TableResponse })
   async get(
     @CurrentTenant() tenant: TenantContext,
+    @ActiveBranchId() branchId: string,
     @Param('id') id: string,
   ): Promise<TableResponse> {
-    const table = await this.getTable.execute({ restaurantId: tenant.restaurantId, tableId: id });
+    const table = await this.getTable.execute({
+      restaurantId: tenant.restaurantId,
+      branchId,
+      tableId: id,
+    });
     return TableResponse.from(table);
   }
 
@@ -85,14 +120,17 @@ export class TablesController {
   @ApiCreatedResponse({ type: TableResponse })
   async create(
     @CurrentTenant() tenant: TenantContext,
+    @ActiveBranchId() branchId: string,
     @Body() dto: CreateTableDto,
   ): Promise<TableResponse> {
     const table = await this.createTable.execute({
       restaurantId: tenant.restaurantId,
+      branchId,
       floorId: dto.floorId,
       name: dto.name,
       seatCapacity: dto.seatCapacity,
       qrIdentifier: dto.qrIdentifier ?? null,
+      room: await this.roomInput(tenant, dto),
     });
     return TableResponse.from(table);
   }
@@ -104,16 +142,19 @@ export class TablesController {
   @ApiOkResponse({ type: TableResponse })
   async update(
     @CurrentTenant() tenant: TenantContext,
+    @ActiveBranchId() branchId: string,
     @Param('id') id: string,
     @Body() dto: UpdateTableDto,
   ): Promise<TableResponse> {
     const table = await this.updateTable.execute({
       restaurantId: tenant.restaurantId,
+      branchId,
       tableId: id,
       name: dto.name,
       seatCapacity: dto.seatCapacity,
       floorId: dto.floorId,
       qrIdentifier: dto.qrIdentifier,
+      room: await this.roomInput(tenant, dto),
     });
     return TableResponse.from(table);
   }
@@ -126,9 +167,10 @@ export class TablesController {
   @ApiOkResponse({ schema: { example: { success: true } } })
   async remove(
     @CurrentTenant() tenant: TenantContext,
+    @ActiveBranchId() branchId: string,
     @Param('id') id: string,
   ): Promise<{ success: true }> {
-    await this.deleteTable.execute({ restaurantId: tenant.restaurantId, tableId: id });
+    await this.deleteTable.execute({ restaurantId: tenant.restaurantId, branchId, tableId: id });
     return { success: true };
   }
 
@@ -139,11 +181,13 @@ export class TablesController {
   @ApiOkResponse({ type: TableResponse })
   async changeStatus(
     @CurrentTenant() tenant: TenantContext,
+    @ActiveBranchId() branchId: string,
     @Param('id') id: string,
     @Body() dto: ChangeTableStatusDto,
   ): Promise<TableResponse> {
     const table = await this.changeStatusManual.execute({
       restaurantId: tenant.restaurantId,
+      branchId,
       tableId: id,
       status: dto.status,
     });

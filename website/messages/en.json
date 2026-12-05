@@ -1,6 +1,6 @@
 {
   "common": {
-    "brand": "Restaurant OS",
+    "brand": "ArtRestOS",
     "getStartedFree": "Get started free",
     "seePricing": "See pricing",
     "readDocs": "Read the docs",
@@ -8,50 +8,54 @@
     "interval": "{interval, select, month {/mo} year {/yr} other {/{interval}}}"
   },
   "metadata": {
-    "defaultTitle": "Restaurant OS — The operating system for modern restaurants.",
-    "siteDescription": "Restaurant OS unifies point-of-sale, kitchen display, tables & reservations, QR ordering and live reporting in one warm, fast platform — so your team can focus on the food.",
+    "defaultTitle": "ArtRestOS — The operating system for modern restaurants.",
+    "siteDescription": "ArtRestOS unifies point-of-sale, kitchen display, tables & reservations, QR ordering and live reporting in one warm, fast platform — so your team can focus on the food.",
     "home": {
-      "description": "Restaurant OS unifies point-of-sale, kitchen display, tables & reservations, QR ordering and live reporting in one warm, fast platform — so your team can focus on the food."
+      "description": "ArtRestOS unifies point-of-sale, kitchen display, tables & reservations, QR ordering and live reporting in one warm, fast platform — so your team can focus on the food."
     },
     "about": {
       "title": "About",
-      "description": "Restaurant OS is built by people who’ve worked the line — software that respects the craft and the pace of a restaurant."
+      "description": "ArtRestOS is built by people who’ve worked the line — software that respects the craft and the pace of a restaurant."
     },
     "pricing": {
       "title": "Pricing",
-      "description": "Simple, flat monthly pricing for Restaurant OS — Starter, Growth and Pro. No per-sale fees, 14-day free trial."
+      "description": "Simple, flat monthly pricing for ArtRestOS — Starter, Growth and Pro. No per-sale fees, 14-day free trial."
     },
     "docs": {
       "title": "Documentation",
-      "description": "Everything you need to set up and run Restaurant OS — from your first menu to live reporting."
+      "description": "Everything you need to set up and run ArtRestOS — from your first menu to live reporting."
     },
     "login": {
       "title": "Log in",
-      "description": "Sign in to your Restaurant OS account."
+      "description": "Sign in to your ArtRestOS account."
     },
     "signup": {
       "title": "Get started",
-      "description": "Create your Restaurant OS account and start serving today."
+      "description": "Create your ArtRestOS account and start serving today."
     },
     "forgot": {
       "title": "Forgot password",
-      "description": "Request a link to reset your Restaurant OS password."
+      "description": "Request a link to reset your ArtRestOS password."
     },
     "reset": {
       "title": "Reset password",
-      "description": "Choose a new password for your Restaurant OS account."
+      "description": "Choose a new password for your ArtRestOS account."
     },
     "account": {
       "title": "Account",
-      "description": "Manage your Restaurant OS account, subscription and billing."
+      "description": "Manage your ArtRestOS account, subscription and billing."
     },
     "privacy": {
       "title": "Privacy Policy",
-      "description": "How Restaurant OS collects, uses and protects personal data under Armenian data-protection law. Draft pending legal review."
+      "description": "How ArtRestOS collects, uses and protects personal data under Armenian data-protection law. Draft pending legal review."
     },
     "terms": {
       "title": "Terms & Conditions",
-      "description": "The agreement governing use of the Restaurant OS platform, including the 7-day free trial and billing terms. Draft pending legal review."
+      "description": "The agreement governing use of the ArtRestOS platform, including the 7-day free trial and billing terms. Draft pending legal review."
+    },
+    "verify": {
+      "title": "Confirm email",
+      "description": "Confirm the email address of your ArtRestOS account."
     }
   },
   "nav": {
@@ -142,13 +146,13 @@
       "intro": "No long onboarding, no consultants. Three steps and you’re live.",
       "steps": {
         "signup": { "title": "Sign up", "body": "Create your account in a couple of minutes. No hardware to buy and nothing to install." },
-        "subdomain": { "title": "Set your subdomain", "body": "Claim your-place.restaurantos.app, add your menu and design your floor — we’ll guide you through it." },
+        "subdomain": { "title": "Set your subdomain", "body": "Claim your-place.artrestos.am, add your menu and design your floor — we’ll guide you through it." },
         "serving": { "title": "Start serving", "body": "Open the POS, print your QR codes, and send your first ticket to the kitchen. That’s service." }
       }
     },
     "testimonials": {
       "eyebrow": "Loved by operators",
-      "title": "Kitchens and dining rooms run calmer on Restaurant OS",
+      "title": "Kitchens and dining rooms run calmer on ArtRestOS",
       "items": {
         "0": { "quote": "We switched mid-summer and our tickets times dropped within a week. The kitchen display alone was worth it.", "name": "Lena Petrosyan", "role": "Owner · Olive & Ember" },
         "1": { "quote": "QR ordering took the pressure off the floor on weekends. Guests love it and our covers went up.", "name": "Marco Ferraro", "role": "GM · Trattoria Nonna" },
@@ -161,6 +165,64 @@
       "body": "Start free, set up your menu and floor, and run real orders today. No card, no contracts — just a calmer night of service.",
       "ctaPrimary": "Get started free",
       "ctaSecondary": "See pricing"
+    },
+    "visuals": {
+      "hero": {
+        "alt": "A warm plate of food ready for service",
+        "newOrder": "New order",
+        "table": "Table {n}",
+        "sentToKitchen": "Sent to kitchen",
+        "today": "Today"
+      },
+      "pos": {
+        "alt": "Point-of-sale order screen with a live ticket",
+        "table": "Table {n}",
+        "total": "Total"
+      },
+      "kds": {
+        "alt": "Kitchen display showing live order tickets",
+        "table": "Table {n}",
+        "takeaway": "Takeaway"
+      },
+      "tables": {
+        "alt": "Floor plan with table availability",
+        "zones": "Patio · Main"
+      },
+      "qr": {
+        "alt": "Customer scanning a QR menu on a phone",
+        "order": "Order"
+      },
+      "reports": {
+        "alt": "Sales report dashboard with a weekly revenue chart",
+        "thisWeek": "This week",
+        "covers": "Covers",
+        "avgCheck": "Avg. check",
+        "topItem": "Top item"
+      }
+    },
+    "venues": {
+      "eyebrow": "For every kind of place",
+      "title": "Restaurants, bars and entertainment venues",
+      "intro": "Tell us what kind of place you run — ArtRestOS adapts its wording, home screen and features to fit.",
+      "cta": "Start with this",
+      "types": {
+        "RESTAURANT": {
+          "name": "Restaurant / café",
+          "body": "Tables, kitchen display, QR menu and fiscal receipts."
+        },
+        "BAR": {
+          "name": "Bar / lounge",
+          "body": "Open tabs fast, bar and kitchen tickets, split bills."
+        },
+        "ENTERTAINMENT": {
+          "name": "Entertainment venue",
+          "body": "Game hubs, PlayStation clubs, karaoke, billiards — rooms and stations charged by the hour, with food and drinks on the same bill."
+        },
+        "MIXED": {
+          "name": "Mixed",
+          "body": "A restaurant with VIP rooms, or a lounge with consoles — tables and hourly rooms together."
+        }
+      }
     }
   },
   "pricing": {
@@ -223,7 +285,7 @@
       "dedicatedManager": "Dedicated success manager"
     },
     "comparison": {
-      "caption": "Feature comparison across Restaurant OS plans",
+      "caption": "Feature comparison across ArtRestOS plans",
       "header": "Compare plans",
       "included": "Included",
       "notIncluded": "Not included",
@@ -265,7 +327,7 @@
       },
       "hardware": {
         "q": "What hardware do I need?",
-        "a": "Restaurant OS runs in the browser, so any reasonably modern tablet, laptop, or POS terminal works. Kitchen displays only need a screen and a browser."
+        "a": "ArtRestOS runs in the browser, so any reasonably modern tablet, laptop, or POS terminal works. Kitchen displays only need a screen and a browser."
       },
       "cut": {
         "q": "Do you take a cut of my sales?",
@@ -307,6 +369,8 @@
     "ctaSecondary": "See pricing"
   },
   "auth": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "passwordStrength": {
       "0": "Too short",
       "1": "Weak",
@@ -322,15 +386,17 @@
       "forgot": "Forgot password?",
       "submit": "Sign in",
       "submitting": "Signing in…",
-      "footer": "New to Restaurant OS? <link>Create an account</link>",
+      "footer": "New to ArtRestOS? <link>Create an account</link>",
       "toastSuccess": "Welcome back",
-      "toastError": "Couldn’t sign you in"
+      "toastError": "Couldn’t sign you in",
+      "unverifiedTitle": "Confirm your email first",
+      "unverifiedBody": "We sent a confirmation link to {email} when you signed up. Open it, then sign in."
     },
     "forgot": {
       "title": "Reset your password",
       "subtitle": "Enter your email and we’ll send you a link to set a new password.",
       "email": "Email",
-      "submit": "Send reset link",
+      "submit": "Send",
       "submitting": "Sending…",
       "backToSignin": "Back to sign in",
       "toastError": "Couldn’t send the reset link",
@@ -352,6 +418,26 @@
       "toastSuccess": "Password updated",
       "toastSuccessDesc": "You can now sign in with your new password.",
       "toastError": "Couldn’t reset your password"
+    },
+    "verify": {
+      "checkingTitle": "Confirming your email…",
+      "checkingSubtitle": "One moment.",
+      "doneTitle": "Email confirmed",
+      "doneSubtitle": "Thanks! Our team is reviewing your account. We’ll email you as soon as it’s approved, and your 14-day free trial starts then.",
+      "signIn": "Sign in",
+      "invalidTitle": "This link has expired",
+      "invalidSubtitle": "Confirmation links work for 48 hours and once only. Enter your email and we’ll send a new one.",
+      "email": "Email",
+      "backToSignin": "Back to sign in",
+      "resend": "Send the link again",
+      "resending": "Sending…",
+      "resendIn": "Send again in {seconds}s",
+      "resentTitle": "Link sent",
+      "resentBody": "If {email} is waiting for confirmation, a new link is on its way.",
+      "resendError": "Couldn’t send the link",
+      "requestTitle": "Confirm your email",
+      "requestSubtitle": "Enter the email you signed up with and we’ll send the confirmation link again.",
+      "backHome": "Back to the website"
     }
   },
   "signup": {
@@ -381,23 +467,36 @@
       "currency": "Currency",
       "language": "Language",
       "timezone": "Timezone",
-      "placeholder": "your-place"
+      "placeholder": "your-place",
+      "businessType": "What kind of place is it?",
+      "businessTypeHint": "You can change it later in Settings."
     },
     "slug": {
       "checking": "Checking availability…",
       "available": "✓ Available",
       "pick": "Pick an available subdomain"
     },
+    "email": {
+      "checking": "Checking availability…",
+      "available": "✓ Available"
+    },
     "nav": { "back": "Back", "continue": "Continue", "create": "Create account", "creating": "Creating account…" },
     "signin": "Already have an account? <link>Sign in</link>",
-    "toastSuccess": "Your account is ready",
-    "toastSuccessDesc": "Welcome to Restaurant OS.",
-    "toastError": "Couldn’t create your account"
+    "toastSuccess": "Account created",
+    "toastSuccessDesc": "Confirm your email to sign in.",
+    "toastError": "Couldn’t create your account",
+    "checkEmail": {
+      "title": "Check your inbox",
+      "body": "We sent a confirmation link to <email></email>. Open it to activate your account.",
+      "spam": "It comes from no-reply@artrestos.am. Not there in a few minutes? Check spam, or send it again.",
+      "signIn": "I’ve confirmed — sign in",
+      "trial": "Next, our team reviews your account. We’ll email you when it’s approved — your 14-day free trial starts then."
+    }
   },
   "account": {
     "eyebrow": "Your account",
     "fallbackName": "Account",
-    "logout": "Log out",
+    "logout": "Logout",
     "logoutToast": "Signed out",
     "loadingAria": "Loading",
     "nav": {
@@ -412,7 +511,7 @@
       "forbiddenTitle": "You don’t have access",
       "forbiddenBody": "Managing this account requires the <b>Account manage</b> permission. Ask an owner to grant it, or sign in with an owner account.",
       "errorTitle": "Something went wrong",
-      "retry": "Try again"
+      "retry": "Retry"
     },
     "status": {
       "TRIALING": "Trialing",
@@ -427,7 +526,7 @@
       "status": "Status",
       "trialEnds": "Trial ends",
       "periodEnds": "Current period ends",
-      "manageSub": "Manage subscription",
+      "manageSub": "Manage",
       "billing": "Billing",
       "platformTitle": "Your platform",
       "platformDesc": "Jump into the apps your team uses every day.",
@@ -444,7 +543,7 @@
       "ownerTitle": "Owner",
       "ownerName": "Name",
       "ownerEmail": "Email",
-      "editProfile": "Edit profile"
+      "editProfile": "Edit"
     },
     "profile": {
       "title": "Profile",
@@ -452,7 +551,7 @@
       "fullName": "Full name",
       "email": "Email",
       "emailHint": "Contact support to change the email on your account.",
-      "save": "Save changes",
+      "save": "Save",
       "saving": "Saving…",
       "toastSuccess": "Profile updated",
       "toastError": "Couldn’t update your profile"
@@ -464,7 +563,7 @@
       "email": "Billing email",
       "address": "Billing address",
       "taxId": "Tax ID",
-      "save": "Save billing details",
+      "save": "Save",
       "saving": "Saving…",
       "toastSuccess": "Billing details saved",
       "toastError": "Couldn’t save billing details",
@@ -478,7 +577,7 @@
       "passwordDesc": "Choose a strong password you don’t reuse.",
       "newPassword": "New password",
       "confirm": "Confirm new password",
-      "update": "Update password",
+      "update": "Update",
       "updating": "Updating…",
       "toastSuccess": "Password changed",
       "toastError": "Couldn’t change your password",
@@ -499,7 +598,7 @@
       "changeDesc": "Switch anytime. Plan changes don’t charge yet — billing is informational for now.",
       "loadingPlans": "Loading plans…",
       "current": "Current",
-      "currentPlan": "Current plan",
+      "currentPlan": "Current",
       "choose": "Choose",
       "switchedToast": "Switched to {plan}",
       "switchedDesc": "No charge today — billing is informational for now.",
@@ -524,7 +623,7 @@
     }
   },
   "validation": {
-    "email": { "required": "Email is required", "invalid": "Enter a valid email" },
+    "email": { "required": "Email is required", "invalid": "Enter a valid email", "taken": "This email is already registered" },
     "password": { "required": "Password is required", "min8": "Use at least 8 characters" },
     "ownerName": "Tell us your name",
     "fullName": "Enter your name",
@@ -545,10 +644,37 @@
       "taken": "That subdomain is taken"
     }
   },
+  "errors": {
+    "INVALID_CREDENTIALS": "Invalid email or password.",
+    "ACCOUNT_BLOCKED": "Your account has been blocked. Please contact support.",
+    "ACCOUNT_SUSPENDED": "Your account is suspended. Please contact support.",
+    "INVALID_RESET_TOKEN": "This reset link is invalid or has expired.",
+    "EMAIL_TAKEN": "This email is already registered.",
+    "EMAIL_ALREADY_EXISTS": "This email is already registered.",
+    "SLUG_TAKEN": "This subdomain is already taken.",
+    "INVALID_SLUG": "That subdomain isn’t allowed.",
+    "PLAN_NOT_AVAILABLE": "That plan isn’t available.",
+    "PLAN_NOT_FOUND": "That plan could not be found.",
+    "NO_CHANGES": "Nothing to change — you’re already on this plan.",
+    "ACCOUNT_NOT_FOUND": "Account not found.",
+    "SUBSCRIPTION_NOT_FOUND": "Subscription not found.",
+    "VALIDATION_ERROR": "Please check the form and try again.",
+    "TOO_MANY_REQUESTS": "Too many attempts. Please wait a moment and try again.",
+    "UNAUTHORIZED": "Your session has expired. Please sign in again.",
+    "FORBIDDEN": "You don’t have permission to do that.",
+    "NOT_FOUND": "We couldn’t find what you were looking for.",
+    "CONFLICT": "That action conflicts with the current state.",
+    "INTERNAL_SERVER_ERROR": "Something went wrong on our end. Please try again.",
+    "NETWORK_ERROR": "Can’t reach the server. Check your connection and try again.",
+    "default": "Something went wrong. Please try again.",
+    "EMAIL_NOT_VERIFIED": "Confirm your email address first — check your inbox for the link.",
+    "INVALID_VERIFICATION_TOKEN": "This confirmation link is invalid or has expired.",
+    "ACCOUNT_PENDING_APPROVAL": "Your account is waiting for approval. We’ll email you as soon as it’s approved."
+  },
   "docs": {
     "index": {
       "eyebrow": "Documentation",
-      "title": "Run Restaurant OS like a pro",
+      "title": "Run ArtRestOS like a pro",
       "intro": "Practical guides for every part of the platform — set up your restaurant, build your menu and floor, run service, and grow with your numbers. New here? Start with <link>Getting started</link>."
     },
     "sections": {
@@ -577,7 +703,8 @@
     },
     "toc": "On this page",
     "mobileNav": "Browse documentation",
-    "pager": { "prev": "Previous", "next": "Next" }
+    "pager": { "prev": "Previous", "next": "Next", "label": "Pagination" },
+    "callout": { "note": "Note", "tip": "Tip", "warning": "Heads up" }
   },
   "legal": {
     "eyebrow": "Legal",

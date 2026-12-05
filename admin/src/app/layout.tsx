@@ -9,8 +9,8 @@ import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Restaurant OS — Admin',
-  description: 'Restaurant OS web admin console',
+  title: 'ArtRestOS — Admin',
+  description: 'ArtRestOS restaurant admin console',
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {

@@ -1,0 +1,1738 @@
+{
+  "defaultLocale": "en",
+  "locales": [
+    "en",
+    "hy",
+    "ru"
+  ],
+  "entries": [
+    {
+      "key": "common.tabs.home",
+      "format": "text",
+      "values": {
+        "en": "Home",
+        "hy": "Գլխավոր",
+        "ru": "Главная"
+      }
+    },
+    {
+      "key": "common.tabs.reservations",
+      "format": "text",
+      "values": {
+        "en": "Reservations",
+        "hy": "Ամրագրումներ",
+        "ru": "Брони"
+      }
+    },
+    {
+      "key": "common.tabs.saved",
+      "format": "text",
+      "values": {
+        "en": "Saved",
+        "hy": "Պահպանված",
+        "ru": "Сохранённые"
+      }
+    },
+    {
+      "key": "common.tabs.profile",
+      "format": "text",
+      "values": {
+        "en": "Profile",
+        "hy": "Պրոֆիլ",
+        "ru": "Профиль"
+      }
+    },
+    {
+      "key": "common.screens.reservationsTitle",
+      "format": "text",
+      "values": {
+        "en": "My Reservations",
+        "hy": "Իմ ամրագրումները",
+        "ru": "Мои брони"
+      }
+    },
+    {
+      "key": "common.screens.savedTitle",
+      "format": "text",
+      "values": {
+        "en": "Saved Restaurants",
+        "hy": "Պահպանված ռեստորանները",
+        "ru": "Сохранённые рестораны"
+      }
+    },
+    {
+      "key": "common.screens.profileTitle",
+      "format": "text",
+      "values": {
+        "en": "My Profile",
+        "hy": "Իմ պրոֆիլը",
+        "ru": "Мой профиль"
+      }
+    },
+    {
+      "key": "common.search.placeholder",
+      "format": "text",
+      "values": {
+        "en": "Search restaurants",
+        "hy": "Փնտրել ռեստորաններ",
+        "ru": "Поиск ресторанов"
+      }
+    },
+    {
+      "key": "common.overflow.language",
+      "format": "text",
+      "values": {
+        "en": "Language",
+        "hy": "Լեզու",
+        "ru": "Язык"
+      }
+    },
+    {
+      "key": "common.overflow.login",
+      "format": "text",
+      "values": {
+        "en": "Log in",
+        "hy": "Մուտք",
+        "ru": "Войти"
+      }
+    },
+    {
+      "key": "common.list.emptyTitle",
+      "format": "text",
+      "values": {
+        "en": "No restaurants match",
+        "hy": "Համընկնող ռեստորան չկա",
+        "ru": "Нет подходящих ресторанов"
+      }
+    },
+    {
+      "key": "common.list.emptyHint",
+      "format": "text",
+      "values": {
+        "en": "Try removing a filter or changing your search.",
+        "hy": "Փորձեք հեռացնել զտիչը կամ փոխել որոնումը։",
+        "ru": "Попробуйте убрать фильтр или изменить запрос."
+      }
+    },
+    {
+      "key": "common.card.book",
+      "format": "text",
+      "values": {
+        "en": "Book a table",
+        "hy": "Ամրագրել սեղան",
+        "ru": "Забронировать стол"
+      }
+    },
+    {
+      "key": "common.auth.signIn",
+      "format": "text",
+      "values": {
+        "en": "Sign in",
+        "hy": "Մուտք գործել",
+        "ru": "Войти"
+      }
+    },
+    {
+      "key": "common.booking.title",
+      "format": "text",
+      "values": {
+        "en": "Book a table",
+        "hy": "Ամրագրել սեղան",
+        "ru": "Забронировать стол"
+      }
+    },
+    {
+      "key": "common.booking.close",
+      "format": "text",
+      "values": {
+        "en": "Close",
+        "hy": "Փակել",
+        "ru": "Закрыть"
+      }
+    },
+    {
+      "key": "common.booking.partySize",
+      "format": "text",
+      "values": {
+        "en": "Party size",
+        "hy": "Հյուրերի թիվը",
+        "ru": "Количество гостей"
+      }
+    },
+    {
+      "key": "common.booking.date",
+      "format": "text",
+      "values": {
+        "en": "Date",
+        "hy": "Ամսաթիվ",
+        "ru": "Дата"
+      }
+    },
+    {
+      "key": "common.booking.time",
+      "format": "text",
+      "values": {
+        "en": "Time",
+        "hy": "Ժամ",
+        "ru": "Время"
+      }
+    },
+    {
+      "key": "common.booking.note",
+      "format": "text",
+      "values": {
+        "en": "Note (optional)",
+        "hy": "Նշում (ըստ ցանկության)",
+        "ru": "Примечание (необязательно)"
+      }
+    },
+    {
+      "key": "common.booking.notePlaceholder",
+      "format": "text",
+      "values": {
+        "en": "Add a note for the restaurant",
+        "hy": "Ավելացրեք նշում ռեստորանի համար",
+        "ru": "Добавьте примечание для ресторана"
+      }
+    },
+    {
+      "key": "common.booking.noTimes",
+      "format": "text",
+      "values": {
+        "en": "No times available for this day",
+        "hy": "Այս օրվա համար հասանելի ժամեր չկան",
+        "ru": "На этот день нет доступного времени"
+      }
+    },
+    {
+      "key": "common.booking.confirm",
+      "format": "text",
+      "values": {
+        "en": "Confirm booking",
+        "hy": "Հաստատել ամրագրումը",
+        "ru": "Подтвердить бронь"
+      }
+    },
+    {
+      "key": "common.booking.pendingTitle",
+      "format": "text",
+      "values": {
+        "en": "Booking requested",
+        "hy": "Ամրագրումը հարցված է",
+        "ru": "Бронь запрошена"
+      }
+    },
+    {
+      "key": "common.booking.pendingBody",
+      "format": "text",
+      "values": {
+        "en": "Your table is awaiting the restaurant’s confirmation. We’ll update its status once they respond.",
+        "hy": "Ձեր սեղանը սպասում է ռեստորանի հաստատմանը։ Կթարմացնենք կարգավիճակը, երբ նրանք պատասխանեն։",
+        "ru": "Ваш стол ожидает подтверждения ресторана. Мы обновим статус, как только они ответят."
+      }
+    },
+    {
+      "key": "common.booking.viewReservations",
+      "format": "text",
+      "values": {
+        "en": "View in My Reservations",
+        "hy": "Տեսնել Իմ ամրագրումներում",
+        "ru": "Открыть в «Мои брони»"
+      }
+    },
+    {
+      "key": "common.booking.done",
+      "format": "text",
+      "values": {
+        "en": "Done",
+        "hy": "Պատրաստ է",
+        "ru": "Готово"
+      }
+    },
+    {
+      "key": "common.booking.identityNote",
+      "format": "text",
+      "values": {
+        "en": "Your name and phone are taken from your profile.",
+        "hy": "Ձեր անունն ու հեռախոսը վերցվում են ձեր պրոֆիլից։",
+        "ru": "Ваше имя и телефон берутся из профиля."
+      }
+    },
+    {
+      "key": "common.reservations.upcoming",
+      "format": "text",
+      "values": {
+        "en": "Upcoming",
+        "hy": "Առաջիկա",
+        "ru": "Предстоящие"
+      }
+    },
+    {
+      "key": "common.reservations.past",
+      "format": "text",
+      "values": {
+        "en": "Past",
+        "hy": "Անցած",
+        "ru": "Прошедшие"
+      }
+    },
+    {
+      "key": "common.reservations.emptyUpcoming",
+      "format": "text",
+      "values": {
+        "en": "No upcoming reservations",
+        "hy": "Առաջիկա ամրագրումներ չկան",
+        "ru": "Нет предстоящих броней"
+      }
+    },
+    {
+      "key": "common.reservations.emptyPast",
+      "format": "text",
+      "values": {
+        "en": "No past reservations",
+        "hy": "Անցած ամրագրումներ չկան",
+        "ru": "Нет прошедших броней"
+      }
+    },
+    {
+      "key": "common.reservations.cancel",
+      "format": "text",
+      "values": {
+        "en": "Cancel reservation",
+        "hy": "Չեղարկել ամրագրումը",
+        "ru": "Отменить бронь"
+      }
+    },
+    {
+      "key": "common.reservations.cancelTitle",
+      "format": "text",
+      "values": {
+        "en": "Cancel this reservation?",
+        "hy": "Չեղարկե՞լ այս ամրագրումը",
+        "ru": "Отменить эту бронь?"
+      }
+    },
+    {
+      "key": "common.reservations.cancelConfirm",
+      "format": "text",
+      "values": {
+        "en": "The table will be released and made available to others. This cannot be undone.",
+        "hy": "Սեղանը կազատվի և հասանելի կդառնա ուրիշներին։ Այս գործողությունն անշրջելի է։",
+        "ru": "Стол будет освобождён и станет доступен другим. Это нельзя отменить."
+      }
+    },
+    {
+      "key": "common.reservations.cancelAction",
+      "format": "text",
+      "values": {
+        "en": "Cancel reservation",
+        "hy": "Չեղարկել ամրագրումը",
+        "ru": "Отменить бронь"
+      }
+    },
+    {
+      "key": "common.reservations.keep",
+      "format": "text",
+      "values": {
+        "en": "Keep it",
+        "hy": "Թողնել",
+        "ru": "Оставить"
+      }
+    },
+    {
+      "key": "common.reservations.guests",
+      "format": "i18next",
+      "values": {
+        "en": "{{n}} guests",
+        "hy": "{{n}} հյուր",
+        "ru": "{{n}} гостей"
+      }
+    },
+    {
+      "key": "common.reservations.signInPrompt",
+      "format": "text",
+      "values": {
+        "en": "Sign in to see your reservations.",
+        "hy": "Մուտք գործեք՝ ձեր ամրագրումները տեսնելու համար։",
+        "ru": "Войдите, чтобы увидеть свои брони."
+      }
+    },
+    {
+      "key": "common.reservations.unknownVenue",
+      "format": "text",
+      "values": {
+        "en": "Restaurant",
+        "hy": "Ռեստորան",
+        "ru": "Ресторан"
+      }
+    },
+    {
+      "key": "common.reservationStatus.PENDING",
+      "format": "text",
+      "values": {
+        "en": "Awaiting confirmation",
+        "hy": "Սպասում է հաստատման",
+        "ru": "Ожидает подтверждения"
+      }
+    },
+    {
+      "key": "common.reservationStatus.CONFIRMED",
+      "format": "text",
+      "values": {
+        "en": "Confirmed",
+        "hy": "Հաստատված",
+        "ru": "Подтверждено"
+      }
+    },
+    {
+      "key": "common.reservationStatus.SEATED",
+      "format": "text",
+      "values": {
+        "en": "Seated",
+        "hy": "Տեղավորված",
+        "ru": "Гости за столом"
+      }
+    },
+    {
+      "key": "common.reservationStatus.COMPLETED",
+      "format": "text",
+      "values": {
+        "en": "Completed",
+        "hy": "Ավարտված",
+        "ru": "Завершено"
+      }
+    },
+    {
+      "key": "common.reservationStatus.CANCELLED",
+      "format": "text",
+      "values": {
+        "en": "Cancelled",
+        "hy": "Չեղարկված",
+        "ru": "Отменено"
+      }
+    },
+    {
+      "key": "common.reservationStatus.NO_SHOW",
+      "format": "text",
+      "values": {
+        "en": "No-show",
+        "hy": "Չներկայացած",
+        "ru": "Неявка"
+      }
+    },
+    {
+      "key": "common.reservationStatus.REJECTED",
+      "format": "text",
+      "values": {
+        "en": "Declined",
+        "hy": "Մերժված",
+        "ru": "Отклонено"
+      }
+    },
+    {
+      "key": "common.saved.save",
+      "format": "text",
+      "values": {
+        "en": "Save",
+        "hy": "Պահպանել",
+        "ru": "Сохранить"
+      }
+    },
+    {
+      "key": "common.saved.unsave",
+      "format": "text",
+      "values": {
+        "en": "Remove from saved",
+        "hy": "Հեռացնել պահպանվածներից",
+        "ru": "Убрать из сохранённых"
+      }
+    },
+    {
+      "key": "common.saved.empty",
+      "format": "text",
+      "values": {
+        "en": "You haven’t saved any restaurants yet.",
+        "hy": "Դուք դեռ ոչ մի ռեստորան չեք պահպանել։",
+        "ru": "Вы ещё не сохранили ни одного ресторана."
+      }
+    },
+    {
+      "key": "common.saved.signInPrompt",
+      "format": "text",
+      "values": {
+        "en": "Sign in to see your saved restaurants.",
+        "hy": "Մուտք գործեք՝ ձեր պահպանված ռեստորանները տեսնելու համար։",
+        "ru": "Войдите, чтобы увидеть сохранённые рестораны."
+      }
+    },
+    {
+      "key": "common.saved.unavailableNote",
+      "format": "text",
+      "values": {
+        "en": "This restaurant is no longer available.",
+        "hy": "Այս ռեստորանն այլևս հասանելի չէ։",
+        "ru": "Этот ресторан больше недоступен."
+      }
+    },
+    {
+      "key": "common.saved.unavailableVenue",
+      "format": "text",
+      "values": {
+        "en": "Unavailable restaurant",
+        "hy": "Անհասանելի ռեստորան",
+        "ru": "Недоступный ресторан"
+      }
+    },
+    {
+      "key": "common.filters.title",
+      "format": "text",
+      "values": {
+        "en": "Filters",
+        "hy": "Զտիչներ",
+        "ru": "Фильтры"
+      }
+    },
+    {
+      "key": "common.filters.reset",
+      "format": "text",
+      "values": {
+        "en": "Reset filters",
+        "hy": "Մաքրել զտիչները",
+        "ru": "Сбросить фильтры"
+      }
+    },
+    {
+      "key": "common.filters.apply",
+      "format": "text",
+      "values": {
+        "en": "Apply",
+        "hy": "Կիրառել",
+        "ru": "Применить"
+      }
+    },
+    {
+      "key": "common.filters.selected_one",
+      "format": "i18next",
+      "values": {
+        "en": "{{count}} selected",
+        "hy": "ընտրված է {{count}}",
+        "ru": "выбран {{count}}"
+      }
+    },
+    {
+      "key": "common.filters.selected_other",
+      "format": "i18next",
+      "values": {
+        "en": "{{count}} selected",
+        "hy": "ընտրված է {{count}}",
+        "ru": "выбрано {{count}}"
+      }
+    },
+    {
+      "key": "common.detail.allRestaurants",
+      "format": "text",
+      "values": {
+        "en": "All restaurants",
+        "hy": "Բոլոր ռեստորանները",
+        "ru": "Все рестораны"
+      }
+    },
+    {
+      "key": "common.detail.tabs.overview",
+      "format": "text",
+      "values": {
+        "en": "Overview",
+        "hy": "Ընդհանուր",
+        "ru": "Обзор"
+      }
+    },
+    {
+      "key": "common.detail.tabs.about",
+      "format": "text",
+      "values": {
+        "en": "About",
+        "hy": "Մասին",
+        "ru": "О месте"
+      }
+    },
+    {
+      "key": "common.detail.tabs.features",
+      "format": "text",
+      "values": {
+        "en": "Features",
+        "hy": "Հատկություններ",
+        "ru": "Особенности"
+      }
+    },
+    {
+      "key": "common.detail.readMore",
+      "format": "text",
+      "values": {
+        "en": "Read more",
+        "hy": "Կարդալ ավելին",
+        "ru": "Читать далее"
+      }
+    },
+    {
+      "key": "common.detail.seeAll",
+      "format": "text",
+      "values": {
+        "en": "See all",
+        "hy": "Տեսնել բոլորը",
+        "ru": "Показать все"
+      }
+    },
+    {
+      "key": "common.detail.viewMenu",
+      "format": "text",
+      "values": {
+        "en": "View Menu",
+        "hy": "Դիտել մենյուն",
+        "ru": "Смотреть меню"
+      }
+    },
+    {
+      "key": "common.detail.openMenuLink",
+      "format": "text",
+      "values": {
+        "en": "Open Menu link",
+        "hy": "Բացել մենյուի հղումը",
+        "ru": "Открыть ссылку на меню"
+      }
+    },
+    {
+      "key": "common.detail.noDescription",
+      "format": "text",
+      "values": {
+        "en": "No description yet",
+        "hy": "Նկարագրությունը դեռ չկա",
+        "ru": "Описания пока нет"
+      }
+    },
+    {
+      "key": "common.detail.today",
+      "format": "text",
+      "values": {
+        "en": "Today",
+        "hy": "Այսօր",
+        "ru": "Сегодня"
+      }
+    },
+    {
+      "key": "common.detail.closedToday",
+      "format": "text",
+      "values": {
+        "en": "Closed today",
+        "hy": "Այսօր փակ է",
+        "ru": "Сегодня закрыто"
+      }
+    },
+    {
+      "key": "common.detail.closed",
+      "format": "text",
+      "values": {
+        "en": "Closed",
+        "hy": "Փակ",
+        "ru": "Закрыто"
+      }
+    },
+    {
+      "key": "common.detail.hours",
+      "format": "text",
+      "values": {
+        "en": "Hours",
+        "hy": "Ժամեր",
+        "ru": "Часы работы"
+      }
+    },
+    {
+      "key": "common.detail.unavailableTitle",
+      "format": "text",
+      "values": {
+        "en": "Restaurant unavailable",
+        "hy": "Ռեստորանը հասանելի չէ",
+        "ru": "Ресторан недоступен"
+      }
+    },
+    {
+      "key": "common.detail.unavailableHint",
+      "format": "text",
+      "values": {
+        "en": "This restaurant is no longer listed.",
+        "hy": "Այս ռեստորանն այլևս ցուցակում չէ։",
+        "ru": "Этот ресторан больше не в списке."
+      }
+    },
+    {
+      "key": "common.detail.back",
+      "format": "text",
+      "values": {
+        "en": "Back",
+        "hy": "Հետ",
+        "ru": "Назад"
+      }
+    },
+    {
+      "key": "common.menu.title",
+      "format": "text",
+      "values": {
+        "en": "Menu",
+        "hy": "Մենյու",
+        "ru": "Меню"
+      }
+    },
+    {
+      "key": "common.menu.unavailable",
+      "format": "text",
+      "values": {
+        "en": "Unavailable",
+        "hy": "Հասանելի չէ",
+        "ru": "Недоступно"
+      }
+    },
+    {
+      "key": "common.menu.optionsAvailable",
+      "format": "text",
+      "values": {
+        "en": "Options available",
+        "hy": "Կան ընտրանքներ",
+        "ru": "Есть опции"
+      }
+    },
+    {
+      "key": "common.menu.required",
+      "format": "text",
+      "values": {
+        "en": "Required",
+        "hy": "Պարտադիր",
+        "ru": "Обязательно"
+      }
+    },
+    {
+      "key": "common.menu.optional",
+      "format": "text",
+      "values": {
+        "en": "Optional",
+        "hy": "Ըստ ցանկության",
+        "ru": "По желанию"
+      }
+    },
+    {
+      "key": "common.menu.chooseOne",
+      "format": "text",
+      "values": {
+        "en": "Choose 1",
+        "hy": "Ընտրեք 1",
+        "ru": "Выберите 1"
+      }
+    },
+    {
+      "key": "common.menu.chooseUpTo",
+      "format": "i18next",
+      "values": {
+        "en": "Choose up to {{count}}",
+        "hy": "Ընտրեք առավելագույնը {{count}}",
+        "ru": "Выберите не более {{count}}"
+      }
+    },
+    {
+      "key": "common.menu.chooseAtLeast",
+      "format": "i18next",
+      "values": {
+        "en": "Choose at least {{count}}",
+        "hy": "Ընտրեք առնվազն {{count}}",
+        "ru": "Выберите не менее {{count}}"
+      }
+    },
+    {
+      "key": "common.menu.errorTitle",
+      "format": "text",
+      "values": {
+        "en": "Couldn’t load the menu",
+        "hy": "Չհաջողվեց բեռնել մենյուն",
+        "ru": "Не удалось загрузить меню"
+      }
+    },
+    {
+      "key": "common.menu.errorHint",
+      "format": "text",
+      "values": {
+        "en": "Check your connection and try again.",
+        "hy": "Ստուգեք կապը և կրկին փորձեք։",
+        "ru": "Проверьте соединение и попробуйте снова."
+      }
+    },
+    {
+      "key": "common.menu.emptyTitle",
+      "format": "text",
+      "values": {
+        "en": "No menu yet",
+        "hy": "Դեռ մենյու չկա",
+        "ru": "Меню пока нет"
+      }
+    },
+    {
+      "key": "common.menu.emptyHint",
+      "format": "text",
+      "values": {
+        "en": "This branch hasn’t published a menu.",
+        "hy": "Այս մասնաճյուղը դեռ մենյու չի հրապարակել։",
+        "ru": "Этот филиал ещё не опубликовал меню."
+      }
+    },
+    {
+      "key": "common.menu.categoryEmpty",
+      "format": "text",
+      "values": {
+        "en": "No items in this category.",
+        "hy": "Այս կատեգորիայում կերակրատեսակներ չկան։",
+        "ru": "В этой категории нет блюд."
+      }
+    },
+    {
+      "key": "common.menu.itemMissingTitle",
+      "format": "text",
+      "values": {
+        "en": "Item unavailable",
+        "hy": "Կերակրատեսակը հասանելի չէ",
+        "ru": "Блюдо недоступно"
+      }
+    },
+    {
+      "key": "common.menu.itemMissingHint",
+      "format": "text",
+      "values": {
+        "en": "This item is no longer on the menu.",
+        "hy": "Այս կերակրատեսակն այլևս մենյուում չէ։",
+        "ru": "Этого блюда больше нет в меню."
+      }
+    },
+    {
+      "key": "common.login.title",
+      "format": "text",
+      "values": {
+        "en": "Log in to explore more restaurants",
+        "hy": "Մուտք գործեք՝ ավելի շատ ռեստորաններ բացահայտելու համար",
+        "ru": "Войдите, чтобы открыть больше ресторанов"
+      }
+    },
+    {
+      "key": "common.login.subtitle",
+      "format": "text",
+      "values": {
+        "en": "Save places and book a table in seconds.",
+        "hy": "Պահպանեք վայրերը և ամրագրեք սեղան վայրկյանների ընթացքում։",
+        "ru": "Сохраняйте места и бронируйте стол за секунды."
+      }
+    },
+    {
+      "key": "common.login.google",
+      "format": "text",
+      "values": {
+        "en": "Log in with Google",
+        "hy": "Մուտք Google-ով",
+        "ru": "Войти через Google"
+      }
+    },
+    {
+      "key": "common.login.apple",
+      "format": "text",
+      "values": {
+        "en": "Log in with Apple",
+        "hy": "Մուտք Apple-ով",
+        "ru": "Войти через Apple"
+      }
+    },
+    {
+      "key": "common.login.phone",
+      "format": "text",
+      "values": {
+        "en": "Continue with phone",
+        "hy": "Շարունակել հեռախոսով",
+        "ru": "Продолжить с телефоном"
+      }
+    },
+    {
+      "key": "common.login.terms",
+      "format": "text",
+      "values": {
+        "en": "By continuing you agree to our Terms and Privacy Policy.",
+        "hy": "Շարունակելով՝ դուք համաձայնում եք մեր Պայմաններին և Գաղտնիության քաղաքականությանը։",
+        "ru": "Продолжая, вы соглашаетесь с нашими Условиями и Политикой конфиденциальности."
+      }
+    },
+    {
+      "key": "common.login.phonePrompt",
+      "format": "text",
+      "values": {
+        "en": "Enter your phone number",
+        "hy": "Մուտքագրեք ձեր հեռախոսահամարը",
+        "ru": "Введите номер телефона"
+      }
+    },
+    {
+      "key": "common.login.sendCode",
+      "format": "text",
+      "values": {
+        "en": "Send code",
+        "hy": "Ուղարկել կոդը",
+        "ru": "Отправить код"
+      }
+    },
+    {
+      "key": "common.login.codePrompt",
+      "format": "i18next",
+      "values": {
+        "en": "Enter the code sent to {{phone}}",
+        "hy": "{{phone}}-ին ուղարկված կոդը մուտքագրեք",
+        "ru": "Введите код, отправленный на {{phone}}"
+      }
+    },
+    {
+      "key": "common.login.verify",
+      "format": "text",
+      "values": {
+        "en": "Verify",
+        "hy": "Հաստատել",
+        "ru": "Подтвердить"
+      }
+    },
+    {
+      "key": "common.login.resend",
+      "format": "text",
+      "values": {
+        "en": "Resend code",
+        "hy": "Կրկին ուղարկել",
+        "ru": "Отправить код повторно"
+      }
+    },
+    {
+      "key": "common.error.generic",
+      "format": "text",
+      "values": {
+        "en": "Something went wrong.",
+        "hy": "Ինչ-որ բան սխալ գնաց։",
+        "ru": "Что-то пошло не так."
+      }
+    },
+    {
+      "key": "common.error.retry",
+      "format": "text",
+      "values": {
+        "en": "Retry",
+        "hy": "Կրկնել",
+        "ru": "Повторить"
+      }
+    },
+    {
+      "key": "common.cancel",
+      "format": "text",
+      "values": {
+        "en": "Cancel",
+        "hy": "Չեղարկել",
+        "ru": "Отмена"
+      }
+    },
+    {
+      "key": "common.comingSoon.booking",
+      "format": "text",
+      "values": {
+        "en": "Booking opens soon.",
+        "hy": "Ամրագրումը շուտով հասանելի կլինի։",
+        "ru": "Бронирование скоро появится."
+      }
+    },
+    {
+      "key": "common.comingSoon.saveTitle",
+      "format": "text",
+      "values": {
+        "en": "Save",
+        "hy": "Պահպանել",
+        "ru": "Сохранить"
+      }
+    },
+    {
+      "key": "common.comingSoon.saving",
+      "format": "text",
+      "values": {
+        "en": "Saving restaurants opens soon.",
+        "hy": "Ռեստորանների պահպանումը շուտով հասանելի կլինի։",
+        "ru": "Сохранение ресторанов скоро появится."
+      }
+    },
+    {
+      "key": "common.profile.signInPrompt",
+      "format": "text",
+      "values": {
+        "en": "Sign in to view and edit your profile.",
+        "hy": "Մուտք գործեք՝ ձեր պրոֆիլը դիտելու և խմբագրելու համար։",
+        "ru": "Войдите, чтобы просмотреть и изменить профиль."
+      }
+    },
+    {
+      "key": "common.profile.logout",
+      "format": "text",
+      "values": {
+        "en": "Log out",
+        "hy": "Դուրս գալ",
+        "ru": "Выйти"
+      }
+    },
+    {
+      "key": "common.profile.personalInfo",
+      "format": "text",
+      "values": {
+        "en": "Personal information",
+        "hy": "Անձնական տվյալներ",
+        "ru": "Личная информация"
+      }
+    },
+    {
+      "key": "common.profile.name",
+      "format": "text",
+      "values": {
+        "en": "Name",
+        "hy": "Անուն",
+        "ru": "Имя"
+      }
+    },
+    {
+      "key": "common.profile.email",
+      "format": "text",
+      "values": {
+        "en": "Email",
+        "hy": "Էլ. փոստ",
+        "ru": "Эл. почта"
+      }
+    },
+    {
+      "key": "common.profile.emailReadonly",
+      "format": "text",
+      "values": {
+        "en": "Email is managed by your sign-in provider.",
+        "hy": "Էլ. փոստը կառավարվում է ձեր մուտքի ծառայության կողմից։",
+        "ru": "Эл. почта управляется вашим провайдером входа."
+      }
+    },
+    {
+      "key": "common.profile.gender",
+      "format": "text",
+      "values": {
+        "en": "Gender",
+        "hy": "Սեռ",
+        "ru": "Пол"
+      }
+    },
+    {
+      "key": "common.profile.male",
+      "format": "text",
+      "values": {
+        "en": "Male",
+        "hy": "Արական",
+        "ru": "Мужской"
+      }
+    },
+    {
+      "key": "common.profile.female",
+      "format": "text",
+      "values": {
+        "en": "Female",
+        "hy": "Իգական",
+        "ru": "Женский"
+      }
+    },
+    {
+      "key": "common.profile.birthday",
+      "format": "text",
+      "values": {
+        "en": "Birthday",
+        "hy": "Ծննդյան օր",
+        "ru": "Дата рождения"
+      }
+    },
+    {
+      "key": "common.profile.saveChanges",
+      "format": "text",
+      "values": {
+        "en": "Save Changes",
+        "hy": "Պահպանել փոփոխությունները",
+        "ru": "Сохранить изменения"
+      }
+    },
+    {
+      "key": "common.profile.saved",
+      "format": "text",
+      "values": {
+        "en": "Profile updated.",
+        "hy": "Պրոֆիլը թարմացվեց։",
+        "ru": "Профиль обновлён."
+      }
+    },
+    {
+      "key": "common.profile.phoneSection",
+      "format": "text",
+      "values": {
+        "en": "Phone",
+        "hy": "Հեռախոս",
+        "ru": "Телефон"
+      }
+    },
+    {
+      "key": "common.profile.phone",
+      "format": "text",
+      "values": {
+        "en": "Phone",
+        "hy": "Հեռախոս",
+        "ru": "Телефон"
+      }
+    },
+    {
+      "key": "common.profile.change",
+      "format": "text",
+      "values": {
+        "en": "Change",
+        "hy": "Փոխել",
+        "ru": "Изменить"
+      }
+    },
+    {
+      "key": "common.profile.phoneChanged",
+      "format": "text",
+      "values": {
+        "en": "Phone number updated.",
+        "hy": "Հեռախոսահամարը թարմացվեց։",
+        "ru": "Номер телефона обновлён."
+      }
+    },
+    {
+      "key": "common.profile.deleteAction",
+      "format": "text",
+      "values": {
+        "en": "Delete profile",
+        "hy": "Ջնջել պրոֆիլը",
+        "ru": "Удалить профиль"
+      }
+    },
+    {
+      "key": "common.profile.deleteTitle",
+      "format": "text",
+      "values": {
+        "en": "Delete profile?",
+        "hy": "Ջնջե՞լ պրոֆիլը",
+        "ru": "Удалить профиль?"
+      }
+    },
+    {
+      "key": "common.profile.deleteConfirm",
+      "format": "text",
+      "values": {
+        "en": "This permanently deletes your account. Any upcoming reservations will be cancelled. This cannot be undone.",
+        "hy": "Սա ընդմիշտ ջնջում է ձեր հաշիվը։ Բոլոր առաջիկա ամրագրումները կչեղարկվեն։ Այս գործողությունն անշրջելի է։",
+        "ru": "Это навсегда удалит вашу учётную запись. Все предстоящие брони будут отменены. Это нельзя отменить."
+      }
+    },
+    {
+      "key": "common.profile.deleteConfirmAction",
+      "format": "text",
+      "values": {
+        "en": "Delete",
+        "hy": "Ջնջել",
+        "ru": "Удалить"
+      }
+    },
+    {
+      "key": "common.order.scanToOrder",
+      "format": "text",
+      "values": {
+        "en": "Scan to order",
+        "hy": "Սկանավորել՝ պատվիրելու համար",
+        "ru": "Сканировать для заказа"
+      }
+    },
+    {
+      "key": "common.order.add",
+      "format": "text",
+      "values": {
+        "en": "Add",
+        "hy": "Ավելացնել",
+        "ru": "Добавить"
+      }
+    },
+    {
+      "key": "common.order.increase",
+      "format": "text",
+      "values": {
+        "en": "Increase quantity",
+        "hy": "Ավելացնել քանակը",
+        "ru": "Увеличить количество"
+      }
+    },
+    {
+      "key": "common.order.decrease",
+      "format": "text",
+      "values": {
+        "en": "Decrease quantity",
+        "hy": "Նվազեցնել քանակը",
+        "ru": "Уменьшить количество"
+      }
+    },
+    {
+      "key": "common.order.viewCart",
+      "format": "text",
+      "values": {
+        "en": "View cart",
+        "hy": "Դիտել զամբյուղը",
+        "ru": "Посмотреть корзину"
+      }
+    },
+    {
+      "key": "common.order.cartTitle",
+      "format": "text",
+      "values": {
+        "en": "Your order",
+        "hy": "Ձեր պատվերը",
+        "ru": "Ваш заказ"
+      }
+    },
+    {
+      "key": "common.order.table",
+      "format": "i18next",
+      "values": {
+        "en": "Table {{name}}",
+        "hy": "Սեղան {{name}}",
+        "ru": "Стол {{name}}"
+      }
+    },
+    {
+      "key": "common.order.subtotal",
+      "format": "text",
+      "values": {
+        "en": "Subtotal",
+        "hy": "Ենթագումար",
+        "ru": "Промежуточный итог"
+      }
+    },
+    {
+      "key": "common.order.serviceFee",
+      "format": "text",
+      "values": {
+        "en": "Service fee",
+        "hy": "Սպասարկման վճար",
+        "ru": "Плата за обслуживание"
+      }
+    },
+    {
+      "key": "common.order.total",
+      "format": "text",
+      "values": {
+        "en": "Total",
+        "hy": "Ընդամենը",
+        "ru": "Итого"
+      }
+    },
+    {
+      "key": "common.order.payNow_one",
+      "format": "i18next",
+      "values": {
+        "en": "Pay now · {{count}} item",
+        "hy": "Վճարել · {{count}} ապրանք",
+        "ru": "Оплатить · {{count}} позиция"
+      }
+    },
+    {
+      "key": "common.order.payNow_other",
+      "format": "i18next",
+      "values": {
+        "en": "Pay now · {{count}} items",
+        "hy": "Վճարել · {{count}} ապրանք",
+        "ru": "Оплатить · {{count}} позиций"
+      }
+    },
+    {
+      "key": "common.order.payErrorTitle",
+      "format": "text",
+      "values": {
+        "en": "Payment failed",
+        "hy": "Վճարումը չկատարվեց",
+        "ru": "Оплата не прошла"
+      }
+    },
+    {
+      "key": "common.order.payError",
+      "format": "text",
+      "values": {
+        "en": "Something went wrong. Please try again.",
+        "hy": "Ինչ-որ բան սխալ գնաց։ Խնդրում ենք փորձել կրկին։",
+        "ru": "Что-то пошло не так. Пожалуйста, попробуйте снова."
+      }
+    },
+    {
+      "key": "common.order.validateError",
+      "format": "text",
+      "values": {
+        "en": "We couldn’t confirm the price. Check your cart and retry.",
+        "hy": "Չկարողացանք հաստատել գինը։ Ստուգեք զամբյուղը և փորձեք կրկին։",
+        "ru": "Не удалось подтвердить цену. Проверьте корзину и повторите."
+      }
+    },
+    {
+      "key": "common.order.repriced",
+      "format": "text",
+      "values": {
+        "en": "Some items changed since you added them — the total above is current.",
+        "hy": "Որոշ ապրանքներ փոխվել են ավելացնելուց հետո — վերևի գումարն արդիական է։",
+        "ru": "Некоторые позиции изменились с момента добавления — сумма выше актуальна."
+      }
+    },
+    {
+      "key": "common.order.emptyTitle",
+      "format": "text",
+      "values": {
+        "en": "Your cart is empty",
+        "hy": "Զամբյուղը դատարկ է",
+        "ru": "Корзина пуста"
+      }
+    },
+    {
+      "key": "common.order.emptyHint",
+      "format": "text",
+      "values": {
+        "en": "Add items from the menu to place an order.",
+        "hy": "Ավելացրեք ապրանքներ ընտրացանկից՝ պատվեր կատարելու համար։",
+        "ru": "Добавьте позиции из меню, чтобы оформить заказ."
+      }
+    },
+    {
+      "key": "common.order.receiptTitle",
+      "format": "text",
+      "values": {
+        "en": "Order",
+        "hy": "Պատվեր",
+        "ru": "Заказ"
+      }
+    },
+    {
+      "key": "common.order.placedTitle",
+      "format": "text",
+      "values": {
+        "en": "Order placed",
+        "hy": "Պատվերը կատարված է",
+        "ru": "Заказ оформлен"
+      }
+    },
+    {
+      "key": "common.order.orderNumber",
+      "format": "i18next",
+      "values": {
+        "en": "Order #{{number}}",
+        "hy": "Պատվեր #{{number}}",
+        "ru": "Заказ №{{number}}"
+      }
+    },
+    {
+      "key": "common.order.fiscalNumber",
+      "format": "i18next",
+      "values": {
+        "en": "Fiscal receipt {{number}}",
+        "hy": "Հարկային կտրոն {{number}}",
+        "ru": "Фискальный чек {{number}}"
+      }
+    },
+    {
+      "key": "common.order.receiptProcessing",
+      "format": "text",
+      "values": {
+        "en": "Your receipt is being prepared. This can take a moment.",
+        "hy": "Ձեր կտրոնը պատրաստվում է։ Սա կարող է մի փոքր ժամանակ պահանջել։",
+        "ru": "Ваш чек готовится. Это может занять немного времени."
+      }
+    },
+    {
+      "key": "common.order.orderMore",
+      "format": "text",
+      "values": {
+        "en": "Order more",
+        "hy": "Պատվիրել ևս",
+        "ru": "Заказать ещё"
+      }
+    },
+    {
+      "key": "common.order.done",
+      "format": "text",
+      "values": {
+        "en": "Done",
+        "hy": "Պատրաստ է",
+        "ru": "Готово"
+      }
+    },
+    {
+      "key": "common.order.status.DRAFT",
+      "format": "text",
+      "values": {
+        "en": "Pending",
+        "hy": "Սպասման մեջ",
+        "ru": "Ожидание"
+      }
+    },
+    {
+      "key": "common.order.status.SENT_TO_KITCHEN",
+      "format": "text",
+      "values": {
+        "en": "Sent to kitchen",
+        "hy": "Ուղարկված է խոհանոց",
+        "ru": "Отправлено на кухню"
+      }
+    },
+    {
+      "key": "common.order.status.PREPARING",
+      "format": "text",
+      "values": {
+        "en": "Preparing",
+        "hy": "Պատրաստվում է",
+        "ru": "Готовится"
+      }
+    },
+    {
+      "key": "common.order.status.READY",
+      "format": "text",
+      "values": {
+        "en": "Ready",
+        "hy": "Պատրաստ է",
+        "ru": "Готово"
+      }
+    },
+    {
+      "key": "common.order.status.SERVED",
+      "format": "text",
+      "values": {
+        "en": "Served",
+        "hy": "Մատուցված է",
+        "ru": "Подано"
+      }
+    },
+    {
+      "key": "common.order.status.CLOSED",
+      "format": "text",
+      "values": {
+        "en": "Completed",
+        "hy": "Ավարտված է",
+        "ru": "Завершено"
+      }
+    },
+    {
+      "key": "common.order.status.CANCELLED",
+      "format": "text",
+      "values": {
+        "en": "Cancelled",
+        "hy": "Չեղարկված է",
+        "ru": "Отменено"
+      }
+    },
+    {
+      "key": "common.scan.title",
+      "format": "text",
+      "values": {
+        "en": "Scan table",
+        "hy": "Սկանավորել սեղանը",
+        "ru": "Сканировать стол"
+      }
+    },
+    {
+      "key": "common.scan.hint",
+      "format": "text",
+      "values": {
+        "en": "Point your camera at the QR code on your table.",
+        "hy": "Ուղղեք տեսախցիկը ձեր սեղանի QR կոդին։",
+        "ru": "Наведите камеру на QR-код на вашем столе."
+      }
+    },
+    {
+      "key": "common.scan.permissionTitle",
+      "format": "text",
+      "values": {
+        "en": "Camera access needed",
+        "hy": "Անհրաժեշտ է տեսախցիկի թույլտվություն",
+        "ru": "Нужен доступ к камере"
+      }
+    },
+    {
+      "key": "common.scan.permissionBody",
+      "format": "text",
+      "values": {
+        "en": "We use the camera to scan your table’s QR code.",
+        "hy": "Մենք օգտագործում ենք տեսախցիկը ձեր սեղանի QR կոդը սկանավորելու համար։",
+        "ru": "Мы используем камеру, чтобы отсканировать QR-код вашего стола."
+      }
+    },
+    {
+      "key": "common.scan.deniedBody",
+      "format": "text",
+      "values": {
+        "en": "Camera access is off. Enable it in Settings to scan your table.",
+        "hy": "Տեսախցիկի հասանելիությունն անջատված է։ Միացրեք այն Կարգավորումներում։",
+        "ru": "Доступ к камере выключен. Включите его в Настройках, чтобы сканировать стол."
+      }
+    },
+    {
+      "key": "common.scan.grant",
+      "format": "text",
+      "values": {
+        "en": "Allow camera",
+        "hy": "Թույլատրել տեսախցիկը",
+        "ru": "Разрешить камеру"
+      }
+    },
+    {
+      "key": "common.scan.openSettings",
+      "format": "text",
+      "values": {
+        "en": "Open Settings",
+        "hy": "Բացել կարգավորումները",
+        "ru": "Открыть настройки"
+      }
+    },
+    {
+      "key": "common.scan.resolving",
+      "format": "text",
+      "values": {
+        "en": "Finding your table…",
+        "hy": "Գտնում ենք ձեր սեղանը…",
+        "ru": "Ищем ваш стол…"
+      }
+    },
+    {
+      "key": "common.scan.invalidTitle",
+      "format": "text",
+      "values": {
+        "en": "Couldn’t read that code",
+        "hy": "Չհաջողվեց կարդալ կոդը",
+        "ru": "Не удалось прочитать код"
+      }
+    },
+    {
+      "key": "common.scan.invalidBody",
+      "format": "text",
+      "values": {
+        "en": "That doesn’t look like a valid table code. Try again.",
+        "hy": "Սա վավեր սեղանի կոդ չէ։ Փորձեք կրկին։",
+        "ru": "Это не похоже на действительный код стола. Попробуйте снова."
+      }
+    },
+    {
+      "key": "common.scan.notFound",
+      "format": "text",
+      "values": {
+        "en": "We couldn’t find that table. Ask staff for help.",
+        "hy": "Չգտանք այդ սեղանը։ Դիմեք անձնակազմին։",
+        "ru": "Не удалось найти этот стол. Обратитесь к персоналу."
+      }
+    },
+    {
+      "key": "common.scan.scanAgain",
+      "format": "text",
+      "values": {
+        "en": "Scan again",
+        "hy": "Սկանավորել կրկին",
+        "ru": "Сканировать снова"
+      }
+    },
+    {
+      "key": "common.apiErrors.OTP_REQUEST_RATE_LIMITED",
+      "format": "text",
+      "values": {
+        "en": "Too many requests. Please wait a moment and try again.",
+        "hy": "Չափից շատ հարցումներ։ Փորձեք մի փոքր անց։",
+        "ru": "Слишком много запросов. Подождите немного и попробуйте снова."
+      }
+    },
+    {
+      "key": "common.apiErrors.OTP_INVALID_OR_EXPIRED",
+      "format": "text",
+      "values": {
+        "en": "That code is incorrect or has expired.",
+        "hy": "Կոդը սխալ է կամ ժամկետանց է։",
+        "ru": "Код неверен или истёк."
+      }
+    },
+    {
+      "key": "common.apiErrors.OTP_LOCKED_OUT",
+      "format": "text",
+      "values": {
+        "en": "Too many attempts. Please try again later.",
+        "hy": "Չափից շատ փորձեր։ Փորձեք ավելի ուշ։",
+        "ru": "Слишком много попыток. Попробуйте позже."
+      }
+    },
+    {
+      "key": "common.apiErrors.PHONE_ALREADY_IN_USE",
+      "format": "text",
+      "values": {
+        "en": "That phone number is already linked to another account.",
+        "hy": "Այս հեռախոսահամարն արդեն կապված է մեկ այլ հաշվի հետ։",
+        "ru": "Этот номер уже привязан к другой учётной записи."
+      }
+    },
+    {
+      "key": "common.apiErrors.PROVIDER_TOKEN_INVALID",
+      "format": "text",
+      "values": {
+        "en": "Sign-in failed. Please try again.",
+        "hy": "Մուտքը ձախողվեց։ Փորձեք նորից։",
+        "ru": "Не удалось войти. Попробуйте снова."
+      }
+    },
+    {
+      "key": "common.apiErrors.EMAIL_IMMUTABLE",
+      "format": "text",
+      "values": {
+        "en": "Email cannot be changed.",
+        "hy": "Էլ. փոստը հնարավոր չէ փոխել։",
+        "ru": "Эл. почту нельзя изменить."
+      }
+    },
+    {
+      "key": "common.apiErrors.REFRESH_TOKEN_REUSED",
+      "format": "text",
+      "values": {
+        "en": "Your session expired. Please sign in again.",
+        "hy": "Ձեր նստաշրջանն ավարտվել է։ Մուտք գործեք նորից։",
+        "ru": "Сессия истекла. Войдите снова."
+      }
+    },
+    {
+      "key": "common.apiErrors.REFRESH_TOKEN_INVALID",
+      "format": "text",
+      "values": {
+        "en": "Your session expired. Please sign in again.",
+        "hy": "Ձեր նստաշրջանն ավարտվել է։ Մուտք գործեք նորից։",
+        "ru": "Сессия истекла. Войдите снова."
+      }
+    },
+    {
+      "key": "common.apiErrors.CONSUMER_UNAUTHENTICATED",
+      "format": "text",
+      "values": {
+        "en": "Please sign in to continue.",
+        "hy": "Շարունակելու համար մուտք գործեք։",
+        "ru": "Войдите, чтобы продолжить."
+      }
+    },
+    {
+      "key": "common.apiErrors.INVALID_PHONE_NUMBER",
+      "format": "text",
+      "values": {
+        "en": "Please enter a valid phone number.",
+        "hy": "Մուտքագրեք վավեր հեռախոսահամար։",
+        "ru": "Введите корректный номер телефона."
+      }
+    },
+    {
+      "key": "common.apiErrors.SLOT_UNAVAILABLE",
+      "format": "text",
+      "values": {
+        "en": "That time was just taken. Please pick another.",
+        "hy": "Այս ժամը հենց նոր զբաղվեց։ Ընտրեք մեկ այլ ժամ։",
+        "ru": "Это время только что заняли. Выберите другое."
+      }
+    },
+    {
+      "key": "common.apiErrors.RESERVATIONS_NOT_PUBLIC",
+      "format": "text",
+      "values": {
+        "en": "This restaurant isn’t accepting reservations right now.",
+        "hy": "Այս ռեստորանն այս պահին ամրագրումներ չի ընդունում։",
+        "ru": "Этот ресторан сейчас не принимает брони."
+      }
+    },
+    {
+      "key": "common.apiErrors.RESERVATION_NOT_CANCELLABLE",
+      "format": "text",
+      "values": {
+        "en": "This reservation can no longer be cancelled.",
+        "hy": "Այս ամրագրումն այլևս հնարավոր չէ չեղարկել։",
+        "ru": "Эту бронь больше нельзя отменить."
+      }
+    },
+    {
+      "key": "common.apiErrors.NETWORK_ERROR",
+      "format": "text",
+      "values": {
+        "en": "No connection. Check your network and try again.",
+        "hy": "Կապ չկա։ Ստուգեք ցանցը և փորձեք նորից։",
+        "ru": "Нет соединения. Проверьте сеть и попробуйте снова."
+      }
+    },
+    {
+      "key": "common.apiErrors.TIMEOUT",
+      "format": "text",
+      "values": {
+        "en": "The request timed out. Please try again.",
+        "hy": "Հարցման ժամկետը լրացավ։ Փորձեք նորից։",
+        "ru": "Время запроса истекло. Попробуйте снова."
+      }
+    },
+    {
+      "key": "common.weekdays.0",
+      "format": "text",
+      "values": {
+        "en": "Monday",
+        "hy": "Երկուշաբթի",
+        "ru": "Понедельник"
+      }
+    },
+    {
+      "key": "common.weekdays.1",
+      "format": "text",
+      "values": {
+        "en": "Tuesday",
+        "hy": "Երեքշաբթի",
+        "ru": "Вторник"
+      }
+    },
+    {
+      "key": "common.weekdays.2",
+      "format": "text",
+      "values": {
+        "en": "Wednesday",
+        "hy": "Չորեքշաբթի",
+        "ru": "Среда"
+      }
+    },
+    {
+      "key": "common.weekdays.3",
+      "format": "text",
+      "values": {
+        "en": "Thursday",
+        "hy": "Հինգշաբթի",
+        "ru": "Четверг"
+      }
+    },
+    {
+      "key": "common.weekdays.4",
+      "format": "text",
+      "values": {
+        "en": "Friday",
+        "hy": "Ուրբաթ",
+        "ru": "Пятница"
+      }
+    },
+    {
+      "key": "common.weekdays.5",
+      "format": "text",
+      "values": {
+        "en": "Saturday",
+        "hy": "Շաբաթ",
+        "ru": "Суббота"
+      }
+    },
+    {
+      "key": "common.weekdays.6",
+      "format": "text",
+      "values": {
+        "en": "Sunday",
+        "hy": "Կիրակի",
+        "ru": "Воскресенье"
+      }
+    }
+  ]
+}
