@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   ArrayMaxSize,
   ArrayMinSize,
@@ -28,9 +28,14 @@ export class UpdateAiSettingsDto {
     description: 'Gemini API key (AIza…). Omit or leave blank to keep the saved key.',
   })
   @IsOptional()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
-  @MaxLength(200)
-  @Matches(/^([A-Za-z0-9_-]{20,})?$/, { message: 'That does not look like a Gemini API key.' })
+  @MaxLength(300)
+  // Google issues more than one key format (AIza…, AQ.…); Gemini itself verifies
+  // the key on "Test connection", so only reject obvious paste mistakes here.
+  @Matches(/^(\S{20,})?$/, {
+    message: 'Paste the whole API key (at least 20 characters, no spaces).',
+  })
   apiKey?: string;
 
   @ApiPropertyOptional({ description: 'true removes the saved key.' })

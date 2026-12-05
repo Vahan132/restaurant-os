@@ -135,7 +135,14 @@ const surfaceKey = (id: string) => ["platform", "content", id] as const;
 export function useContentSurfaces() {
   return useQuery({
     queryKey: SURFACES_KEY,
-    queryFn: () => customInstance<ContentSurface[]>({ url: "/platform/content", method: "GET" }),
+    // List responses are wrapped by the API's ResponseEnvelopeInterceptor ({ data, pagination }).
+    queryFn: async () => {
+      const body = await customInstance<ContentSurface[] | { data: ContentSurface[] }>({
+        url: "/platform/content",
+        method: "GET",
+      });
+      return Array.isArray(body) ? body : (body?.data ?? []);
+    },
   });
 }
 

@@ -61,11 +61,16 @@ function normalizeError(error: AxiosError): NormalizedError {
       (typeof errObj.code === "string" && errObj.code) ||
       (typeof rec.code === "string" && rec.code) ||
       (status ? `HTTP_${status}` : "UNKNOWN");
-    const message =
+    let message =
       (typeof errObj.message === "string" && errObj.message) ||
       (typeof rec.message === "string" && rec.message) ||
       error.message ||
       "Something went wrong";
+    // Validation errors carry the useful text in `details` (one string per failed rule).
+    if (code === "VALIDATION_ERROR" && Array.isArray(errObj.details)) {
+      const details = errObj.details.filter((d): d is string => typeof d === "string");
+      if (details.length) message = details.join(" ");
+    }
     return { code: String(code), message: String(message), status };
   }
   return {
