@@ -1,4 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { promises as fs } from 'fs';
+import * as path from 'path';
 import { ConfigService } from '@nestjs/config';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../../../shared/infrastructure/prisma/prisma.service';
@@ -11,9 +13,9 @@ import {
 } from '../application.errors';
 import {
   CatalogEntry,
+  ContentSurfaceDef,
   CONTENT_SURFACES,
   ContentCatalog,
-  ContentSurfaceDef,
   findSurface,
   parseCatalog,
 } from '../content/content-surfaces';
@@ -129,12 +131,46 @@ export class SiteContentService {
 
   /* ───────────────────────────── sync ───────────────────────────── */
 
-  /** Pulls the bundled content list from the app and stores it. */
+  /** Pulls the bundled content list from the app (or its snapshot file) and stores it. */
   async sync(surfaceId: string): Promise<ContentSurfaceView> {
     const def = this.surfaceOrThrow(surfaceId);
+    const { catalog, from } = await this.loadCatalog(def);
+    const json = catalog as unknown as Prisma.InputJsonValue;
+    const row = await this.prisma.siteContentCatalog.upsert({
+      where: { surface: def.id },
+      create: { surface: def.id, catalog: json },
+      update: { catalog: json, syncedAt: new Date() },
+    });
+    this.invalidate(def.id);
+    const count = await this.prisma.siteContentOverride.count({ where: { surface: def.id } });
+    this.logger.log(`Synced ${catalog.entries.length} ${def.id} content keys from ${from}`);
+    return this.surfaceView(def, catalog, row.syncedAt, count);
+  }
+
+  private async loadCatalog(
+    def: ContentSurfaceDef,
+  ): Promise<{ catalog: ContentCatalog; from: string }> {
+    const source = def.source;
+    if (source.kind === 'file') {
+      const errors: string[] = [];
+      for (const dir of catalogDirs()) {
+        const file = path.join(dir, source.file);
+        try {
+          const catalog = parseCatalog(JSON.parse(await fs.readFile(file, 'utf8')));
+          return { catalog, from: file };
+        } catch (err) {
+          errors.push(`${file} → ${(err as Error).message}`);
+        }
+      }
+      throw ContentSyncFailed(
+        `Could not read the ${def.name} text list (${errors.join('; ')}). ` +
+          'Run `npm run content:catalogs` in api/ and redeploy the API.',
+      );
+    }
+
     const errors: string[] = [];
-    for (const base of this.catalogBases()) {
-      const url = `${base.replace(/\/+$/, '')}${def.catalogPath}`;
+    for (const base of this.catalogBases(source)) {
+      const url = `${base.replace(/\/+$/, '')}${source.path}`;
       try {
         const res = await fetch(url, {
           headers: { accept: 'application/json' },
@@ -144,24 +180,14 @@ export class SiteContentService {
           errors.push(`${url} → HTTP ${res.status}`);
           continue;
         }
-        const catalog = parseCatalog(await res.json());
-        const json = catalog as unknown as Prisma.InputJsonValue;
-        const row = await this.prisma.siteContentCatalog.upsert({
-          where: { surface: def.id },
-          create: { surface: def.id, catalog: json },
-          update: { catalog: json, syncedAt: new Date() },
-        });
-        this.invalidate(def.id);
-        const count = await this.prisma.siteContentOverride.count({ where: { surface: def.id } });
-        this.logger.log(`Synced ${catalog.entries.length} ${def.id} content keys from ${url}`);
-        return this.surfaceView(def, catalog, row.syncedAt, count);
+        return { catalog: parseCatalog(await res.json()), from: url };
       } catch (err) {
         errors.push(`${url} → ${(err as Error).message}`);
       }
     }
     throw ContentSyncFailed(
-      `Could not load the content list from the ${def.name.toLowerCase()} (${errors.join('; ')}). ` +
-        'Make sure it is running the latest version, or set WEBSITE_INTERNAL_URL on the API.',
+      `Could not load the content list from the ${def.name} (${errors.join('; ')}). ` +
+        `Make sure it runs the latest version, or set ${source.env} on the API.`,
     );
   }
 
@@ -332,6 +358,7 @@ export class SiteContentService {
   ): ContentSurfaceView {
     return {
       id: def.id,
+      kind: def.kind,
       name: def.name,
       description: def.description,
       synced: Boolean(catalog),
@@ -362,22 +389,30 @@ export class SiteContentService {
     return def;
   }
 
-  private catalogBases(): string[] {
-    const internal = this.config.get('WEBSITE_INTERNAL_URL', { infer: true }) as string | undefined;
-    const pub = this.config.get('PUBLIC_WEBSITE_URL', { infer: true }) as string | undefined;
+  /** Where to reach a web app: env override → docker service → (website) public URL → local dev. */
+  private catalogBases(source: Extract<ContentSurfaceDef['source'], { kind: 'http' }>): string[] {
+    const env = this.config.get(source.env, { infer: true }) as string | undefined;
     const root = this.config.get('PLATFORM_ROOT_DOMAIN', { infer: true }) as string | undefined;
-    const derived = root
-      ? root === 'localhost' || root.endsWith('.localhost')
-        ? 'http://localhost:4000'
-        : `https://${root}`
-      : undefined;
-    return [
-      ...new Set([internal, 'http://website:4000', pub, derived].filter(Boolean) as string[]),
-    ];
+    const local = root === 'localhost' || Boolean(root?.endsWith('.localhost'));
+    const candidates = [env, source.dockerUrl];
+    if (source.env === 'WEBSITE_INTERNAL_URL') {
+      candidates.push(this.config.get('PUBLIC_WEBSITE_URL', { infer: true }) as string | undefined);
+      if (root && !local) candidates.push(`https://${root}`);
+    }
+    if (local) candidates.push(`http://localhost:${source.devPort}`);
+    return [...new Set(candidates.filter(Boolean) as string[])];
   }
 
   private invalidate(surface: string): void {
     for (const k of this.publicCache.keys())
       if (k.startsWith(`${surface}:`)) this.publicCache.delete(k);
   }
+}
+
+/** Snapshot folder of the mobile apps' text lists (src is shipped in the API image). */
+function catalogDirs(): string[] {
+  return [
+    path.resolve(process.cwd(), 'src/modules/platform/content-catalogs'),
+    path.resolve(__dirname, '../../content-catalogs'),
+  ];
 }

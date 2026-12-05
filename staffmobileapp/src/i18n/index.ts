@@ -10,6 +10,7 @@ import staffEn from './staff/en.json';
 import staffHy from './staff/hy.json';
 import staffRu from './staff/ru.json';
 import { format, type Values } from './format';
+import { contentOverride, useContentStore } from './content-store';
 
 export type { Values };
 
@@ -65,7 +66,10 @@ function lookup(messages: Messages, path: string): string | undefined {
 }
 
 export function translate(locale: Locale, key: string, values?: Values): string {
-  const tpl = lookup(CATALOG[locale], key) ?? lookup(CATALOG.en, key);
+  const bundled = lookup(CATALOG[locale], key);
+  // CONTENT-2: a Platform Admin edit wins, but only for texts the app ships.
+  const edited = bundled !== undefined ? contentOverride(locale, key) : undefined;
+  const tpl = edited ?? bundled ?? lookup(CATALOG.en, key);
   if (tpl === undefined) return key.split('.').pop() ?? key;
   return format(tpl, values, locale);
 }
@@ -75,10 +79,13 @@ export type TFn = (key: string, values?: Values) => string;
 /** next-intl style: `const t = useTranslations('builder'); t('sentTitle')`. */
 export function useTranslations(namespace?: string): TFn {
   const locale = useLocaleStore((s) => s.locale);
+  // Re-create t() when Platform Admin edits arrive so screens re-render.
+  const contentVersion = useContentStore((s) => s.version);
   return useCallback(
     (key: string, values?: Values) =>
       translate(locale, namespace ? `${namespace}.${key}` : key, values),
-    [locale, namespace],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [locale, namespace, contentVersion],
   );
 }
 

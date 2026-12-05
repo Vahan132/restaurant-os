@@ -49,7 +49,7 @@ export function EntryRow({
     <div className="border-b border-gray-100 px-4 py-4 last:border-b-0">
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <code className="break-all text-xs text-gray-500">{entry.key}</code>
-        {entry.format === "icu" ? (
+        {entry.format === "icu" || entry.format === "i18next" ? (
           <span
             className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-700"
             title="Has placeholders like {brand} — keep them exactly as they are."

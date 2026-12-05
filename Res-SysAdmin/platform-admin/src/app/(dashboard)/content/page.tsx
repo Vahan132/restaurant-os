@@ -4,18 +4,51 @@ import Link from "next/link";
 import { PageHeader } from "@/components/layout/app-shell";
 import { Card, CardBody, ErrorState, Skeleton } from "@/components/ui/primitives";
 import { getErrorMessage } from "@/lib/errors";
-import { languageLabel, useAiSettings, useContentSurfaces } from "@/lib/ai-content-api";
+import {
+  type ContentSurface,
+  languageLabel,
+  useAiSettings,
+  useContentSurfaces,
+} from "@/lib/ai-content-api";
 
-/** CONTENT-1 — the apps whose text can be edited and translated here. */
+const GROUPS: Array<{ kind: NonNullable<ContentSurface["kind"]>; title: string; note?: string }> = [
+  { kind: "website", title: "Website" },
+  { kind: "web-app", title: "Web apps", note: "Edits show up within about a minute." },
+  {
+    kind: "mobile-app",
+    title: "Mobile apps",
+    note: "Edits download when the app starts — no app-store update needed.",
+  },
+];
+
+function SurfaceCard({ s }: { s: ContentSurface }) {
+  return (
+    <Link href={`/content/${s.id}`} className="block">
+      <Card className="h-full transition-shadow hover:shadow-md">
+        <CardBody className="space-y-2">
+          <p className="text-base font-semibold text-gray-900">{s.name}</p>
+          <p className="text-sm text-gray-500">{s.description}</p>
+          <p className="text-xs text-gray-500">
+            {s.synced
+              ? `${s.entryCount} texts · ${s.overrideCount} edited · ${s.locales.map(languageLabel).join(", ")}`
+              : "Not loaded yet — open to load its texts"}
+          </p>
+        </CardBody>
+      </Card>
+    </Link>
+  );
+}
+
+/** CONTENT-1/2 — every app whose text can be edited and translated here. */
 export default function ContentPage() {
   const { data, isLoading, isError, error, refetch } = useContentSurfaces();
   const ai = useAiSettings();
 
   return (
-    <div className="max-w-4xl">
+    <div className="max-w-5xl">
       <PageHeader
         title="Content"
-        description="Edit every title, paragraph and button of the apps, in every language, and translate with Gemini."
+        description="Edit every title, paragraph and button of the website and apps, in every language, and translate with Gemini."
       />
 
       {ai.data && !ai.data.ready ? (
@@ -36,31 +69,29 @@ export default function ContentPage() {
         />
       ) : null}
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        {data?.map((s) => (
-          <Link key={s.id} href={`/content/${s.id}`} className="block">
-            <Card className="h-full transition-shadow hover:shadow-md">
-              <CardBody className="space-y-2">
-                <p className="text-base font-semibold text-gray-900">{s.name}</p>
-                <p className="text-sm text-gray-500">{s.description}</p>
-                <p className="text-xs text-gray-500">
-                  {s.synced
-                    ? `${s.entryCount} texts · ${s.overrideCount} edited · ${s.locales.map(languageLabel).join(", ")}`
-                    : "Not loaded yet — open to load its texts"}
-                </p>
-              </CardBody>
-            </Card>
-          </Link>
-        ))}
-        <Card className="border-dashed">
-          <CardBody className="space-y-2">
-            <p className="text-base font-semibold text-gray-400">Web & mobile apps</p>
-            <p className="text-sm text-gray-400">
-              Admin, POS, kitchen, QR menu and the mobile apps will be added here next.
-            </p>
-          </CardBody>
-        </Card>
-      </div>
+      {data ? (
+        <div className="space-y-6">
+          {GROUPS.map((g) => {
+            const items = data.filter((s) => (s.kind ?? "website") === g.kind);
+            if (!items.length) return null;
+            return (
+              <section key={g.kind} className="space-y-2">
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">
+                    {g.title}
+                  </h2>
+                  {g.note ? <span className="text-xs text-gray-400">{g.note}</span> : null}
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {items.map((s) => (
+                    <SurfaceCard key={s.id} s={s} />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      ) : null}
     </div>
   );
 }

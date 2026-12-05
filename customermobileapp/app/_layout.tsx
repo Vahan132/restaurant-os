@@ -1,5 +1,6 @@
 import '../global.css';
 import { hydrateStoredLocale } from '@/i18n'; // side-effect: initialize i18next before any screen renders
+import { loadContentOverrides } from '@/i18n/content-overrides';
 
 import { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
@@ -24,6 +25,8 @@ export default function RootLayout() {
     void hydrateSession();
     // LOCALE-2D: apply the persisted guest language over the device-derived seed.
     void hydrateStoredLocale();
+    // CONTENT-2: texts edited in Platform Admin → Content (bundled text if offline).
+    void loadContentOverrides();
   }, []);
 
   if (status === 'loading') {

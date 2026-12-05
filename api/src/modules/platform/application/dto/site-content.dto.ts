@@ -90,7 +90,8 @@ export class ContentValueView {
 export class ContentEntryView {
   @ApiProperty() key!: string;
   @ApiProperty() section!: string;
-  @ApiProperty({ enum: ['text', 'icu', 'markdown'] }) format!: 'text' | 'icu' | 'markdown';
+  @ApiProperty({ enum: ['text', 'icu', 'markdown', 'i18next'] })
+  format!: 'text' | 'icu' | 'markdown' | 'i18next';
   @ApiProperty({ description: 'locale → value' }) values!: Record<string, ContentValueView>;
   /** Source text changed after this locale's translation (needs re-translating). */
   @ApiProperty({ type: [String] }) staleLocales!: string[];
@@ -98,6 +99,8 @@ export class ContentEntryView {
 
 export class ContentSurfaceView {
   @ApiProperty() id!: string;
+  @ApiProperty({ enum: ['website', 'web-app', 'mobile-app'] }) kind!:
+    'website' | 'web-app' | 'mobile-app';
   @ApiProperty() name!: string;
   @ApiProperty() description!: string;
   @ApiProperty() synced!: boolean;

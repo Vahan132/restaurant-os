@@ -36,7 +36,8 @@ export interface AiTestResult {
   sample: string | null;
 }
 
-export type ContentFormat = "text" | "icu" | "markdown";
+/** i18next = `{{name}}` placeholders (customer mobile app). */
+export type ContentFormat = "text" | "icu" | "markdown" | "i18next";
 
 export interface TranslationError {
   id: string;
@@ -111,6 +112,7 @@ export interface ContentEntry {
 
 export interface ContentSurface {
   id: string;
+  kind?: "website" | "web-app" | "mobile-app";
   name: string;
   description: string;
   synced: boolean;

@@ -4,7 +4,8 @@
  * translation (or a manual edit) from breaking the page it renders on.
  */
 
-export type ContentFormat = 'text' | 'icu' | 'markdown';
+/** i18next = `{{name}}` placeholders and `_one/_other` plural keys (customer mobile app). */
+export type ContentFormat = 'text' | 'icu' | 'markdown' | 'i18next';
 
 export const LANGUAGE_NAMES: Record<string, string> = {
   en: 'English',
@@ -32,7 +33,8 @@ export const TRANSLATOR_SYSTEM_INSTRUCTION = [
   'Translate user-interface and marketing text naturally and idiomatically for native speakers,',
   'keeping the tone, length and meaning of the source. Rules:',
   '- Keep the brand names "ArtRestOS" and "Restaurant OS" and all product/feature proper names unchanged.',
-  '- Keep every placeholder in curly braces exactly as written: {name}, {count}, {brand}.',
+  '- Keep every placeholder in curly braces exactly as written: {name}, {count}, {brand}, and',
+  '  double-brace ones such as {{count}} (never translate or change the name inside the braces).',
   '- ICU messages ({n, plural, one {...} other {...}} / {x, select, ...}): keep the argument name,',
   '  the keyword (plural/select) and the selector keys (one, few, many, other, month, ...) in English;',
   '  translate only the text inside the inner braces, and use the plural categories the target language needs.',
@@ -140,12 +142,20 @@ export function icuArguments(text: string): Set<string> {
   return out;
 }
 
-/** Tag names used by a message: <em>, </em>, <Step title="x"> → em, Step. */
+/**
+ * Tag names used by a message: <em>…</em>, <Step title="x">…</Step>, <br/>.
+ * Only real tags count — ones that are closed or self-closing — so plain text
+ * like "http://<hub address>/setup" is not mistaken for a tag.
+ */
 export function tagNames(text: string): Set<string> {
+  const closed = new Set<string>();
+  for (const m of text.matchAll(/<\/([A-Za-z][A-Za-z0-9.]*)\s*>/g)) closed.add(m[1] as string);
   const out = new Set<string>();
-  const re = /<\/?([A-Za-z][A-Za-z0-9.]*)\b[^>]*>/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text))) out.add(m[1]);
+  for (const m of text.matchAll(/<([A-Za-z][A-Za-z0-9.]*)\b[^<>]*?(\/?)>/g)) {
+    const name = m[1] as string;
+    if (m[2] === '/' || closed.has(name)) out.add(name);
+  }
+  for (const name of closed) out.add(name);
   return out;
 }
 
@@ -178,6 +188,17 @@ export function checkValue(
   format: ContentFormat,
   strict: boolean,
 ): string | null {
+  if (format === 'i18next') {
+    const src = doubleBraceArguments(source);
+    const cand = doubleBraceArguments(candidate);
+    const extra = missing(cand, src);
+    if (extra.length) return `Unknown placeholder(s): ${extra.map((a) => `{{${a}}}`).join(', ')}.`;
+    if (strict) {
+      const lost = missing(src, cand);
+      if (lost.length) return `Missing placeholder(s): ${lost.map((a) => `{{${a}}}`).join(', ')}.`;
+    }
+    return checkTags(source, candidate, strict);
+  }
   if (format === 'icu' || format === 'text') {
     if (format === 'icu' && !bracesBalanced(candidate)) return 'Unbalanced { } braces.';
     const srcArgs = icuArguments(source);
@@ -190,6 +211,10 @@ export function checkValue(
       if (lost.length) return `Missing placeholder(s): ${lost.map((a) => `{${a}}`).join(', ')}.`;
     }
   }
+  return checkTags(source, candidate, strict);
+}
+
+function checkTags(source: string, candidate: string, strict: boolean): string | null {
   const srcTags = tagNames(source);
   const candTags = tagNames(candidate);
   const extraTags = missing(candTags, srcTags);
@@ -199,6 +224,15 @@ export function checkValue(
     if (lostTags.length) return `Missing tag(s): ${lostTags.map((t) => `<${t}>`).join(', ')}.`;
   }
   return null;
+}
+
+/** i18next placeholders: "{{count}} selected", "{{ name, uppercase }}" → count, name. */
+export function doubleBraceArguments(text: string): Set<string> {
+  const out = new Set<string>();
+  const re = /\{\{\s*([^{}\s,]+)[^{}]*\}\}/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) out.add(m[1]);
+  return out;
 }
 
 export interface TranslationItem {

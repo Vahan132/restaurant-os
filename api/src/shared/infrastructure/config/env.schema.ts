@@ -314,6 +314,27 @@ export const envSchema = z
       z.string().url().optional(),
     ),
 
+    // CONTENT-2: where the API fetches the admin app's text list. Blank → docker service.
+    ADMIN_INTERNAL_URL: z.preprocess(
+      (v) => (typeof v === 'string' && v.trim() === '' ? undefined : v),
+      z.string().url().optional(),
+    ),
+    // CONTENT-2: where the API fetches the pos app's text list. Blank → docker service.
+    POS_INTERNAL_URL: z.preprocess(
+      (v) => (typeof v === 'string' && v.trim() === '' ? undefined : v),
+      z.string().url().optional(),
+    ),
+    // CONTENT-2: where the API fetches the kds app's text list. Blank → docker service.
+    KDS_INTERNAL_URL: z.preprocess(
+      (v) => (typeof v === 'string' && v.trim() === '' ? undefined : v),
+      z.string().url().optional(),
+    ),
+    // CONTENT-2: where the API fetches the customer (QR menu) app's text list. Blank → docker service.
+    QRMENU_INTERNAL_URL: z.preprocess(
+      (v) => (typeof v === 'string' && v.trim() === '' ? undefined : v),
+      z.string().url().optional(),
+    ),
+
     // ── PAYNET-1: online payments ───────────────────────────────────────────
     // Public base URL of THIS API as the internet sees it (e.g.
     // https://api.example.am/api). Used to build the Paynet webhook

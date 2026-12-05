@@ -9,6 +9,7 @@ import { queryClient } from '@/lib/queryClient';
 import { ToastHost } from '@/lib/toast';
 import { AppGate } from '@/components/gates/AppGate';
 import { colors } from '@/theme';
+import { loadContentOverrides } from '@/i18n/content-store';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
@@ -16,6 +17,11 @@ export default function RootLayout() {
   useEffect(() => {
     const id = setTimeout(() => SplashScreen.hideAsync().catch(() => undefined), 300);
     return () => clearTimeout(id);
+  }, []);
+
+  // CONTENT-2: texts edited in Platform Admin → Content (saved for offline use).
+  useEffect(() => {
+    void loadContentOverrides();
   }, []);
 
   return (

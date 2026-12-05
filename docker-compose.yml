@@ -119,6 +119,9 @@ services:
   admin:
     image: ghcr.io/vahan132/restaurant-os-admin:${IMAGE_TAG:-develop}
     restart: unless-stopped
+    environment:
+      # CONTENT-2: server-side reads of Platform Admin → Content edits (docker network).
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://api:5200}
     ports:
       - '127.0.0.1:4001:4001'
     depends_on: [api]
@@ -126,6 +129,9 @@ services:
   pos:
     image: ghcr.io/vahan132/restaurant-os-pos:${IMAGE_TAG:-develop}
     restart: unless-stopped
+    environment:
+      # CONTENT-2: server-side reads of Platform Admin → Content edits (docker network).
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://api:5200}
     ports:
       - '127.0.0.1:4002:4002'
     depends_on: [api]
@@ -133,6 +139,9 @@ services:
   kds:
     image: ghcr.io/vahan132/restaurant-os-kds:${IMAGE_TAG:-develop}
     restart: unless-stopped
+    environment:
+      # CONTENT-2: server-side reads of Platform Admin → Content edits (docker network).
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://api:5200}
     ports:
       - '127.0.0.1:4003:4003'
     depends_on: [api]
@@ -140,6 +149,9 @@ services:
   customer:
     image: ghcr.io/vahan132/restaurant-os-customer:${IMAGE_TAG:-develop}
     restart: unless-stopped
+    environment:
+      # CONTENT-2: server-side reads of Platform Admin → Content edits (docker network).
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://api:5200}
     ports:
       - '127.0.0.1:4004:4004'
     depends_on: [api]
