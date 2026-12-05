@@ -525,6 +525,12 @@ model PlatformUser {
   fullName     String
   role         PlatformRole       @default(SUPER_ADMIN)
   status       PlatformUserStatus @default(ACTIVE)
+  /// TEAM-1: section permissions for non-super-admins, e.g. "plans.view",
+  /// "content.manage" (manage implies view). Ignored for SUPER_ADMIN.
+  permissions        String[] @default([])
+  /// TEAM-1: set when an admin creates the account or resets its password; the
+  /// user can do nothing but change their password until it is cleared.
+  mustChangePassword Boolean  @default(false)
   lastLoginAt  DateTime?
   createdAt    DateTime           @default(now())
   updatedAt    DateTime           @updatedAt

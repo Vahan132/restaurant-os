@@ -19,6 +19,7 @@ import { ImportCatalogItemsUseCase } from '../../../platform-catalog/application
 import { GetCatalogItemUseCase } from '../../../platform-catalog/application/queries/get-catalog-item.usecase';
 import { ListCatalogItemsUseCase } from '../../../platform-catalog/application/queries/list-catalog-items.usecase';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformAnyOf, PlatformSection } from '../platform-access.decorator';
 
 /**
  * Platform-admin CatalogItem CRUD (ADR §4). Guarded solely by PlatformAuthGuard.
@@ -29,6 +30,7 @@ import { PlatformAuthGuard } from '../platform-auth.guard';
 @ApiBearerAuth('platform-token')
 @Public()
 @UseGuards(PlatformAuthGuard)
+@PlatformSection('catalog')
 @Controller('platform/catalog-items')
 export class PlatformCatalogItemsController {
   constructor(
@@ -40,6 +42,7 @@ export class PlatformCatalogItemsController {
     private readonly importItems: ImportCatalogItemsUseCase,
   ) {}
 
+  @PlatformAnyOf('catalog.view', 'dashboard.view')
   @Get()
   @ApiOperation({ summary: 'List catalog items (active by default; paged + search).' })
   @ApiOkResponse({ type: [CatalogItemResponse] })

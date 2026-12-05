@@ -116,3 +116,29 @@ export const ContentInvalidValue = (
         : `${details.length} values are invalid.`,
     details,
   });
+
+/* ── TEAM-1: platform team management ─────────────────────────────────────── */
+
+export const PlatformEmailTaken = () =>
+  new ConflictException({
+    code: 'PLATFORM_EMAIL_TAKEN',
+    message: 'A platform admin with this email already exists.',
+  });
+
+export const PlatformUnknownPermissions = (unknown: string[]) =>
+  new BadRequestException({
+    code: 'PLATFORM_UNKNOWN_PERMISSIONS',
+    message: `Unknown permission(s): ${unknown.join(', ')}.`,
+  });
+
+export const PlatformCannotChangeSelf = (what: string) =>
+  new BadRequestException({
+    code: 'PLATFORM_CANNOT_CHANGE_SELF',
+    message: `You can't ${what} your own account. Ask another super admin.`,
+  });
+
+export const PlatformLastSuperAdmin = () =>
+  new BadRequestException({
+    code: 'PLATFORM_LAST_SUPER_ADMIN',
+    message: 'At least one active super admin must remain.',
+  });

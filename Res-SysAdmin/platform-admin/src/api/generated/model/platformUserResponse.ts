@@ -16,4 +16,9 @@ export interface PlatformUserResponse {
   status: PlatformUserResponseStatus;
   /** @nullable */
   lastLoginAt: string | null;
+  /** TEAM-1: effective permissions (all of them for SUPER_ADMIN). Optional for sessions saved before TEAM-1. */
+  permissions?: string[];
+  mustChangePassword?: boolean;
+  /** @nullable */
+  createdAt?: string | null;
 }

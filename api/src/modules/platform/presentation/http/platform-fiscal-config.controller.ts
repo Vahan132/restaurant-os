@@ -32,6 +32,7 @@ import {
 import { GetFiscalConfigStatusUseCase } from '../../application/queries/get-fiscal-config-status.usecase';
 import { ListRestaurantBranchesUseCase } from '../../application/queries/list-restaurant-branches.usecase';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformSection } from '../platform-access.decorator';
 
 /** The platform actor + request metadata for audit (platform token subject). */
 function actorOf(req: Request): { actorId: string | null; ip: string | null; userAgent: string | null } {
@@ -53,6 +54,7 @@ function actorOf(req: Request): { actorId: string | null; ip: string | null; use
 @ApiBearerAuth('platform-token')
 @Public()
 @UseGuards(PlatformAuthGuard)
+@PlatformSection('organizations')
 @Controller('platform/fiscal-config')
 export class PlatformFiscalConfigController {
   constructor(

@@ -10,6 +10,7 @@ import {
 import { PlatformAccessTokenPayload } from '../../application/ports/platform-token.service';
 import { PlatformEmailSettingsService } from '../../application/services/platform-email-settings.service';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformSection } from '../platform-access.decorator';
 import { CurrentPlatformUser } from '../platform-request';
 
 /**
@@ -20,6 +21,7 @@ import { CurrentPlatformUser } from '../platform-request';
 @ApiBearerAuth('platform-token')
 @Public()
 @UseGuards(PlatformAuthGuard)
+@PlatformSection('email')
 @Controller('platform/email-settings')
 export class PlatformEmailController {
   constructor(private readonly service: PlatformEmailSettingsService) {}

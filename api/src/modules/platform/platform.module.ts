@@ -11,6 +11,9 @@ import { PlatformAiService } from './application/services/platform-ai.service';
 import { SiteContentService } from './application/services/site-content.service';
 import { PlatformAiSettingsStore } from './infrastructure/ai/platform-ai-settings.store';
 import { GeminiClient } from './infrastructure/ai/gemini.client';
+import { PlatformTeamController } from './presentation/http/platform-team.controller';
+import { PlatformTeamService } from './application/services/platform-team.service';
+import { PlatformPrincipalService } from './application/services/platform-principal.service';
 import { PlatformChangePasswordUseCase } from './application/commands/platform-change-password.usecase';
 import { PlatformEmailSettingsService } from './application/services/platform-email-settings.service';
 import { Module } from '@nestjs/common';
@@ -108,6 +111,7 @@ import { PlatformFeaturesController } from './presentation/http/platform-feature
     PlatformAiController,
     PlatformSiteContentController,
     PublicSiteContentController,
+    PlatformTeamController,
     PlansController,
     OrganizationsController,
     SubscriptionsController,
@@ -132,6 +136,9 @@ import { PlatformFeaturesController } from './presentation/http/platform-feature
     GeminiClient,
     PlatformAiService,
     SiteContentService,
+    // TEAM-1: platform team + permissions
+    PlatformPrincipalService,
+    PlatformTeamService,
     PlatformGetMeUseCase,
     // plans
     ListPlansUseCase,

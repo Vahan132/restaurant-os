@@ -19,6 +19,7 @@ import {
 } from '../../application/dto/ai-settings.dto';
 import { PlatformAiService } from '../../application/services/platform-ai.service';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformAnyOf, PlatformAuthenticated, PlatformSection } from '../platform-access.decorator';
 
 const MAX_TEXTS = 100;
 const MAX_CHARS = 60_000;
@@ -32,10 +33,13 @@ const MAX_CHARS = 60_000;
 @ApiBearerAuth('platform-token')
 @Public()
 @UseGuards(PlatformAuthGuard)
+@PlatformSection('ai')
 @Controller('platform/ai')
 export class PlatformAiController {
   constructor(private readonly service: PlatformAiService) {}
 
+  // Non-secret status: every Translate button needs to know if Gemini is ready.
+  @PlatformAuthenticated()
   @Get('settings')
   @ApiOperation({ summary: 'Current Gemini settings (never returns the API key).' })
   @ApiOkResponse({ type: AiSettingsResponse })
@@ -58,6 +62,7 @@ export class PlatformAiController {
     return this.service.test();
   }
 
+  @PlatformAnyOf('content.manage', 'attributes.manage', 'ai.manage')
   @Post('translate')
   @HttpCode(200)
   @ApiOperation({ summary: 'Translate texts between languages (nothing is saved).' })

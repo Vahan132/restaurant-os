@@ -14,12 +14,21 @@ function make(status = PlatformUserStatus.ACTIVE) {
     fullName: 'Support',
     role: PlatformRole.SUPER_ADMIN,
     status,
+    permissions: [],
+    mustChangePassword: true,
     lastLoginAt: null,
     createdAt: new Date(),
     updatedAt: new Date(),
     deletedAt: null,
   });
-  const users = { findById: jest.fn(async () => user), update: jest.fn(), findByEmail: jest.fn() };
+  const users = {
+    findById: jest.fn(async () => user),
+    update: jest.fn(),
+    findByEmail: jest.fn(),
+    list: jest.fn(),
+    create: jest.fn(),
+    countActiveSuperAdmins: jest.fn(),
+  };
   const hasher = {
     hash: jest.fn(async (p: string) => `hash:${p}`),
     verify: jest.fn(async (h: string, p: string) => h === `hash:${p}`),
@@ -46,6 +55,8 @@ describe('PLATFORM-PW-1 change password', () => {
       newPassword: 'NewPass456',
     });
     expect(user.passwordHash.value).toBe('hash:NewPass456');
+    // TEAM-1: changing the password clears a pending forced change.
+    expect(user.mustChangePassword).toBe(false);
     expect(users.update).toHaveBeenCalledWith(user);
     expect(refresh.revokeAllForUser).toHaveBeenCalledWith('p1');
     expect(r.accessToken).toBe('a');

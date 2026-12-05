@@ -12,6 +12,7 @@ import {
 import { PlatformAccessTokenPayload } from '../../application/ports/platform-token.service';
 import { SiteContentService } from '../../application/services/site-content.service';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformSection } from '../platform-access.decorator';
 import { CurrentPlatformUser } from '../platform-request';
 
 /** CONTENT-1 — edit and translate the text of the website (later: every app). */
@@ -19,6 +20,7 @@ import { CurrentPlatformUser } from '../platform-request';
 @ApiBearerAuth('platform-token')
 @Public()
 @UseGuards(PlatformAuthGuard)
+@PlatformSection('content')
 @Controller('platform/content')
 export class PlatformSiteContentController {
   constructor(private readonly service: SiteContentService) {}

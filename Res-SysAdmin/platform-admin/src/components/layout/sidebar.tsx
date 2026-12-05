@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import brandMark from "@/assets/brand/mark.svg";
 import { useMobileNavStore } from "@/stores/mobile-nav-store";
+import { useAuthStore } from "@/stores/auth-store";
+import { canOpen } from "@/lib/permissions";
 
 const NAV = [
   { href: "/", label: "Dashboard", exact: true },
@@ -18,10 +20,14 @@ const NAV = [
   { href: "/content", label: "Content" },
   { href: "/ai", label: "AI & translation" },
   { href: "/email", label: "Email" },
+  { href: "/team", label: "Team" },
 ];
 
 export function Sidebar() {
   const pathname = usePathname();
+  const user = useAuthStore((s) => s.platformUser);
+  // TEAM-1: only the sections this admin may open (Team is super-admin only).
+  const nav = NAV.filter((item) => canOpen(user, item.href));
   const mobileOpen = useMobileNavStore((s) => s.open);
   const setMobileOpen = useMobileNavStore((s) => s.setOpen);
 
@@ -57,7 +63,7 @@ export function Sidebar() {
         </button>
       </div>
       <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3">
-        {NAV.map((item) => {
+        {nav.map((item) => {
           const active = item.exact
             ? pathname === item.href
             : pathname === item.href || pathname.startsWith(`${item.href}/`);

@@ -36,6 +36,7 @@ import { GetOrganizationUseCase } from '../../application/queries/get-organizati
 import { ListOrganizationsUseCase } from '../../application/queries/list-organizations.usecase';
 import { ListOrganizationsQuery } from '../../application/dto/list-organizations.query';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformAnyOf, PlatformSection } from '../platform-access.decorator';
 import { Inject } from '@nestjs/common';
 import {
   PLATFORM_ADMIN_QUERY,
@@ -46,6 +47,7 @@ import {
 @ApiBearerAuth('platform-token')
 @Public()
 @UseGuards(PlatformAuthGuard)
+@PlatformSection('organizations')
 @Controller('platform/organizations')
 export class OrganizationsController {
   constructor(
@@ -106,6 +108,8 @@ export class OrganizationsController {
     });
   }
 
+  // Org list feeds the dashboard and the Users filter too.
+  @PlatformAnyOf('organizations.view', 'dashboard.view', 'users.view')
   @Get()
   @ApiOperation({ summary: 'List organizations (paginated, platform-wide).' })
   @ApiOkResponse({ type: [OrganizationSummaryResponse] })

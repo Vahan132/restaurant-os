@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Organization } from '../../domain/entities/organization';
 import { Plan } from '../../domain/entities/plan';
 import { PlatformUser } from '../../domain/entities/platform-user';
+import { ALL_PLATFORM_PERMISSIONS } from '../../domain/platform-permissions';
 import { Subscription } from '../../domain/entities/subscription';
 import {
   OrganizationDetail,
@@ -15,6 +16,10 @@ export class PlatformUserResponse {
   @ApiProperty({ enum: ['SUPER_ADMIN', 'SUPPORT'] }) role!: string;
   @ApiProperty({ enum: ['ACTIVE', 'BLOCKED'] }) status!: string;
   @ApiProperty({ nullable: true, type: String }) lastLoginAt!: string | null;
+  /** TEAM-1: effective permissions (every permission for SUPER_ADMIN). */
+  @ApiProperty({ type: [String] }) permissions!: string[];
+  @ApiProperty() mustChangePassword!: boolean;
+  @ApiProperty({ nullable: true, type: String }) createdAt!: string | null;
 
   static from(u: PlatformUser): PlatformUserResponse {
     return {
@@ -24,6 +29,9 @@ export class PlatformUserResponse {
       role: u.role,
       status: u.status,
       lastLoginAt: u.lastLoginAt ? u.lastLoginAt.toISOString() : null,
+      permissions: u.isSuperAdmin() ? [...ALL_PLATFORM_PERMISSIONS] : u.permissions,
+      mustChangePassword: u.mustChangePassword,
+      createdAt: u.createdAt ? u.createdAt.toISOString() : null,
     };
   }
 }

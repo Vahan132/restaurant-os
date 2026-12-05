@@ -29,8 +29,10 @@ export function useLogin() {
       setSession({ accessToken: tokens.accessToken, refreshToken: tokens.refreshToken });
       // Confirm the session by loading the current platform user.
       const me = await platformAuthControllerMe();
-      setPlatformUser(me ?? tokens.user ?? null);
-      router.replace("/");
+      const user = me ?? tokens.user ?? null;
+      setPlatformUser(user);
+      // TEAM-1: a temporary password must be replaced before anything else.
+      router.replace(user?.mustChangePassword ? "/account" : "/");
     } catch (err) {
       setError(getErrorMessage(err, "Invalid email or password"));
     }

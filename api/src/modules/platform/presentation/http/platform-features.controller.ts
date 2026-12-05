@@ -31,6 +31,7 @@ import {
   OrganizationFeatureState,
 } from '../../../../shared/features/feature-access.service';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformSection } from '../platform-access.decorator';
 
 export class FeatureDefinitionResponse {
   @ApiProperty() code!: string;
@@ -112,6 +113,7 @@ function toResponse(st: OrganizationFeatureState): OrganizationFeaturesResponse 
 @ApiBearerAuth('platform-token')
 @Public()
 @UseGuards(PlatformAuthGuard)
+@PlatformSection('organizations')
 @Controller('platform')
 export class PlatformFeaturesController {
   constructor(private readonly features: FeatureAccessService) {}

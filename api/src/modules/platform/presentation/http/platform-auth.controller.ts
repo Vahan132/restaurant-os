@@ -14,6 +14,7 @@ import {
 import { PlatformTokensResponse, PlatformUserResponse } from '../../application/dto/responses';
 import { PlatformGetMeUseCase } from '../../application/queries/platform-get-me.usecase';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformAuthenticated } from '../platform-access.decorator';
 import { CurrentPlatformUser } from '../platform-request';
 import { PlatformAccessTokenPayload } from '../../application/ports/platform-token.service';
 
@@ -24,6 +25,8 @@ import { PlatformAccessTokenPayload } from '../../application/ports/platform-tok
  */
 @ApiTags('platform-auth')
 @Public()
+// TEAM-1: own-account routes (me, logout, change-password) need only a sign-in.
+@PlatformAuthenticated()
 @Controller('platform/auth')
 export class PlatformAuthController {
   constructor(

@@ -36,6 +36,7 @@ import {
   UpdateAttributeValueUseCase,
 } from '../../../consumer/application/commands/manage-attribute-taxonomy.usecase';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformSection } from '../platform-access.decorator';
 
 /**
  * Platform-admin consumer-listing controller (CX-ADMIN): the brand kill switch +
@@ -48,6 +49,7 @@ import { PlatformAuthGuard } from '../platform-auth.guard';
 @ApiBearerAuth('platform-token')
 @Public()
 @UseGuards(PlatformAuthGuard)
+@PlatformSection('attributes')
 @Controller('platform-admin')
 export class PlatformConsumerListingController {
   constructor(
@@ -63,6 +65,7 @@ export class PlatformConsumerListingController {
 
   // ── kill switch ──────────────────────────────────────────────────────────────
 
+  @PlatformSection('organizations')
   @Put('consumer-listing/restaurants/:restaurantId/suppressed')
   @ApiOperation({ summary: 'Set the brand consumer-listing kill switch (overrides owner listing).' })
   @ApiParam({ name: 'restaurantId', description: 'Target restaurant id.' })

@@ -7,6 +7,7 @@ import {
 } from '../../../platform-catalog/application/dto/catalog-responses';
 import { GetCatalogTaxonomyUseCase } from '../../../platform-catalog/application/queries/get-catalog-taxonomy.usecase';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformSection } from '../platform-access.decorator';
 
 /**
  * Read-only category taxonomy for the catalog curation picker
@@ -16,6 +17,7 @@ import { PlatformAuthGuard } from '../platform-auth.guard';
 @ApiBearerAuth('platform-token')
 @Public()
 @UseGuards(PlatformAuthGuard)
+@PlatformSection('catalog')
 @Controller('platform/catalog-taxonomy')
 export class PlatformCatalogTaxonomyController {
   constructor(private readonly getTaxonomy: GetCatalogTaxonomyUseCase) {}

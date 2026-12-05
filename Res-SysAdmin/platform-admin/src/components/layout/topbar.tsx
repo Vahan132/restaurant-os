@@ -5,6 +5,7 @@ import { useAuthStore } from "@/stores/auth-store";
 import { Button } from "@/components/ui/primitives";
 import { useLogout } from "@/hooks/use-auth";
 import { useMobileNavStore } from "@/stores/mobile-nav-store";
+import { roleLabel } from "@/lib/permissions";
 
 export function Topbar() {
   const user = useAuthStore((s) => s.platformUser);
@@ -33,7 +34,7 @@ export function Topbar() {
           <p className="text-sm font-medium text-gray-900">{user?.fullName ?? "—"}</p>
           <p className="text-xs text-gray-500">
             {user?.email}
-            {user?.role ? ` · ${user.role}` : ""}
+            {user?.role ? ` · ${roleLabel(user.role)}` : ""}
           </p>
         </div>
         <Link

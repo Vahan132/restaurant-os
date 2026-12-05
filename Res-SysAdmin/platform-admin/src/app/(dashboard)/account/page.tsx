@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { PageHeader } from "@/components/layout/app-shell";
 import { Button, Card, CardBody, CardHeader, Field, Input } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
@@ -19,6 +20,9 @@ export default function AccountPage() {
   const toast = useToast();
   const me = useAuthStore((s) => s.platformUser);
   const change = useChangePassword();
+  const router = useRouter();
+  // TEAM-1: a new member (or after a reset) must replace the temporary password first.
+  const mustChange = Boolean(me?.mustChangePassword);
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -37,6 +41,7 @@ export default function AccountPage() {
       setNext("");
       setConfirm("");
       toast.success("Password changed", "Other sessions were signed out.");
+      if (mustChange) router.replace("/");
     } catch (err) {
       setError(getErrorMessage(err, "Could not change the password"));
     }
@@ -45,11 +50,16 @@ export default function AccountPage() {
   return (
     <div className="max-w-xl">
       <PageHeader title="My account" description={me ? `${me.fullName} · ${me.email}` : undefined} />
+      {mustChange ? (
+        <p className="mb-4 rounded-md bg-yellow-50 p-3 text-sm text-yellow-900">
+          Welcome! You signed in with a temporary password. Choose your own password to continue.
+        </p>
+      ) : null}
       <Card>
         <CardHeader title="Change password" />
         <CardBody>
           <form onSubmit={submit} className="space-y-4" noValidate>
-            <Field label="Current password" htmlFor="current" required>
+            <Field label={mustChange ? "Temporary password" : "Current password"} htmlFor="current" required>
               <Input
                 id="current"
                 type="password"

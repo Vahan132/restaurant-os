@@ -14,6 +14,7 @@ import { GetPlatformDashboardUseCase } from '../../application/queries/get-platf
 import { GetSubscriptionHistoryUseCase } from '../../application/queries/get-subscription-history.usecase';
 import { ListPlatformUsersUseCase } from '../../application/queries/list-platform-users.usecase';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformSection } from '../platform-access.decorator';
 
 /**
  * Platform-admin READ panel. Cross-organization, super-admin only. @Public()
@@ -24,6 +25,7 @@ import { PlatformAuthGuard } from '../platform-auth.guard';
 @ApiBearerAuth('platform-token')
 @Public()
 @UseGuards(PlatformAuthGuard)
+@PlatformSection('organizations')
 @Controller('platform')
 export class PlatformAdminController {
   constructor(
@@ -33,6 +35,7 @@ export class PlatformAdminController {
     private readonly getHistory: GetSubscriptionHistoryUseCase,
   ) {}
 
+  @PlatformSection('dashboard')
   @Get('dashboard')
   @ApiOperation({ summary: 'Platform dashboard summary counts.' })
   @ApiOkResponse({ type: PlatformDashboardResponse })
@@ -40,6 +43,7 @@ export class PlatformAdminController {
     return this.getDashboard.execute();
   }
 
+  @PlatformSection('users')
   @Get('users')
   @ApiOperation({ summary: 'List account-holder users across organizations (filters).' })
   @ApiOkResponse({ type: [PlatformUserRowResponse] })
