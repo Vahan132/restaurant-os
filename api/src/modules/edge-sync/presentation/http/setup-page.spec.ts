@@ -9,8 +9,16 @@ describe('EDGE-SETUP-3B setup page', () => {
   });
 
   it('is fully self-contained — NO external asset dependencies (airplane test)', () => {
-    for (const needle of ['http://', 'https://', '<link', 'cdn', 'googleapis', 'unpkg', 'jsdelivr']) {
-      expect(SETUP_PAGE_HTML.toLowerCase().includes(needle)).toBe(false);
+    const html = SETUP_PAGE_HTML.toLowerCase();
+    // What would actually LOAD something from the network: src/href attributes,
+    // CSS url()/@import, or a fetch() to an absolute URL. (A placeholder string like
+    // "https://your-server-address" in the copy is fine — it loads nothing.)
+    expect(/(src|href)\s*=\s*["']?(https?:)?\/\//.test(html)).toBe(false);
+    expect(/url\(\s*["']?(https?:)?\/\//.test(html)).toBe(false);
+    expect(html.includes('@import')).toBe(false);
+    expect(/fetch\(\s*["'`]https?:/.test(html)).toBe(false);
+    for (const needle of ['<link', 'cdn', 'googleapis', 'unpkg', 'jsdelivr']) {
+      expect(html.includes(needle)).toBe(false);
     }
     // No external <script src="...">; the only <script> is the inline one.
     expect(/<script\s+src=/i.test(SETUP_PAGE_HTML)).toBe(false);

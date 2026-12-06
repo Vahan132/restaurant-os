@@ -9,6 +9,7 @@ import { useActiveBranchStore } from '@/stores/active-branch';
 import { useAuthStore } from '@/stores/auth';
 import { usePlatformAuthStore } from '@/stores/platform-auth';
 import { readPersistedTokens, withRefreshLock } from './refresh-lock';
+import { attachAxios } from '@/lib/monitor';
 
 // API base URL.
 //  - An explicit NEXT_PUBLIC_API_BASE_URL always wins (cross-origin dev, or a
@@ -59,6 +60,11 @@ export const api = axios.create({
 });
 
 // --- Request: attach bearer token + active branch -----------------------
+// MONITOR-1: registered BEFORE the app's own interceptors so it sees the raw
+// axios error (status + X-Request-Id) — reports 5xx / network failures and
+// records every call as a breadcrumb for crash reports.
+attachAxios(api);
+
 api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   if (isPlatformUrl(config.url)) {
     // Platform session: attach the platform token (except on login/refresh).

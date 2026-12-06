@@ -13,6 +13,7 @@ import { ReportsModule } from './modules/reports/reports.module';
 import { SalesImportModule } from './modules/sales-import/sales-import.module';
 import { ReservationsModule } from './modules/reservations/reservations.module';
 import { AuditModule } from './modules/audit/audit.module';
+import { MonitoringModule } from './modules/monitoring/monitoring.module';
 import { StorefrontModule } from './modules/storefront/storefront.module';
 import { ConsumerModule } from './modules/consumer/consumer.module';
 import { ConsumerIdentityModule } from './modules/consumer-identity/consumer-identity.module';
@@ -85,6 +86,8 @@ const edgeOnlyModules = IS_EDGE ? [EdgeSyncModule] : [];
     AppConfigModule,
     PrismaModule,
     EventsModule,
+    // MONITOR-1: persists the monitoring log (requests, errors, crashes, client reports).
+    MonitoringModule,
     // ORDER-1: enables @Cron for the table-session idle sweep. Registered once at
     // the root; harmless in every mode (the scheduler + use-case are idempotent).
     ScheduleModule.forRoot(),

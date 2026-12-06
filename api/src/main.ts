@@ -4,6 +4,11 @@ import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
+import { apiSource } from './modules/monitoring/application/monitor.service';
+import { monitor, settingsFromEnv } from './modules/monitoring/application/monitor-recorder';
+import { installProcessMonitoring } from './modules/monitoring/application/process-handlers';
+import { MonitorLogger } from './modules/monitoring/infrastructure/monitor-logger';
+import { requestMonitorMiddleware } from './modules/monitoring/presentation/request-monitor.middleware';
 import { RedisIoAdapter } from './modules/realtime/infrastructure/redis-io.adapter';
 import { AppConfig } from './shared/infrastructure/config/env.schema';
 import { AllExceptionsFilter } from './shared/presentation/filters/all-exceptions.filter';
@@ -12,12 +17,31 @@ import { ResponseEnvelopeInterceptor } from './shared/presentation/interceptors/
 import { setupSwagger } from './shared/presentation/swagger';
 
 async function bootstrap(): Promise<void> {
+  // MONITOR-1: recording starts before Nest so boot failures are captured too;
+  // the buffer is written to the DB once MonitorService is up.
+  monitor.configure(settingsFromEnv());
+  installProcessMonitoring(apiSource());
+
   // PAYNET-1: rawBody keeps the exact request bytes (req.rawBody) so payment
   // webhooks can verify their HMAC signature over the raw body.
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     bufferLogs: false,
     rawBody: true,
+    // MONITOR-1: prints like the default logger + records every error/warning.
+    logger: new MonitorLogger(apiSource()),
   });
+  // MONITOR-1: first middleware — request id + one monitoring event per action /
+  // failure / slow request (see request-monitor.middleware.ts).
+  const slowMs = Number(process.env.MONITOR_SLOW_MS);
+  const captureBody = process.env.MONITOR_CAPTURE_BODY;
+  app.use(
+    requestMonitorMiddleware({
+      source: apiSource(),
+      slowMs: Number.isFinite(slowMs) && slowMs > 0 ? slowMs : 1_500,
+      logReads: process.env.MONITOR_LOG_READS === 'true',
+      captureBody: captureBody === 'all' || captureBody === 'none' ? captureBody : 'errors',
+    }),
+  );
   // REPORT-XLSX-1: report exports POST the rendered table (can exceed the 100kb default).
   app.useBodyParser('json', { limit: '5mb' });
   const logger = new Logger('Bootstrap');
@@ -63,6 +87,8 @@ async function bootstrap(): Promise<void> {
   app.enableCors({
     origin: corsOrigins === '*' ? true : corsOrigins,
     credentials: true,
+    // MONITOR-1: let the apps read the request id to show / report it.
+    exposedHeaders: ['X-Request-Id'],
   });
 
   // Real-time: Socket.IO adapter.
@@ -89,4 +115,9 @@ async function bootstrap(): Promise<void> {
   logger.log(`Swagger UI available at http://localhost:${port}/docs`);
 }
 
-void bootstrap();
+bootstrap().catch((err: Error) => {
+  // MONITOR-1: a failed boot (bad env, DB unreachable…) used to be an unhandled
+  // rejection with no trace of why; log it clearly and exit for the restart policy.
+  console.error('[bootstrap] API failed to start:', err);
+  process.exit(1);
+});

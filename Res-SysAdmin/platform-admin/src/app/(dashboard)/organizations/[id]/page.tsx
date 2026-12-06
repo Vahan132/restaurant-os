@@ -40,8 +40,11 @@ import { MenuImportPanel } from "@/components/organizations/menu-import-panel";
 import { RestaurantVisibilityControl } from "@/components/organizations/suppression-control";
 import { toList, formatDateTime } from "@/lib/format";
 import { getErrorMessage } from "@/lib/errors";
+import { canOpen } from "@/lib/permissions";
+import { useAuthStore } from "@/stores/auth-store";
 
 export default function OrganizationDetailPage() {
+  const canSeeMonitoring = canOpen(useAuthStore((st) => st.platformUser), "/monitoring");
   const params = useParams<{ id: string }>();
   const id = params.id;
 
@@ -68,6 +71,15 @@ export default function OrganizationDetailPage() {
             <Link href="/organizations" className="text-sm text-brand-600">
               ← Back
             </Link>
+            {/* MONITOR-1: this organization's errors and activity. */}
+            {canSeeMonitoring ? (
+              <Link
+                href={`/monitoring?organizationId=${encodeURIComponent(id)}`}
+                className="text-sm text-brand-600"
+              >
+                Monitoring
+              </Link>
+            ) : null}
             {org ? <SuspendActivate id={id} status={org.status} /> : null}
           </div>
         }

@@ -5,6 +5,7 @@ import axios, {
 } from "axios";
 import { useAuthStore } from "@/stores/auth";
 import { readPersistedTokens, withRefreshLock } from "./refresh-lock";
+import { attachAxios } from '@/lib/monitor';
 
 /**
  * Shared axios mutator used by every orval-generated hook.
@@ -28,6 +29,11 @@ export interface NormalizedError {
 const instance = axios.create({ baseURL: API_BASE_URL });
 
 // --- request: attach bearer when we have one --------------------------------
+// MONITOR-1: registered BEFORE the app's own interceptors so it sees the raw
+// axios error (status + X-Request-Id) — reports 5xx / network failures and
+// records every call as a breadcrumb for crash reports.
+attachAxios(instance);
+
 instance.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   const token = useAuthStore.getState().accessToken;
   if (token) {

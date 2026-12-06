@@ -9,6 +9,7 @@ import { resolveApiBaseUrl } from '@/lib/endpoint/store';
 import { authStore } from '@/lib/auth/store';
 import { readPersistedTokens, withRefreshLock } from '@/lib/auth/refresh-lock';
 import { getDeviceSecret } from '@/lib/device/store';
+import { attachAxios } from '@/lib/monitor';
 
 /** Transport header carrying this device's enrollment secret (the 3A anchor). */
 const DEVICE_SECRET_HEADER = 'X-Device-Secret';
@@ -50,6 +51,11 @@ const rawAxios = axios.create({
 });
 
 // --- request: target the active endpoint + attach Bearer + device anchor -----
+// MONITOR-1: registered BEFORE the app's own interceptors so it sees the raw
+// axios error (status + X-Request-Id) — reports 5xx / network failures and
+// records every call as a breadcrumb for crash reports.
+attachAxios(axiosInstance);
+
 axiosInstance.interceptors.request.use((config) => {
   config.baseURL = resolveApiBaseUrl();
   const token = authStore.getState().accessToken;

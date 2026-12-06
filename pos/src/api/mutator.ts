@@ -12,6 +12,7 @@ import {
 } from '@/stores/endpoint';
 import { readPersistedTokens, withRefreshLock } from './refresh-lock';
 import { getDeviceSecret } from '@/lib/device/deviceSecretStore';
+import { attachAxios } from '@/lib/monitor';
 
 /**
  * Custom axios mutator — mirrors the admin app.
@@ -53,6 +54,11 @@ export const axiosInstance = axios.create({
 });
 
 // --- request: target base URL + bearer token + active branch ---------------
+// MONITOR-1: registered BEFORE the app's own interceptors so it sees the raw
+// axios error (status + X-Request-Id) — reports 5xx / network failures and
+// records every call as a breadcrumb for crash reports.
+attachAxios(axiosInstance);
+
 axiosInstance.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   // Point every request at the device's current target (cloud or Local hub).
   // Resolved here (not at create time) so a target switch needs no re-init.

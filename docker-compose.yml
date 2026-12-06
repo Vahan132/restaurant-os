@@ -92,6 +92,13 @@ services:
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       # AI-1: fallback Gemini key (Platform Admin → AI & translation stores its own, encrypted).
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # MONITOR-1: monitoring log (Platform Admin → Monitoring). Defaults are fine.
+      MONITOR_SLOW_MS: ${MONITOR_SLOW_MS:-1500}
+      MONITOR_LOG_READS: ${MONITOR_LOG_READS:-false}
+      MONITOR_CAPTURE_BODY: ${MONITOR_CAPTURE_BODY:-errors}
+      MONITOR_RETENTION_DAYS: ${MONITOR_RETENTION_DAYS:-30}
+      MONITOR_ERROR_RETENTION_DAYS: ${MONITOR_ERROR_RETENTION_DAYS:-90}
+      APP_VERSION: ${IMAGE_TAG:-develop}
       # CONTENT-1: where the API pulls the website's content list (blank → http://website:4000).
       WEBSITE_INTERNAL_URL: ${WEBSITE_INTERNAL_URL:-}
       PAYMENT_ALLOW_STUB: ${PAYMENT_ALLOW_STUB:-false}

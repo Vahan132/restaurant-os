@@ -8,6 +8,7 @@ import { getAccessToken } from '@/store/auth';
 import { getOrderingRestaurantSlug } from '@/store/cart';
 import { performRefresh } from '@/auth/session';
 import i18n, { isSupportedLocale, DEFAULT_LOCALE } from '@/i18n';
+import { attachAxios } from '@/lib/monitor';
 
 /**
  * Custom axios mutator — every orval-generated react-query hook routes through this.
@@ -57,6 +58,9 @@ const instance = axios.create({
  * CX-2: today `getAccessToken()` is always null (anonymous Discovery), so no header is
  * sent. When consumer auth lands, this automatically starts attaching the token.
  */
+// MONITOR-1: before the app's own interceptors (sees the raw error + X-Request-Id).
+attachAxios(instance);
+
 instance.interceptors.request.use((config) => {
   const token = getAccessToken();
   if (token) {

@@ -2879,3 +2879,70 @@ model EmailVerificationToken {
 
   @@map("email_verification_tokens")
 }
+
+// ── MONITOR-1: platform-wide monitoring log ─────────────────────────────────
+// One row per recorded event: every write action / failed or slow request on the
+// API, server errors with stack, background-job failures, process crashes, and
+// errors reported by the web/mobile apps. Append-only (no updatedAt, like
+// AuditLog); pruned by MonitorRetentionScheduler (MONITOR_RETENTION_DAYS /
+// MONITOR_ERROR_RETENTION_DAYS). Read by Platform Admin → Monitoring.
+enum MonitorEventKind {
+  REQUEST // an API request (write action, failure, or slow read)
+  CLIENT // reported by a web/mobile app (crash, unhandled error, failed call)
+  LOG // a server Logger.error / Logger.warn (background work, listeners…)
+  JOB // a scheduled/background job failure
+  CRASH // unhandled rejection / uncaught exception in the API process
+  SYSTEM // API started / stopped
+}
+
+enum MonitorLevel {
+  INFO
+  WARN
+  ERROR
+  FATAL
+}
+
+model MonitorEvent {
+  id             String           @id @default(cuid())
+  kind           MonitorEventKind
+  level          MonitorLevel
+  /// Where it happened: api | edge-hub | admin | pos | kds | customer | website | platform-admin | staff-app | customer-app
+  source         String
+  /// Correlates the client report, the API request and its error (X-Request-Id).
+  requestId      String?          @map("request_id")
+  method         String?
+  path           String?
+  /// Matched route pattern, e.g. /orders/:id/items
+  route          String?
+  statusCode     Int?             @map("status_code")
+  durationMs     Int?             @map("duration_ms")
+  /// Short human label, e.g. "POST /orders/:id/items" or a client action name.
+  action         String?
+  errorCode      String?          @map("error_code")
+  message        String?
+  stack          String?
+  /// Redacted request params/query/body, client breadcrumbs, device info…
+  context        Json?
+  /// STAFF | PLATFORM | CONSUMER | DEVICE | ANONYMOUS | SYSTEM
+  actorType      String?          @map("actor_type")
+  actorId        String?          @map("actor_id")
+  organizationId String?          @map("organization_id")
+  restaurantId   String?          @map("restaurant_id")
+  branchId       String?          @map("branch_id")
+  ip             String?
+  userAgent      String?          @map("user_agent")
+  appVersion     String?          @map("app_version")
+  /// Groups repeats of the same error (source + code + normalized message + top frame).
+  fingerprint    String?
+  createdAt      DateTime         @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@index([level, createdAt])
+  @@index([kind, createdAt])
+  @@index([organizationId, createdAt])
+  @@index([restaurantId, createdAt])
+  @@index([actorId, createdAt])
+  @@index([requestId])
+  @@index([fingerprint, createdAt])
+  @@map("monitor_events")
+}

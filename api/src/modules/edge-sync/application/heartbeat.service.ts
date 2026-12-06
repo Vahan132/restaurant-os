@@ -74,6 +74,15 @@ export class HeartbeatService implements OnApplicationBootstrap, OnModuleDestroy
     this.running = true;
     try {
       await this.sendHeartbeat();
+    } catch (err) {
+      // MONITOR-1: this runs from a timer as `void this.tick()`. An error thrown
+      // here (e.g. the hub's own Postgres restarting, which also breaks the DB calls
+      // in the inner error path) would be an unhandled rejection and crash the hub
+      // API. Log it and try again on the next tick.
+      this.logger.error(
+        `Heartbeat tick failed (will retry): ${(err as Error).message}`,
+        (err as Error).stack,
+      );
     } finally {
       this.running = false;
     }

@@ -32,6 +32,7 @@ export const ROUTE_ACCESS: Array<{ prefix: string; anyOf: string[] | null; exact
   { prefix: "/plans", anyOf: ["plans.view"] },
   { prefix: "/subscriptions", anyOf: ["organizations.view"] },
   { prefix: "/users", anyOf: ["users.view"] },
+  { prefix: "/monitoring", anyOf: ["monitoring.view"] },
   { prefix: "/payments", anyOf: ["organizations.view"] },
   { prefix: "/attributes", anyOf: ["attributes.view"] },
   { prefix: "/catalog", anyOf: ["catalog.view"] },

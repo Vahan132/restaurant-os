@@ -4,6 +4,7 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from "axios";
 import { authStore, useAuthStore } from "@/stores/auth-store";
+import { attachAxios } from '@/lib/monitor';
 
 /**
  * Custom axios instance used as the orval mutator. Responsibilities:
@@ -120,6 +121,11 @@ export const apiInstance = axios.create({
   baseURL: API_BASE_URL,
   headers: { "Content-Type": "application/json" },
 });
+
+// MONITOR-1: registered BEFORE the app's own interceptors so it sees the raw
+// axios error (status + X-Request-Id) — reports 5xx / network failures and
+// records every call as a breadcrumb for crash reports.
+attachAxios(apiInstance);
 
 apiInstance.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   const token = authStore.get().accessToken;

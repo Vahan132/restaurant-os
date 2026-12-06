@@ -7,6 +7,7 @@ import Axios, {
 import { resolveSlug } from '@/lib/tenant';
 import { resolveSessionToken } from '@/lib/session';
 import { LOCALE_COOKIE, isLocale } from '@/i18n/config';
+import { attachAxios } from '@/lib/monitor';
 
 /**
  * Normalized API error surfaced to the UI. Errors are flattened to a small,
@@ -51,6 +52,11 @@ export const AXIOS_INSTANCE = Axios.create({ baseURL });
  * multi-tenant mechanism: the public backend resolves the restaurant from this
  * header (its dev / slug fallback). No auth token, no refresh logic.
  */
+// MONITOR-1: registered BEFORE the app's own interceptors so it sees the raw
+// axios error (status + X-Request-Id) — reports 5xx / network failures and
+// records every call as a breadcrumb for crash reports.
+attachAxios(AXIOS_INSTANCE);
+
 AXIOS_INSTANCE.interceptors.request.use((config) => {
   const slug = resolveSlug();
   if (slug) {

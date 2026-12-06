@@ -8,6 +8,7 @@ import { useAuthStore } from '@/stores/auth';
 import { useBranchStore } from '@/stores/branch';
 import { resolveApiBaseUrl } from '@/stores/endpoint';
 import { getDeviceSecret } from '@/stores/device';
+import { attachAxios } from '@/lib/monitor';
 
 /**
  * Axios mutator used by every orval-generated hook (ported from the POS web app):
@@ -30,6 +31,10 @@ export const axiosInstance = axios.create({
   headers: { 'Content-Type': 'application/json' },
   timeout: 20_000,
 });
+
+// MONITOR-1: before the app's own interceptors, so the raw error (status +
+// X-Request-Id) is seen; reports 5xx / network failures, keeps breadcrumbs.
+attachAxios(axiosInstance);
 
 axiosInstance.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   config.baseURL = resolveApiBaseUrl();

@@ -301,6 +301,22 @@ export const envSchema = z
       z.string().optional(),
     ),
 
+    // ── MONITOR-1: monitoring log (Platform Admin → Monitoring) ─────────────
+    // Read straight from process.env by the recorder (it starts before Nest);
+    // declared here so a typo fails fast and the options are documented.
+    MONITOR_ENABLED: z.enum(['true', 'false']).default('true'),
+    // Reads slower than this are recorded as WARN (writes/failures always are).
+    MONITOR_SLOW_MS: z.coerce.number().int().positive().default(1500),
+    // true = also record every successful GET (very chatty; for debugging a tenant).
+    MONITOR_LOG_READS: z.enum(['true', 'false']).default('false'),
+    // When the (redacted) request body is stored: none | errors | all.
+    MONITOR_CAPTURE_BODY: z.enum(['none', 'errors', 'all']).default('errors'),
+    MONITOR_RETENTION_DAYS: z.coerce.number().int().positive().default(30),
+    MONITOR_ERROR_RETENTION_DAYS: z.coerce.number().int().positive().default(90),
+    // Same error (fingerprint) stored at most N times a minute; the rest are counted.
+    MONITOR_ERRORS_PER_MINUTE: z.coerce.number().int().positive().default(20),
+    MONITOR_MAX_BUFFER: z.coerce.number().int().positive().default(10000),
+
     // ── AI-1 / CONTENT-1: Gemini translation + editable site content ────────
     // Fallback Gemini key used only when Platform Admin → AI has none saved.
     GEMINI_API_KEY: z.preprocess(

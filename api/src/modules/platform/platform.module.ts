@@ -14,6 +14,8 @@ import { GeminiClient } from './infrastructure/ai/gemini.client';
 import { PlatformTeamController } from './presentation/http/platform-team.controller';
 import { PlatformMailboxController } from './presentation/http/platform-mailbox.controller';
 import { PlatformMailboxService } from './application/services/platform-mailbox.service';
+import { PlatformMonitoringController } from './presentation/http/platform-monitoring.controller';
+import { PlatformMonitoringService } from './application/services/platform-monitoring.service';
 import { PlatformMailboxStore } from './infrastructure/mail/platform-mailbox.store';
 import { ResendMailboxClient } from './infrastructure/mail/resend-mailbox.client';
 import { PlatformTeamService } from './application/services/platform-team.service';
@@ -115,6 +117,8 @@ import { PlatformFeaturesController } from './presentation/http/platform-feature
   ],
   controllers: [
     PlatformAuthController,
+    // MONITOR-1
+    PlatformMonitoringController,
     PlatformEmailController,
     PlatformAiController,
     PlatformSiteContentController,
@@ -153,6 +157,7 @@ import { PlatformFeaturesController } from './presentation/http/platform-feature
     ResendMailboxClient,
     PlatformMailboxStore,
     PlatformMailboxService,
+    PlatformMonitoringService,
     PlatformGetMeUseCase,
     // plans
     ListPlansUseCase,

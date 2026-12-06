@@ -43,6 +43,13 @@ export const PLATFORM_SECTIONS: readonly PlatformSectionDef[] = [
     actions: ['view'],
   },
   {
+    id: 'monitoring',
+    label: 'Monitoring',
+    description:
+      'Activity and error log of the API and every app: user actions, failed requests, crashes, with the steps that led to them. Read-only.',
+    actions: ['view'],
+  },
+  {
     id: 'attributes',
     label: 'Attributes',
     description: 'Consumer-app filter tags. Manage: add, edit, delete.',
