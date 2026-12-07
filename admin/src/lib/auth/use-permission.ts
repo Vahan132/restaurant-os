@@ -29,6 +29,14 @@ function useEffectivePermissions(scope: PermissionScope): string[] {
   return restaurantPermissions;
 }
 
+/** NAV-2 — both permission sets at once, for checking many nav entries. */
+export function usePermissionSets(): { branch: string[]; restaurant: string[] } {
+  return {
+    branch: useEffectivePermissions('branch'),
+    restaurant: useEffectivePermissions('restaurant'),
+  };
+}
+
 /** Returns true if the user holds the given permission at the given scope. */
 export function usePermission(
   permission: PermissionKey | string,
@@ -44,7 +52,5 @@ export function useAnyPermission(
   scope: PermissionScope = 'branch',
 ): boolean {
   const effective = useEffectivePermissions(scope);
-  return permissions.length === 0
-    ? true
-    : permissions.some((p) => effective.includes(p));
+  return permissions.length === 0 ? true : permissions.some((p) => effective.includes(p));
 }

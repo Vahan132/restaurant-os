@@ -90,7 +90,7 @@ export function DayView({ timezone, writesEnabled }: { timezone: string; writesE
       <div className="flex flex-wrap items-center gap-2">
         <input
           type="date"
-          className={`${inputClass} w-auto`}
+          className={`${inputClass} !w-auto`}
           value={date}
           onChange={(e) => setDate(e.target.value)}
         />
@@ -118,7 +118,7 @@ export function DayView({ timezone, writesEnabled }: { timezone: string; writesE
             className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
               statusFilter === s
                 ? 'border-brand bg-brand text-brand-fg'
-                : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
+                : 'border-line-strong bg-white text-ink-muted hover:text-ink'
             }`}
           >
             {s === 'ALL' ? tc('all') : t(`status.${s}`)}
@@ -136,7 +136,7 @@ export function DayView({ timezone, writesEnabled }: { timezone: string; writesE
             className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
               sourceFilter === s
                 ? 'border-brand bg-brand text-brand-fg'
-                : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
+                : 'border-line-strong bg-white text-ink-muted hover:text-ink'
             }`}
           >
             {s === 'ALL' ? t('allSources') : t(`source${s}`)}
@@ -144,89 +144,79 @@ export function DayView({ timezone, writesEnabled }: { timezone: string; writesE
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+      {!isLoading && shown.length > 0 && (
+        <p className="text-sm text-ink-muted">
+          {t('daySummary', {
+            count: shown.length,
+            guests: shown.reduce((s, r) => s + r.guestCount, 0),
+          })}
+        </p>
+      )}
+
+      {/* RES-UI-2: a list with large hanging times, the way a host reads the book. */}
+      <div className="overflow-hidden rounded-2xl border border-line bg-white">
         {isLoading ? (
           <div className="space-y-2 p-4">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="h-10 animate-pulse rounded-md bg-gray-100" />
+              <div key={i} className="h-14 animate-pulse rounded-lg bg-canvas" />
             ))}
           </div>
         ) : shown.length === 0 ? (
-          <p className="py-10 text-center text-sm text-gray-500">{t('noReservations')}</p>
+          <p className="py-10 text-center text-sm text-ink-muted">{t('noReservations')}</p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                  <th className="px-4 py-2 font-medium">{t('time')}</th>
-                  <th className="px-4 py-2 font-medium">{t('customer')}</th>
-                  <th className="px-4 py-2 font-medium">{t('guests')}</th>
-                  <th className="px-4 py-2 font-medium">{t('table')}</th>
-                  <th className="px-4 py-2 font-medium">{t('statusCol')}</th>
-                  <th className="px-4 py-2" />
-                </tr>
-              </thead>
-              <tbody>
-                {shown.map((r) => {
-                  const newRequest = r.status === 'PENDING' && r.source === 'PUBLIC';
-                  return (
-                    <tr
-                      key={r.id}
-                      className={`border-b border-gray-100 align-top ${
-                        newRequest ? 'bg-amber-50' : ''
-                      }`}
-                    >
-                      <td className="px-4 py-2 tabular-nums text-gray-800">
-                        {formatTimeInTz(r.reservedAt, timezone)}
-                      </td>
-                      <td className="px-4 py-2">
-                        <div className="flex items-center gap-2">
-                          <span className="font-medium text-gray-800">{r.customerName}</span>
-                          {newRequest && (
-                            <Badge tone="amber">{t('newRequest')}</Badge>
-                          )}
-                        </div>
-                        <div className="text-xs text-gray-500">{r.customerPhone}</div>
-                      </td>
-                      <td className="px-4 py-2 text-gray-700">{r.guestCount}</td>
-                      <td className="px-4 py-2 text-gray-600">
+          <ul>
+            {shown.map((r) => {
+              const newRequest = r.status === 'PENDING' && r.source === 'PUBLIC';
+              return (
+                <li
+                  key={r.id}
+                  className={`grid grid-cols-[6rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-b border-line px-4 py-3.5 last:border-b-0 sm:grid-cols-[7rem_minmax(0,1fr)_auto] ${
+                    newRequest ? 'bg-amber-50' : ''
+                  }`}
+                >
+                  <span className="whitespace-nowrap font-display text-xl font-extrabold tabular-nums leading-tight text-ink sm:text-2xl">
+                    {formatTimeInTz(r.reservedAt, timezone)}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold text-ink">{r.customerName}</span>
+                      <span className="text-sm text-ink-muted">
+                        · {t('guestsCount', { count: r.guestCount })} ·{' '}
                         {tableName(r.tableId) ?? (
-                          <span className="text-gray-400">{t('unassigned')}</span>
+                          <span className="text-ink-faint">{t('unassigned')}</span>
                         )}
-                      </td>
-                      <td className="px-4 py-2">
-                        <div className="flex flex-col gap-1">
-                          <Badge tone={badgeTone(r.status)}>{t(`status.${r.status}`)}</Badge>
-                          <SourceBadge source={r.source} />
-                        </div>
-                      </td>
-                      <td className="px-4 py-2">
-                        <div className="flex flex-col items-end gap-1">
-                          {newRequest && (
-                            <Can permission={PERMISSIONS.RESERVATION_MANAGE}>
-                              <Button
-                                size="sm"
-                                variant="primary"
-                                disabled={!writesEnabled || actionPending}
-                                onClick={() => void runAction('confirm', r.id)}
-                              >
-                                {t('confirmRequest')}
-                              </Button>
-                            </Can>
-                          )}
-                          <ReservationStatusActions
-                            reservation={r}
-                            writesEnabled={writesEnabled}
-                            onEdit={openEdit}
-                          />
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                      </span>
+                      {newRequest && <Badge tone="amber">{t('newRequest')}</Badge>}
+                    </div>
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+                      <span>{r.customerPhone}</span>
+                      <Badge tone={badgeTone(r.status)}>{t(`status.${r.status}`)}</Badge>
+                      <SourceBadge source={r.source} />
+                    </div>
+                  </div>
+                  <div className="col-span-2 flex flex-wrap items-start justify-end gap-1 sm:col-span-1">
+                    {newRequest && (
+                      <Can permission={PERMISSIONS.RESERVATION_MANAGE}>
+                        <Button
+                          size="sm"
+                          variant="primary"
+                          disabled={!writesEnabled || actionPending}
+                          onClick={() => void runAction('confirm', r.id)}
+                        >
+                          {t('confirmRequest')}
+                        </Button>
+                      </Can>
+                    )}
+                    <ReservationStatusActions
+                      reservation={r}
+                      writesEnabled={writesEnabled}
+                      onEdit={openEdit}
+                    />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
 

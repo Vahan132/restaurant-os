@@ -67,10 +67,7 @@ function DishLineFields({
 }) {
   const t = useTranslations('inventory');
   const { data: detail } = useMenuItemDetail(line.menuItemId || null);
-  const options = useMemo(
-    () => (detail?.modifierGroups ?? []).flatMap((g) => g.options),
-    [detail],
-  );
+  const options = useMemo(() => (detail?.modifierGroups ?? []).flatMap((g) => g.options), [detail]);
   const toggle = (id: string) =>
     onChange({
       modifierOptionIds: line.modifierOptionIds.includes(id)
@@ -246,10 +243,18 @@ export function WriteOffFormDrawer({ onClose }: { onClose: () => void }) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-semibold text-gray-700">{t('woLines')}</h3>
             <div className="flex gap-2">
-              <Button size="sm" variant="secondary" onClick={() => setLines((r) => [...r, itemLine()])}>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => setLines((r) => [...r, itemLine()])}
+              >
                 + {t('woAddItemLine')}
               </Button>
-              <Button size="sm" variant="secondary" onClick={() => setLines((r) => [...r, dishLine()])}>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => setLines((r) => [...r, dishLine()])}
+              >
                 + {t('woAddDishLine')}
               </Button>
             </div>
@@ -262,11 +267,9 @@ export function WriteOffFormDrawer({ onClose }: { onClose: () => void }) {
               <div key={i} className="space-y-2 rounded-md border border-gray-200 p-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <select
-                    className={`${inputClass} w-auto`}
+                    className={`${inputClass} !w-auto`}
                     value={line.kind}
-                    onChange={(e) =>
-                      setLine(i, { kind: e.target.value as LineState['kind'] })
-                    }
+                    onChange={(e) => setLine(i, { kind: e.target.value as LineState['kind'] })}
                   >
                     <option value="ITEM">{t('kindITEM')}</option>
                     <option value="DISH">{t('kindDISH')}</option>

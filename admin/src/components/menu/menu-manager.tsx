@@ -58,8 +58,8 @@ export function MenuManager() {
     <div className="space-y-4">
       <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
 
-      <div className="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white md:h-[calc(100dvh-9rem)] md:flex-row">
-        <div className="h-64 w-full shrink-0 border-b border-gray-200 md:h-auto md:w-72 md:border-b-0 md:border-r">
+      <div className="flex flex-col overflow-hidden rounded-lg border border-line bg-white md:h-[calc(100dvh-9rem)] md:flex-row">
+        <div className="h-64 w-full shrink-0 border-b border-line md:h-auto md:w-72 md:border-b-0 md:border-r">
           <CategoriesPanel selectedId={selectedCategoryId} onSelect={setSelectedCategoryId} />
         </div>
         <div className="min-h-[60dvh] min-w-0 flex-1 md:min-h-0">

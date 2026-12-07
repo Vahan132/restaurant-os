@@ -51,4 +51,11 @@ export interface OrderResponse {
      * @nullable
      */
   fiscalError?: string | null;
+  /** ORDERS-UI-1: when the check was opened (ISO). */
+  createdAt?: string;
+  /**
+   * ORDERS-UI-1: when the check was closed (ISO); null while open.
+   * @nullable
+   */
+  closedAt?: string | null;
 }

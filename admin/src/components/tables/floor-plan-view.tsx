@@ -38,15 +38,17 @@ function TableTile({
   const venue = useVenueWords();
   const style = STATUS_STYLE[table.status as TableStatus];
   return (
-    <div className={`flex flex-col gap-2 rounded-lg border p-3 ${style.tile}`}>
+    <div className={`flex flex-col gap-2 rounded-xl border-2 p-3 transition ${style.tile}`}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className={`truncate font-semibold ${style.text}`}>{table.name}</p>
-          <p className="text-xs text-gray-600">
+          <p className={`truncate font-display text-lg font-extrabold leading-tight ${style.text}`}>
+            {table.name}
+          </p>
+          <p className="text-xs text-ink-muted">
             {table.seatCapacity} {venue.w('seats')}
           </p>
         </div>
-        <span className={`shrink-0 text-xs font-medium ${style.text}`}>
+        <span className={`shrink-0 text-xs font-semibold ${style.text}`}>
           {t(`status.${table.status}`)}
         </span>
       </div>
@@ -81,7 +83,7 @@ function FloorRoomPlan({
   const unplaced = tables.filter((x) => !layout.tables[x.id]);
   return (
     <div className="space-y-3">
-      <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+      <div className="overflow-x-auto rounded-xl border border-line bg-white">
         <div className="min-w-[640px]">
           <FloorPlanCanvas
             layout={layout}
@@ -94,7 +96,12 @@ function FloorRoomPlan({
       </div>
       {selected ? (
         <div className="max-w-xs">
-          <TableTile table={selected} allowManual={allowManual} canStatus={canStatus} onChanged={onChanged} />
+          <TableTile
+            table={selected}
+            allowManual={allowManual}
+            canStatus={canStatus}
+            onChanged={onChanged}
+          />
         </div>
       ) : null}
       {unplaced.length ? (
@@ -102,7 +109,13 @@ function FloorRoomPlan({
           <p className="text-xs font-medium text-gray-500">{t('plan.notOnPlan')}</p>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {unplaced.map((table) => (
-              <TableTile key={table.id} table={table} allowManual={allowManual} canStatus={canStatus} onChanged={onChanged} />
+              <TableTile
+                key={table.id}
+                table={table}
+                allowManual={allowManual}
+                canStatus={canStatus}
+                onChanged={onChanged}
+              />
             ))}
           </div>
         </div>
@@ -141,8 +154,38 @@ export function FloorPlanView() {
 
   const editingFloor = floors.find((f) => f.id === editing) ?? null;
 
+  // FLOOR-UI-2: one line of totals across every room, by status.
+  const counts = useMemo(() => {
+    const c: Record<string, number> = {};
+    for (const tbl of tables) c[tbl.status] = (c[tbl.status] ?? 0) + 1;
+    return c;
+  }, [tables]);
+  const busy = (list: TableResponse[]) => list.filter((x) => x.status === 'OCCUPIED').length;
+  const SUMMARY: TableStatus[] = ['AVAILABLE', 'OCCUPIED', 'RESERVED', 'CLEANING'];
+
   return (
     <div className="space-y-4">
+      {!isLoading && tables.length > 0 && (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {SUMMARY.map((s) => (
+            <div
+              key={s}
+              className="flex items-center gap-3 rounded-xl border border-line bg-white p-3.5"
+            >
+              <span
+                className={`h-3 w-3 shrink-0 rounded-full ${STATUS_STYLE[s].swatch}`}
+                aria-hidden
+              />
+              <span className="min-w-0">
+                <span className="block font-display text-2xl font-extrabold tabular-nums leading-none text-ink">
+                  {counts[s] ?? 0}
+                </span>
+                <span className="text-xs text-ink-muted">{t(`status.${s}`)}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <StatusLegend />
         <Button size="sm" variant="secondary" onClick={() => void invalidate()}>
@@ -153,7 +196,7 @@ export function FloorPlanView() {
       {isLoading ? (
         <div className="space-y-4">
           {[0, 1].map((i) => (
-            <div key={i} className="h-32 animate-pulse rounded-lg bg-gray-100" />
+            <div key={i} className="h-32 animate-pulse rounded-xl bg-white" />
           ))}
         </div>
       ) : floors.length === 0 ? (
@@ -164,11 +207,25 @@ export function FloorPlanView() {
             const floorTables = tablesByFloor.get(floor.id) ?? [];
             const hasPlan = !!asLayout(floor.layout);
             return (
-              <section key={floor.id}>
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-gray-900">{floor.name}</h3>
+              <section
+                key={floor.id}
+                className="rounded-2xl border border-line bg-white/60 p-3 sm:p-4"
+              >
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <h3 className="flex items-center gap-2 text-base font-bold text-ink">
+                    {floor.name}
+                    {floorTables.length > 0 && (
+                      <span className="rounded-full bg-canvas px-2 py-0.5 text-xs font-semibold text-ink-muted">
+                        {t('busyOf', { busy: busy(floorTables), total: floorTables.length })}
+                      </span>
+                    )}
+                  </h3>
                   {canManage ? (
-                    <Button size="sm" variant={hasPlan ? 'secondary' : 'primary'} onClick={() => setEditing(floor.id)}>
+                    <Button
+                      size="sm"
+                      variant={hasPlan ? 'secondary' : 'primary'}
+                      onClick={() => setEditing(floor.id)}
+                    >
                       {hasPlan ? t('plan.edit') : t('plan.draw')}
                     </Button>
                   ) : null}

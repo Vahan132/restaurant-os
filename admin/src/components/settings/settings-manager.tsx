@@ -1,7 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 import { OperationsTab } from '@/components/settings/operations-tab';
 import { PaymentsTab } from '@/components/settings/payments-tab';
@@ -16,11 +17,25 @@ import { PERMISSIONS } from '@/lib/permissions';
 
 // Branch management moved to its own screen (/branches, gated BRANCH_MANAGE).
 type Tab = 'profile' | 'operations' | 'payments' | 'fiscal' | 'security';
+const TAB_KEYS: Tab[] = ['profile', 'operations', 'payments', 'fiscal', 'security'];
+const asTab = (v: string | null): Tab | null => (TAB_KEYS.includes(v as Tab) ? (v as Tab) : null);
 
 export function SettingsManager() {
   const t = useTranslations('settings');
   const { isEdge } = useEdgeMode();
-  const [selected, setTab] = useState<Tab>('profile');
+  // NAV-2: Payments and Fiscal are their own entries in Setup, linked as ?tab=.
+  const params = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const urlTab = asTab(params.get('tab'));
+  const [selected, setSelected] = useState<Tab>(urlTab ?? 'profile');
+  useEffect(() => {
+    setSelected(urlTab ?? 'profile');
+  }, [urlTab]);
+  const setTab = (next: Tab) => {
+    setSelected(next);
+    router.replace(next === 'profile' ? pathname : `${pathname}?tab=${next}`, { scroll: false });
+  };
 
   const allTabs: { key: Tab; label: string }[] = [
     { key: 'profile', label: t('profileTab') },
@@ -45,11 +60,15 @@ export function SettingsManager() {
     <div className="space-y-4">
       <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
 
-      <Can permission={PERMISSIONS.SETTINGS_MANAGE} scope="restaurant" fallback={
-        <p className="rounded-md border border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-500">
-          {t('readOnly')}
-        </p>
-      }>
+      <Can
+        permission={PERMISSIONS.SETTINGS_MANAGE}
+        scope="restaurant"
+        fallback={
+          <p className="rounded-md border border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-500">
+            {t('readOnly')}
+          </p>
+        }
+      >
         <span className="sr-only" />
       </Can>
 

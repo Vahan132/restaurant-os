@@ -74,7 +74,46 @@
     "menuFiscalCodes": "Հարկային կոդեր",
     "staffPins": "Աշխատակիցների PIN",
     "tablesEntertainment": "Սենյակներ և կայաններ",
-    "tablesMixed": "Սեղաններ և սենյակներ"
+    "tablesMixed": "Սեղաններ և սենյակներ",
+    "sections": {
+      "home": "Գլխավոր",
+      "service": "Սպասարկում",
+      "menu": "Մենյու",
+      "inventory": "Պահեստ",
+      "reports": "Հաշվետվություններ",
+      "setup": "Կարգավորում"
+    },
+    "groups": {
+      "live": "Ընթացիկ",
+      "guests": "Հյուրեր",
+      "menu": "Մենյու",
+      "cost": "Ինքնարժեք",
+      "everyDay": "Ամենօրյա",
+      "purchasing": "Գնումներ",
+      "kitchen": "Խոհանոց",
+      "catalog": "Կատալոգ",
+      "reports": "Հաշվետվություններ",
+      "restaurant": "Ռեստորան",
+      "people": "Անձնակազմ",
+      "hardware": "Սարքավորումներ",
+      "money": "Վճարումներ",
+      "data": "Տվյալներ"
+    },
+    "salesReports": "Վաճառքներ",
+    "stockReports": "Պահեստի հաշվետվություններ",
+    "restaurantSettings": "Ռեստորանի կարգավորումներ",
+    "payments": "Վճարումներ",
+    "fiscalHdm": "ՀԴՄ",
+    "sectionsLabel": "Բաժիններ",
+    "needsCloud": "Պահանջում է ինտերնետ — հանգույցում հասանելի չէ",
+    "searchLabel": "Որոնում",
+    "searchPlaceholder": "Որոնել էջեր",
+    "searchEmpty": "«{q}»-ի համար արդյունք չկա։",
+    "pinPage": "Ամրացնել Գլխավորում",
+    "unpinPage": "Հանել Գլխավորից",
+    "onHub": "Հանգույցում, առանց ինտերնետի",
+    "pinned": "Ամրացված",
+    "pinnedEmpty": "Ամրացրեք էջերը կողային մենյուից կամ Ctrl K-ով։"
   },
   "topbar": {
     "userMenu": "Հաշիվ",
@@ -259,7 +298,9 @@
     "depGoToSettings": "Ավելացրեք դրանք Կարգավորումներ → ՀԴՄ (ֆիսկալ) → Բաժիններ",
     "depBulkLabel": "{count} ուտեստ չունի բաժին — նշել բոլորին՝",
     "depBulkApply": "Նշել",
-    "depBulkDone": "Բաժինը նշվեց {count} ուտեստի համար"
+    "depBulkDone": "Բաժինը նշվեց {count} ուտեստի համար",
+    "onStopList": "Ստոպ-ցուցակում",
+    "availableSwitch": "{name}՝ հասանելի"
   },
   "tables": {
     "title": "Սեղաններ",
@@ -445,7 +486,8 @@
         "seatCapacity": "Տեղեր / տարողություն",
         "seats": "տեղ"
       }
-    }
+    },
+    "busyOf": "{total}-ից {busy}-ը զբաղված է"
   },
   "users": {
     "title": "Օգտատերեր և դերեր",
@@ -885,7 +927,9 @@
     "devDone": "Պատրաստ",
     "revoke": "Չեղարկել",
     "confirmRevoke": "Չեղարկե՞լ այս սարքը։ Ուղեկից հավելվածը կդադարի տվյալներ ուղարկել։",
-    "noDevices": "Միացված սարքեր չկան։"
+    "noDevices": "Միացված սարքեր չկան։",
+    "daySummary": "{count} ամրագրում, {guests} հյուր",
+    "guestsCount": "{count} հյուր"
   },
   "reports": {
     "title": "Հաշվետվություններ",
@@ -913,7 +957,11 @@
       "avgOrderValue": "Միջին չեկ",
       "totalDiscounts": "Ընդհանուր զեղչեր",
       "cancelledCount": "Չեղարկված պատվերներ",
-      "cancelledValue": "Չեղարկման գումար"
+      "cancelledValue": "Չեղարկման գումար",
+      "vsPrevious": "{pct}% նախորդ ժամանակահատվածի համեմատ",
+      "headlineUp": "Հասույթը աճել է {pct}%-ով նախորդ {days} օրվա համեմատ",
+      "headlineDown": "Հասույթը նվազել է {pct}%-ով նախորդ {days} օրվա համեմատ",
+      "headlineNoCompare": "{amount}՝ {days} օրում"
     },
     "timeseries": {
       "title": "Հասույթը ժամանակի ընթացքում",
@@ -1975,7 +2023,23 @@
     "bulkConfirmAll": "Ավելացնե՞լ ընթացիկ որոնմանը և կատեգորիային համապատասխանող բոլոր {count} ապրանքները այս մասնաճյուղի պահեստ։",
     "bulkConfirmNote": "Յուրաքանչյուր ապրանք կստանա կատալոգի չափման միավորը։ Արդեն պահեստում եղածները բաց կթողնվեն։ Միավորները, կատեգորիաները և SKU-ները կարող եք փոխել հետո։",
     "bulkAdopting": "Ավելացվում է…",
-    "bulkAdoptDone": "Ավելացվեց {adopted} ապրանք ({skipped}-ը բաց թողնվեց)։"
+    "bulkAdoptDone": "Ավելացվեց {adopted} ապրանք ({skipped}-ը բաց թողնվեց)։",
+    "stockSubtitle": "Ինչ ունեք հիմա, և ինչն է վերջանում։",
+    "receiveGoods": "Ընդունել ապրանք",
+    "kpiOut": "Վերջացել է",
+    "kpiBelow": "Նվազագույնից ցածր",
+    "kpiShowingLow": "Ցուցադրվում են միայն դրանք",
+    "kpiTapToShow": "Սեղմեք՝ միայն դրանք տեսնելու համար",
+    "kpiFirstOut": "Առաջինը կվերջանան",
+    "colAgainstMin": "Նվազագույնի նկատմամբ",
+    "noMinimum": "Նվազագույն սահմանված չէ",
+    "minimumIs": "նվազագույնը՝ {qty}",
+    "stockState": {
+      "out": "Չկա",
+      "low": "Քիչ է",
+      "fine": "Նորմալ",
+      "noMin": "—"
+    }
   },
   "branch": {
     "label": "Մասնաճյուղ",
@@ -2551,5 +2615,121 @@
   "features": {
     "offTitle": "Ձեր փաթեթում ներառված չէ",
     "offBody": "Այս բաժինը անջատված է ձեր հաշվի համար։ Միացնելու համար դիմեք ArtRestOS-ի աջակցությանը։"
+  },
+  "home": {
+    "morning": "Բարի լույս",
+    "afternoon": "Բարի օր",
+    "evening": "Բարի երեկո",
+    "titleToday": "Այսօր",
+    "titleAhead": "Սպասարկումը նախորդ {weekday}-ից առաջ է {pct}%-ով",
+    "titleBehind": "Սպասարկումը նախորդ {weekday}-ից հետ է {pct}%-ով",
+    "liveLabel": "Ընթացիկ սպասարկում",
+    "revenueSoFar": "Այսօրվա հասույթը, {branch}",
+    "against": "նախորդ {weekday}-ի նույն ժամի {amount}-ի դիմաց",
+    "checks": "Փակված հաշիվներ",
+    "avgCheck": "Միջին հաշիվ",
+    "byHour": "Ըստ ժամի",
+    "today": "Այսօր",
+    "lastWeekday": "Նախորդ {weekday}",
+    "now": "Հիմա, {amount}",
+    "chartLabel": "Հասույթը ըստ ժամի՝ այսօր և նախորդ {weekday}",
+    "chartNeedsReports": "Ժամային գծապատկերի համար անհրաժեշտ է հաշվետվությունների իրավունք։",
+    "needsAttention": "Ուշադրություն է պահանջում",
+    "allClear": "{branch}-ում ամեն ինչ կարգին է։",
+    "quickActions": "Արագ գործողություններ",
+    "quick": {
+      "stopDish": "Կանգնեցնել ուտեստը",
+      "receive": "Ընդունել ապրանք",
+      "booking": "Նոր ամրագրում",
+      "closeDay": "Փակել օրը"
+    },
+    "bellLabel": "Ուշադրություն է պահանջում, {count}",
+    "seeHome": "Բացել Գլխավորը",
+    "nothingWaiting": "Սպասող բան չկա։",
+    "attention": {
+      "hubsOffline": "{count} հանգույց անջատված է",
+      "hubsOfflineDetail": "{names}։ Դրամարկղերն աշխատում են հանգույցով, վաճառքները կհամաժամեցվեն միանալուց հետո։",
+      "stockOut": "{out}-ը վերջացել է, {low}-ը քիչ է",
+      "stockLow": "{count} անվանում նվազագույնից ցածր է",
+      "pinsLocked": "{count} աշխատակցի PIN արգելափակված է",
+      "bookingsPending": "{count} ամրագրում սպասում է հաստատման",
+      "bookingsPendingDetail": "Հաստատեք կամ առաջարկեք այլ ժամ։",
+      "missedCalls": "{count} բաց թողնված զանգ",
+      "missedCallsDetail": "Հետ զանգեք կամ ստեղծեք ամրագրում։",
+      "stopList": "{count} ուտեստ ստոպ-ցուցակում է"
+    },
+    "titleLevel": "Սպասարկումը նախորդ {weekday}-ի մակարդակին է"
+  },
+  "ordersPage": {
+    "subtitle": "Այս մասնաճյուղի բոլոր հաշիվները։ Վճարումը, տեղափոխումը և չեղարկումը կատարվում են POS-ում։",
+    "live": "Թարմացվում է ինքնաբերաբար",
+    "noAccess": "Դուք պատվերների հասանելիություն չունեք։",
+    "openChecks": "Բաց հաշիվներ",
+    "openValue": "Բաց հաշիվների գումար",
+    "longestOpen": "Ամենաերկար բաց",
+    "minutes": "{count} ր",
+    "show": "Ցույց տալ",
+    "filter": {
+      "open": "Բաց",
+      "closed": "Փակված",
+      "cancelled": "Չեղարկված",
+      "all": "Բոլորը"
+    },
+    "col": {
+      "check": "Հաշիվ",
+      "where": "Սեղան",
+      "opened": "Բացվել է",
+      "items": "Ապրանք",
+      "total": "Ընդամենը",
+      "payment": "Վճարում",
+      "status": "Կարգավիճակ"
+    },
+    "empty": {
+      "open": "Բաց հաշիվներ չկան։",
+      "closed": "Փակված հաշիվներ չկան։",
+      "cancelled": "Չեղարկված հաշիվներ չկան։",
+      "all": "Հաշիվներ դեռ չկան։"
+    },
+    "type": {
+      "DINE_IN": "Սրահում",
+      "TAKEAWAY": "Տանելու"
+    },
+    "status": {
+      "DRAFT": "Սևագիր",
+      "SENT_TO_KITCHEN": "Ուղարկված խոհանոց",
+      "PREPARING": "Պատրաստվում է",
+      "READY": "Պատրաստ է",
+      "SERVED": "Մատուցված",
+      "CLOSED": "Փակված",
+      "CANCELLED": "Չեղարկված"
+    },
+    "pay": {
+      "UNPAID": "Չվճարված",
+      "PARTIALLY_PAID": "Մասնակի",
+      "PAID": "Վճարված"
+    },
+    "fiscal": {
+      "OK": "ՀԴՄ կտրոնը տպված է",
+      "PENDING": "ՀԴՄ կտրոնը սպասում է",
+      "FAILED": "ՀԴՄ կտրոնի սխալ"
+    },
+    "method": {
+      "CASH": "Կանխիկ",
+      "CARD": "Քարտ",
+      "BANK_TRANSFER": "Փոխանցում",
+      "OTHER": "Այլ"
+    },
+    "page": "Էջ {page}",
+    "previous": "Նախորդ",
+    "next": "Հաջորդ",
+    "drawerTitle": "Հաշիվ #{number} · {where}",
+    "closed": "Փակվել է",
+    "noItems": "Ապրանքներ չկան։",
+    "subtotal": "Ենթագումար",
+    "discount": "Զեղչ",
+    "service": "Սպասարկման վճար",
+    "total": "Ընդամենը",
+    "payments": "Վճարումներ",
+    "posHint": "Հաշիվը փոխելու համար օգտվեք POS-ից։"
   }
 }

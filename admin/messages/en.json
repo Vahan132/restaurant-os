@@ -74,7 +74,46 @@
     "menuFiscalCodes": "Fiscal codes",
     "staffPins": "Staff PINs",
     "tablesEntertainment": "Rooms & stations",
-    "tablesMixed": "Tables & rooms"
+    "tablesMixed": "Tables & rooms",
+    "sections": {
+      "home": "Home",
+      "service": "Service",
+      "menu": "Menu",
+      "inventory": "Inventory",
+      "reports": "Reports",
+      "setup": "Setup"
+    },
+    "groups": {
+      "live": "Live",
+      "guests": "Guests",
+      "menu": "Menu",
+      "cost": "Cost",
+      "everyDay": "Every day",
+      "purchasing": "Purchasing",
+      "kitchen": "Kitchen",
+      "catalog": "Catalog",
+      "reports": "Reports",
+      "restaurant": "Restaurant",
+      "people": "People",
+      "hardware": "Hardware",
+      "money": "Money",
+      "data": "Data"
+    },
+    "salesReports": "Sales",
+    "stockReports": "Stock reports",
+    "restaurantSettings": "Restaurant settings",
+    "payments": "Payments",
+    "fiscalHdm": "Fiscal (HDM)",
+    "sectionsLabel": "Sections",
+    "needsCloud": "Needs the internet — not available on the hub",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Search pages",
+    "searchEmpty": "Nothing matches “{q}”.",
+    "pinPage": "Pin to Home",
+    "unpinPage": "Unpin from Home",
+    "onHub": "On hub, offline",
+    "pinned": "Pinned",
+    "pinnedEmpty": "Pin pages from the side menu or with Ctrl K to keep them here."
   },
   "topbar": {
     "userMenu": "Account",
@@ -419,7 +458,9 @@
     "depGoToSettings": "Add them in Settings → HDM (fiscal) → Departments",
     "depBulkLabel": "{count} dishes have no department — assign them all to:",
     "depBulkApply": "Assign",
-    "depBulkDone": "Department assigned to {count} dishes"
+    "depBulkDone": "Department assigned to {count} dishes",
+    "onStopList": "On stop list",
+    "availableSwitch": "{name} available"
   },
   "tables": {
     "title": "Tables",
@@ -605,7 +646,8 @@
         "seatCapacity": "Seats / capacity",
         "seats": "seats"
       }
-    }
+    },
+    "busyOf": "{busy} of {total} occupied"
   },
   "users": {
     "title": "Users & Roles",
@@ -1045,7 +1087,9 @@
     "devDone": "Done",
     "revoke": "Revoke",
     "confirmRevoke": "Revoke this device? The companion app will stop reporting.",
-    "noDevices": "No devices paired yet."
+    "noDevices": "No devices paired yet.",
+    "daySummary": "{count, plural, one {# booking} other {# bookings}}, {guests, plural, one {# guest} other {# guests}}",
+    "guestsCount": "{count, plural, one {# guest} other {# guests}}"
   },
   "reports": {
     "title": "Reports",
@@ -1073,7 +1117,11 @@
       "avgOrderValue": "Avg order value",
       "totalDiscounts": "Total discounts",
       "cancelledCount": "Cancelled orders",
-      "cancelledValue": "Cancelled value"
+      "cancelledValue": "Cancelled value",
+      "vsPrevious": "{pct}% on previous period",
+      "headlineUp": "Revenue is up {pct}% on the previous {days, plural, one {day} other {# days}}",
+      "headlineDown": "Revenue is down {pct}% on the previous {days, plural, one {day} other {# days}}",
+      "headlineNoCompare": "{amount} in {days, plural, one {one day} other {# days}}"
     },
     "timeseries": {
       "title": "Revenue over time",
@@ -2135,7 +2183,23 @@
     "bulkConfirmAll": "Add all {count} catalog items matching the current search and category to this branch inventory?",
     "bulkConfirmNote": "Each item uses its catalog unit. Items already in your inventory are skipped. You can change units, categories and SKUs later.",
     "bulkAdopting": "Adding…",
-    "bulkAdoptDone": "Added {adopted} items ({skipped} skipped)."
+    "bulkAdoptDone": "Added {adopted} items ({skipped} skipped).",
+    "stockSubtitle": "What you have now, and what is running low.",
+    "receiveGoods": "Receive goods",
+    "kpiOut": "Out of stock",
+    "kpiBelow": "Below minimum",
+    "kpiShowingLow": "Showing these only",
+    "kpiTapToShow": "Tap to show only these",
+    "kpiFirstOut": "Running out first",
+    "colAgainstMin": "Against minimum",
+    "noMinimum": "No minimum set",
+    "minimumIs": "minimum {qty}",
+    "stockState": {
+      "out": "Out",
+      "low": "Low",
+      "fine": "Fine",
+      "noMin": "—"
+    }
   },
   "hubs": {
     "title": "Hubs",
@@ -2551,5 +2615,121 @@
   "features": {
     "offTitle": "Not included in your plan",
     "offBody": "This section is turned off for your account. Contact ArtRestOS support to enable it."
+  },
+  "home": {
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening",
+    "titleToday": "Today",
+    "titleAhead": "Service is ahead of last {weekday} by {pct}%",
+    "titleBehind": "Service is behind last {weekday} by {pct}%",
+    "liveLabel": "Live service",
+    "revenueSoFar": "Revenue so far today, {branch}",
+    "against": "against {amount} by this hour last {weekday}",
+    "checks": "Checks closed",
+    "avgCheck": "Average check",
+    "byHour": "By hour",
+    "today": "Today",
+    "lastWeekday": "Last {weekday}",
+    "now": "Now, {amount}",
+    "chartLabel": "Revenue by hour, today against last {weekday}",
+    "chartNeedsReports": "The hourly chart needs the reports permission.",
+    "needsAttention": "Needs attention",
+    "allClear": "All clear in {branch}. Nothing needs you right now.",
+    "quickActions": "Quick actions",
+    "quick": {
+      "stopDish": "Stop a dish",
+      "receive": "Receive goods",
+      "booking": "Add booking",
+      "closeDay": "Close the day"
+    },
+    "bellLabel": "Needs attention, {count}",
+    "seeHome": "Open Home",
+    "nothingWaiting": "Nothing waiting.",
+    "attention": {
+      "hubsOffline": "{count, plural, one {# hub is offline} other {# hubs are offline}}",
+      "hubsOfflineDetail": "{names}. Tills keep working on the hub; sales sync when it reconnects.",
+      "stockOut": "{out} out of stock, {low} low",
+      "stockLow": "{count, plural, one {# item is below its minimum} other {# items are below their minimum}}",
+      "pinsLocked": "{count, plural, one {# staff PIN is locked} other {# staff PINs are locked}}",
+      "bookingsPending": "{count, plural, one {# booking waits for confirmation} other {# bookings wait for confirmation}}",
+      "bookingsPendingDetail": "Confirm or offer another time.",
+      "missedCalls": "{count, plural, one {# missed call} other {# missed calls}}",
+      "missedCallsDetail": "Call back or turn them into bookings.",
+      "stopList": "{count, plural, one {# dish is on the stop list} other {# dishes are on the stop list}}"
+    },
+    "titleLevel": "Service is level with last {weekday}"
+  },
+  "ordersPage": {
+    "subtitle": "Every check in this branch. Taking payment, moving and voiding stay on the POS.",
+    "live": "Live, updates by itself",
+    "noAccess": "You don’t have access to orders.",
+    "openChecks": "Open checks",
+    "openValue": "Value on open checks",
+    "longestOpen": "Longest open",
+    "minutes": "{count} min",
+    "show": "Show",
+    "filter": {
+      "open": "Open",
+      "closed": "Closed",
+      "cancelled": "Cancelled",
+      "all": "All"
+    },
+    "col": {
+      "check": "Check",
+      "where": "Table",
+      "opened": "Opened",
+      "items": "Items",
+      "total": "Total",
+      "payment": "Payment",
+      "status": "Status"
+    },
+    "empty": {
+      "open": "No open checks right now.",
+      "closed": "No closed checks.",
+      "cancelled": "No cancelled checks.",
+      "all": "No checks yet."
+    },
+    "type": {
+      "DINE_IN": "Dine-in",
+      "TAKEAWAY": "Takeaway"
+    },
+    "status": {
+      "DRAFT": "Draft",
+      "SENT_TO_KITCHEN": "Sent to kitchen",
+      "PREPARING": "Preparing",
+      "READY": "Ready",
+      "SERVED": "Served",
+      "CLOSED": "Closed",
+      "CANCELLED": "Cancelled"
+    },
+    "pay": {
+      "UNPAID": "Unpaid",
+      "PARTIALLY_PAID": "Part paid",
+      "PAID": "Paid"
+    },
+    "fiscal": {
+      "OK": "Receipt printed",
+      "PENDING": "Receipt pending",
+      "FAILED": "Receipt failed"
+    },
+    "method": {
+      "CASH": "Cash",
+      "CARD": "Card",
+      "BANK_TRANSFER": "Bank transfer",
+      "OTHER": "Other"
+    },
+    "page": "Page {page}",
+    "previous": "Previous",
+    "next": "Next",
+    "drawerTitle": "Check #{number} · {where}",
+    "closed": "Closed",
+    "noItems": "No items.",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "service": "Service charge",
+    "total": "Total",
+    "payments": "Payments",
+    "posHint": "To change this check, use the POS."
   }
 }

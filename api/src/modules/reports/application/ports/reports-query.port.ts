@@ -128,7 +128,7 @@ export interface ReportsQuery {
     restaurantId: string,
     from: Date,
     to: Date,
-    groupBy: 'day' | 'week' | 'month',
+    groupBy: 'hour' | 'day' | 'week' | 'month',
     timeZone: string,
     branchIds?: string[],
   ): Promise<TimeSeriesBucket[]>;

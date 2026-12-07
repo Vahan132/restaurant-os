@@ -430,7 +430,7 @@ export function ExpensesManager() {
           <span>{t('woFrom')}</span>
           <input
             type="date"
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={range.from}
             max={range.to}
             onChange={(e) => setFrom(e.target.value)}
@@ -440,14 +440,14 @@ export function ExpensesManager() {
           <span>{t('woTo')}</span>
           <input
             type="date"
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={range.to}
             min={range.from}
             onChange={(e) => setTo(e.target.value)}
           />
         </label>
         <select
-          className={`${inputClass} w-auto`}
+          className={`${inputClass} !w-auto`}
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
         >

@@ -196,7 +196,7 @@ export function CatalogBrowseDrawer({
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <select
-              className={`${inputClass} w-auto`}
+              className={`${inputClass} !w-auto`}
               value={bulkCategoryId}
               onChange={(e) => setBulkCategoryId(e.target.value)}
               aria-label={t('bulkIntoCategory')}

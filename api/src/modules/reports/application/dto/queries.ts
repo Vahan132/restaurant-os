@@ -31,8 +31,12 @@ export class BusinessDayQuery {
 }
 
 export class TimeSeriesQuery extends DateRangeQuery {
-  @ApiPropertyOptional({ enum: ['day', 'week', 'month'], default: 'day' })
+  @ApiPropertyOptional({
+    enum: ['hour', 'day', 'week', 'month'],
+    default: 'day',
+    description: 'hour buckets are labelled YYYY-MM-DDTHH (restaurant tz).',
+  })
   @IsOptional()
-  @IsIn(['day', 'week', 'month'])
-  groupBy: 'day' | 'week' | 'month' = 'day';
+  @IsIn(['hour', 'day', 'week', 'month'])
+  groupBy: 'hour' | 'day' | 'week' | 'month' = 'day';
 }

@@ -2,18 +2,38 @@ export function StatCard({
   label,
   value,
   loading,
+  delta,
+  deltaTone = 'neutral',
 }: {
   label: string;
   value: string | number;
   loading?: boolean;
+  /** REPORTS-UI-2: change against the previous period, already formatted. */
+  delta?: string;
+  deltaTone?: 'up' | 'down' | 'neutral';
 }) {
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-      <p className="text-sm font-medium text-gray-500">{label}</p>
+    <div className="rounded-xl border border-line bg-white p-4">
+      <p className="text-xs font-semibold text-ink-muted">{label}</p>
       {loading ? (
-        <div className="mt-2 h-8 w-24 animate-pulse rounded bg-gray-100" />
+        <div className="mt-2 h-8 w-24 animate-pulse rounded bg-canvas" />
       ) : (
-        <p className="mt-2 text-3xl font-semibold text-gray-900">{value}</p>
+        <p className="mt-1 whitespace-nowrap font-display text-2xl font-extrabold tabular-nums text-ink">
+          {value}
+        </p>
+      )}
+      {delta && !loading && (
+        <p
+          className={`text-xs font-semibold ${
+            deltaTone === 'up'
+              ? 'text-green-700'
+              : deltaTone === 'down'
+                ? 'text-red-700'
+                : 'text-ink-muted'
+          }`}
+        >
+          {delta}
+        </p>
       )}
     </div>
   );

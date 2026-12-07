@@ -13,10 +13,7 @@ import { Pagination, formatDate } from '@/components/inventory/shared';
 import { ReceiptFormDrawer } from '@/components/inventory/receipt-form-drawer';
 import { ReceiptDetailDrawer } from '@/components/inventory/receipt-detail-drawer';
 import { usePermission } from '@/lib/auth/use-permission';
-import {
-  usePaginatedReceipts,
-  useSuppliersList,
-} from '@/lib/inventory/use-inventory-data';
+import { usePaginatedReceipts, useSuppliersList } from '@/lib/inventory/use-inventory-data';
 import { formatMoney } from '@/lib/money';
 import { useRestaurant } from '@/lib/restaurant/use-restaurant';
 import { PERMISSIONS } from '@/lib/permissions';
@@ -50,8 +47,7 @@ export function ReceiptsManager() {
     }),
     [page, supplierId, receivedFrom, receivedTo],
   );
-  const { receipts, pagination, isLoading, isFetching, isError } =
-    usePaginatedReceipts(params);
+  const { receipts, pagination, isLoading, isFetching, isError } = usePaginatedReceipts(params);
   const hasNext = pagination?.hasNext ?? receipts.length === PAGE_SIZE;
 
   const lineCountOf = (r: GoodsReceiptResponse) => r.lines?.length ?? 0;
@@ -73,7 +69,7 @@ export function ReceiptsManager() {
 
       <div className="flex flex-wrap items-center gap-2">
         <select
-          className={`${inputClass} w-auto`}
+          className={`${inputClass} !w-auto`}
           value={supplierId}
           onChange={(e) => setSupplierId(e.target.value)}
         >
@@ -88,7 +84,7 @@ export function ReceiptsManager() {
           <span>{t('receivedFrom')}</span>
           <input
             type="date"
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={receivedFrom}
             onChange={(e) => setReceivedFrom(e.target.value)}
           />
@@ -97,7 +93,7 @@ export function ReceiptsManager() {
           <span>{t('receivedTo')}</span>
           <input
             type="date"
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={receivedTo}
             onChange={(e) => setReceivedTo(e.target.value)}
           />
@@ -158,9 +154,7 @@ export function ReceiptsManager() {
       />
 
       {createOpen && <ReceiptFormDrawer onClose={() => setCreateOpen(false)} />}
-      {detailId && (
-        <ReceiptDetailDrawer receiptId={detailId} onClose={() => setDetailId(null)} />
-      )}
+      {detailId && <ReceiptDetailDrawer receiptId={detailId} onClose={() => setDetailId(null)} />}
     </div>
   );
 }

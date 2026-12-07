@@ -10,6 +10,7 @@ export type ReportsControllerGetTimeSeriesGroupBy = typeof ReportsControllerGetT
 
 
 export const ReportsControllerGetTimeSeriesGroupBy = {
+  hour: 'hour',
   day: 'day',
   week: 'week',
   month: 'month',

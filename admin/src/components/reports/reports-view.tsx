@@ -155,7 +155,7 @@ export function ReportsView() {
       >
         <div className="space-y-5">
           {/* ── Header: title, every report as a selectable option, full export ── */}
-          <div className="space-y-3 rounded-lg border border-gray-200 bg-white p-4">
+          <div className="space-y-3 rounded-2xl border border-line bg-white p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3">
                 <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
@@ -186,8 +186,8 @@ export function ReportsView() {
                   aria-current={activeView === v ? 'page' : undefined}
                   className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                     activeView === v
-                      ? 'bg-brand text-brand-fg'
-                      : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                      ? 'bg-ink text-white'
+                      : 'text-ink-muted hover:bg-canvas hover:text-ink'
                   }`}
                 >
                   {t(`view.${v}`)}
@@ -195,7 +195,7 @@ export function ReportsView() {
               ))}
             </nav>
 
-            <div className="flex flex-wrap items-end justify-between gap-3 border-t border-gray-100 pt-3">
+            <div className="flex flex-wrap items-end justify-between gap-3 border-t border-line pt-3">
               <div className="flex flex-wrap items-end gap-3">
                 {branches.length > 0 && (
                   <label className="text-xs text-gray-600">

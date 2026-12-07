@@ -63,8 +63,7 @@ export function WriteOffsManager() {
     }),
     [page, reason, kind, from, to],
   );
-  const { writeOffs, pagination, isLoading, isFetching, isError } =
-    usePaginatedWriteOffs(params);
+  const { writeOffs, pagination, isLoading, isFetching, isError } = usePaginatedWriteOffs(params);
   const hasNext = pagination?.hasNext ?? writeOffs.length === PAGE_SIZE;
 
   // FEATURES-1: the Expenses tab belongs to the EXPENSES feature.
@@ -111,7 +110,7 @@ export function WriteOffsManager() {
         <>
           <div className="flex flex-wrap items-center gap-2">
             <select
-              className={`${inputClass} w-auto`}
+              className={`${inputClass} !w-auto`}
               value={reason}
               onChange={(e) => setReason(e.target.value)}
             >
@@ -123,7 +122,7 @@ export function WriteOffsManager() {
               ))}
             </select>
             <select
-              className={`${inputClass} w-auto`}
+              className={`${inputClass} !w-auto`}
               value={kind}
               onChange={(e) => setKind(e.target.value)}
             >
@@ -135,7 +134,7 @@ export function WriteOffsManager() {
               <span>{t('woFrom')}</span>
               <input
                 type="date"
-                className={`${inputClass} w-auto`}
+                className={`${inputClass} !w-auto`}
                 value={from}
                 onChange={(e) => setFrom(e.target.value)}
               />
@@ -144,7 +143,7 @@ export function WriteOffsManager() {
               <span>{t('woTo')}</span>
               <input
                 type="date"
-                className={`${inputClass} w-auto`}
+                className={`${inputClass} !w-auto`}
                 value={to}
                 onChange={(e) => setTo(e.target.value)}
               />
@@ -186,9 +185,14 @@ export function WriteOffsManager() {
                           <ReasonBadge reason={w.reason} />
                         </td>
                         <td className="px-4 py-2 text-gray-600">
-                          {lineSummary(w.lines.filter((l) => l.kind === 'ITEM').length, w.lines.filter((l) => l.kind === 'DISH').length)}
+                          {lineSummary(
+                            w.lines.filter((l) => l.kind === 'ITEM').length,
+                            w.lines.filter((l) => l.kind === 'DISH').length,
+                          )}
                         </td>
-                        <td className={`px-4 py-2 ${w.voidedAt ? 'text-gray-400 line-through' : 'text-gray-700'}`}>
+                        <td
+                          className={`px-4 py-2 ${w.voidedAt ? 'text-gray-400 line-through' : 'text-gray-700'}`}
+                        >
                           {formatMoney(w.totalCost_amount, currency)}
                         </td>
                         <td className="px-4 py-2">
@@ -213,9 +217,7 @@ export function WriteOffsManager() {
       )}
 
       {createOpen && <WriteOffFormDrawer onClose={() => setCreateOpen(false)} />}
-      {detailId && (
-        <WriteOffDetailDrawer writeOffId={detailId} onClose={() => setDetailId(null)} />
-      )}
+      {detailId && <WriteOffDetailDrawer writeOffId={detailId} onClose={() => setDetailId(null)} />}
     </div>
   );
 }

@@ -48,7 +48,7 @@ export function AvailabilityPanel({ timezone }: { timezone: string }) {
         <Field label={t('windowStart')}>
           <input
             type="datetime-local"
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={startLocal}
             onChange={(e) => setStartLocal(e.target.value)}
           />
@@ -56,7 +56,7 @@ export function AvailabilityPanel({ timezone }: { timezone: string }) {
         <Field label={t('windowEnd')}>
           <input
             type="datetime-local"
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={endLocal}
             onChange={(e) => setEndLocal(e.target.value)}
           />
@@ -92,9 +92,13 @@ export function AvailabilityPanel({ timezone }: { timezone: string }) {
                     <p className="text-xs text-gray-400">{t('noBookings')}</p>
                   ) : (
                     table.reservations.map((r) => (
-                      <div key={r.reservationId} className="flex items-center justify-between text-xs">
+                      <div
+                        key={r.reservationId}
+                        className="flex items-center justify-between text-xs"
+                      >
                         <span className="text-gray-700">
-                          {formatTimeInTz(r.reservedAt, timezone)} · {r.customerName} ({r.guestCount})
+                          {formatTimeInTz(r.reservedAt, timezone)} · {r.customerName} (
+                          {r.guestCount})
                         </span>
                         <Badge tone="gray">{t(`status.${r.status}`)}</Badge>
                       </div>

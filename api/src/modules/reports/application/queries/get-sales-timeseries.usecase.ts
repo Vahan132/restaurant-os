@@ -8,7 +8,7 @@ export interface GetSalesTimeSeriesInput {
   restaurantId: string | null;
   from: string;
   to: string;
-  groupBy: 'day' | 'week' | 'month';
+  groupBy: 'hour' | 'day' | 'week' | 'month';
   /** BR-REPORTS-1: access-checked branch filter (omitted = restaurant-wide). */
   branchIds?: string[];
 }

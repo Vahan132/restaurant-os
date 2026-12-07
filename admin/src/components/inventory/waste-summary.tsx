@@ -34,7 +34,7 @@ export function WasteSummary() {
           <span>{t('woFrom')}</span>
           <input
             type="date"
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={from}
             onChange={(e) => setFrom(e.target.value)}
           />
@@ -43,7 +43,7 @@ export function WasteSummary() {
           <span>{t('woTo')}</span>
           <input
             type="date"
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={to}
             onChange={(e) => setTo(e.target.value)}
           />
@@ -78,7 +78,9 @@ export function WasteSummary() {
                       <ReasonBadge reason={r.reason} />
                     </td>
                     <td className="px-4 py-2 text-gray-600">{r.lineCount}</td>
-                    <td className="px-4 py-2 text-gray-700">{formatMoney(r.totalCost_amount, currency)}</td>
+                    <td className="px-4 py-2 text-gray-700">
+                      {formatMoney(r.totalCost_amount, currency)}
+                    </td>
                   </tr>
                 ))}
               </tbody>

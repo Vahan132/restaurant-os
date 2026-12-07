@@ -19,7 +19,6 @@ import {
   type MenuItemResponse,
 } from '@/api/generated/model';
 import { Can } from '@/components/auth/can';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { inputClass } from '@/components/ui/form';
 import { useConfirm } from '@/components/ui/use-confirm';
@@ -134,7 +133,7 @@ export function ItemsList({
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex flex-wrap items-center gap-2 border-b border-gray-200 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
         <input
           className={`${inputClass} max-w-xs`}
           placeholder={t('search')}
@@ -142,24 +141,26 @@ export function ItemsList({
           onChange={(e) => setSearch(e.target.value)}
         />
         <select
-          className={`${inputClass} w-auto`}
+          className={`${inputClass} !w-auto`}
           value={status}
           onChange={(e) => setStatus(e.target.value as ItemsControllerListStatus | '')}
           aria-label={t('filterStatus')}
         >
-          <option value="">{t('filterStatus')}: {tc('all')}</option>
+          <option value="">
+            {t('filterStatus')}: {tc('all')}
+          </option>
           <option value={MenuItemResponseStatus.ACTIVE}>{t('active')}</option>
           <option value={MenuItemResponseStatus.INACTIVE}>{t('inactive')}</option>
         </select>
         <select
-          className={`${inputClass} w-auto`}
+          className={`${inputClass} !w-auto`}
           value={availability}
-          onChange={(e) =>
-            setAvailability(e.target.value as ItemsControllerListAvailability | '')
-          }
+          onChange={(e) => setAvailability(e.target.value as ItemsControllerListAvailability | '')}
           aria-label={t('filterAvailability')}
         >
-          <option value="">{t('filterAvailability')}: {tc('all')}</option>
+          <option value="">
+            {t('filterAvailability')}: {tc('all')}
+          </option>
           <option value={MenuItemResponseAvailability.AVAILABLE}>{t('available')}</option>
           <option value={MenuItemResponseAvailability.UNAVAILABLE}>{t('unavailable')}</option>
         </select>
@@ -172,90 +173,111 @@ export function ItemsList({
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4">
+      <div className="flex-1 overflow-y-auto bg-canvas/60 p-4">
         {isLoading ? (
-          <div className="space-y-2">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-12 animate-pulse rounded-md bg-gray-100" />
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="h-36 animate-pulse rounded-xl bg-white" />
             ))}
           </div>
         ) : items.length === 0 ? (
-          <p className="py-10 text-center text-sm text-gray-500">{t('noItems')}</p>
+          <p className="py-10 text-center text-sm text-ink-muted">{t('noItems')}</p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                  <th className="py-2 pr-3 font-medium">{t('itemName')}</th>
-                  <th className="py-2 pr-3 font-medium">{t('price')}</th>
-                  <th className="py-2 pr-3 font-medium">{t('prepStation')}</th>
-                  <th className="py-2 pr-3 font-medium">{t('status')}</th>
-                  <th className="py-2 pr-3 font-medium">{t('availability')}</th>
-                  <th className="py-2" />
-                </tr>
-              </thead>
-              <tbody>
-                {items.map((item) => (
-                  <tr key={item.id} className="border-b border-gray-100">
-                    <td className="py-2 pr-3 font-medium text-gray-800">{item.name}</td>
-                    <td className="py-2 pr-3 tabular-nums text-gray-700">
-                      {formatMoney(item.priceAmount, currency)}
-                    </td>
-                    <td className="py-2 pr-3 text-gray-600">
-                      {t(`station.${item.preparationStation}`)}
-                    </td>
-                    <td className="py-2 pr-3">
-                      {item.status === MenuItemResponseStatus.ACTIVE ? (
-                        <Badge tone="green">{t('active')}</Badge>
-                      ) : (
-                        <Badge tone="gray">{t('inactive')}</Badge>
-                      )}
-                    </td>
-                    <td className="py-2 pr-3">
-                      {item.availability === MenuItemResponseAvailability.AVAILABLE ? (
-                        <Badge tone="blue">{t('available')}</Badge>
-                      ) : (
-                        <Badge tone="amber">{t('unavailable')}</Badge>
-                      )}
-                    </td>
-                    <td className="py-2">
-                      <div className="flex justify-end gap-1">
-                        <Button size="sm" variant="secondary" onClick={() => onEditItem(item)}>
-                          {tc('edit')}
-                        </Button>
-                        {/* Stop-list toggle has its own right (iiko F_EM). */}
-                        <Can permission={PERMISSIONS.MENU_STOP_LIST}>
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => toggleAvailability(item)}
-                          >
-                            {item.availability === MenuItemResponseAvailability.AVAILABLE
-                              ? t('unavailable')
-                              : t('available')}
-                          </Button>
-                        </Can>
-                        <Can permission={PERMISSIONS.MENU_MANAGE}>
-                          <Button size="sm" variant="ghost" onClick={() => toggleStatus(item)}>
-                            {item.status === MenuItemResponseStatus.ACTIVE
-                              ? t('deactivate')
-                              : t('activate')}
-                          </Button>
-                          <Button size="sm" variant="ghost" onClick={() => onDelete(item)}>
-                            {tc('delete')}
-                          </Button>
-                        </Can>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">
+            {items.map((item) => {
+              const stopped = item.availability !== MenuItemResponseAvailability.AVAILABLE;
+              const inactive = item.status !== MenuItemResponseStatus.ACTIVE;
+              return (
+                <li
+                  key={item.id}
+                  className={`flex flex-col rounded-xl border bg-white p-3 ${
+                    stopped
+                      ? 'border-red-200 bg-[repeating-linear-gradient(-45deg,#fff_0_10px,#FDF1F2_10px_12px)]'
+                      : 'border-line'
+                  } ${inactive ? 'opacity-60' : ''}`}
+                >
+                  <div className="flex gap-3">
+                    {item.imageUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={item.imageUrl}
+                        alt=""
+                        className="h-14 w-14 shrink-0 rounded-lg object-cover"
+                      />
+                    ) : (
+                      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-brand-soft font-display text-lg font-extrabold text-brand">
+                        {item.name.charAt(0).toUpperCase()}
+                      </span>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="line-clamp-2 font-semibold leading-snug text-ink">
+                        {item.name}
+                      </p>
+                      <p className="mt-0.5 font-mono text-sm tabular-nums text-ink">
+                        {formatMoney(item.priceAmount, currency)}
+                      </p>
+                      <p className="text-xs text-ink-muted">
+                        {t(`station.${item.preparationStation}`)}
+                        {inactive && ` · ${t('inactive')}`}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 flex items-center gap-2 border-t border-line pt-2.5 text-sm">
+                    {/* Stop-list toggle has its own right (iiko F_EM). */}
+                    <Can
+                      permission={PERMISSIONS.MENU_STOP_LIST}
+                      fallback={
+                        <span className={stopped ? 'font-semibold text-red-700' : 'text-ink-muted'}>
+                          {stopped ? t('onStopList') : t('available')}
+                        </span>
+                      }
+                    >
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={!stopped}
+                        aria-label={t('availableSwitch', { name: item.name })}
+                        disabled={setItemAvailability.isPending}
+                        onClick={() => toggleAvailability(item)}
+                        className={`relative h-6 w-10 shrink-0 rounded-full transition-colors disabled:opacity-50 ${
+                          stopped ? 'bg-line-strong' : 'bg-green-600'
+                        }`}
+                      >
+                        <span
+                          className={`absolute top-[3px] h-[18px] w-[18px] rounded-full bg-white shadow transition-all ${
+                            stopped ? 'left-[3px]' : 'left-[19px]'
+                          }`}
+                        />
+                      </button>
+                      <span className={stopped ? 'font-semibold text-red-700' : 'text-ink-muted'}>
+                        {stopped ? t('onStopList') : t('available')}
+                      </span>
+                    </Can>
+                    <span className="flex-1" />
+                    <Button size="sm" variant="secondary" onClick={() => onEditItem(item)}>
+                      {tc('edit')}
+                    </Button>
+                  </div>
+
+                  <Can permission={PERMISSIONS.MENU_MANAGE}>
+                    <div className="mt-1.5 flex justify-end gap-1">
+                      <Button size="sm" variant="ghost" onClick={() => toggleStatus(item)}>
+                        {inactive ? t('activate') : t('deactivate')}
+                      </Button>
+                      <Button size="sm" variant="ghost" onClick={() => onDelete(item)}>
+                        {tc('delete')}
+                      </Button>
+                    </div>
+                  </Can>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
 
-      <div className="flex items-center justify-between border-t border-gray-200 px-4 py-2 text-sm">
+      <div className="flex items-center justify-between border-t border-line px-4 py-2 text-sm">
         <span className="text-gray-500">
           {t('page', { page })}
           {isFetching ? ' …' : ''}

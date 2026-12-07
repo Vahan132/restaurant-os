@@ -106,7 +106,7 @@ export function AuditFilters({
           <span className="mr-1">{t('from')}</span>
           <input
             type="date"
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={values.fromYmd}
             max={values.toYmd || undefined}
             onChange={(e) => onChange({ preset: 'custom', fromYmd: e.target.value })}
@@ -116,7 +116,7 @@ export function AuditFilters({
           <span className="mr-1">{t('to')}</span>
           <input
             type="date"
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={values.toYmd}
             min={values.fromYmd || undefined}
             onChange={(e) => onChange({ preset: 'custom', toYmd: e.target.value })}
@@ -129,7 +129,7 @@ export function AuditFilters({
         <label className="text-xs text-gray-600">
           <span className="mr-1 block">{t('employee')}</span>
           <select
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={values.actorId}
             disabled={!canListUsers}
             onChange={(e) => onChange({ actorId: e.target.value })}
@@ -146,7 +146,7 @@ export function AuditFilters({
         <label className="text-xs text-gray-600">
           <span className="mr-1 block">{t('branch')}</span>
           <select
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={values.branchId}
             onChange={(e) => onChange({ branchId: e.target.value })}
           >
@@ -162,11 +162,9 @@ export function AuditFilters({
         <label className="text-xs text-gray-600">
           <span className="mr-1 block">{t('role')}</span>
           <select
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={values.role}
-            onChange={(e) =>
-              onChange({ role: e.target.value as AuditFilterValues['role'] })
-            }
+            onChange={(e) => onChange({ role: e.target.value as AuditFilterValues['role'] })}
           >
             <option value="">{t('allRoles')}</option>
             {ROLES.map((code) => (
@@ -180,11 +178,9 @@ export function AuditFilters({
         <label className="text-xs text-gray-600">
           <span className="mr-1 block">{t('action')}</span>
           <select
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={values.action}
-            onChange={(e) =>
-              onChange({ action: e.target.value as AuditFilterValues['action'] })
-            }
+            onChange={(e) => onChange({ action: e.target.value as AuditFilterValues['action'] })}
           >
             <option value="">{t('allActions')}</option>
             {ACTIONS.map((code) => (
@@ -201,7 +197,7 @@ export function AuditFilters({
         <label className="text-xs text-gray-600">
           <span className="mr-1 block">{t('entityType')}</span>
           <input
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={values.entityType}
             onChange={(e) => onChange({ entityType: e.target.value })}
           />
@@ -209,7 +205,7 @@ export function AuditFilters({
         <label className="text-xs text-gray-600">
           <span className="mr-1 block">{t('entityId')}</span>
           <input
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={values.entityId}
             onChange={(e) => onChange({ entityId: e.target.value })}
           />

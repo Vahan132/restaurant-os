@@ -252,7 +252,7 @@ export function ProductSalesReport({
             onChange={(e) => setSearch(e.target.value)}
           />
           <select
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={category}
             onChange={(e) => setCategory(e.target.value)}
           >

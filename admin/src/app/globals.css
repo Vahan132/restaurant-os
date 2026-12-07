@@ -4,6 +4,11 @@
 
 :root {
   color-scheme: light;
+  /* NAV-2 fonts (see layout.tsx imports). */
+  --font-inter: 'Inter Variable';
+  --font-archivo: 'Archivo Variable';
+  --font-armenian: 'Noto Sans Armenian Variable';
+  --font-mono: 'IBM Plex Mono';
 }
 
 html,
@@ -12,7 +17,11 @@ body {
 }
 
 body {
-  @apply bg-gray-50 text-gray-900 antialiased;
+  @apply bg-canvas font-sans text-ink antialiased;
+}
+
+h1 {
+  @apply font-display tracking-tight;
 }
 
 /* Print isolation for the QR codes print grid: hide admin chrome, show only

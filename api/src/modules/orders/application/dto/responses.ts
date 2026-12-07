@@ -112,6 +112,14 @@ export class OrderResponse {
     description: 'FISCAL-1b: fatal fiscal error code (staff-only); null when none.',
   })
   fiscalError!: string | null;
+  @ApiPropertyOptional({ description: 'ORDERS-UI-1: when the check was opened (ISO).' })
+  createdAt!: string;
+  @ApiPropertyOptional({
+    nullable: true,
+    type: String,
+    description: 'ORDERS-UI-1: when the check was closed (ISO); null while open.',
+  })
+  closedAt!: string | null;
 
   static from(o: Order): OrderResponse {
     return {
@@ -140,6 +148,8 @@ export class OrderResponse {
       payments: o.payments.map(PaymentResponse.from),
       fiscalStatus: o.fiscalStatus(),
       fiscalError: o.fiscalError,
+      createdAt: o.createdAt.toISOString(),
+      closedAt: o.closedAt ? o.closedAt.toISOString() : null,
     };
   }
 }

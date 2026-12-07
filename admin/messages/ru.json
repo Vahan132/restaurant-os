@@ -74,7 +74,46 @@
     "menuFiscalCodes": "Фискальные коды",
     "staffPins": "PIN сотрудников",
     "tablesEntertainment": "Комнаты и станции",
-    "tablesMixed": "Столы и комнаты"
+    "tablesMixed": "Столы и комнаты",
+    "sections": {
+      "home": "Главная",
+      "service": "Обслуживание",
+      "menu": "Меню",
+      "inventory": "Склад",
+      "reports": "Отчёты",
+      "setup": "Настройка"
+    },
+    "groups": {
+      "live": "Сейчас",
+      "guests": "Гости",
+      "menu": "Меню",
+      "cost": "Себестоимость",
+      "everyDay": "Каждый день",
+      "purchasing": "Закупки",
+      "kitchen": "Кухня",
+      "catalog": "Справочники",
+      "reports": "Отчёты",
+      "restaurant": "Ресторан",
+      "people": "Сотрудники",
+      "hardware": "Оборудование",
+      "money": "Оплата",
+      "data": "Данные"
+    },
+    "salesReports": "Продажи",
+    "stockReports": "Складские отчёты",
+    "restaurantSettings": "Настройки ресторана",
+    "payments": "Оплаты",
+    "fiscalHdm": "Фискализация (ККМ)",
+    "sectionsLabel": "Разделы",
+    "needsCloud": "Нужен интернет — недоступно на хабе",
+    "searchLabel": "Поиск",
+    "searchPlaceholder": "Поиск страниц",
+    "searchEmpty": "Ничего не найдено по «{q}».",
+    "pinPage": "Закрепить на главной",
+    "unpinPage": "Открепить с главной",
+    "onHub": "На хабе, офлайн",
+    "pinned": "Закреплённые",
+    "pinnedEmpty": "Закрепляйте страницы из бокового меню или через Ctrl K."
   },
   "topbar": {
     "userMenu": "Аккаунт",
@@ -259,7 +298,9 @@
     "depGoToSettings": "Добавьте их в Настройки → ККМ (фискал) → Отделы",
     "depBulkLabel": "У {count} блюд нет отдела — назначить всем:",
     "depBulkApply": "Назначить",
-    "depBulkDone": "Отдел назначен {count} блюдам"
+    "depBulkDone": "Отдел назначен {count} блюдам",
+    "onStopList": "В стоп-листе",
+    "availableSwitch": "{name} в продаже"
   },
   "tables": {
     "title": "Столы",
@@ -445,7 +486,8 @@
         "seatCapacity": "Места / вместимость",
         "seats": "мест"
       }
-    }
+    },
+    "busyOf": "занято {busy} из {total}"
   },
   "users": {
     "title": "Пользователи и роли",
@@ -885,7 +927,9 @@
     "devDone": "Готово",
     "revoke": "Отозвать",
     "confirmRevoke": "Отозвать это устройство? Приложение-компаньон перестанет отправлять данные.",
-    "noDevices": "Устройства не подключены."
+    "noDevices": "Устройства не подключены.",
+    "daySummary": "{count, plural, one {# бронь} few {# брони} other {# броней}}, {guests, plural, one {# гость} few {# гостя} other {# гостей}}",
+    "guestsCount": "{count, plural, one {# гость} few {# гостя} other {# гостей}}"
   },
   "reports": {
     "title": "Отчёты",
@@ -913,7 +957,11 @@
       "avgOrderValue": "Средний чек",
       "totalDiscounts": "Всего скидок",
       "cancelledCount": "Отменённые заказы",
-      "cancelledValue": "Сумма отмен"
+      "cancelledValue": "Сумма отмен",
+      "vsPrevious": "{pct}% к прошлому периоду",
+      "headlineUp": "Выручка выросла на {pct}% к {days, plural, one {предыдущему дню} other {предыдущим # дням}}",
+      "headlineDown": "Выручка снизилась на {pct}% к {days, plural, one {предыдущему дню} other {предыдущим # дням}}",
+      "headlineNoCompare": "{amount} за {days, plural, one {# день} few {# дня} other {# дней}}"
     },
     "timeseries": {
       "title": "Выручка по времени",
@@ -1975,7 +2023,23 @@
     "bulkConfirmAll": "Добавить все {count} позиций каталога, подходящих под текущий поиск и категорию, в инвентарь этого филиала?",
     "bulkConfirmNote": "Каждая позиция получит единицу измерения из каталога. Позиции, уже имеющиеся в инвентаре, будут пропущены. Единицы, категории и артикулы можно изменить позже.",
     "bulkAdopting": "Добавление…",
-    "bulkAdoptDone": "Добавлено позиций: {adopted} (пропущено: {skipped})."
+    "bulkAdoptDone": "Добавлено позиций: {adopted} (пропущено: {skipped}).",
+    "stockSubtitle": "Что есть сейчас и что заканчивается.",
+    "receiveGoods": "Принять товар",
+    "kpiOut": "Закончилось",
+    "kpiBelow": "Ниже минимума",
+    "kpiShowingLow": "Показаны только они",
+    "kpiTapToShow": "Нажмите, чтобы показать только их",
+    "kpiFirstOut": "Закончатся первыми",
+    "colAgainstMin": "К минимуму",
+    "noMinimum": "Минимум не задан",
+    "minimumIs": "минимум {qty}",
+    "stockState": {
+      "out": "Нет",
+      "low": "Мало",
+      "fine": "Норма",
+      "noMin": "—"
+    }
   },
   "branch": {
     "label": "Филиал",
@@ -2551,5 +2615,121 @@
   "features": {
     "offTitle": "Не входит в ваш тариф",
     "offBody": "Этот раздел отключён для вашего аккаунта. Чтобы включить, обратитесь в поддержку ArtRestOS."
+  },
+  "home": {
+    "morning": "Доброе утро",
+    "afternoon": "Добрый день",
+    "evening": "Добрый вечер",
+    "titleToday": "Сегодня",
+    "titleAhead": "Выручка выше, чем в прошлый {weekday}, на {pct}%",
+    "titleBehind": "Выручка ниже, чем в прошлый {weekday}, на {pct}%",
+    "liveLabel": "Сейчас",
+    "revenueSoFar": "Выручка за сегодня, {branch}",
+    "against": "против {amount} к этому часу в прошлый {weekday}",
+    "checks": "Закрытые чеки",
+    "avgCheck": "Средний чек",
+    "byHour": "По часам",
+    "today": "Сегодня",
+    "lastWeekday": "Прошлый {weekday}",
+    "now": "Сейчас, {amount}",
+    "chartLabel": "Выручка по часам: сегодня и прошлый {weekday}",
+    "chartNeedsReports": "Для графика по часам нужно право на отчёты.",
+    "needsAttention": "Требует внимания",
+    "allClear": "В {branch} всё в порядке.",
+    "quickActions": "Быстрые действия",
+    "quick": {
+      "stopDish": "Поставить на стоп",
+      "receive": "Принять товар",
+      "booking": "Новая бронь",
+      "closeDay": "Закрыть день"
+    },
+    "bellLabel": "Требует внимания, {count}",
+    "seeHome": "Открыть главную",
+    "nothingWaiting": "Ничего не ждёт.",
+    "attention": {
+      "hubsOffline": "{count, plural, one {# хаб офлайн} few {# хаба офлайн} other {# хабов офлайн}}",
+      "hubsOfflineDetail": "{names}. Кассы работают через хаб, продажи синхронизируются после подключения.",
+      "stockOut": "{out} закончилось, {low} заканчивается",
+      "stockLow": "{count, plural, one {# позиция ниже минимума} few {# позиции ниже минимума} other {# позиций ниже минимума}}",
+      "pinsLocked": "{count, plural, one {# PIN заблокирован} few {# PIN заблокированы} other {# PIN заблокированы}}",
+      "bookingsPending": "{count, plural, one {# бронь ждёт подтверждения} few {# брони ждут подтверждения} other {# броней ждут подтверждения}}",
+      "bookingsPendingDetail": "Подтвердите или предложите другое время.",
+      "missedCalls": "{count, plural, one {# пропущенный звонок} few {# пропущенных звонка} other {# пропущенных звонков}}",
+      "missedCallsDetail": "Перезвоните или создайте бронь.",
+      "stopList": "{count, plural, one {# блюдо в стоп-листе} few {# блюда в стоп-листе} other {# блюд в стоп-листе}}"
+    },
+    "titleLevel": "Выручка на уровне прошлого {weekday}"
+  },
+  "ordersPage": {
+    "subtitle": "Все чеки филиала. Оплата, перенос и отмена — на POS.",
+    "live": "Обновляется автоматически",
+    "noAccess": "У вас нет доступа к заказам.",
+    "openChecks": "Открытые чеки",
+    "openValue": "Сумма открытых чеков",
+    "longestOpen": "Дольше всех открыт",
+    "minutes": "{count} мин",
+    "show": "Показать",
+    "filter": {
+      "open": "Открытые",
+      "closed": "Закрытые",
+      "cancelled": "Отменённые",
+      "all": "Все"
+    },
+    "col": {
+      "check": "Чек",
+      "where": "Стол",
+      "opened": "Открыт",
+      "items": "Позиций",
+      "total": "Сумма",
+      "payment": "Оплата",
+      "status": "Статус"
+    },
+    "empty": {
+      "open": "Открытых чеков нет.",
+      "closed": "Закрытых чеков нет.",
+      "cancelled": "Отменённых чеков нет.",
+      "all": "Чеков пока нет."
+    },
+    "type": {
+      "DINE_IN": "В зале",
+      "TAKEAWAY": "С собой"
+    },
+    "status": {
+      "DRAFT": "Черновик",
+      "SENT_TO_KITCHEN": "На кухне",
+      "PREPARING": "Готовится",
+      "READY": "Готов",
+      "SERVED": "Подан",
+      "CLOSED": "Закрыт",
+      "CANCELLED": "Отменён"
+    },
+    "pay": {
+      "UNPAID": "Не оплачен",
+      "PARTIALLY_PAID": "Частично",
+      "PAID": "Оплачен"
+    },
+    "fiscal": {
+      "OK": "Фискальный чек напечатан",
+      "PENDING": "Фискальный чек ожидает",
+      "FAILED": "Ошибка фискального чека"
+    },
+    "method": {
+      "CASH": "Наличные",
+      "CARD": "Карта",
+      "BANK_TRANSFER": "Перевод",
+      "OTHER": "Другое"
+    },
+    "page": "Стр. {page}",
+    "previous": "Назад",
+    "next": "Вперёд",
+    "drawerTitle": "Чек #{number} · {where}",
+    "closed": "Закрыт",
+    "noItems": "Позиций нет.",
+    "subtotal": "Подытог",
+    "discount": "Скидка",
+    "service": "Обслуживание",
+    "total": "Итого",
+    "payments": "Оплаты",
+    "posHint": "Чтобы изменить чек, используйте POS."
   }
 }

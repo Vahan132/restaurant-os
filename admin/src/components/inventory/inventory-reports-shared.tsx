@@ -14,8 +14,7 @@ import { useBranchContext } from '@/lib/branch/use-branch-context';
  */
 export function useReportScope() {
   const { accessibleBranches, activeBranchId, hasMultiple } = useBranchContext();
-  const branchName = (id: string) =>
-    accessibleBranches.find((b) => b.id === id)?.name ?? id;
+  const branchName = (id: string) => accessibleBranches.find((b) => b.id === id)?.name ?? id;
   return {
     branches: accessibleBranches,
     activeBranchId,
@@ -51,7 +50,7 @@ export function FilterSelect({
     <label className="text-xs text-gray-600">
       <span className="mr-1 block">{label}</span>
       <select
-        className={`${inputClass} w-auto`}
+        className={`${inputClass} !w-auto`}
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
@@ -81,7 +80,7 @@ export function FilterDate({
       <span className="mr-1 block">{label}</span>
       <input
         type="date"
-        className={`${inputClass} w-auto`}
+        className={`${inputClass} !w-auto`}
         value={value}
         min={min}
         max={max}

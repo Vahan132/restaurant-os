@@ -49,7 +49,7 @@ export function RunsManager() {
 
       <div className="flex flex-wrap items-center gap-2">
         <select
-          className={`${inputClass} w-auto`}
+          className={`${inputClass} !w-auto`}
           value={processId}
           onChange={(e) => setProcessId(e.target.value)}
         >
@@ -64,7 +64,7 @@ export function RunsManager() {
           <span>{t('runFrom')}</span>
           <input
             type="date"
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={runFrom}
             onChange={(e) => setRunFrom(e.target.value)}
           />
@@ -73,7 +73,7 @@ export function RunsManager() {
           <span>{t('runTo')}</span>
           <input
             type="date"
-            className={`${inputClass} w-auto`}
+            className={`${inputClass} !w-auto`}
             value={runTo}
             onChange={(e) => setRunTo(e.target.value)}
           />
@@ -111,9 +111,13 @@ export function RunsManager() {
                     onClick={() => setDetailId(r.id)}
                   >
                     <td className="px-4 py-2 text-gray-700">{formatDateTime(r.runAt)}</td>
-                    <td className="px-4 py-2 font-medium text-gray-800">{processName(r.processId)}</td>
+                    <td className="px-4 py-2 font-medium text-gray-800">
+                      {processName(r.processId)}
+                    </td>
                     <td className="px-4 py-2 text-gray-600">×{r.multiplier}</td>
-                    <td className="px-4 py-2 text-gray-700">{formatMoney(r.totalCost_amount, currency)}</td>
+                    <td className="px-4 py-2 text-gray-700">
+                      {formatMoney(r.totalCost_amount, currency)}
+                    </td>
                     <td className="px-4 py-2">
                       {r.wentNegative && <Badge tone="amber">{t('wentNegativeBadge')}</Badge>}
                     </td>
@@ -133,9 +137,7 @@ export function RunsManager() {
         isFetching={isFetching}
       />
 
-      {detailId && (
-        <RunDetailDrawer runId={detailId} onClose={() => setDetailId(null)} />
-      )}
+      {detailId && <RunDetailDrawer runId={detailId} onClose={() => setDetailId(null)} />}
     </div>
   );
 }

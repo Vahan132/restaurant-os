@@ -114,7 +114,7 @@ export function ItemsManager() {
           onChange={(e) => setSearch(e.target.value)}
         />
         <select
-          className={`${inputClass} w-auto`}
+          className={`${inputClass} !w-auto`}
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
         >
@@ -126,7 +126,7 @@ export function ItemsManager() {
           ))}
         </select>
         <select
-          className={`${inputClass} w-auto`}
+          className={`${inputClass} !w-auto`}
           value={kind}
           onChange={(e) => setKind(e.target.value)}
         >
@@ -232,17 +232,10 @@ export function ItemsManager() {
       />
 
       {formOpen && (
-        <ItemFormModal
-          item={editing}
-          categories={categories}
-          onClose={() => setFormOpen(false)}
-        />
+        <ItemFormModal item={editing} categories={categories} onClose={() => setFormOpen(false)} />
       )}
       {consumptionItem && (
-        <ConsumptionLocationModal
-          item={consumptionItem}
-          onClose={() => setConsumptionItem(null)}
-        />
+        <ConsumptionLocationModal item={consumptionItem} onClose={() => setConsumptionItem(null)} />
       )}
       {browseOpen && (
         <CatalogBrowseDrawer categories={categories} onClose={() => setBrowseOpen(false)} />

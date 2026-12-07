@@ -85,9 +85,7 @@ export function PublicHoursEditor({
     <div className="space-y-1">
       {value.map((row) => (
         <div key={row.dayOfWeek} className="flex flex-wrap items-center gap-3 py-1">
-          <span className="w-24 shrink-0 text-sm text-gray-700">
-            {td(String(row.dayOfWeek))}
-          </span>
+          <span className="w-24 shrink-0 text-sm text-gray-700">{td(String(row.dayOfWeek))}</span>
           <div className="w-24">
             <Toggle
               label={t('hours.closed')}
@@ -100,7 +98,7 @@ export function PublicHoursEditor({
             <div className="flex items-center gap-2">
               <input
                 type="time"
-                className={`${inputClass} w-auto`}
+                className={`${inputClass} !w-auto`}
                 value={row.opensAt}
                 disabled={disabled}
                 onChange={(e) => update(row.dayOfWeek, { opensAt: e.target.value })}
@@ -109,7 +107,7 @@ export function PublicHoursEditor({
               <span className="text-gray-400">–</span>
               <input
                 type="time"
-                className={`${inputClass} w-auto`}
+                className={`${inputClass} !w-auto`}
                 value={row.closesAt}
                 disabled={disabled}
                 onChange={(e) => update(row.dayOfWeek, { closesAt: e.target.value })}
@@ -122,9 +120,7 @@ export function PublicHoursEditor({
           )}
         </div>
       ))}
-      {anyCrossMidnight && (
-        <p className="pt-1 text-xs text-gray-500">{t('hours.overnightNote')}</p>
-      )}
+      {anyCrossMidnight && <p className="pt-1 text-xs text-gray-500">{t('hours.overnightNote')}</p>}
     </div>
   );
 }

@@ -135,7 +135,7 @@ export function MenuCostingManager() {
           onChange={(e) => setSearch(e.target.value)}
         />
         <select
-          className={`${inputClass} w-auto`}
+          className={`${inputClass} !w-auto`}
           value={hasRecipe}
           onChange={(e) => setHasRecipe(e.target.value as HasRecipe)}
         >

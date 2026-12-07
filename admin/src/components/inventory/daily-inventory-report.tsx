@@ -23,11 +23,7 @@ import {
 } from '@/lib/inventory/units';
 import { getErrorMessage } from '@/lib/api-error';
 import { formatMoney } from '@/lib/money';
-import {
-  downloadXlsxTables,
-  fmtReportDate,
-  type XlsxColumn,
-} from '@/lib/reports/xlsx-export';
+import { downloadXlsxTables, fmtReportDate, type XlsxColumn } from '@/lib/reports/xlsx-export';
 import { useRestaurant } from '@/lib/restaurant/use-restaurant';
 import { toast } from '@/stores/toast';
 
@@ -189,9 +185,7 @@ export function DailyInventoryReport() {
           {
             sheetName: t('dailyXlsxSheet'),
             title: t('dailyXlsxTitle', { from: fmtReportDate(from), to: fmtReportDate(to) }),
-            infoLines: [
-              t('dailyXlsxPeriod', { from: fmtReportDate(from), to: fmtReportDate(to) }),
-            ],
+            infoLines: [t('dailyXlsxPeriod', { from: fmtReportDate(from), to: fmtReportDate(to) })],
             columns,
             rows,
             totalRow: [
@@ -234,7 +228,7 @@ export function DailyInventoryReport() {
             <span className="mr-1 block">{t('dailyFrom')}</span>
             <input
               type="date"
-              className={`${inputClass} w-auto`}
+              className={`${inputClass} !w-auto`}
               value={shownDate}
               max={endDate || undefined}
               onChange={(e) => {
@@ -247,7 +241,7 @@ export function DailyInventoryReport() {
             <span className="mr-1 block">{t('dailyTo')}</span>
             <input
               type="date"
-              className={`${inputClass} w-auto`}
+              className={`${inputClass} !w-auto`}
               value={shownEnd}
               min={shownDate || undefined}
               onChange={(e) => {
