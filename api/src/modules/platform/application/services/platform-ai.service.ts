@@ -7,6 +7,8 @@ import {
   AiConnection,
   AiProvider,
   isAiProvider,
+  modelHint,
+  pickTestModel,
 } from '../../infrastructure/ai/ai-providers';
 import { AiProviderKeysStore } from '../../infrastructure/ai/ai-provider-keys.store';
 import { GeminiClient, GeminiError } from '../../infrastructure/ai/gemini.client';
@@ -231,7 +233,16 @@ export class PlatformAiService {
   async testProvider(provider: AiProvider, model?: string): Promise<AiTestResponse> {
     const conn = await this.connection(provider);
     if (!conn) throw AiNotConfigured();
-    const useModel = model?.trim() || AI_PROVIDER_INFO[provider].defaultModel;
+    // List the key's models first: it proves the key works and lets the test
+    // use a model this endpoint really serves (proxies differ from the vendor).
+    let available: string[] = [];
+    let listError: string | null = null;
+    try {
+      available = await this.compat.listModels(conn);
+    } catch (err) {
+      listError = (err as Error).message;
+    }
+    const useModel = pickTestModel(provider, model, available);
     try {
       const res = await this.compat.chat(conn, {
         model: useModel,
@@ -242,7 +253,10 @@ export class PlatformAiService {
       await this.recordProviderTest(provider, true, null);
       return { ok: true, error: null, sample };
     } catch (err) {
-      const message = (err as Error).message;
+      let message = (err as Error).message;
+      if (available.length > 0 && !available.includes(useModel)) message += modelHint(available);
+      else if (available.length === 0 && listError && !/model/i.test(message))
+        message += ` (listing models also failed: ${listError})`;
       await this.recordProviderTest(provider, false, message);
       return { ok: false, error: message, sample: null };
     }

@@ -53,3 +53,52 @@ export interface AiConnection {
   apiKey: string;
   baseUrl: string;
 }
+
+/** Ids that are clearly not chat models (embeddings, audio, images…). */
+const NON_CHAT =
+  /(embed|whisper|tts|dall-e|image|moderation|audio|realtime|transcribe|search|computer-use|davinci|babbage|aqa|imagen|veo|rerank)/i;
+
+export function isChatModelId(id: string): boolean {
+  return !NON_CHAT.test(id);
+}
+
+/** Finds `want` in a provider's list, allowing `vendor/` prefixes and dated suffixes. */
+function findModel(available: string[], want: string): string | undefined {
+  const w = want.toLowerCase();
+  return (
+    available.find((a) => a.toLowerCase() === w) ??
+    available.find((a) => a.toLowerCase().endsWith(`/${w}`)) ??
+    available.find((a) => a.toLowerCase().replace(/^.*\//, '').startsWith(`${w}-`))
+  );
+}
+
+/**
+ * AI-2: the model a connection test should use. An explicit model always wins.
+ * Otherwise the default or a suggested model the key really offers, then any
+ * small chat model in the list (proxies such as OpenRouter name models their
+ * own way), and the built-in default only when the provider lists nothing.
+ */
+export function pickTestModel(
+  provider: AiProvider,
+  explicit: string | null | undefined,
+  available: string[],
+): string {
+  const asked = explicit?.trim();
+  if (asked) return asked;
+  const info = AI_PROVIDER_INFO[provider];
+  if (available.length === 0) return info.defaultModel;
+  for (const want of [info.defaultModel, ...info.suggestedModels]) {
+    const hit = findModel(available, want);
+    if (hit) return hit;
+  }
+  const chat = available.filter(isChatModelId);
+  return chat.find((m) => /(mini|flash|haiku|small|lite)/i.test(m)) ?? chat[0] ?? info.defaultModel;
+}
+
+/** A few chat model ids to suggest after a "model not found" failure. */
+export function modelHint(available: string[], max = 5): string {
+  const chat = available.filter(isChatModelId);
+  if (chat.length === 0) return '';
+  const shown = chat.slice(0, max).join(', ');
+  return ` This key offers ${chat.length} chat model${chat.length === 1 ? '' : 's'}, e.g. ${shown}.`;
+}
