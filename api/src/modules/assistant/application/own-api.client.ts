@@ -23,7 +23,8 @@ export class OwnApiError extends Error {
   }
 }
 
-type Query = Record<string, string | number | boolean | undefined | null>;
+export type Query = Record<string, string | number | boolean | undefined | null>;
+export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 const TIMEOUT_MS = 20_000;
 
@@ -45,11 +46,20 @@ export class OwnApiClient {
     return this.request<T>('PATCH', path, undefined, body);
   }
 
+  /**
+   * AI-3: any method, for the generic actions. Keeps the whole success body
+   * (so lists keep their pagination) and returns non-JSON bodies as text.
+   */
+  send(method: HttpMethod, path: string, query?: Query, body?: unknown): Promise<unknown> {
+    return this.request<unknown>(method, path, query, body, true);
+  }
+
   private async request<T>(
     method: string,
     path: string,
     query?: Query,
     body?: unknown,
+    keepEnvelope = false,
   ): Promise<T> {
     if (!path.startsWith('/') || path.includes('..') || path.startsWith('//')) {
       throw new OwnApiError('Bad internal path.', 400);
@@ -89,6 +99,7 @@ export class OwnApiClient {
         err?.code,
       );
     }
+    if (keepEnvelope) return (json === undefined ? text : json) as T;
     // Unwrap the success envelope like the apps do: { data } or { data, pagination }.
     if (json && typeof json === 'object' && 'data' in (json as object)) {
       return (json as { data: T }).data;

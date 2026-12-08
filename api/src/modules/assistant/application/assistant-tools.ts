@@ -1,3 +1,4 @@
+import { ACTION_TOOLS } from './action-tools';
 import { OwnApiClient } from './own-api.client';
 
 /** JSON Schema for a tool's arguments (what MCP and the model see). */
@@ -86,6 +87,59 @@ function list<T>(data: unknown): T[] {
   return [];
 }
 
+/** Fraction digits of a currency (AMD/USD/EUR → 2, JPY → 0). */
+function currencyDigits(currency: string): number {
+  try {
+    return (
+      new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions()
+        .maximumFractionDigits ?? 2
+    );
+  } catch {
+    return 2;
+  }
+}
+
+/** A price the user typed (350, 1 250.50, "350 AMD") → minor units, or null. */
+export function toMinor(value: unknown, currency: string): number | null {
+  const cleaned = typeof value === 'string' ? value.replace(/[^\d.,]/g, '').replace(',', '.') : '';
+  const n = typeof value === 'number' ? value : /\d/.test(cleaned) ? Number(cleaned) : NaN;
+  if (!Number.isFinite(n) || n < 0 || n > 100_000_000) return null;
+  return Math.round(n * 10 ** currencyDigits(currency));
+}
+
+const MAX_NEW_ITEMS = 40;
+const STATIONS = ['KITCHEN', 'BAR', 'DESSERT', 'OTHER'];
+
+interface NewItem {
+  name: string;
+  nameHy?: string;
+  nameRu?: string;
+  nameEn?: string;
+  priceMinor: number | null;
+}
+
+/** Validates add_menu_items input the same way for the preview and the run. */
+function parseNewItems(a: Record<string, unknown>, currency: string): NewItem[] {
+  const raw = Array.isArray(a.items) ? a.items.slice(0, MAX_NEW_ITEMS) : [];
+  const out: NewItem[] = [];
+  for (const r of raw) {
+    if (!r || typeof r !== 'object') continue;
+    const o = r as Record<string, unknown>;
+    const name = str(o.name, 120);
+    if (!name) continue;
+    const opt = (v: unknown) => str(v, 120) || undefined;
+    out.push({
+      name,
+      nameHy: opt(o.nameHy),
+      nameRu: opt(o.nameRu),
+      nameEn: opt(o.nameEn),
+      priceMinor: toMinor(o.price, currency),
+    });
+  }
+  if (out.length === 0) throw new Error('No valid items: each item needs a name.');
+  return out;
+}
+
 /* ───────────────────────── response shapes (subset) ───────────────────────── */
 
 interface Dashboard {
@@ -154,6 +208,11 @@ interface MenuItem {
   name: string;
   priceAmount: number;
   availability: string;
+  status: string;
+}
+interface Category {
+  id: string;
+  name: string;
   status: string;
 }
 interface Reservation {
@@ -468,6 +527,17 @@ export const ASSISTANT_TOOLS: AssistantTool[] = [
     },
   },
   {
+    name: 'list_menu_categories',
+    kind: 'read',
+    description:
+      'Menu categories of this branch with their ids (needed to add dishes to an existing category).',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    async run(_a, env) {
+      const rows = list<Category>(await env.api.get('/menu/categories', { includeInactive: true }));
+      return rows.map((c) => ({ id: c.id, name: c.name, active: c.status === 'ACTIVE' }));
+    },
+  },
+  {
     name: 'list_reservations',
     kind: 'read',
     description:
@@ -575,6 +645,122 @@ export const ASSISTANT_TOOLS: AssistantTool[] = [
     },
   },
   {
+    name: 'add_menu_items',
+    kind: 'write',
+    description:
+      'Add new dishes or drinks to the menu, many at once, with prices. Use an existing category (categoryId from list_menu_categories) or create one (newCategoryName). ' +
+      `Up to ${MAX_NEW_ITEMS} items. Keep each name exactly as the user wrote it, including size (e.g. "Cola 0,5"); ` +
+      'fill nameHy/nameRu/nameEn only when the user gives or asks for translations. price is in the menu currency as the user wrote it (350 means 350). ' +
+      'Check find_dishes first so you do not add a dish that already exists. The user must confirm.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        categoryId: { type: 'string', maxLength: 64 },
+        newCategoryName: { type: 'string', maxLength: 80 },
+        station: {
+          type: 'string',
+          enum: STATIONS,
+          description: 'Where it is prepared. Drinks: BAR.',
+        },
+        items: {
+          type: 'array',
+          maxItems: MAX_NEW_ITEMS,
+          items: {
+            type: 'object',
+            properties: {
+              name: { type: 'string', maxLength: 120 },
+              nameHy: { type: 'string', maxLength: 120 },
+              nameRu: { type: 'string', maxLength: 120 },
+              nameEn: { type: 'string', maxLength: 120 },
+              price: { type: 'number', minimum: 0 },
+            },
+            required: ['name', 'price'],
+            additionalProperties: false,
+          },
+        },
+      },
+      required: ['items'],
+      additionalProperties: false,
+    },
+    async preview(a, env) {
+      const items = parseNewItems(a, env.currency);
+      const station = STATIONS.includes(String(a.station)) ? String(a.station) : 'KITCHEN';
+      let where: string;
+      const newName = str(a.newCategoryName, 80);
+      if (a.categoryId) {
+        const cats = list<Category>(
+          await env.api.get('/menu/categories', { includeInactive: true }),
+        );
+        const cat = cats.find((c) => c.id === a.categoryId);
+        if (!cat) throw new Error('Unknown categoryId: call list_menu_categories first.');
+        where = `in "${cat.name}"`;
+      } else if (newName) {
+        where = `in a new category "${newName}"`;
+      } else {
+        throw new Error('Give categoryId or newCategoryName.');
+      }
+      const lines = items.map(
+        (i) =>
+          `${i.name} — ${i.priceMinor === null ? 'no price' : money(i.priceMinor, env.currency)}`,
+      );
+      return {
+        title: `Add ${items.length} item${items.length === 1 ? '' : 's'} ${where}`,
+        details: [
+          ...lines,
+          `Station: ${station.toLowerCase()}. They go on sale right away on every POS and in the guest app.`,
+        ],
+      };
+    },
+    async run(a, env) {
+      const items = parseNewItems(a, env.currency);
+      const station = STATIONS.includes(String(a.station)) ? String(a.station) : 'KITCHEN';
+      let categoryId = str(a.categoryId, 64);
+      if (!categoryId) {
+        const created = await env.api.post<Category>('/menu/categories', {
+          name: str(a.newCategoryName, 80),
+        });
+        categoryId = created.id;
+      }
+      const added: string[] = [];
+      const failed: { name: string; error: string }[] = [];
+      const noPrice: string[] = [];
+      for (const i of items) {
+        let id: string;
+        try {
+          const created = await env.api.post<MenuItem>('/menu/items', {
+            name: i.name,
+            categoryId,
+            preparationStation: station,
+            ...(i.nameHy ? { nameHy: i.nameHy } : {}),
+            ...(i.nameRu ? { nameRu: i.nameRu } : {}),
+            ...(i.nameEn ? { nameEn: i.nameEn } : {}),
+          });
+          id = created.id;
+        } catch (err) {
+          failed.push({ name: i.name, error: (err as Error).message });
+          continue;
+        }
+        added.push(i.name);
+        if (i.priceMinor !== null && i.priceMinor > 0) {
+          try {
+            await env.api.patch(`/menu/items/${encodeURIComponent(id)}/price`, {
+              priceAmount: i.priceMinor,
+            });
+          } catch (err) {
+            noPrice.push(`${i.name} (${(err as Error).message})`);
+          }
+        }
+      }
+      return {
+        ok: failed.length === 0 && noPrice.length === 0,
+        categoryId,
+        added: added.length,
+        failed,
+        addedWithoutPrice: noPrice,
+      };
+    },
+  },
+  {
     name: 'confirm_reservation',
     kind: 'write',
     description:
@@ -626,6 +812,8 @@ export const ASSISTANT_TOOLS: AssistantTool[] = [
       return { ok: true, userId: a.userId, locked: false };
     },
   },
+  // AI-3: everything else the admin can do, through the action catalog.
+  ...ACTION_TOOLS,
 ];
 
 export const toolByName = (name: string): AssistantTool | undefined =>

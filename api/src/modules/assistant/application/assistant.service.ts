@@ -18,7 +18,8 @@ import { openRestaurantMcp, resultText } from './restaurant-mcp';
 import { sanitizeHistory, ChatMessage } from './chat-history';
 
 /** Model round-trips per user message (tool calls → answer). */
-const MAX_STEPS = 6;
+// AI-3: find → describe → look up ids → change needs a few more steps.
+const MAX_STEPS = 10;
 
 const LANGUAGES: Record<string, string> = { en: 'English', hy: 'Armenian', ru: 'Russian' };
 
@@ -375,7 +376,10 @@ export class AssistantService {
       '- One change at a time. Look up ids with the read tools first.',
       '- For "yesterday", "this week", "last month" work out the dates from today. Weeks start on Monday.',
       '- Be brief: one or two sentences, or a short list. Lead with the answer.',
-      '- If no tool covers the request, say so and name the admin page that does it.',
+      '- Prefer the specific tools. For anything else the admin can do, use find_actions, then describe_action, then run_read_action or run_change_action. Search before saying something cannot be done.',
+      '- Results of run_read_action and run_change_action are raw API data: money fields such as priceAmount or totalAmount are integers in minor units (for AMD divide by 100), and times are UTC unless the field says otherwise.',
+      '- For many similar changes (a list of dishes, prices or tables), put them all in one run_change_action with several calls, or one add_menu_items, so the user confirms once.',
+      '- If even find_actions has nothing, say so and name the admin page that does it.',
       `- Answer in ${language}.`,
     ].join('\n');
   }

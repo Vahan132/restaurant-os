@@ -2734,19 +2734,20 @@
   },
   "assistant": {
     "title": "AI assistant",
-    "subtitle": "Ask about sales, stock, orders and bookings",
+    "subtitle": "Ask anything or tell it what to change",
     "close": "Close assistant",
     "newChat": "New chat",
     "hello": "{name, select, empty {Hi! What do you want to know?} other {Hi {name}! What do you want to know?}}",
-    "intro": "I read this branch’s data with your permissions. Before I change anything, I show you the change and wait for your Confirm.",
+    "intro": "I can read and do everything in this admin that you can, with your permissions. Before any change I show it to you and wait for your Confirm.",
     "suggest": {
       "today": "How are we doing today?",
       "lowStock": "What is running out in stock?",
       "bookings": "Which bookings need confirming?",
-      "topWeek": "What were the best dishes this week?"
+      "topWeek": "What were the best dishes this week?",
+      "addMenu": "Add drinks or dishes to the menu"
     },
     "thinking": "Thinking…",
-    "placeholder": "Ask about sales, stock, orders, bookings",
+    "placeholder": "Ask, or tell me what to add or change",
     "confirmFirst": "Confirm or cancel the change first",
     "send": "Send",
     "footer": "{used} of {limit} messages this month · AI can be wrong, check important numbers.",
@@ -2769,7 +2770,11 @@
       "find_dishes": "the menu",
       "list_reservations": "bookings",
       "list_tables": "tables",
-      "list_staff_pins": "staff PINs"
+      "list_staff_pins": "staff PINs",
+      "list_menu_categories": "menu categories",
+      "find_actions": "admin actions",
+      "describe_action": "action details",
+      "run_read_action": "admin data"
     },
     "changeLabel": "Change to confirm",
     "confirm": "Confirm",

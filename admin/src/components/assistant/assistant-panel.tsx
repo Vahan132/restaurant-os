@@ -17,12 +17,13 @@ import {
 import { useAuthStore } from '@/stores/auth';
 import { useActiveBranchStore } from '@/stores/active-branch';
 
-const SUGGESTIONS = ['today', 'lowStock', 'bookings', 'topWeek'] as const;
+const SUGGESTIONS = ['today', 'lowStock', 'bookings', 'topWeek', 'addMenu'] as const;
 const SUGGESTION_ICON = {
   today: 'chart',
   lowStock: 'box',
   bookings: 'calendar',
   topWeek: 'tag',
+  addMenu: 'book',
 } as const;
 /** Tools with a friendly name in messages `assistant.tool.*`. */
 const NAMED_TOOLS = new Set([
@@ -38,6 +39,10 @@ const NAMED_TOOLS = new Set([
   'list_reservations',
   'list_tables',
   'list_staff_pins',
+  'list_menu_categories',
+  'find_actions',
+  'describe_action',
+  'run_read_action',
 ]);
 
 /** The panel's text answer from one turn's new messages. */
