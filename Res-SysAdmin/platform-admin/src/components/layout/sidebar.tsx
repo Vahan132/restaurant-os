@@ -19,7 +19,7 @@ const NAV = [
   { href: "/attributes", label: "Attributes" },
   { href: "/catalog", label: "Catalog" },
   { href: "/content", label: "Content" },
-  { href: "/ai", label: "AI & translation" },
+  { href: "/ai", label: "AI" },
   { href: "/mailbox", label: "Mailbox" },
   { href: "/email", label: "Email" },
   { href: "/team", label: "Team" },

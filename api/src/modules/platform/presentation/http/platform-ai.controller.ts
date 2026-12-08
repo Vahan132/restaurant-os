@@ -4,6 +4,7 @@ import {
   Controller,
   Get,
   HttpCode,
+  Param,
   Post,
   Put,
   UseGuards,
@@ -11,15 +12,23 @@ import {
 import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Public } from '../../../../shared/auth/public.decorator';
 import {
+  AiModelsResponse,
   AiSettingsResponse,
   AiTestResponse,
+  TestAiProviderDto,
+  UpdateAiProviderDto,
   TranslateTextsDto,
   TranslateTextsResponse,
   UpdateAiSettingsDto,
 } from '../../application/dto/ai-settings.dto';
 import { PlatformAiService } from '../../application/services/platform-ai.service';
+import { AiProvider, isAiProvider } from '../../infrastructure/ai/ai-providers';
 import { PlatformAuthGuard } from '../platform-auth.guard';
-import { PlatformAnyOf, PlatformAuthenticated, PlatformSection } from '../platform-access.decorator';
+import {
+  PlatformAnyOf,
+  PlatformAuthenticated,
+  PlatformSection,
+} from '../platform-access.decorator';
 
 const MAX_TEXTS = 100;
 const MAX_CHARS = 60_000;
@@ -62,6 +71,38 @@ export class PlatformAiController {
     return this.service.test();
   }
 
+  // ── AI-2: provider connections (OpenAI, Claude, Gemini) ──
+
+  @Put('providers/:provider')
+  @ApiOperation({
+    summary: 'Save, replace or remove a provider key / base URL (key is write-only).',
+  })
+  @ApiOkResponse({ type: AiSettingsResponse })
+  updateProvider(
+    @Param('provider') provider: string,
+    @Body() dto: UpdateAiProviderDto,
+  ): Promise<AiSettingsResponse> {
+    return this.service.updateProvider(parseProvider(provider), dto);
+  }
+
+  @Post('providers/:provider/test')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'Send one short message to the provider with the given model.' })
+  @ApiOkResponse({ type: AiTestResponse })
+  testProvider(
+    @Param('provider') provider: string,
+    @Body() dto: TestAiProviderDto,
+  ): Promise<AiTestResponse> {
+    return this.service.testProvider(parseProvider(provider), dto.model);
+  }
+
+  @Get('providers/:provider/models')
+  @ApiOperation({ summary: 'Model ids the saved key can use (as the provider lists them).' })
+  @ApiOkResponse({ type: AiModelsResponse })
+  models(@Param('provider') provider: string): Promise<AiModelsResponse> {
+    return this.service.listModels(parseProvider(provider));
+  }
+
   @PlatformAnyOf('content.manage', 'attributes.manage', 'catalog.manage', 'ai.manage')
   @Post('translate')
   @HttpCode(200)
@@ -102,4 +143,12 @@ export class PlatformAiController {
       })),
     );
   }
+}
+
+function parseProvider(raw: string): AiProvider {
+  const p = raw.toUpperCase();
+  if (!isAiProvider(p)) {
+    throw new BadRequestException({ code: 'VALIDATION_ERROR', message: 'Unknown AI provider.' });
+  }
+  return p;
 }

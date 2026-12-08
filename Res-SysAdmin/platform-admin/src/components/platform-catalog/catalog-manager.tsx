@@ -272,7 +272,7 @@ export function CatalogManager() {
               variant="secondary"
               disabled={!selected.size || !aiReady || bulkBusy}
               loading={bulkBusy}
-              title={aiReady ? undefined : "Connect Gemini in AI & translation first"}
+              title={aiReady ? undefined : "Set up translation in Platform Admin → AI first"}
               onClick={() => setBulk({ replace: false })}
             >
               ✨ Translate selected from EN
@@ -425,7 +425,7 @@ export function CatalogManager() {
       {bulk ? (
         <ConfirmDialog
           open
-          title={`Translate ${selected.size} item(s) with Gemini?`}
+          title={`Translate ${selected.size} item(s) with AI?`}
           message={
             <div className="space-y-3">
               <p>Their English names are translated into Russian and Armenian and saved.</p>

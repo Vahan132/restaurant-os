@@ -17,6 +17,11 @@ describe('resolveFeatures (FEATURES-1)', () => {
     expect(on).toContain('RESERVATIONS');
     expect(on).not.toContain('AUDIT_LOG');
   });
+  it('opt-in features stay off without a plan, unless overridden (AI-2)', () => {
+    expect(resolveFeatures(null, {})).not.toContain('AI_ASSISTANT');
+    expect(resolveFeatures(null, { AI_ASSISTANT: true })).toContain('AI_ASSISTANT');
+    expect(resolveFeatures(['AI_ASSISTANT'], {})).toContain('AI_ASSISTANT');
+  });
   it('ignores unknown codes and non-boolean values in stored overrides', () => {
     expect(parseOverrides({ KDS: false, NOPE: true, ROOMS: 'yes' })).toEqual({ KDS: false });
   });

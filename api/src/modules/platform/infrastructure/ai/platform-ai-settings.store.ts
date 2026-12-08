@@ -24,6 +24,13 @@ export interface PlatformAiSettingsStatus {
   lastTestOk: boolean | null;
   lastTestError: string | null;
   updatedAt: Date | null;
+  /** AI-2: which provider/model does each job. */
+  translationProvider: string;
+  translationModel: string | null;
+  assistantEnabled: boolean;
+  assistantProvider: string;
+  assistantModel: string | null;
+  assistantMonthlyLimit: number;
 }
 
 /** Decrypted settings — in-process only, never on an HTTP response. */
@@ -40,6 +47,13 @@ export interface UpsertPlatformAiSettingsInput {
   apiKey?: string | null;
   /** true removes the stored key. */
   clearApiKey?: boolean;
+  // AI-2
+  translationProvider?: string;
+  translationModel?: string | null;
+  assistantEnabled?: boolean;
+  assistantProvider?: string;
+  assistantModel?: string | null;
+  assistantMonthlyLimit?: number;
 }
 
 /**
@@ -68,6 +82,12 @@ export class PlatformAiSettingsStore {
       lastTestOk: row?.lastTestOk ?? null,
       lastTestError: row?.lastTestError ?? null,
       updatedAt: row?.updatedAt ?? null,
+      translationProvider: row?.translationProvider ?? 'GEMINI',
+      translationModel: row?.translationModel ?? null,
+      assistantEnabled: row?.assistantEnabled ?? false,
+      assistantProvider: row?.assistantProvider ?? 'ANTHROPIC',
+      assistantModel: row?.assistantModel ?? null,
+      assistantMonthlyLimit: row?.assistantMonthlyLimit ?? 300,
     };
   }
 
@@ -75,6 +95,16 @@ export class PlatformAiSettingsStore {
     const data: Record<string, unknown> = {};
     if (input.enabled !== undefined) data.enabled = input.enabled;
     if (input.model !== undefined) data.model = input.model.trim() || DEFAULT_GEMINI_MODEL;
+    if (input.translationProvider !== undefined)
+      data.translationProvider = input.translationProvider;
+    if (input.translationModel !== undefined)
+      data.translationModel = input.translationModel?.trim() || null;
+    if (input.assistantEnabled !== undefined) data.assistantEnabled = input.assistantEnabled;
+    if (input.assistantProvider !== undefined) data.assistantProvider = input.assistantProvider;
+    if (input.assistantModel !== undefined)
+      data.assistantModel = input.assistantModel?.trim() || null;
+    if (input.assistantMonthlyLimit !== undefined)
+      data.assistantMonthlyLimit = input.assistantMonthlyLimit;
 
     const newKey = input.apiKey?.trim();
     if (input.clearApiKey) {

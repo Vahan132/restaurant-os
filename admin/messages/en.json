@@ -2731,5 +2731,53 @@
     "total": "Total",
     "payments": "Payments",
     "posHint": "To change this check, use the POS."
+  },
+  "assistant": {
+    "title": "AI assistant",
+    "subtitle": "Ask about sales, stock, orders and bookings",
+    "close": "Close assistant",
+    "newChat": "New chat",
+    "hello": "{name, select, empty {Hi! What do you want to know?} other {Hi {name}! What do you want to know?}}",
+    "intro": "I read this branch’s data with your permissions. Before I change anything, I show you the change and wait for your Confirm.",
+    "suggest": {
+      "today": "How are we doing today?",
+      "lowStock": "What is running out in stock?",
+      "bookings": "Which bookings need confirming?",
+      "topWeek": "What were the best dishes this week?"
+    },
+    "thinking": "Thinking…",
+    "placeholder": "Ask about sales, stock, orders, bookings",
+    "confirmFirst": "Confirm or cancel the change first",
+    "send": "Send",
+    "footer": "{used} of {limit} messages this month · AI can be wrong, check important numbers.",
+    "unavailable": {
+      "FEATURE_OFF": "The AI assistant is not switched on for this account.",
+      "PLATFORM_OFF": "The AI assistant is turned off on the platform.",
+      "NO_KEY": "The AI assistant is not connected to an AI provider yet.",
+      "LIMIT_REACHED": "This account has used all {limit} assistant messages for this month."
+    },
+    "lookedAt": "Looked at: {list}",
+    "tool": {
+      "get_today": "today’s figures",
+      "get_sales_summary": "sales totals",
+      "get_sales_over_time": "sales over time",
+      "get_top_dishes": "best-selling dishes",
+      "list_open_orders": "open checks",
+      "get_check": "a check",
+      "list_low_stock": "low stock",
+      "search_stock": "stock",
+      "find_dishes": "the menu",
+      "list_reservations": "bookings",
+      "list_tables": "tables",
+      "list_staff_pins": "staff PINs"
+    },
+    "changeLabel": "Change to confirm",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "changeState": {
+      "done": "Done",
+      "failed": "Failed",
+      "declined": "Cancelled"
+    }
   }
 }

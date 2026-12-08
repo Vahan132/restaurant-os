@@ -323,6 +323,16 @@ export const envSchema = z
       (v) => (typeof v === 'string' && v.trim() === '' ? undefined : v),
       z.string().optional(),
     ),
+    // AI-2: fallback keys for the OpenAI-compatible providers (used only when
+    // Platform Admin → AI has no key saved for that provider).
+    OPENAI_API_KEY: z.preprocess(
+      (v) => (typeof v === 'string' && v.trim() === '' ? undefined : v),
+      z.string().optional(),
+    ),
+    ANTHROPIC_API_KEY: z.preprocess(
+      (v) => (typeof v === 'string' && v.trim() === '' ? undefined : v),
+      z.string().optional(),
+    ),
     // Where the API fetches the website's bundled content list (server-to-server).
     // Blank → http://website:4000 (docker network), then PUBLIC_WEBSITE_URL.
     WEBSITE_INTERNAL_URL: z.preprocess(

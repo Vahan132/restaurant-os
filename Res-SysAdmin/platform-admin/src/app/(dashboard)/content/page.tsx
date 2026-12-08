@@ -48,12 +48,12 @@ export default function ContentPage() {
     <div className="max-w-5xl">
       <PageHeader
         title="Content"
-        description="Edit every title, paragraph and button of the website and apps, in every language, and translate with Gemini."
+        description="Edit every title, paragraph and button of the website and apps, in every language, and translate with AI."
       />
 
       {ai.data && !ai.data.ready ? (
         <p className="mb-4 rounded-md bg-yellow-50 p-3 text-sm text-yellow-900">
-          Gemini isn&apos;t connected yet, so Translate buttons are off. You can still edit text by
+          AI translation isn&apos;t set up yet, so Translate buttons are off. You can still edit text by
           hand.{" "}
           <Link href="/ai" className="font-medium underline">
             Connect Gemini

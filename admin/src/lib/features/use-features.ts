@@ -23,7 +23,8 @@ export type FeatureCode =
   | 'SALES_IMPORT'
   | 'AUDIT_LOG'
   | 'CUSTOM_ROLES'
-  | 'CONSUMER_APP';
+  | 'CONSUMER_APP'
+  | 'AI_ASSISTANT';
 
 /** BIZTYPE-1 — kind of business (defaults + wording, not limits). */
 export type BusinessType = 'RESTAURANT' | 'BAR' | 'ENTERTAINMENT' | 'MIXED';

@@ -140,6 +140,9 @@ model Organization {
   users        User[]
   roles        Role[]
 
+  // AI-2
+  assistantUsage AssistantUsage[]
+
   @@map("organizations")
 }
 
@@ -2827,9 +2830,56 @@ model PlatformAiSettings {
   lastTestOk    Boolean?  @map("last_test_ok")
   lastTestError String?   @map("last_test_error")
 
+  // AI-2: which connection does each job. `model` above stays the Gemini model.
+  translationProvider   String  @default("GEMINI") @map("translation_provider")
+  translationModel      String? @map("translation_model")
+  assistantEnabled      Boolean @default(false) @map("assistant_enabled")
+  assistantProvider     String  @default("ANTHROPIC") @map("assistant_provider")
+  assistantModel        String? @map("assistant_model")
+  /// Chat messages per account per calendar month (UTC).
+  assistantMonthlyLimit Int     @default(300) @map("assistant_monthly_limit")
+
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("platform_ai_settings")
+}
+
+// AI-2: API keys for the OpenAI-compatible providers (OPENAI, ANTHROPIC).
+// Envelope-encrypted like the Gemini key (random DEK, wrapped by FISCAL_MASTER_KEK).
+model PlatformAiProvider {
+  provider      String  @id
+  baseUrl       String? @map("base_url")
+  apiKeyLast4   String? @map("api_key_last4")
+  apiKeyCipher  Bytes?  @map("api_key_cipher")
+  apiKeyIv      Bytes?  @map("api_key_iv")
+  apiKeyAuthTag Bytes?  @map("api_key_auth_tag")
+  dekCipher     Bytes?  @map("dek_cipher")
+  dekIv         Bytes?  @map("dek_iv")
+  dekAuthTag    Bytes?  @map("dek_auth_tag")
+  kekVersion    Int?    @map("kek_version")
+
+  lastTestAt    DateTime? @map("last_test_at")
+  lastTestOk    Boolean?  @map("last_test_ok")
+  lastTestError String?   @map("last_test_error")
+
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("platform_ai_providers")
+}
+
+// AI-2: assistant usage per account per month ("YYYY-MM", UTC), for the limit.
+model AssistantUsage {
+  organizationId String   @map("organization_id")
+  month          String
+  requests       Int      @default(0)
+  inputTokens    Int      @default(0) @map("input_tokens")
+  outputTokens   Int      @default(0) @map("output_tokens")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@id([organizationId, month])
+  @@map("assistant_usage")
 }
 
 // CONTENT-1: the bundled (shipped) content of a surface ("website", later each

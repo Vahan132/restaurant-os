@@ -21,6 +21,7 @@ export const FEATURE_CODES = [
   'AUDIT_LOG',
   'CUSTOM_ROLES',
   'CONSUMER_APP',
+  'AI_ASSISTANT',
 ] as const;
 
 export type FeatureCode = (typeof FEATURE_CODES)[number];
@@ -106,12 +107,30 @@ export const FEATURE_CATALOG: readonly FeatureDefinition[] = [
     group: 'Back office',
   },
   {
+    code: 'AI_ASSISTANT',
+    name: 'AI assistant',
+    description:
+      'Chat in the admin that answers questions and, after a confirm, makes changes as the signed-in user. Uses the platform AI key.',
+    group: 'Back office',
+  },
+  {
     code: 'CUSTOM_ROLES',
     name: 'Custom roles',
     description: 'Create and edit staff roles (otherwise the default roles only).',
     group: 'Back office',
   },
 ];
+
+/**
+ * AI-2 — opt-in features: never on "by default". Only a plan that lists them or
+ * a super-admin override turns them on (they spend the platform's money).
+ */
+export const OPT_IN_FEATURES: readonly FeatureCode[] = ['AI_ASSISTANT'];
+
+/** What an account without a plan or a stored list gets: all but the opt-in ones. */
+export const DEFAULT_ON_FEATURES: readonly FeatureCode[] = FEATURE_CODES.filter(
+  (c) => !OPT_IN_FEATURES.includes(c),
+);
 
 /** Always on, not switchable. Reported to clients alongside the enabled codes. */
 export const CORE_FEATURES = [
@@ -161,8 +180,10 @@ export function resolveFeatures(
     const o = overrides[code];
     if (typeof o === 'boolean') return o;
     if (typeOff.includes(code)) return false;
-    // No subscription/plan → everything on (legacy and internal accounts).
-    return planModules === null ? true : planModules.includes(code);
+    // No subscription/plan → everything on (legacy and internal accounts),
+    // except the opt-in features, which need a plan or an override.
+    if (planModules === null) return !OPT_IN_FEATURES.includes(code);
+    return planModules.includes(code);
   });
 }
 

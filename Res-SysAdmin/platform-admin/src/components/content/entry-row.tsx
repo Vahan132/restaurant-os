@@ -87,7 +87,7 @@ export function EntryRow({
             title={
               aiReady
                 ? `Translate ${languageLabel(sourceLocale)} into ${targets.map(languageLabel).join(", ")} and save`
-                : "Connect Gemini in AI & translation first"
+                : "Set up translation in Platform Admin → AI first"
             }
           >
             <span aria-hidden>✨</span> Translate from {sourceLocale.toUpperCase()}

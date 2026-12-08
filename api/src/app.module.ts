@@ -1,3 +1,4 @@
+import { AssistantModule } from './modules/assistant/assistant.module';
 import { Module } from '@nestjs/common';
 import { ScheduleModule } from '@nestjs/schedule';
 import { HealthModule } from './modules/health/health.module';
@@ -61,6 +62,8 @@ const cloudOnlyModules = IS_EDGE
       RedisModule,
       PlatformModule,
       AccountModule,
+      // AI-2: admin assistant + restaurant MCP layer (needs Platform AI + Redis).
+      AssistantModule,
       EdgeRegistryModule,
       ConsumerModule,
       ConsumerIdentityModule,

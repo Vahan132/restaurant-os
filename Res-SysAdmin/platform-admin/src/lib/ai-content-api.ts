@@ -21,6 +21,33 @@ export interface AiSettings {
   lastTestOk: boolean | null;
   lastTestError: string | null;
   updatedAt: string | null;
+  /** AI-2: every provider connection (Gemini, OpenAI, Claude). */
+  providers: AiProviderStatus[];
+  translation: { provider: AiProviderCode; model: string };
+  assistant: {
+    provider: AiProviderCode;
+    model: string;
+    enabled: boolean;
+    monthlyLimit: number;
+    ready: boolean;
+  };
+}
+
+export type AiProviderCode = "OPENAI" | "ANTHROPIC" | "GEMINI";
+
+export interface AiProviderStatus {
+  provider: AiProviderCode;
+  label: string;
+  apiKeyConfigured: boolean;
+  apiKeyLast4: string | null;
+  envKeyPresent: boolean;
+  ready: boolean;
+  baseUrl: string | null;
+  defaultBaseUrl: string;
+  suggestedModels: string[];
+  lastTestAt: string | null;
+  lastTestOk: boolean | null;
+  lastTestError: string | null;
 }
 
 export interface UpdateAiSettings {
@@ -28,6 +55,18 @@ export interface UpdateAiSettings {
   model?: string;
   apiKey?: string;
   clearApiKey?: boolean;
+  translationProvider?: AiProviderCode;
+  translationModel?: string;
+  assistantEnabled?: boolean;
+  assistantProvider?: AiProviderCode;
+  assistantModel?: string;
+  assistantMonthlyLimit?: number;
+}
+
+export interface UpdateAiProvider {
+  apiKey?: string;
+  clearApiKey?: boolean;
+  baseUrl?: string;
 }
 
 export interface AiTestResult {
@@ -75,6 +114,48 @@ export function useTestAi() {
     mutationFn: () =>
       customInstance<AiTestResult>({ url: "/platform/ai/settings/test", method: "POST" }),
     onSettled: () => qc.invalidateQueries({ queryKey: AI_KEY }),
+  });
+}
+
+/** AI-2: save / replace / remove one provider's key (and base URL). */
+export function useUpdateAiProvider() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ provider, ...data }: UpdateAiProvider & { provider: AiProviderCode }) =>
+      customInstance<AiSettings>({
+        url: `/platform/ai/providers/${provider.toLowerCase()}`,
+        method: "PUT",
+        data,
+      }),
+    onSuccess: (s) => qc.setQueryData(AI_KEY, s),
+  });
+}
+
+/** AI-2: one short message to the provider with `model`. */
+export function useTestAiProvider() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ provider, model }: { provider: AiProviderCode; model?: string }) =>
+      customInstance<AiTestResult>({
+        url: `/platform/ai/providers/${provider.toLowerCase()}/test`,
+        method: "POST",
+        data: model ? { model } : {},
+      }),
+    onSettled: () => qc.invalidateQueries({ queryKey: AI_KEY }),
+  });
+}
+
+/** AI-2: model ids the saved key can use (fetched on demand). */
+export function useAiModels(provider: AiProviderCode, enabled: boolean) {
+  return useQuery({
+    queryKey: ["platform", "ai-models", provider],
+    enabled,
+    staleTime: 10 * 60_000,
+    queryFn: () =>
+      customInstance<{ models: string[]; error: string | null }>({
+        url: `/platform/ai/providers/${provider.toLowerCase()}/models`,
+        method: "GET",
+      }),
   });
 }
 

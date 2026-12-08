@@ -230,7 +230,7 @@ export default function ContentEditorPage() {
       !window.confirm(
         `Translate ${entries.length} text(s) (${label}) from ${languageLabel(source)} into ${targets
           .map(languageLabel)
-          .join(", ")} with Gemini? Existing translations of these texts will be replaced.`,
+          .join(", ")} with AI? Existing translations of these texts will be replaced.`,
       )
     ) {
       return;
@@ -348,9 +348,9 @@ export default function ContentEditorPage() {
 
       {!aiReady && ai.data ? (
         <p className="mb-4 rounded-md bg-yellow-50 p-3 text-sm text-yellow-900">
-          Gemini isn&apos;t connected, so Translate buttons are off.{" "}
+          AI translation isn&apos;t set up, so Translate buttons are off.{" "}
           <Link href="/ai" className="font-medium underline">
-            Connect Gemini
+            Set up translation
           </Link>
         </p>
       ) : null}

@@ -11,6 +11,8 @@ import { PlatformAiService } from './application/services/platform-ai.service';
 import { SiteContentService } from './application/services/site-content.service';
 import { PlatformAiSettingsStore } from './infrastructure/ai/platform-ai-settings.store';
 import { GeminiClient } from './infrastructure/ai/gemini.client';
+import { AiProviderKeysStore } from './infrastructure/ai/ai-provider-keys.store';
+import { OpenAiCompatClient } from './infrastructure/ai/openai-compat.client';
 import { PlatformTeamController } from './presentation/http/platform-team.controller';
 import { PlatformMailboxController } from './presentation/http/platform-mailbox.controller';
 import { PlatformMailboxService } from './application/services/platform-mailbox.service';
@@ -148,6 +150,8 @@ import { PlatformFeaturesController } from './presentation/http/platform-feature
     // AI-1 / CONTENT-1: Gemini translation + editable site content
     PlatformAiSettingsStore,
     GeminiClient,
+    AiProviderKeysStore,
+    OpenAiCompatClient,
     PlatformAiService,
     SiteContentService,
     // TEAM-1: platform team + permissions
@@ -212,6 +216,9 @@ import { PlatformFeaturesController } from './presentation/http/platform-feature
     { provide: PLATFORM_ADMIN_QUERY, useClass: PrismaPlatformAdminQueryService },
   ],
   exports: [
+    // AI-2: the admin assistant uses the platform's model connections.
+    PlatformAiService,
+    OpenAiCompatClient,
     // Reused by the self-serve account module (signup + owner change-plan + history).
     ProvisionOrganizationUseCase,
     ChangePlanUseCase,

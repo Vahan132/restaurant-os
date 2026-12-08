@@ -5,6 +5,7 @@ import { PrismaService } from '../infrastructure/prisma/prisma.service';
 import {
   BusinessType,
   CORE_FEATURES,
+  DEFAULT_ON_FEATURES,
   FEATURE_CODES,
   FeatureCode,
   isBusinessType,
@@ -69,7 +70,7 @@ export class FeatureAccessService {
       : 'RESTAURANT';
     let list: string[];
     if (this.edge.isEdge) {
-      list = parseCodeList(org?.enabledFeatures) ?? [...FEATURE_CODES];
+      list = parseCodeList(org?.enabledFeatures) ?? [...DEFAULT_ON_FEATURES];
     } else {
       list = await this.recompute(organizationId);
     }
@@ -139,9 +140,9 @@ export class FeatureAccessService {
       where: { id: organizationId },
       select: { enabledFeatures: true },
     });
-    if (!org) return [...FEATURE_CODES];
+    if (!org) return [...DEFAULT_ON_FEATURES];
     const st = await this.state(organizationId);
-    const effective = st?.effective ?? [...FEATURE_CODES];
+    const effective = st?.effective ?? [...DEFAULT_ON_FEATURES];
     const stored = parseCodeList(org.enabledFeatures);
     const same =
       stored !== null &&

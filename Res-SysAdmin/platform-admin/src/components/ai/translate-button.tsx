@@ -47,7 +47,7 @@ export function TranslateButton({
   if (ai.data && !ai.data.ready) {
     return (
       <Link href="/ai" className="text-xs text-gray-500 underline-offset-2 hover:underline">
-        Connect Gemini to translate
+        Set up AI translation
       </Link>
     );
   }
@@ -86,7 +86,7 @@ export function TranslateButton({
       onClick={run}
       loading={translate.isPending}
       disabled={!sourceText.trim() || !targets.length || ai.isLoading}
-      title={`Translate ${languageLabel(source)} into ${targets.map(languageLabel).join(", ")} with Gemini`}
+      title={`Translate ${languageLabel(source)} into ${targets.map(languageLabel).join(", ")} with AI`}
     >
       <span aria-hidden>✨</span> Translate from {source.toUpperCase()}
     </Button>

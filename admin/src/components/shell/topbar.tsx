@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import brandMark from '@/assets/brand/logo-horizontal.svg';
 import { LanguageSwitcher } from '@/components/i18n/language-switcher';
+import { AssistantButton } from '@/components/assistant/assistant-panel';
 import { AttentionBell } from '@/components/shell/attention-bell';
 import { BranchSwitcher } from '@/components/shell/branch-switcher';
 import { usePaletteStore } from '@/components/shell/command-palette';
@@ -101,6 +102,7 @@ export function Topbar() {
         <LanguageSwitcher />
       </div>
 
+      <AssistantButton />
       <AttentionBell />
 
       <div className="relative shrink-0" ref={menuRef}>
