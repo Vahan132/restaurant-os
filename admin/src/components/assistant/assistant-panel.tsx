@@ -335,7 +335,7 @@ function HistoryView() {
     if (store.conversation?.id === id) store.show(null);
   }
 
-  const rows = list.data ?? [];
+  const rows = Array.isArray(list.data) ? list.data : [];
   return (
     <div className="flex-1 overflow-y-auto p-4">
       <p className="mb-3 font-display text-lg font-extrabold text-ink">{t('history.title')}</p>

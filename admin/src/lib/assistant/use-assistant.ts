@@ -124,8 +124,14 @@ export function useConversations(enabled: boolean) {
     queryKey: [...LIST_KEY, branchId],
     enabled: enabled && !!branchId,
     meta: { suppressErrorToast: true },
-    queryFn: () =>
-      customInstance<ConversationSummary[]>({ url: '/assistant/conversations', method: 'GET' }),
+    // The API wraps lists as { data, pagination }, which the mutator turns into
+    // { items, pagination }; accept a bare array too.
+    queryFn: async () => {
+      const body = await customInstance<
+        ConversationSummary[] | { items?: ConversationSummary[] }
+      >({ url: '/assistant/conversations', method: 'GET' });
+      return Array.isArray(body) ? body : Array.isArray(body?.items) ? body.items : [];
+    },
   });
 }
 

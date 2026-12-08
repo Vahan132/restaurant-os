@@ -67,11 +67,13 @@ import { PublicRestaurantResolverGuard } from '../../shared/storefront/public-re
 @Module({
   imports: [IdentityModule, TablesModule, ThrottlerModule.forRoot([{ ttl: 60_000, limit: 60 }])],
   controllers: [
-    ReservationsController,
-    PublicReservationsController,
-    ReservationDevicesController,
+    // Before ReservationsController: Nest matches routes in registration order,
+    // and its GET /reservations/:id would otherwise swallow /reservations/missed-calls.
     MissedCallsController,
     MissedCallIngestController,
+    ReservationDevicesController,
+    ReservationsController,
+    PublicReservationsController,
   ],
   providers: [
     ReservationTableSync,
