@@ -1,0 +1,4 @@
+admin/src/components/settings/business-type-card.tsx
+admin/src/lib/features/venue.ts
+api/prisma/migrations/20261202000200_business_type/migration.sql
+website/src/components/home/VenueTypes.tsx

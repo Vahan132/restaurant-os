@@ -10,6 +10,7 @@
 import {
   usePublicAccountControllerPlans,
   usePublicAccountControllerSubdomain,
+  usePublicAccountControllerEmailAvailable,
   usePublicAccountControllerCreateAccount,
   getPublicAccountControllerPlansQueryKey,
 } from "./generated/public/public";
@@ -32,6 +33,8 @@ import {
   getAccountControllerBillingQueryKey,
 } from "./generated/account/account";
 import { useUsersControllerSetPassword } from "./generated/users/users";
+import { useMutation } from "@tanstack/react-query";
+import { httpClient } from "./http-client";
 
 import type { PublicPlanResponse } from "./generated/model/publicPlanResponse";
 import type { AccountControllerHistoryParams } from "./generated/model/accountControllerHistoryParams";
@@ -46,6 +49,12 @@ export const useSubdomainAvailability = (slug: string, enabled: boolean) =>
     { query: { enabled, retry: false, staleTime: 30_000 } },
   );
 
+export const useEmailAvailability = (email: string, enabled: boolean) =>
+  usePublicAccountControllerEmailAvailable(
+    { email },
+    { query: { enabled, retry: false, staleTime: 30_000 } },
+  );
+
 export const useSignup = usePublicAccountControllerCreateAccount;
 
 /* ----------------------------- Auth ------------------------------------- */
@@ -53,6 +62,24 @@ export const useSignup = usePublicAccountControllerCreateAccount;
 export const useLogin = useAuthControllerLogin;
 export const useForgotPassword = useAuthControllerForgotPassword;
 export const useResetPassword = useAuthControllerResetPassword;
+
+/* SIGNUP-VERIFY-1 — hand-written until the client is regenerated. */
+export interface VerifyEmailResult {
+  email: string;
+  alreadyVerified: boolean;
+}
+
+export const useVerifyEmail = () =>
+  useMutation({
+    mutationFn: (token: string) =>
+      httpClient<VerifyEmailResult>({ url: "/auth/verify-email", method: "POST", data: { token } }),
+  });
+
+export const useResendVerification = () =>
+  useMutation({
+    mutationFn: (data: { email: string; locale?: string }) =>
+      httpClient<{ success: true }>({ url: "/auth/resend-verification", method: "POST", data }),
+  });
 
 /* ----------------------------- Account ---------------------------------- */
 

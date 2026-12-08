@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useAccountOverview } from "@/api/hooks";
 import { Card, Row, StatusBadge, QueryState } from "@/components/account/ui";
 import { ButtonLink } from "@/components/ui/Button";
-import { platformUrls, buildCustomerUrl } from "@/lib/platform";
+import { platformUrlsFor, buildCustomerUrl } from "@/lib/platform";
 import { formatDate } from "@/lib/format";
 
 export default function AccountOverviewPage() {
@@ -22,8 +22,9 @@ export default function AccountOverviewPage() {
 function Overview({ data }: { data: NonNullable<ReturnType<typeof useAccountOverview>["data"]> }) {
   const t = useTranslations("account.overview");
   const locale = useLocale();
-  const slug = data.restaurant.slug;
+  const slug = data.restaurant?.slug ?? "";
   const sub = data.subscription;
+  const platformUrls = platformUrlsFor(slug);
 
   const links = [
     { label: t("links.admin"), desc: t("links.adminDesc"), href: platformUrls.admin },
@@ -38,17 +39,19 @@ function Overview({ data }: { data: NonNullable<ReturnType<typeof useAccountOver
       <Card
         title={data.organization.name}
         description={t.rich("menuLivesAt", {
-          url: () => <span className="font-medium text-ink-soft">{buildCustomerUrl(slug)}</span>,
+          url: () => (
+            <span className="break-all font-medium text-ink-soft">{buildCustomerUrl(slug)}</span>
+          ),
         })}
-        action={<StatusBadge status={sub.status} />}
+        action={<StatusBadge status={sub?.status} />}
       >
-        <dl className="grid gap-x-10 sm:grid-cols-2">
-          <Row label={t("plan")}>{sub.planName}</Row>
-          <Row label={t("status")}>{<StatusBadge status={sub.status} />}</Row>
-          {sub.trialEndsAt ? (
-            <Row label={t("trialEnds")}>{formatDate(sub.trialEndsAt, locale)}</Row>
+        <dl className="grid gap-x-6 sm:grid-cols-2 lg:gap-x-10">
+          <Row label={t("plan")}>{sub?.planName}</Row>
+          <Row label={t("status")}>{<StatusBadge status={sub?.status} />}</Row>
+          {sub?.trialEndsAt ? (
+            <Row label={t("trialEnds")}>{formatDate(sub?.trialEndsAt, locale)}</Row>
           ) : null}
-          <Row label={t("periodEnds")}>{formatDate(sub.currentPeriodEnd, locale)}</Row>
+          <Row label={t("periodEnds")}>{formatDate(sub?.currentPeriodEnd, locale)}</Row>
         </dl>
         <div className="mt-5 flex flex-wrap gap-3">
           <ButtonLink href="/account/subscription" size="sm">
@@ -71,13 +74,13 @@ function Overview({ data }: { data: NonNullable<ReturnType<typeof useAccountOver
               rel="noreferrer"
               className="group flex items-center justify-between gap-3 rounded-xl border border-line bg-cream p-4 transition-all hover:-translate-y-0.5 hover:border-terracotta/40 hover:shadow-sm"
             >
-              <div>
+              <div className="min-w-0">
                 <div className="font-medium text-ink">{l.label}</div>
                 <div className="text-xs text-muted">{l.desc}</div>
               </div>
               <span
                 aria-hidden
-                className="text-terracotta-ink transition-transform group-hover:translate-x-1"
+                className="shrink-0 text-terracotta-ink transition-transform group-hover:translate-x-1"
               >
                 ↗
               </span>

@@ -18,9 +18,14 @@ export function MenuManager() {
   const { categories } = useCategories({ includeInactive: true });
 
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
-  const [drawer, setDrawer] = useState<{ open: boolean; itemId: string | null }>({
+  const [drawer, setDrawer] = useState<{
+    open: boolean;
+    itemId: string | null;
+    tab: 'details' | 'recipe';
+  }>({
     open: false,
     itemId: null,
+    tab: 'details',
   });
 
   // Auto-select the first category once loaded.
@@ -30,19 +35,34 @@ export function MenuManager() {
     }
   }, [categories, selectedCategoryId]);
 
+  // Deep-link support (e.g. from Menu Costing): /menu?itemId=<id>&tab=recipe
+  // opens that item's editor directly. Read once on mount, client-side, to
+  // avoid needing a Suspense boundary around useSearchParams.
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    const itemId = sp.get('itemId');
+    if (itemId) {
+      setDrawer({
+        open: true,
+        itemId,
+        tab: sp.get('tab') === 'recipe' ? 'recipe' : 'details',
+      });
+    }
+  }, []);
+
   const openEditor = (item: MenuItemResponse | null) =>
-    setDrawer({ open: true, itemId: item?.id ?? null });
-  const closeEditor = () => setDrawer({ open: false, itemId: null });
+    setDrawer({ open: true, itemId: item?.id ?? null, tab: 'details' });
+  const closeEditor = () => setDrawer({ open: false, itemId: null, tab: 'details' });
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+      <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
 
-      <div className="flex h-[calc(100vh-9rem)] overflow-hidden rounded-lg border border-gray-200 bg-white">
-        <div className="w-72 shrink-0 border-r border-gray-200">
+      <div className="flex flex-col overflow-hidden rounded-lg border border-line bg-white md:h-[calc(100dvh-9rem)] md:flex-row">
+        <div className="h-64 w-full shrink-0 border-b border-line md:h-auto md:w-72 md:border-b-0 md:border-r">
           <CategoriesPanel selectedId={selectedCategoryId} onSelect={setSelectedCategoryId} />
         </div>
-        <div className="min-w-0 flex-1">
+        <div className="min-h-[60dvh] min-w-0 flex-1 md:min-h-0">
           {selectedCategoryId ? (
             <ItemsList categoryId={selectedCategoryId} onEditItem={openEditor} />
           ) : (
@@ -60,6 +80,7 @@ export function MenuManager() {
           categoryId={selectedCategoryId}
           categories={categories}
           currency={currency}
+          initialTab={drawer.tab}
           onClose={closeEditor}
         />
       )}

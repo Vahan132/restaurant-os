@@ -15,6 +15,7 @@ export function RangeControls({
   onPreset,
   onCustom,
   onGroupBy,
+  showGroupBy = true,
 }: {
   preset: RangePreset;
   groupBy: GroupBy;
@@ -22,6 +23,7 @@ export function RangeControls({
   onPreset: (p: RangePreset) => void;
   onCustom: (r: DateRange) => void;
   onGroupBy: (g: GroupBy) => void;
+  showGroupBy?: boolean;
 }) {
   const t = useTranslations('reports');
 
@@ -57,7 +59,7 @@ export function RangeControls({
         <span className="mr-1">{t('from')}</span>
         <input
           type="date"
-          className={`${inputClass} w-auto`}
+          className={`${inputClass} !w-auto`}
           value={range.from}
           max={range.to || undefined}
           onChange={(e) => onCustom({ from: e.target.value, to: range.to })}
@@ -67,27 +69,29 @@ export function RangeControls({
         <span className="mr-1">{t('to')}</span>
         <input
           type="date"
-          className={`${inputClass} w-auto`}
+          className={`${inputClass} !w-auto`}
           value={range.to}
           min={range.from || undefined}
           onChange={(e) => onCustom({ from: range.from, to: e.target.value })}
         />
       </label>
 
-      <label className="text-xs text-gray-600">
-        <span className="mr-1">{t('groupBy')}</span>
-        <select
-          className={`${inputClass} w-auto`}
-          value={groupBy}
-          onChange={(e) => onGroupBy(e.target.value as GroupBy)}
-        >
-          {GROUP_BYS.map((g) => (
-            <option key={g} value={g}>
-              {t(`groupByOpt.${g}`)}
-            </option>
-          ))}
-        </select>
-      </label>
+      {showGroupBy && (
+        <label className="text-xs text-gray-600">
+          <span className="mr-1">{t('groupBy')}</span>
+          <select
+            className={`${inputClass} !w-auto`}
+            value={groupBy}
+            onChange={(e) => onGroupBy(e.target.value as GroupBy)}
+          >
+            {GROUP_BYS.map((g) => (
+              <option key={g} value={g}>
+                {t(`groupByOpt.${g}`)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
     </div>
   );
 }

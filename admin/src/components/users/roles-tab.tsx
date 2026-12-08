@@ -10,6 +10,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useConfirm } from '@/components/ui/use-confirm';
 import { getErrorMessage } from '@/lib/api-error';
+import { useFeature } from '@/lib/features/use-features';
+import { useRoleLabel } from '@/lib/users/role-label';
 import { useRoles, useRolesInvalidation } from '@/lib/users/use-users-data';
 import { toast } from '@/stores/toast';
 
@@ -19,10 +21,13 @@ export function RolesTab() {
   const invalidate = useRolesInvalidation();
   const { ask, dialog } = useConfirm();
   const { roles, isLoading } = useRoles();
+  const roleLabel = useRoleLabel();
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<RoleResponse | null>(null);
   const remove = useRolesControllerRemove();
+  // FEATURES-1: without CUSTOM_ROLES the roles are read-only (the default ones).
+  const canCustomize = useFeature('CUSTOM_ROLES');
 
   const onDelete = async (role: RoleResponse) => {
     const ok = await ask({
@@ -45,7 +50,12 @@ export function RolesTab() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-end">
+      {!canCustomize && (
+        <p className="rounded-md border border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-500">
+          {t('customRolesOff')}
+        </p>
+      )}
+      <div className={canCustomize ? 'flex items-center justify-end' : 'hidden'}>
         <Button
           variant="primary"
           onClick={() => {
@@ -67,55 +77,57 @@ export function RolesTab() {
         ) : roles.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noRoles')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-4 py-2 font-medium">{t('name')}</th>
-                <th className="px-4 py-2 font-medium">{t('code')}</th>
-                <th className="px-4 py-2 font-medium">{t('permissions')}</th>
-                <th className="px-4 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {roles.map((role) => (
-                <tr key={role.id} className="border-b border-gray-100">
-                  <td className="px-4 py-2 font-medium text-gray-800">
-                    <span className="flex items-center gap-2">
-                      {role.name}
-                      {role.isSystem && <Badge tone="blue">{t('system')}</Badge>}
-                    </span>
-                  </td>
-                  <td className="px-4 py-2 font-mono text-xs text-gray-600">{role.code}</td>
-                  <td className="px-4 py-2 text-gray-600">
-                    {t('permissionCount', { count: role.permissions.length })}
-                  </td>
-                  <td className="px-4 py-2">
-                    <div className="flex justify-end gap-1">
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        onClick={() => {
-                          setEditing(role);
-                          setFormOpen(true);
-                        }}
-                      >
-                        {tc('edit')}
-                      </Button>
-                      {role.isSystem ? (
-                        <Button size="sm" variant="ghost" disabled title={t('systemRoleTooltip')}>
-                          {tc('delete')}
-                        </Button>
-                      ) : (
-                        <Button size="sm" variant="ghost" onClick={() => onDelete(role)}>
-                          {tc('delete')}
-                        </Button>
-                      )}
-                    </div>
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2 font-medium">{t('name')}</th>
+                  <th className="px-4 py-2 font-medium">{t('code')}</th>
+                  <th className="px-4 py-2 font-medium">{t('permissions')}</th>
+                  <th className="px-4 py-2" />
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {roles.map((role) => (
+                  <tr key={role.id} className="border-b border-gray-100">
+                    <td className="px-4 py-2 font-medium text-gray-800">
+                      <span className="flex items-center gap-2">
+                        {roleLabel(role)}
+                        {role.isSystem && <Badge tone="blue">{t('system')}</Badge>}
+                      </span>
+                    </td>
+                    <td className="px-4 py-2 font-mono text-xs text-gray-600">{role.code}</td>
+                    <td className="px-4 py-2 text-gray-600">
+                      {t('permissionCount', { count: role.permissions.length })}
+                    </td>
+                    <td className="px-4 py-2">
+                      <div className={canCustomize ? 'flex justify-end gap-1' : 'hidden'}>
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          onClick={() => {
+                            setEditing(role);
+                            setFormOpen(true);
+                          }}
+                        >
+                          {tc('edit')}
+                        </Button>
+                        {role.isSystem ? (
+                          <Button size="sm" variant="ghost" disabled title={t('systemRoleTooltip')}>
+                            {tc('delete')}
+                          </Button>
+                        ) : (
+                          <Button size="sm" variant="ghost" onClick={() => onDelete(role)}>
+                            {tc('delete')}
+                          </Button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

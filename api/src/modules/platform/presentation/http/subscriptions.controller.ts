@@ -6,6 +6,7 @@ import { SetSubscriptionStatusUseCase } from '../../application/commands/set-sub
 import { ChangeSubscriptionDto } from '../../application/dto/subscription.dto';
 import { SubscriptionResponse } from '../../application/dto/responses';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformSection } from '../platform-access.decorator';
 import { CurrentPlatformUser } from '../platform-request';
 import { PlatformAccessTokenPayload } from '../../application/ports/platform-token.service';
 
@@ -13,6 +14,7 @@ import { PlatformAccessTokenPayload } from '../../application/ports/platform-tok
 @ApiBearerAuth('platform-token')
 @Public()
 @UseGuards(PlatformAuthGuard)
+@PlatformSection('organizations')
 @Controller('platform/organizations')
 export class SubscriptionsController {
   constructor(

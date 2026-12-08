@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/navigation';
 import type { TableResponse } from '@/api/generated/model';
 import { useFloorPlan } from '@/lib/useFloorPlan';
 import { useActiveOrders } from '@/lib/useActiveOrders';
@@ -12,6 +13,9 @@ import { Can, PERMISSIONS } from '@/lib/permissions';
 import { TableTile } from './TableTile';
 import { StatusLegend } from './StatusLegend';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import type { ApiError } from '@/api/mutator';
+import { useFeature, useFeatures, useVenueKey } from '@/lib/useFeatures';
+import { isRoom, useNow, useRoomTimerActions, useRoomTimers } from '@/lib/useRoomTimers';
 
 type PendingConfirm = { kind: 'reserved' | 'cleaning'; table: TableResponse } | null;
 
@@ -35,6 +39,23 @@ export function TableSelectHome() {
   const { ordersByTableId } = useActiveOrders({ mine });
   const flow = useOrderFlow();
   useFloorRealtimeSync();
+  // ROOMS-1: running room clocks + start on tap.
+  const roomsOn = useFeature('ROOMS');
+  const { byTable: timers } = useRoomTimers();
+  const roomActions = useRoomTimerActions();
+  const tr = useTranslations('rooms');
+  const now = useNow(30_000);
+  const router = useRouter();
+
+  /** Tapping a free room starts its clock (opens the room's bill) and goes there. */
+  async function startRoom(table: TableResponse) {
+    try {
+      const timer = await roomActions.start.mutateAsync(table.id);
+      router.push(`/orders/${timer.orderId}`);
+    } catch (err) {
+      toast.error(tr('failed'), (err as ApiError)?.message);
+    }
+  }
 
   const allFloors = useMemo(() => floors ?? [], [floors]);
   const visibleFloors = useMemo(
@@ -42,10 +63,27 @@ export function TableSelectHome() {
     [allFloors, activeFloorId],
   );
 
+  // BIZTYPE-1: wording + home emphasis by kind of business.
+  const { businessType } = useFeatures();
+  const venueKey = useVenueKey();
+  const tRoot = useTranslations();
+  const timedVenue = roomsOn && (businessType === 'ENTERTAINMENT' || businessType === 'MIXED');
+  const running = timedVenue
+    ? allFloors.flatMap((f) => f.tables).filter((tbl) => timers.has(tbl.id))
+    : [];
+  /** Entertainment: free spaces first, then the rest (stable within a group). */
+  const ordered = (tables: TableResponse[]) =>
+    businessType === 'ENTERTAINMENT' && roomsOn
+      ? [...tables].sort(
+          (a, b) => Number(b.status === 'AVAILABLE') - Number(a.status === 'AVAILABLE'),
+        )
+      : tables;
+
   function handleSelect(table: TableResponse) {
     switch (table.status) {
       case 'AVAILABLE':
-        void flow.openDineIn(table.id);
+        if (roomsOn && isRoom(table)) void startRoom(table);
+        else void flow.openDineIn(table.id);
         break;
       case 'RESERVED':
         setPending({ kind: 'reserved', table });
@@ -89,8 +127,8 @@ export function TableSelectHome() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-2xl font-bold text-gray-900">{t('title')}</h2>
-        <div className="flex items-center gap-2">
+        <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">{tRoot(venueKey('title', 'home.title'))}</h2>
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setMine((v) => !v)}
@@ -131,19 +169,43 @@ export function TableSelectHome() {
 
       <StatusLegend />
 
+      {/* BIZTYPE-1: entertainment/mixed — running rooms & stations first. */}
+      {running.length > 0 ? (
+        <section data-testid="running-now">
+          <h3 className="mb-3 text-lg font-semibold text-amber-700">
+            {tRoot('venue.runningNow')} · {running.length}
+          </h3>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-3 sm:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] sm:gap-4">
+            {running.map((table) => (
+              <TableTile
+                key={`run-${table.id}`}
+                table={table}
+                order={ordersByTableId.get(table.id)}
+                busy={flow.isBusy(table.id)}
+                timer={timers.get(table.id)}
+                now={now}
+                onSelect={handleSelect}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {!allFloors.length ? (
         <p className="p-4 text-lg text-gray-500">{t('noFloors')}</p>
       ) : (
         visibleFloors.map((floor) => (
           <section key={floor.id}>
             <h3 className="mb-3 text-lg font-semibold text-gray-700">{floor.name}</h3>
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
-              {floor.tables.map((table) => (
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-3 sm:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] sm:gap-4">
+              {ordered(floor.tables).map((table) => (
                 <TableTile
                   key={table.id}
                   table={table}
                   order={ordersByTableId.get(table.id)}
-                  busy={flow.isBusy(table.id)}
+                  busy={flow.isBusy(table.id) || (roomActions.start.isPending && roomActions.start.variables === table.id)}
+                  timer={timers.get(table.id)}
+                  now={now}
                   onSelect={handleSelect}
                 />
               ))}

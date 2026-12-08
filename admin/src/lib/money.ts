@@ -55,3 +55,18 @@ export function minorToInput(minor: number, currency: string): string {
   const digits = currencyFractionDigits(currency);
   return (minor / 10 ** digits).toFixed(digits);
 }
+
+/** HOME-2: short money for chart axes and labels (e.g. "AMD 230K"). */
+export function formatMoneyCompact(minor: number, currency: string): string {
+  const major = minor / 10 ** currencyFractionDigits(currency);
+  try {
+    return new Intl.NumberFormat(undefined, {
+      style: 'currency',
+      currency,
+      notation: 'compact',
+      maximumFractionDigits: 1,
+    }).format(major);
+  } catch {
+    return `${Math.round(major)} ${currency}`;
+  }
+}

@@ -10,6 +10,7 @@ import {
   computeUnitPrice,
   groupBounds,
   isSelectionValid,
+  resolveRules,
   toggleOption,
   type ModifierSelection,
 } from '@/lib/modifiers';
@@ -32,7 +33,7 @@ export function ModifierSheet({ item, busy, onCancel, onConfirm }: ModifierSheet
   const { format } = useMoney();
 
   const groups = useMemo(
-    () => [...item.modifierGroups].sort((a, b) => a.displayOrder - b.displayOrder),
+    () => [...item.modifierGroups].sort((a, b) => a.sortOrder - b.sortOrder),
     [item.modifierGroups],
   );
 
@@ -56,7 +57,7 @@ export function ModifierSheet({ item, busy, onCancel, onConfirm }: ModifierSheet
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center" onClick={onCancel}>
       <div
-        className="flex max-h-[90vh] w-full max-w-lg flex-col rounded-t-2xl bg-white shadow-xl sm:rounded-2xl"
+        className="flex max-h-[92dvh] w-full max-w-lg sm:max-h-[calc(100dvh-2rem)] flex-col rounded-t-2xl bg-white shadow-xl sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="border-b border-gray-100 p-5">
@@ -68,9 +69,10 @@ export function ModifierSheet({ item, busy, onCancel, onConfirm }: ModifierSheet
           {groups.map((group) => {
             const selected = selection[group.id] ?? [];
             const { min, max } = groupBounds(group);
+            const rules = resolveRules(group);
             const rule =
-              group.selectionType === 'SINGLE'
-                ? group.required
+              rules.selectionType === 'SINGLE'
+                ? rules.required
                   ? t('chooseOne')
                   : t('optional')
                 : max === Number.POSITIVE_INFINITY
@@ -84,7 +86,7 @@ export function ModifierSheet({ item, busy, onCancel, onConfirm }: ModifierSheet
                 </legend>
                 <div className="mt-2 space-y-2">
                   {[...group.options]
-                    .sort((a, b) => a.displayOrder - b.displayOrder)
+                    .sort((a, b) => a.sortOrder - b.sortOrder)
                     .map((opt) => {
                       const checked = selected.includes(opt.id);
                       return (
@@ -99,7 +101,7 @@ export function ModifierSheet({ item, busy, onCancel, onConfirm }: ModifierSheet
                           <span className="flex items-center gap-3">
                             <span
                               className={`flex h-6 w-6 items-center justify-center border-2 ${
-                                group.selectionType === 'SINGLE' ? 'rounded-full' : 'rounded-md'
+                                rules.selectionType === 'SINGLE' ? 'rounded-full' : 'rounded-md'
                               } ${checked ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-300'}`}
                             >
                               {checked ? '✓' : ''}

@@ -4,6 +4,11 @@
 
 :root {
   color-scheme: light;
+  /* NAV-2 fonts (see layout.tsx imports). */
+  --font-inter: 'Inter Variable';
+  --font-archivo: 'Archivo Variable';
+  --font-armenian: 'Noto Sans Armenian Variable';
+  --font-mono: 'IBM Plex Mono';
 }
 
 html,
@@ -12,7 +17,11 @@ body {
 }
 
 body {
-  @apply bg-gray-50 text-gray-900 antialiased;
+  @apply bg-canvas font-sans text-ink antialiased;
+}
+
+h1 {
+  @apply font-display tracking-tight;
 }
 
 /* Print isolation for the QR codes print grid: hide admin chrome, show only
@@ -35,5 +44,65 @@ body {
   }
   .qr-card {
     break-inside: avoid;
+  }
+}
+
+/* Responsive tables: every data table sits in an `overflow-x-auto` wrapper,
+   so keep header labels on one line and let the wrapper scroll sideways on
+   narrow screens instead of squashing columns. */
+.overflow-x-auto > table th {
+  white-space: nowrap;
+}
+
+/* Horizontally scrollable tab bars without a visible scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* AI assistant button: a soft violet glow that breathes, and a twinkling spark. */
+@keyframes ai-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(124, 58, 237, 0.28),
+      0 0 10px 1px rgba(167, 139, 250, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 0 5px rgba(124, 58, 237, 0),
+      0 0 18px 4px rgba(167, 139, 250, 0.6);
+  }
+}
+@keyframes ai-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 0 rgba(139, 92, 246, 0));
+  }
+  50% {
+    transform: scale(1.12) rotate(12deg);
+    filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.9));
+  }
+}
+.ai-glow {
+  background: radial-gradient(circle at 50% 45%, rgba(237, 233, 254, 1), rgba(245, 243, 255, 0.6));
+  animation: ai-glow 2.6s ease-in-out infinite;
+}
+.ai-glow > svg {
+  animation: ai-twinkle 2.6s ease-in-out infinite;
+}
+.ai-glow:hover {
+  animation-duration: 1.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-glow,
+  .ai-glow > svg {
+    animation: none;
+  }
+  .ai-glow {
+    box-shadow: 0 0 12px 2px rgba(167, 139, 250, 0.5);
   }
 }

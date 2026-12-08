@@ -26,6 +26,10 @@ import { STATUS_STYLE } from '@/lib/tables/status-style';
 import type { TableStatus } from '@/lib/tables/transitions';
 import { useFloors, useTables, useTablesInvalidation } from '@/lib/tables/use-tables-data';
 import { toast } from '@/stores/toast';
+import { formatMoney } from '@/lib/money';
+import { useRestaurant } from '@/lib/restaurant/use-restaurant';
+import { roomOf } from '@/lib/tables/room';
+import { useVenueWords } from '@/lib/features/venue';
 
 function FloorsPanel({
   selectedId,
@@ -214,6 +218,7 @@ function FloorsPanel({
 
 function TablesPanel({ floorId, floors }: { floorId: string; floors: FloorResponse[] }) {
   const t = useTranslations('tables');
+  const venue = useVenueWords();
   const tc = useTranslations('common');
   const invalidate = useTablesInvalidation();
   const { ask, dialog } = useConfirm();
@@ -244,7 +249,7 @@ function TablesPanel({ floorId, floors }: { floorId: string; floors: FloorRespon
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
-        <h2 className="text-sm font-semibold text-gray-900">{t('tables')}</h2>
+        <h2 className="text-sm font-semibold text-gray-900">{venue.w('tables')}</h2>
         <Can permission={PERMISSIONS.TABLE_MANAGE}>
           <Button
             size="sm"
@@ -254,7 +259,7 @@ function TablesPanel({ floorId, floors }: { floorId: string; floors: FloorRespon
               setFormOpen(true);
             }}
           >
-            + {t('addTable')}
+            + {venue.w('addTable')}
           </Button>
         </Can>
       </div>
@@ -269,55 +274,60 @@ function TablesPanel({ floorId, floors }: { floorId: string; floors: FloorRespon
         ) : tables.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">{t('noTables')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                <th className="py-2 pr-3 font-medium">{t('tableName')}</th>
-                <th className="py-2 pr-3 font-medium">{t('seatCapacity')}</th>
-                <th className="py-2 pr-3 font-medium">{t('status')}</th>
-                <th className="py-2 pr-3 font-medium">{t('qrIdentifier')}</th>
-                <th className="py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {tables.map((table) => (
-                <tr key={table.id} className="border-b border-gray-100">
-                  <td className="py-2 pr-3 font-medium text-gray-800">{table.name}</td>
-                  <td className="py-2 pr-3 text-gray-700">{table.seatCapacity}</td>
-                  <td className="py-2 pr-3">
-                    <span
-                      className={`inline-flex items-center gap-1.5 text-xs ${STATUS_STYLE[table.status as TableStatus].text}`}
-                    >
-                      <span
-                        className={`h-2.5 w-2.5 rounded-sm ${STATUS_STYLE[table.status as TableStatus].swatch}`}
-                      />
-                      {t(`status.${table.status}`)}
-                    </span>
-                  </td>
-                  <td className="py-2 pr-3 text-gray-500">{table.qrIdentifier ?? '—'}</td>
-                  <td className="py-2">
-                    <Can permission={PERMISSIONS.TABLE_MANAGE}>
-                      <div className="flex justify-end gap-1">
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          onClick={() => {
-                            setEditing(table);
-                            setFormOpen(true);
-                          }}
-                        >
-                          {tc('edit')}
-                        </Button>
-                        <Button size="sm" variant="ghost" onClick={() => onDelete(table)}>
-                          {tc('delete')}
-                        </Button>
-                      </div>
-                    </Can>
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                  <th className="py-2 pr-3 font-medium">{venue.w('tableName')}</th>
+                  <th className="py-2 pr-3 font-medium">{venue.w('seatCapacity')}</th>
+                  <th className="py-2 pr-3 font-medium">{t('status')}</th>
+                  <th className="py-2 pr-3 font-medium">{t('qrIdentifier')}</th>
+                  <th className="py-2" />
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {tables.map((table) => (
+                  <tr key={table.id} className="border-b border-gray-100">
+                    <td className="py-2 pr-3 font-medium text-gray-800">
+                      {table.name}
+                      <RoomTag table={table} />
+                    </td>
+                    <td className="py-2 pr-3 text-gray-700">{table.seatCapacity}</td>
+                    <td className="py-2 pr-3">
+                      <span
+                        className={`inline-flex items-center gap-1.5 text-xs ${STATUS_STYLE[table.status as TableStatus].text}`}
+                      >
+                        <span
+                          className={`h-2.5 w-2.5 rounded-sm ${STATUS_STYLE[table.status as TableStatus].swatch}`}
+                        />
+                        {t(`status.${table.status}`)}
+                      </span>
+                    </td>
+                    <td className="py-2 pr-3 text-gray-500">{table.qrIdentifier ?? '—'}</td>
+                    <td className="py-2">
+                      <Can permission={PERMISSIONS.TABLE_MANAGE}>
+                        <div className="flex justify-end gap-1">
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            onClick={() => {
+                              setEditing(table);
+                              setFormOpen(true);
+                            }}
+                          >
+                            {tc('edit')}
+                          </Button>
+                          <Button size="sm" variant="ghost" onClick={() => onDelete(table)}>
+                            {tc('delete')}
+                          </Button>
+                        </div>
+                      </Can>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 
@@ -347,8 +357,8 @@ export function ManageView() {
   }, [floors, selectedFloorId]);
 
   return (
-    <div className="flex h-[calc(100vh-12rem)] overflow-hidden rounded-lg border border-gray-200 bg-white">
-      <div className="w-72 shrink-0 border-r border-gray-200">
+    <div className="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white md:h-[calc(100dvh-12rem)] md:flex-row">
+      <div className="h-56 w-full shrink-0 border-b border-gray-200 md:h-auto md:w-72 md:border-b-0 md:border-r">
         <FloorsPanel
           selectedId={selectedFloorId}
           onSelect={setSelectedFloorId}
@@ -356,7 +366,7 @@ export function ManageView() {
           isLoading={isLoading}
         />
       </div>
-      <div className="min-w-0 flex-1">
+      <div className="min-h-[60dvh] min-w-0 flex-1 md:min-h-0">
         {selectedFloorId ? (
           <TablesPanel floorId={selectedFloorId} floors={floors} />
         ) : (
@@ -366,5 +376,18 @@ export function ManageView() {
         )}
       </div>
     </div>
+  );
+}
+
+/** ROOMS-1: "Room · 5,000 ֏/h" next to a room's name. */
+function RoomTag({ table }: { table: TableResponse }) {
+  const t = useTranslations('tables');
+  const currency = useRestaurant().data?.currency ?? 'AMD';
+  const room = roomOf(table);
+  if (room.kind !== 'ROOM') return null;
+  return (
+    <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800">
+      {t('room.tag', { rate: formatMoney(room.hourlyRateAmount ?? 0, currency) })}
+    </span>
   );
 }

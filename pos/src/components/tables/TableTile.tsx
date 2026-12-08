@@ -5,19 +5,26 @@ import type { OrderResponse, TableResponse } from '@/api/generated/model';
 import { STATUS_TILE } from './statusColors';
 import { useMoney } from '@/lib/useMoney';
 import { orderItemCount } from '@/lib/orders';
+import { elapsedLabel, isRoom, liveHours, roomRate, type RoomTimer } from '@/lib/useRoomTimers';
+import { useVenueKey } from '@/lib/useFeatures';
 
 interface TableTileProps {
   table: TableResponse;
   /** Open order currently on this table (for the OCCUPIED summary overlay). */
   order?: OrderResponse;
   busy?: boolean;
+  /** ROOMS-1: the room's running timer (rooms only). */
+  timer?: RoomTimer;
+  /** ROOMS-1: current time for the running clock. */
+  now?: number;
   onSelect: (table: TableResponse) => void;
 }
 
 /** Large, color-coded touch tile. OCCUPIED tiles overlay an order summary. */
-export function TableTile({ table, order, busy, onSelect }: TableTileProps) {
+export function TableTile({ table, order, busy, timer, now, onSelect }: TableTileProps) {
   const t = useTranslations();
   const { format } = useMoney();
+  const venueKey = useVenueKey();
 
   return (
     <button
@@ -29,10 +36,28 @@ export function TableTile({ table, order, busy, onSelect }: TableTileProps) {
       aria-busy={busy}
       className={`relative flex min-h-[124px] select-none flex-col items-center justify-center gap-1 rounded-2xl p-4 text-white shadow-md transition active:scale-95 disabled:opacity-70 ${STATUS_TILE[table.status]}`}
     >
+      {order?.fiscalStatus === 'FAILED' ? (
+        <span
+          data-testid="table-fiscal-error"
+          title={t('builder.fiscalError')}
+          className="absolute right-2 top-2 h-3 w-3 rounded-full bg-red-500 ring-2 ring-white"
+        />
+      ) : null}
       <span className="text-2xl font-bold leading-none">{table.name}</span>
       <span className="text-sm font-medium opacity-90">
-        {t('home.seats', { count: table.seatCapacity })}
+        {isRoom(table)
+          ? t('rooms.perHour', { rate: format(roomRate(table)) })
+          : t(venueKey('seats', 'home.seats'), { count: table.seatCapacity })}
       </span>
+      {timer ? (
+        <span
+          data-testid="room-tile-timer"
+          className="rounded-lg bg-amber-500 px-2 py-0.5 text-sm font-bold tabular-nums text-white"
+        >
+          ⏱ {elapsedLabel(timer.startedAt, now ?? Date.now())} ·{' '}
+          {format(liveHours(timer.startedAt, timer.graceMinutes, now ?? Date.now()) * timer.hourlyRateAmount)}
+        </span>
+      ) : null}
 
       {order ? (
         <span className="mt-1 flex flex-col items-center gap-0.5 rounded-lg bg-black/25 px-2 py-1 text-center">

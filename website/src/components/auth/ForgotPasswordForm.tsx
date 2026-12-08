@@ -4,19 +4,22 @@ import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AuthShell } from "./AuthShell";
 import { Field, Input } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 import { useForgotPassword } from "@/api/hooks";
-import { toastError } from "@/lib/toast";
+import { useApiError } from "@/hooks/useApiError";
+import { clearableRegister } from "@/lib/form";
 
 export function ForgotPasswordForm() {
   const t = useTranslations("auth.forgot");
   const tv = useTranslations("validation");
+  const locale = useLocale();
   const [sent, setSent] = useState(false);
   const forgot = useForgotPassword();
+  const { toastError } = useApiError();
 
   const schema = useMemo(
     () => z.object({ email: z.string().min(1, tv("email.required")).email(tv("email.invalid")) }),
@@ -27,12 +30,16 @@ export function ForgotPasswordForm() {
   const {
     register,
     handleSubmit,
+    clearErrors,
     formState: { errors, isSubmitting },
-  } = useForm<Values>({ resolver: zodResolver(schema) });
+  } = useForm<Values>({ resolver: zodResolver(schema), reValidateMode: "onSubmit" });
+  const field = clearableRegister(register, errors, clearErrors);
 
   const onSubmit = handleSubmit(async (values) => {
     try {
-      await forgot.mutateAsync({ data: values });
+      await forgot.mutateAsync({
+        data: { ...values, locale: (["hy", "ru", "en"] as const).find((l) => l === locale) },
+      });
     } catch (err) {
       // Non-enumerable by design — only surface true transport failures.
       toastError(err, t("toastError"));
@@ -77,7 +84,7 @@ export function ForgotPasswordForm() {
             type="email"
             autoComplete="email"
             invalid={!!errors.email}
-            {...register("email")}
+            {...field("email")}
           />
         </Field>
         <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>

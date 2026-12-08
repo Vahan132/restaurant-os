@@ -20,31 +20,33 @@ export function AuditRowDetail({
       {diff.length === 0 ? (
         <p className="text-sm text-gray-500">{t('noChanges')}</p>
       ) : (
-        <table className="w-full border-collapse text-sm">
-          <thead>
-            <tr className="text-left text-xs uppercase tracking-wide text-gray-500">
-              <th className="py-1 pr-3 font-medium">{t('field')}</th>
-              <th className="py-1 pr-3 font-medium">{t('oldValue')}</th>
-              <th className="py-1 pr-3 font-medium">{t('newValue')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {diff.map((entry) => (
-              <tr
-                key={entry.key}
-                className={`border-t border-gray-100 ${entry.changed ? 'bg-amber-50' : ''}`}
-              >
-                <td className="py-1 pr-3 font-mono text-xs text-gray-700">{entry.key}</td>
-                <td className="py-1 pr-3 text-gray-500">
-                  {formatAuditValue(entry.key, entry.oldValue, currency)}
-                </td>
-                <td className={`py-1 pr-3 ${entry.changed ? 'font-medium text-gray-900' : 'text-gray-500'}`}>
-                  {formatAuditValue(entry.key, entry.newValue, currency)}
-                </td>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="text-left text-xs uppercase tracking-wide text-gray-500">
+                <th className="py-1 pr-3 font-medium">{t('field')}</th>
+                <th className="py-1 pr-3 font-medium">{t('oldValue')}</th>
+                <th className="py-1 pr-3 font-medium">{t('newValue')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {diff.map((entry) => (
+                <tr
+                  key={entry.key}
+                  className={`border-t border-gray-100 ${entry.changed ? 'bg-amber-50' : ''}`}
+                >
+                  <td className="py-1 pr-3 font-mono text-xs text-gray-700">{entry.key}</td>
+                  <td className="py-1 pr-3 text-gray-500">
+                    {formatAuditValue(entry.key, entry.oldValue, currency)}
+                  </td>
+                  <td className={`py-1 pr-3 ${entry.changed ? 'font-medium text-gray-900' : 'text-gray-500'}`}>
+                    {formatAuditValue(entry.key, entry.newValue, currency)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
 
       {(log.ip || log.userAgent) && (

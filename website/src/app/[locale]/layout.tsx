@@ -55,6 +55,11 @@ export async function generateMetadata({
   };
 }
 
+// CONTENT-1: pages re-render at most every 60 s so text edited in Platform Admin
+// (Content → Website) goes live without a redeploy. Literal by Next's rules —
+// keep in step with CONTENT_REVALIDATE_SECONDS in src/lib/content/overrides.ts.
+export const revalidate = 60;
+
 export const viewport: Viewport = {
   themeColor: "#faf6ee",
   colorScheme: "light",

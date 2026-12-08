@@ -73,7 +73,7 @@ export function OpeningHoursEditor({
               <div className="flex items-center gap-2">
                 <input
                   type="time"
-                  className={`${inputClass} w-auto`}
+                  className={`${inputClass} !w-auto`}
                   value={row.open}
                   disabled={disabled}
                   onChange={(e) => update(row.day, { open: e.target.value })}
@@ -82,13 +82,15 @@ export function OpeningHoursEditor({
                 <span className="text-gray-400">–</span>
                 <input
                   type="time"
-                  className={`${inputClass} w-auto`}
+                  className={`${inputClass} !w-auto`}
                   value={row.close}
                   disabled={disabled}
                   onChange={(e) => update(row.day, { close: e.target.value })}
                   aria-label={t('close')}
                 />
-                {invalid && <span className="text-xs text-red-600">{t('validation.openBeforeClose')}</span>}
+                {invalid && (
+                  <span className="text-xs text-red-600">{t('validation.openBeforeClose')}</span>
+                )}
               </div>
             )}
           </div>

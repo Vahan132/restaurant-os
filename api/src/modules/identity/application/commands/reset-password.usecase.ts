@@ -1,6 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { UseCase } from '../../../../shared/application/use-case';
+import { DomainEventPublisher } from '../../../../shared/infrastructure/events/domain-event-publisher';
+import { UserEmailVerifiedEvent } from '../../domain/events/user-events';
 import { USER_REPOSITORY, UserRepository } from '../../domain/repositories/user.repository';
 import { PasswordHash } from '../../domain/value-objects/password-hash';
 import { RawPassword } from '../../domain/value-objects/raw-password';
@@ -10,6 +12,10 @@ import {
   PASSWORD_RESET_TOKEN_REPOSITORY,
   PasswordResetTokenRepository,
 } from '../ports/password-reset-token.repository';
+import {
+  EMAIL_VERIFICATION_REPOSITORY,
+  EmailVerificationRepository,
+} from '../ports/email-verification.repository';
 import {
   REFRESH_TOKEN_REPOSITORY,
   RefreshTokenRepository,
@@ -33,6 +39,9 @@ export class ResetPasswordUseCase implements UseCase<ResetPasswordInput, void> {
     private readonly tokens: PasswordResetTokenRepository,
     @Inject(PASSWORD_HASHER) private readonly hasher: PasswordHasher,
     @Inject(REFRESH_TOKEN_REPOSITORY) private readonly refreshTokens: RefreshTokenRepository,
+    @Inject(EMAIL_VERIFICATION_REPOSITORY)
+    private readonly verifications: EmailVerificationRepository,
+    private readonly events: DomainEventPublisher,
   ) {}
 
   async execute(input: ResetPasswordInput): Promise<void> {
@@ -51,5 +60,10 @@ export class ResetPasswordUseCase implements UseCase<ResetPasswordInput, void> {
     await this.users.update(user);
     await this.tokens.markUsed(record.id);
     await this.refreshTokens.revokeAllForUser(user.id);
+    // The reset link reached this inbox, so the address is confirmed too
+    // (SIGNUP-APPROVAL-1: support is told the signup is ready for review).
+    if (await this.verifications.markVerified(user.id)) {
+      await this.events.publish(new UserEmailVerifiedEvent(user.id, user.organizationId));
+    }
   }
 }

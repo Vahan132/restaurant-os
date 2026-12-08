@@ -30,6 +30,9 @@ export class PrismaSubscriptionRepository implements SubscriptionRepository {
       data: {
         planId: subscription.planId,
         status: subscription.status as SubscriptionStatus,
+        trialEndsAt: subscription.trialEndsAt,
+        currentPeriodStart: subscription.currentPeriodStart,
+        currentPeriodEnd: subscription.currentPeriodEnd,
         updatedAt: subscription.updatedAt,
       },
     });
