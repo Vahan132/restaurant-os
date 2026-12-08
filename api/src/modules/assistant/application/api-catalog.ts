@@ -5,11 +5,13 @@
  * branch access and features apply exactly as in the admin. Changes still go
  * through the Confirm card.
  *
- * Left out on purpose: Platform Admin, sign-in, guest/public and hub-sync
- * endpoints, device enrollment, file uploads, and any action whose input
- * carries a password, PIN, key or token (those belong in the admin's own
- * forms, never in a chat log). Billing, online payments, HDM and hubs are
- * read-only here.
+ * Never offered: Platform Admin, sign-in, guest/public and hub-sync endpoints,
+ * media and file uploads, and the assistant's own settings.
+ *
+ * AI-4: SENSITIVE actions are listed but locked until the account owner turns
+ * them on (Assistant settings, at their own responsibility): anything whose
+ * input or answer holds a password, PIN, key or token, and every change to
+ * billing, online payments, HDM, hubs and devices.
  */
 import type { OpenAPIObject } from '@nestjs/swagger';
 import type { HttpMethod } from './own-api.client';
@@ -28,6 +30,8 @@ export interface ApiAction {
   query: ParamInfo[];
   hasBody: boolean;
   bodyRequired: boolean;
+  /** AI-4: locked unless the account allows sensitive actions. */
+  sensitive: boolean;
 }
 
 interface ParamInfo {
@@ -47,13 +51,15 @@ const EXCLUDED_AREAS = new Set([
   'edge',
   'edge-sync',
   'health',
-  'devices',
   'media',
   'assistant',
 ]);
-const READ_ONLY_AREAS = new Set(['account', 'payments', 'fiscal', 'edge-nodes']);
+/** Changes here are sensitive (billing, online payments, HDM, hubs, devices). */
+const SENSITIVE_AREAS = new Set(['account', 'payments', 'fiscal', 'edge-nodes', 'devices']);
 /** Endpoints left out even though their area is allowed. */
-const EXCLUDED_PATHS = [/^\/sales-import$/, /^\/staff-pins\/\{[^}]+\}\/pin$/];
+const EXCLUDED_PATHS = [/^\/sales-import$/];
+/** Reads that reveal a secret (a staff member's current PIN). */
+const SENSITIVE_PATHS = [/^\/staff-pins\/\{[^}]+\}\/pin$/];
 /** Actions whose RESPONSE carries a secret (a new PIN, token or device secret). */
 const SECRET_RESPONSE = /\bONCE\b|\b(show|reveal)s?\b.*\bpin\b/i;
 
@@ -77,15 +83,17 @@ export function buildCatalog(doc: Doc | null): ApiAction[] {
       const op = (item as Json)[method.toLowerCase()] as Json | undefined;
       if (!op) continue;
       const kind: ActionKind = method === 'GET' ? 'read' : 'change';
-      if (SECRET_RESPONSE.test(String(op.summary ?? ''))) continue;
-      if (kind === 'change' && READ_ONLY_AREAS.has(area)) continue;
       const body = requestBody(op);
       if (body === 'unsupported') continue; // file uploads
-      if (body && hasSecretField(resolve(doc, body.schema), doc, 0)) continue;
       const params = ((op.parameters as Json[] | undefined) ?? []).map((p) =>
         resolve(doc, p),
       ) as Json[];
-      if (params.some((p) => SECRET_FIELD.test(String(p.name)))) continue;
+      const sensitive =
+        SECRET_RESPONSE.test(String(op.summary ?? '')) ||
+        SENSITIVE_PATHS.some((re) => re.test(path)) ||
+        (kind === 'change' && SENSITIVE_AREAS.has(area)) ||
+        Boolean(body && hasSecretField(resolve(doc, body.schema), doc, 0)) ||
+        params.some((p) => SECRET_FIELD.test(String(p.name)));
       out.push({
         id: String(op.operationId ?? `${method} ${path}`),
         method,
@@ -107,6 +115,7 @@ export function buildCatalog(doc: Doc | null): ApiAction[] {
           })),
         hasBody: Boolean(body),
         bodyRequired: Boolean(body?.required),
+        sensitive,
       });
     }
   }
@@ -229,6 +238,7 @@ export function describeAction(doc: Doc | null, action: ApiAction): Json {
     path: action.path,
     summary: action.summary,
     kind: action.kind,
+    sensitive: action.sensitive,
     pathParams: action.pathParams,
     query: action.query.map((q) => ({
       name: q.name,

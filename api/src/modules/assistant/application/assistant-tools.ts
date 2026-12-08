@@ -1,4 +1,5 @@
 import { ACTION_TOOLS } from './action-tools';
+import { MENU_TRANSLATION_TOOL } from './menu-translation-tool';
 import { OwnApiClient } from './own-api.client';
 
 /** JSON Schema for a tool's arguments (what MCP and the model see). */
@@ -18,12 +19,30 @@ export interface ToolEnv {
   today: string;
   /** Active branch: reports are limited to it, like the admin's Home. */
   branchId: string;
+  /** AI-4: the account owner allowed sensitive actions (secrets, billing, HDM…). */
+  sensitiveAllowed: boolean;
+  /** AI-4: Gemini translation (menu translations always go through Gemini). */
+  translate?: (
+    source: string,
+    targets: string[],
+    items: { id: string; text: string }[],
+  ) => Promise<{
+    translations: Record<string, Record<string, string>>;
+    errors: { id: string; locale: string; message: string }[];
+  }>;
 }
 
 /** Shown to the user on the Confirm card before a change runs. */
 export interface ChangePreview {
   title: string;
   details: string[];
+  /** AI-4: shown with a warning on the Confirm card. */
+  sensitive?: boolean;
+  /**
+   * AI-4: arguments to store for the Confirm instead of the model's (e.g. the
+   * exact Gemini translations shown), so what runs is what the user saw.
+   */
+  args?: Record<string, unknown>;
 }
 
 export interface AssistantTool {
@@ -812,6 +831,8 @@ export const ASSISTANT_TOOLS: AssistantTool[] = [
       return { ok: true, userId: a.userId, locked: false };
     },
   },
+  // AI-4: menu translations, always through Gemini.
+  MENU_TRANSLATION_TOOL,
   // AI-3: everything else the admin can do, through the action catalog.
   ...ACTION_TOOLS,
 ];

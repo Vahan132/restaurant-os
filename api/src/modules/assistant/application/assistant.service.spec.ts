@@ -1,5 +1,6 @@
 import { HttpException } from '@nestjs/common';
-import { AssistantService } from './assistant.service';
+import { AssistantService, ConversationView } from './assistant.service';
+import type { Conversation, Owner } from '../infrastructure/conversations.store';
 import { repairToolPairs, sanitizeHistory } from './chat-history';
 import type { PendingAction } from '../infrastructure/pending-actions.store';
 
@@ -58,8 +59,48 @@ function fakeFetch(calls: Call[]) {
   });
 }
 
+function memoryConversations() {
+  const rows = new Map<string, Conversation>();
+  let n = 0;
+  const mine = (o: Owner, c: Conversation) =>
+    c.userId === o.userId && c.branchId === o.branchId && c.organizationId === o.organizationId;
+  return {
+    rows,
+    list: async (o: Owner) =>
+      [...rows.values()]
+        .filter((c) => mine(o, c))
+        .map((c) => ({ id: c.id, title: c.title, updatedAt: c.updatedAt })),
+    get: async (o: Owner, id: string) => {
+      const c = rows.get(id);
+      return c && mine(o, c) ? (JSON.parse(JSON.stringify(c)) as Conversation) : null;
+    },
+    create: async (o: Owner, title: string) => {
+      const c: Conversation = {
+        id: `conv${n++}aaaaaaaa`,
+        ...o,
+        title,
+        messages: [],
+        bubbles: [],
+        updatedAt: new Date(),
+      };
+      rows.set(c.id, c);
+      return JSON.parse(JSON.stringify(c)) as Conversation;
+    },
+    save: async (o: Owner, c: Conversation) => {
+      if (rows.has(c.id) && mine(o, rows.get(c.id)!)) rows.set(c.id, JSON.parse(JSON.stringify(c)));
+    },
+    remove: async (o: Owner, id: string) => {
+      const c = rows.get(id);
+      if (!c || !mine(o, c)) return false;
+      rows.delete(id);
+      return true;
+    },
+  };
+}
+
 function makeService(
   script: Array<{ content?: string | null; calls?: Array<{ name: string; args: object }> }>,
+  opts: { sensitive?: boolean } = {},
 ) {
   const pending = new Map<string, PendingAction>();
   let n = 0;
@@ -83,6 +124,26 @@ function makeService(
     };
   });
   const usage = { requestsThisMonth: jest.fn(async () => 0), add: jest.fn(async () => undefined) };
+  const translate = jest.fn(
+    async (_s: string, targets: string[], items: { id: string; text: string }[]) => ({
+      translations: Object.fromEntries(
+        items.map((i) => [i.id, Object.fromEntries(targets.map((t) => [t, `${i.text} [${t}]`]))]),
+      ),
+      errors: [],
+    }),
+  );
+  const conversations = memoryConversations();
+  const settings = {
+    value: opts.sensitive ?? false,
+    get: async () => ({
+      sensitiveActions: settings.value,
+      sensitiveChangedBy: null,
+      sensitiveChangedAt: null,
+    }),
+    setSensitive: jest.fn(async (_o: string, on: boolean) => {
+      settings.value = on;
+    }),
+  };
   const service = new AssistantService(
     {
       assistantConfig: async () => ({
@@ -92,6 +153,7 @@ function makeService(
         model: 'claude-test',
         monthlyLimit: 5,
       }),
+      translate,
     } as never,
     { chat: chatMock } as never,
     { isEnabled: async () => true } as never,
@@ -107,10 +169,13 @@ function makeService(
         pending.delete(id);
         return p;
       },
+      exists: async (id: string) => pending.has(id),
     } as never,
+    conversations as never,
+    settings as never,
     { get: () => 3001 } as never,
   );
-  return { service, chatMock, usage, pending };
+  return { service, chatMock, usage, pending, conversations, settings, translate };
 }
 
 const caller = {
@@ -120,7 +185,16 @@ const caller = {
   organizationId: 'o1',
 };
 
-describe('AssistantService (AI-2)', () => {
+const lastText = (v: ConversationView) => {
+  const b = [...v.bubbles].reverse().find((x) => x.kind === 'assistant');
+  return b && b.kind === 'assistant' ? b.text : null;
+};
+const waitingCard = (v: ConversationView) => {
+  const b = v.bubbles.find((x) => x.kind === 'change' && x.state === 'waiting');
+  return b && b.kind === 'change' ? b.change : null;
+};
+
+describe('AssistantService (AI-2/AI-4)', () => {
   const realFetch = global.fetch;
   let calls: Call[];
   beforeEach(() => {
@@ -131,41 +205,73 @@ describe('AssistantService (AI-2)', () => {
     global.fetch = realFetch;
   });
 
-  it('reads through the MCP tools with the caller’s own token and branch', async () => {
-    const { service } = makeService([
+  it('reads through the MCP tools with the caller’s own token and branch, and saves the chat', async () => {
+    const { service, conversations } = makeService([
       { calls: [{ name: 'get_today', args: {} }] },
       { content: 'Revenue is 1,234 AMD.' },
     ]);
-    const out = await service.chat(caller, [{ role: 'user', content: 'How are we doing?' }], 'en');
-    expect(out.reply).toBe('Revenue is 1,234 AMD.');
-    expect(out.activity).toEqual(['get_today']);
+    const out = await service.chat(caller, { message: 'How are we doing?', locale: 'en' });
+    expect(lastText(out)).toBe('Revenue is 1,234 AMD.');
     const dash = calls.find((c) => c.url === '/reports/dashboard')!;
     expect(dash.auth).toBe('Bearer user-token');
     expect(dash.branch).toBe('b1');
-    // assistant(tool call) + tool result + assistant(answer)
-    expect(out.messages.map((m) => m.role)).toEqual(['assistant', 'tool', 'assistant']);
+    const saved = conversations.rows.get(out.id)!;
+    expect(saved.title).toBe('How are we doing?');
+    expect(saved.messages.map((m) => m.role)).toEqual(['user', 'assistant', 'tool', 'assistant']);
+    expect(saved.bubbles[1]).toMatchObject({ kind: 'assistant', activity: ['get_today'] });
   });
 
-  it('never runs a change in the chat loop: it becomes a pending action', async () => {
+  it('continues a saved chat with the server’s own history', async () => {
+    const { service, chatMock } = makeService([{ content: 'First.' }, { content: 'Second.' }]);
+    const first = await service.chat(caller, { message: 'one' });
+    await service.chat(caller, { conversationId: first.id, message: 'two' });
+    const sent = (
+      chatMock.mock.calls[1] as unknown as [
+        unknown,
+        { messages: { role: string; content: string }[] },
+      ]
+    )[1].messages;
+    expect(sent.filter((m) => m.role === 'user').map((m) => m.content)).toEqual(['one', 'two']);
+  });
+
+  it('keeps chats private to their owner', async () => {
+    const { service } = makeService([{ content: 'hi' }]);
+    const c = await service.chat(caller, { message: 'hi' });
+    await expect(service.getConversation({ ...caller, userId: 'u2' }, c.id)).rejects.toBeInstanceOf(
+      HttpException,
+    );
+    await expect(
+      service.chat({ ...caller, userId: 'u2' }, { conversationId: c.id, message: 'x' }),
+    ).rejects.toBeInstanceOf(HttpException);
+    await expect(
+      service.deleteConversation({ ...caller, userId: 'u2' }, c.id),
+    ).rejects.toBeInstanceOf(HttpException);
+    expect((await service.listConversations({ ...caller, userId: 'u2' })).length).toBe(0);
+  });
+
+  it('never runs a change in the chat loop: it becomes a waiting card that blocks new messages', async () => {
     const { service, pending } = makeService([
       {
         content: 'I will stop it.',
         calls: [{ name: 'set_dish_availability', args: { itemId: 'm1', available: false } }],
       },
     ]);
-    const out = await service.chat(caller, [{ role: 'user', content: 'Stop lamb chops' }], 'en');
-    expect(out.pending?.title).toBe('Stop "Lamb chops"');
+    const out = await service.chat(caller, { message: 'Stop lamb chops' });
+    expect(waitingCard(out)?.title).toBe('Stop "Lamb chops"');
+    expect(out.waiting).toBe(true);
     expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
     expect(pending.size).toBe(1);
+    await expect(
+      service.chat(caller, { conversationId: out.id, message: 'more' }),
+    ).rejects.toBeInstanceOf(HttpException);
   });
 
   it('Confirm runs the stored call once, only for the same user and branch', async () => {
     const { service } = makeService([
       { calls: [{ name: 'set_dish_availability', args: { itemId: 'm1', available: false } }] },
     ]);
-    const out = await service.chat(caller, [{ role: 'user', content: 'Stop lamb chops' }], 'en');
-    const id = out.pending!.id;
-
+    const out = await service.chat(caller, { message: 'Stop lamb chops' });
+    const id = waitingCard(out)!.id;
     await expect(service.confirm({ ...caller, userId: 'someone-else' }, id)).rejects.toBeInstanceOf(
       HttpException,
     );
@@ -174,39 +280,71 @@ describe('AssistantService (AI-2)', () => {
     expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
   });
 
-  it('Confirm by the proposer sends exactly the stored change', async () => {
+  it('Confirm by the proposer sends exactly the stored change, then the model answers', async () => {
     const { service } = makeService([
       { calls: [{ name: 'set_dish_availability', args: { itemId: 'm1', available: false } }] },
+      { content: 'Done: Lamb chops are on the stop list.' },
     ]);
-    const out = await service.chat(caller, [{ role: 'user', content: 'Stop lamb chops' }], 'en');
-    const res = await service.confirm(caller, out.pending!.id);
-    expect(res.ok).toBe(true);
+    const out = await service.chat(caller, { message: 'Stop lamb chops' });
+    const after = await service.confirm(caller, waitingCard(out)!.id);
     const patch = calls.find((c) => c.method === 'PATCH')!;
     expect(patch.url).toBe('/menu/items/m1/availability');
     expect(patch.body).toEqual({ availability: 'UNAVAILABLE' });
     expect(patch.auth).toBe('Bearer user-token');
-    await expect(service.confirm(caller, out.pending!.id)).rejects.toBeInstanceOf(HttpException);
+    expect(after.waiting).toBe(false);
+    expect(after.bubbles.find((b) => b.kind === 'change')).toMatchObject({ state: 'done' });
+    expect(lastText(after)).toBe('Done: Lamb chops are on the stop list.');
+  });
+
+  it('Cancel records the decline without running anything', async () => {
+    const { service } = makeService([
+      { calls: [{ name: 'set_dish_availability', args: { itemId: 'm1', available: false } }] },
+    ]);
+    const out = await service.chat(caller, { message: 'Stop lamb chops' });
+    const after = await service.decline(caller, waitingCard(out)!.id);
+    expect(after.bubbles.find((b) => b.kind === 'change')).toMatchObject({ state: 'declined' });
+    expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
+  });
+
+  it('marks a change that expired before Confirm, so the chat can go on', async () => {
+    const { service, pending } = makeService([
+      { calls: [{ name: 'set_dish_availability', args: { itemId: 'm1', available: false } }] },
+      { content: 'ok' },
+    ]);
+    const out = await service.chat(caller, { message: 'Stop lamb chops' });
+    pending.clear();
+    const view = await service.getConversation(caller, out.id);
+    expect(view.bubbles.find((b) => b.kind === 'change')).toMatchObject({ state: 'expired' });
+    await expect(
+      service.chat(caller, { conversationId: out.id, message: 'next' }),
+    ).resolves.toBeDefined();
   });
 
   it('passes the API’s refusal back to the model instead of working around it', async () => {
-    const { service } = makeService([
+    const { service, conversations } = makeService([
       { calls: [{ name: 'list_staff_pins', args: {} }] },
       { content: 'You cannot see PINs.' },
     ]);
-    const out = await service.chat(caller, [{ role: 'user', content: 'Who is locked?' }], 'en');
-    const tool = out.messages.find((m) => m.role === 'tool');
+    const out = await service.chat(caller, { message: 'Who is locked?' });
+    const tool = conversations.rows.get(out.id)!.messages.find((m) => m.role === 'tool');
     expect(tool && 'content' in tool ? tool.content : '').toContain('Not allowed for this user');
   });
 
   it('stops at the monthly limit and counts only user messages', async () => {
     const { service, usage } = makeService([{ content: 'hi' }]);
     usage.requestsThisMonth.mockResolvedValueOnce(5);
-    await expect(
-      service.chat(caller, [{ role: 'user', content: 'hi' }], 'en'),
-    ).rejects.toBeInstanceOf(HttpException);
-    usage.requestsThisMonth.mockResolvedValueOnce(1);
-    await service.chat(caller, [{ role: 'user', content: 'hi' }], 'en');
+    await expect(service.chat(caller, { message: 'hi' })).rejects.toBeInstanceOf(HttpException);
+    await service.chat(caller, { message: 'hi' });
     expect(usage.add).toHaveBeenCalledWith('o1', { requests: 1 });
+  });
+
+  it('turning on sensitive actions needs the owner’s acknowledgement', async () => {
+    const { service, settings } = makeService([]);
+    await expect(service.setSensitive(caller, true, false)).rejects.toBeInstanceOf(HttpException);
+    expect(settings.setSensitive).not.toHaveBeenCalled();
+    await service.setSensitive(caller, true, true);
+    expect(settings.setSensitive).toHaveBeenCalledWith('o1', true, 'u1');
+    await service.setSensitive(caller, false, false); // turning off needs nothing
   });
 });
 

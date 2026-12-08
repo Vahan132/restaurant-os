@@ -24,9 +24,14 @@ export function actionCatalog(): ApiAction[] {
   return cache.actions;
 }
 
-function actionById(id: unknown, kind: 'read' | 'change'): ApiAction {
+export const SENSITIVE_LOCKED =
+  'This is a sensitive action (passwords, PINs, keys, billing, online payments, HDM, hubs or devices) and it is turned off for this restaurant. ' +
+  'The owner can turn on sensitive actions in the assistant panel settings, at their own responsibility; until then do it on the admin page.';
+
+function actionById(id: unknown, kind: 'read' | 'change', env: ToolEnv): ApiAction {
   const a = actionCatalog().find((x) => x.id === id);
   if (!a) throw new Error(`Unknown action "${String(id)}". Use find_actions first.`);
+  if (a.sensitive && !env.sensitiveAllowed) throw new Error(SENSITIVE_LOCKED);
   if (a.kind !== kind) {
     throw new Error(
       kind === 'read'
@@ -47,13 +52,13 @@ interface PreparedCall {
 }
 
 /** Same checks for the Confirm card and the run, so what runs is what was shown. */
-function prepareCalls(args: Record<string, unknown>): PreparedCall[] {
+function prepareCalls(args: Record<string, unknown>, env: ToolEnv): PreparedCall[] {
   const raw = Array.isArray(args.calls) ? args.calls : [];
   if (raw.length === 0) throw new Error('Give at least one call.');
   if (raw.length > MAX_CALLS) throw new Error(`At most ${MAX_CALLS} calls in one change.`);
   return raw.map((c) => {
     const call = (c && typeof c === 'object' ? c : {}) as Record<string, unknown>;
-    const action = actionById(call.actionId, 'change');
+    const action = actionById(call.actionId, 'change', env);
     const body = call.body === undefined || call.body === null ? undefined : call.body;
     if (body !== undefined && (typeof body !== 'object' || Array.isArray(body))) {
       throw new Error(`Body for ${action.id} must be a JSON object.`);
@@ -103,10 +108,17 @@ function previewCalls(calls: PreparedCall[]): ChangePreview {
     );
   }
   if (deletes) details.push('Deleting cannot be undone from the chat.');
+  const sensitive = calls.some((c) => c.action.sensitive);
+  if (sensitive) {
+    details.push(
+      'Sensitive action: it can touch passwords, PINs, keys, billing, payments or the HDM. Allowed by the owner for this restaurant.',
+    );
+  }
   const first = calls[0].action.summary.replace(/\.$/, '');
   return {
     title: calls.length === 1 ? first : `${calls.length} changes`,
     details,
+    sensitive,
   };
 }
 
@@ -126,7 +138,7 @@ export const ACTION_TOOLS: AssistantTool[] = [
       required: ['query'],
       additionalProperties: false,
     },
-    async run(a) {
+    async run(a, env: ToolEnv) {
       const hits = searchActions(
         actionCatalog(),
         String(a.query ?? ''),
@@ -140,6 +152,7 @@ export const ACTION_TOOLS: AssistantTool[] = [
           method: h.method,
           path: h.path,
           summary: h.summary,
+          ...(h.sensitive ? { sensitive: true, locked: !env.sensitiveAllowed } : {}),
         })),
       };
     },
@@ -178,7 +191,7 @@ export const ACTION_TOOLS: AssistantTool[] = [
       additionalProperties: false,
     },
     async run(a, env: ToolEnv) {
-      const action = actionById(a.actionId, 'read');
+      const action = actionById(a.actionId, 'read', env);
       return env.api.send('GET', fillPath(action, a.pathParams), pickQuery(action, a.query));
     },
   },
@@ -212,11 +225,11 @@ export const ACTION_TOOLS: AssistantTool[] = [
       required: ['calls'],
       additionalProperties: false,
     },
-    async preview(a) {
-      return previewCalls(prepareCalls(a));
+    async preview(a, env: ToolEnv) {
+      return previewCalls(prepareCalls(a, env));
     },
     async run(a, env: ToolEnv) {
-      const calls = prepareCalls(a);
+      const calls = prepareCalls(a, env);
       const results: { action: string; ok: boolean; result?: unknown; error?: string }[] = [];
       for (const c of calls) {
         try {

@@ -9,12 +9,15 @@ export interface PendingAction {
   userId: string;
   organizationId: string;
   branchId: string;
+  /** AI-4: the saved chat this change belongs to. */
+  conversationId: string;
   tool: string;
   args: Record<string, unknown>;
   /** The model's tool call this answers. */
   toolCallId: string;
   title: string;
   details: string[];
+  sensitive?: boolean;
   createdAt: string;
 }
 
@@ -37,6 +40,12 @@ export class PendingActionsStore {
     };
     await this.redis.set(key(action.id), JSON.stringify(action), 'EX', TTL_SECONDS);
     return action;
+  }
+
+  /** Whether the action is still waiting (not confirmed, declined or expired). */
+  async exists(id: string): Promise<boolean> {
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return false;
+    return (await this.redis.exists(key(id))) === 1;
   }
 
   /** Takes the action out (single use). Null when unknown or expired. */

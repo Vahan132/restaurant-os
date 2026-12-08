@@ -11,11 +11,18 @@ import { PlatformAiService } from '../../platform/application/services/platform-
 import { AI_PROVIDER_INFO } from '../../platform/infrastructure/ai/ai-providers';
 import { OpenAiCompatClient } from '../../platform/infrastructure/ai/openai-compat.client';
 import { AssistantUsageStore } from '../infrastructure/assistant-usage.store';
+import { AssistantSettingsStore } from '../infrastructure/assistant-settings.store';
+import {
+  Bubble,
+  Conversation,
+  ConversationsStore,
+  Owner,
+} from '../infrastructure/conversations.store';
 import { PendingActionsStore } from '../infrastructure/pending-actions.store';
 import { ASSISTANT_TOOLS, AssistantTool, toolByName, ToolEnv } from './assistant-tools';
 import { CallerContext, OwnApiClient } from './own-api.client';
 import { openRestaurantMcp, resultText } from './restaurant-mcp';
-import { sanitizeHistory, ChatMessage } from './chat-history';
+import { ChatMessage, sanitizeHistory } from './chat-history';
 
 /** Model round-trips per user message (tool calls → answer). */
 // AI-3: find → describe → look up ids → change needs a few more steps.
@@ -37,34 +44,34 @@ export interface PendingView {
   toolCallId: string;
   title: string;
   details: string[];
+  sensitive?: boolean;
 }
 
-export interface ChatTurnResult {
-  /** New messages for the client to append to its history, in order. */
-  messages: ChatMessage[];
-  /** The assistant's text answer, when the turn ended with one. */
-  reply: string | null;
-  /** A change waiting for Confirm; the turn stops here. */
-  pending: PendingView | null;
-  /** Tools used this turn, for the "looked at …" line. */
-  activity: string[];
+/** AI-4: one saved chat as the panel shows it. */
+export interface ConversationView {
+  id: string;
+  title: string;
+  bubbles: Bubble[];
+  /** A change is waiting for Confirm/Cancel: typing is blocked. */
+  waiting: boolean;
   used: number;
   limit: number;
 }
 
-export interface ConfirmResult {
-  toolCallId: string;
-  ok: boolean;
-  /** Tool result text — the client appends it as the tool message. */
-  result: string;
-  title: string;
+export interface AssistantSettingsView {
+  sensitiveActions: boolean;
+  changedAt: string | null;
+  changedBy: string | null;
 }
 
+const TITLE_CHARS = 60;
+
 /**
- * AI-2 — the admin assistant. Each turn opens the restaurant MCP server bound to
- * the caller, lets the model read through it freely, and stops at the first
- * change it asks for: that becomes a pending action the user must Confirm, and
- * only the Confirm endpoint runs it. Usage is counted per account per month.
+ * AI-2/AI-4 — the admin assistant. Each turn opens the restaurant MCP server
+ * bound to the caller, lets the model read through it freely, and stops at the
+ * first change it asks for: that becomes a pending action the user must
+ * Confirm, and only the Confirm endpoint runs it. Chats are saved per user and
+ * branch; the history the model sees is always the server's own copy.
  */
 @Injectable()
 export class AssistantService {
@@ -76,6 +83,8 @@ export class AssistantService {
     private readonly features: FeatureAccessService,
     private readonly usage: AssistantUsageStore,
     private readonly pending: PendingActionsStore,
+    private readonly conversations: ConversationsStore,
+    private readonly settings: AssistantSettingsStore,
     private readonly config: ConfigService<AppConfig, true>,
   ) {}
 
@@ -106,48 +115,168 @@ export class AssistantService {
     return { ...base, available: true, reason: null };
   }
 
-  async chat(
+  /* ───────────────────────── account settings ───────────────────────── */
+
+  async getSettings(organizationId: string): Promise<AssistantSettingsView> {
+    const s = await this.settings.get(organizationId);
+    return {
+      sensitiveActions: s.sensitiveActions,
+      changedAt: s.sensitiveChangedAt ? s.sensitiveChangedAt.toISOString() : null,
+      changedBy: s.sensitiveChangedBy,
+    };
+  }
+
+  /** Owner only (checked by the controller). Turning on needs an explicit acknowledgement. */
+  async setSensitive(
     caller: CallerContext,
-    rawMessages: unknown,
-    locale: string | undefined,
-  ): Promise<ChatTurnResult> {
-    const cfg = await this.ai.assistantConfig();
-    if (!cfg.ready || !cfg.connection) {
+    on: boolean,
+    acknowledged: boolean,
+  ): Promise<AssistantSettingsView> {
+    if (on && !acknowledged) {
       throw new HttpException(
         {
-          code: 'ASSISTANT_UNAVAILABLE',
-          message: 'The AI assistant is not set up on this platform.',
+          code: 'ACKNOWLEDGEMENT_REQUIRED',
+          message: 'Confirm that you take responsibility for sensitive actions to turn them on.',
         },
-        HttpStatus.SERVICE_UNAVAILABLE,
+        HttpStatus.BAD_REQUEST,
       );
     }
-    const history = sanitizeHistory(rawMessages);
-    const last = history[history.length - 1];
-    if (!last) {
+    await this.settings.setSensitive(caller.organizationId, on, caller.userId);
+    this.logger.warn(
+      `assistant sensitive actions ${on ? 'ENABLED' : 'disabled'} for org ${caller.organizationId} by user ${caller.userId}`,
+    );
+    return this.getSettings(caller.organizationId);
+  }
+
+  /* ───────────────────────── saved chats ───────────────────────── */
+
+  listConversations(caller: CallerContext) {
+    return this.conversations.list(owner(caller));
+  }
+
+  async getConversation(caller: CallerContext, id: string): Promise<ConversationView> {
+    const conv = await this.ownedConversation(caller, id);
+    if (await this.settleExpired(conv)) await this.conversations.save(owner(caller), conv);
+    return this.view(conv, caller);
+  }
+
+  async deleteConversation(caller: CallerContext, id: string): Promise<{ deleted: boolean }> {
+    const deleted = await this.conversations.remove(owner(caller), id);
+    if (!deleted) throw conversationNotFound();
+    return { deleted };
+  }
+
+  /* ───────────────────────── chatting ───────────────────────── */
+
+  async chat(
+    caller: CallerContext,
+    input: { conversationId?: string; message: string; locale?: string },
+  ): Promise<ConversationView> {
+    const cfg = await this.ai.assistantConfig();
+    if (!cfg.ready || !cfg.connection) throw unavailable();
+    const text = (input.message ?? '').trim();
+    if (!text)
       throw new HttpException({ code: 'VALIDATION_ERROR', message: 'Send a message.' }, 400);
+
+    const used = await this.usage.requestsThisMonth(caller.organizationId);
+    if (used >= cfg.monthlyLimit) {
+      throw new HttpException(
+        {
+          code: 'ASSISTANT_LIMIT_REACHED',
+          message: `This account has used all ${cfg.monthlyLimit} assistant messages for this month.`,
+        },
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
     }
-    let used = await this.usage.requestsThisMonth(caller.organizationId);
-    // The limit applies to every turn; only a new user message counts as one.
-    {
-      if (used >= cfg.monthlyLimit) {
-        throw new HttpException(
-          {
-            code: 'ASSISTANT_LIMIT_REACHED',
-            message: `This account has used all ${cfg.monthlyLimit} assistant messages for this month.`,
-          },
-          HttpStatus.TOO_MANY_REQUESTS,
+
+    const conv = input.conversationId
+      ? await this.ownedConversation(caller, input.conversationId)
+      : await this.conversations.create(owner(caller), titleFrom(text));
+    await this.settleExpired(conv);
+    if (conv.bubbles.some((b) => b.kind === 'change' && b.state === 'waiting')) {
+      throw new HttpException(
+        { code: 'CHANGE_WAITING', message: 'Confirm or cancel the change first.' },
+        HttpStatus.CONFLICT,
+      );
+    }
+
+    // Only a new user message counts towards the monthly limit.
+    await this.usage.add(caller.organizationId, { requests: 1 });
+    conv.messages.push({ role: 'user', content: text });
+    conv.bubbles.push({ kind: 'user', text });
+    await this.turn(conv, caller, input.locale);
+    await this.conversations.save(owner(caller), conv);
+    return this.view(conv, caller);
+  }
+
+  /** The user pressed Confirm: run exactly the stored call, once, then let the model answer. */
+  async confirm(
+    caller: CallerContext,
+    actionId: string,
+    locale?: string,
+  ): Promise<ConversationView> {
+    const action = await this.ownedAction(caller, actionId);
+    const conv = await this.ownedConversation(caller, action.conversationId);
+    const tool = toolByName(action.tool);
+    let ok = false;
+    let resultBody: string;
+    if (!tool || tool.kind !== 'write') {
+      resultBody = JSON.stringify({ error: 'This change can no longer run.' });
+    } else {
+      const api = new OwnApiClient(this.baseUrl(), caller);
+      const env = await this.toolEnv(api, caller);
+      const mcp = await openRestaurantMcp({ tools: [tool], env, allowWrites: true });
+      try {
+        const out = resultText(
+          await mcp.client.callTool({ name: tool.name, arguments: action.args }),
         );
+        ok = !out.isError && !/"ok"\s*:\s*false/.test(out.text);
+        resultBody = out.text;
+      } catch (err) {
+        resultBody = JSON.stringify({ error: (err as Error).message });
+      } finally {
+        await mcp.close().catch(() => undefined);
       }
-      if (last.role === 'user') {
-        await this.usage.add(caller.organizationId, { requests: 1 });
-        used += 1;
-      }
+      this.logger.log(
+        `assistant change ${action.tool}${action.sensitive ? ' (sensitive)' : ''} by user ${caller.userId} (org ${caller.organizationId}): ${ok ? 'ok' : 'failed'}`,
+      );
     }
+    conv.messages.push({ role: 'tool', tool_call_id: action.toolCallId, content: resultBody });
+    setChangeState(conv, action.id, ok ? 'done' : 'failed', ok ? undefined : errorNote(resultBody));
 
+    const cfg = await this.ai.assistantConfig();
+    if (cfg.ready && cfg.connection) await this.turn(conv, caller, locale);
+    await this.conversations.save(owner(caller), conv);
+    return this.view(conv, caller);
+  }
+
+  /** The user pressed Cancel: drop it and record that in the chat. */
+  async decline(caller: CallerContext, actionId: string): Promise<ConversationView> {
+    const action = await this.ownedAction(caller, actionId);
+    const conv = await this.ownedConversation(caller, action.conversationId);
+    conv.messages.push(
+      toolMsg(action.toolCallId, {
+        declined: true,
+        note: 'The user pressed Cancel. Do not retry unless they ask.',
+      }),
+    );
+    setChangeState(conv, action.id, 'declined');
+    await this.conversations.save(owner(caller), conv);
+    return this.view(conv, caller);
+  }
+
+  /**
+   * One model turn on the saved chat: reads run straight away, the first change
+   * becomes a Confirm card. New messages and bubbles are appended to `conv`.
+   */
+  private async turn(conv: Conversation, caller: CallerContext, locale?: string): Promise<void> {
+    const cfg = await this.ai.assistantConfig();
+    if (!cfg.ready || !cfg.connection) throw unavailable();
+    const connection = cfg.connection;
     const api = new OwnApiClient(this.baseUrl(), caller);
-    const env = await this.toolEnv(api, caller.branchId);
+    const env = await this.toolEnv(api, caller);
     const system = await this.systemPrompt(api, env, caller, locale);
-
+    const activity: string[] = [];
     const mcp = await openRestaurantMcp({ tools: ASSISTANT_TOOLS, env, allowWrites: false });
     try {
       const listed = await mcp.client.listTools();
@@ -159,17 +288,24 @@ export class AssistantService {
           parameters: t.inputSchema as Record<string, unknown>,
         },
       }));
-
-      const convo: ChatCompletionMessageParam[] = [{ role: 'system', content: system }, ...history];
-      const added: ChatMessage[] = [];
-      const activity: string[] = [];
+      const window = sanitizeHistory(conv.messages);
+      const convo: ChatCompletionMessageParam[] = [{ role: 'system', content: system }, ...window];
       const push = (m: ChatMessage) => {
         convo.push(m);
-        added.push(m);
+        conv.messages.push(m);
+      };
+      const say = (text: string | null | undefined) => {
+        if (text?.trim() || activity.length) {
+          conv.bubbles.push({
+            kind: 'assistant',
+            text: text?.trim() ?? '',
+            activity: [...new Set(activity)],
+          });
+        }
       };
 
       for (let step = 0; step < MAX_STEPS; step++) {
-        const res = await this.compat.chat(cfg.connection, {
+        const res = await this.compat.chat(connection, {
           model: cfg.model,
           messages: convo,
           tools,
@@ -201,14 +337,8 @@ export class AssistantService {
         } as ChatMessage);
 
         if (!calls.length) {
-          return {
-            messages: added,
-            reply: msg?.content ?? '',
-            pending: null,
-            activity,
-            used,
-            limit: cfg.monthlyLimit,
-          };
+          say(msg?.content);
+          return;
         }
 
         let pendingView: PendingView | null = null;
@@ -228,7 +358,7 @@ export class AssistantService {
               );
               continue;
             }
-            pendingView = await this.propose(tool, args, call.id, env, caller).catch(
+            pendingView = await this.propose(tool, args, call.id, env, caller, conv.id).catch(
               (err: Error) => {
                 push(toolMsg(call.id, { error: `Could not prepare this change: ${err.message}` }));
                 return null;
@@ -241,54 +371,26 @@ export class AssistantService {
           push({ role: 'tool', tool_call_id: call.id, content: out.text });
         }
         if (pendingView) {
-          return {
-            messages: added,
-            reply: msg?.content ?? null,
-            pending: pendingView,
-            activity,
-            used,
-            limit: cfg.monthlyLimit,
-          };
+          say(msg?.content);
+          conv.bubbles.push({ kind: 'change', change: pendingView, state: 'waiting' });
+          return;
         }
       }
       const reply = 'I needed too many steps for that. Please ask a narrower question.';
       push({ role: 'assistant', content: reply });
-      return { messages: added, reply, pending: null, activity, used, limit: cfg.monthlyLimit };
+      say(reply);
+    } catch (err) {
+      this.logger.warn(`assistant turn failed: ${(err as Error).message}`);
+      conv.bubbles.push({ kind: 'error', text: (err as Error).message || 'The assistant failed.' });
     } finally {
       await mcp.close().catch(() => undefined);
     }
   }
 
-  /** The user pressed Confirm: run exactly the stored call, once. */
-  async confirm(caller: CallerContext, actionId: string): Promise<ConfirmResult> {
-    const action = await this.ownedAction(caller, actionId);
-    const tool = toolByName(action.tool);
-    if (!tool || tool.kind !== 'write') throw notFound();
-    const api = new OwnApiClient(this.baseUrl(), caller);
-    const env = await this.toolEnv(api, caller.branchId);
-    const mcp = await openRestaurantMcp({ tools: [tool], env, allowWrites: true });
-    try {
-      const out = resultText(
-        await mcp.client.callTool({ name: tool.name, arguments: action.args }),
-      );
-      this.logger.log(
-        `assistant change ${tool.name} by user ${caller.userId} (org ${caller.organizationId}): ${out.isError ? 'failed' : 'ok'}`,
-      );
-      return {
-        toolCallId: action.toolCallId,
-        ok: !out.isError,
-        result: out.text,
-        title: action.title,
-      };
-    } finally {
-      await mcp.close().catch(() => undefined);
-    }
-  }
-
-  /** The user pressed Cancel: drop it. */
-  async decline(caller: CallerContext, actionId: string): Promise<{ toolCallId: string }> {
-    const action = await this.ownedAction(caller, actionId);
-    return { toolCallId: action.toolCallId };
+  private async ownedConversation(caller: CallerContext, id: string): Promise<Conversation> {
+    const conv = await this.conversations.get(owner(caller), id);
+    if (!conv) throw conversationNotFound();
+    return conv;
   }
 
   private async ownedAction(caller: CallerContext, actionId: string) {
@@ -305,12 +407,44 @@ export class AssistantService {
     return action;
   }
 
+  /** A waiting card whose pending action expired becomes "expired" (and the model is told). */
+  private async settleExpired(conv: Conversation): Promise<boolean> {
+    let changed = false;
+    for (const b of conv.bubbles) {
+      if (
+        b.kind === 'change' &&
+        b.state === 'waiting' &&
+        !(await this.pending.exists(b.change.id))
+      ) {
+        b.state = 'expired';
+        conv.messages.push(
+          toolMsg(b.change.toolCallId, { expired: true, note: 'Not confirmed in time; not run.' }),
+        );
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
+  private async view(conv: Conversation, caller: CallerContext): Promise<ConversationView> {
+    const cfg = await this.ai.assistantConfig();
+    return {
+      id: conv.id,
+      title: conv.title,
+      bubbles: conv.bubbles,
+      waiting: conv.bubbles.some((b) => b.kind === 'change' && b.state === 'waiting'),
+      used: await this.usage.requestsThisMonth(caller.organizationId),
+      limit: cfg.monthlyLimit,
+    };
+  }
+
   private async propose(
     tool: AssistantTool,
     args: Record<string, unknown>,
     toolCallId: string,
     env: ToolEnv,
     caller: CallerContext,
+    conversationId: string,
   ): Promise<PendingView> {
     const preview = tool.preview
       ? await tool.preview(args, env)
@@ -319,26 +453,47 @@ export class AssistantService {
       userId: caller.userId,
       organizationId: caller.organizationId,
       branchId: caller.branchId,
+      conversationId,
       tool: tool.name,
-      args,
+      // AI-4: a preview may fix the exact data to run (e.g. Gemini's translations).
+      args: preview.args ?? args,
       toolCallId,
       title: preview.title,
       details: preview.details,
+      sensitive: preview.sensitive,
     });
-    return { id: action.id, toolCallId, title: action.title, details: action.details };
+    return {
+      id: action.id,
+      toolCallId,
+      title: action.title,
+      details: action.details,
+      ...(preview.sensitive ? { sensitive: true } : {}),
+    };
   }
 
-  private async toolEnv(api: OwnApiClient, branchId: string): Promise<ToolEnv> {
-    const r = await api
-      .get<{ name: string; currency: string; timezone: string }>('/restaurant')
-      .catch(() => null);
+  private async toolEnv(api: OwnApiClient, caller: CallerContext): Promise<ToolEnv> {
+    const [r, settings] = await Promise.all([
+      api
+        .get<{ name: string; currency: string; timezone: string }>('/restaurant')
+        .catch(() => null),
+      this.settings.get(caller.organizationId),
+    ]);
     const timeZone = safeZone(r?.timezone);
     return {
       api,
       currency: r?.currency ?? 'AMD',
       timeZone,
       today: new Intl.DateTimeFormat('en-CA', { timeZone }).format(new Date()),
-      branchId,
+      branchId: caller.branchId,
+      sensitiveAllowed: settings.sensitiveActions,
+      // AI-4: menu translations always through Gemini.
+      translate: (source, targets, items) =>
+        this.ai.translate(
+          source,
+          targets,
+          items.map((i) => ({ ...i, format: 'text' as const, context: 'restaurant menu' })),
+          { engine: 'GEMINI' },
+        ),
     };
   }
 
@@ -380,6 +535,8 @@ export class AssistantService {
       '- Results of run_read_action and run_change_action are raw API data: money fields such as priceAmount or totalAmount are integers in minor units (for AMD divide by 100), and times are UTC unless the field says otherwise.',
       '- For many similar changes (a list of dishes, prices or tables), put them all in one run_change_action with several calls, or one add_menu_items, so the user confirms once.',
       '- If even find_actions has nothing, say so and name the admin page that does it.',
+      '- Any request to translate the menu (dishes, drinks, categories, descriptions) goes through translate_menu, which uses Gemini. Never write menu translations yourself, and never save translations with other tools unless the user typed the exact text.',
+      `- Sensitive actions (passwords, PINs, keys, billing, online payments, HDM, hubs, devices) are ${env.sensitiveAllowed ? 'allowed by the owner for this restaurant: still double-check them and never repeat a secret back unless the user asked for it' : 'turned off for this restaurant: if one is needed, say that the owner can turn on sensitive actions in the assistant settings, or do it on the admin page'}.`,
       `- Answer in ${language}.`,
     ].join('\n');
   }
@@ -416,6 +573,59 @@ function notFound(): HttpException {
       code: 'ACTION_NOT_FOUND',
       message: 'This change has expired or was already handled. Ask again.',
     },
+    HttpStatus.NOT_FOUND,
+  );
+}
+
+function owner(c: CallerContext): Owner {
+  return { organizationId: c.organizationId, branchId: c.branchId, userId: c.userId };
+}
+
+function titleFrom(text: string): string {
+  const one = text.replace(/\s+/g, ' ').trim();
+  return one.length > TITLE_CHARS ? `${one.slice(0, TITLE_CHARS - 1)}…` : one;
+}
+
+function setChangeState(
+  conv: Conversation,
+  actionId: string,
+  state: 'done' | 'failed' | 'declined',
+  note?: string,
+): void {
+  for (const b of conv.bubbles) {
+    if (b.kind === 'change' && b.change.id === actionId) {
+      b.state = state;
+      if (note) b.note = note;
+    }
+  }
+}
+
+/** A short reason from a failed tool result, for the card. */
+function errorNote(result: string): string {
+  try {
+    const j = JSON.parse(result) as {
+      error?: string;
+      failed?: { error?: string }[];
+      results?: { error?: string }[];
+    };
+    const msg = j.error ?? j.failed?.[0]?.error ?? j.results?.find((r) => r.error)?.error;
+    if (msg) return String(msg).slice(0, 200);
+  } catch {
+    /* plain text */
+  }
+  return result.slice(0, 200);
+}
+
+function unavailable(): HttpException {
+  return new HttpException(
+    { code: 'ASSISTANT_UNAVAILABLE', message: 'The AI assistant is not set up on this platform.' },
+    HttpStatus.SERVICE_UNAVAILABLE,
+  );
+}
+
+function conversationNotFound(): HttpException {
+  return new HttpException(
+    { code: 'CONVERSATION_NOT_FOUND', message: 'This chat does not exist or is not yours.' },
     HttpStatus.NOT_FOUND,
   );
 }

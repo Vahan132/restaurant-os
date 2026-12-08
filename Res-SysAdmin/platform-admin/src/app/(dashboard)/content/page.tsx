@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { TranslateAppButton } from "@/components/content/translate-app-dialog";
 import { PageHeader } from "@/components/layout/app-shell";
 import { Card, CardBody, ErrorState, Skeleton } from "@/components/ui/primitives";
 import { getErrorMessage } from "@/lib/errors";
@@ -21,10 +22,10 @@ const GROUPS: Array<{ kind: NonNullable<ContentSurface["kind"]>; title: string; 
   },
 ];
 
-function SurfaceCard({ s }: { s: ContentSurface }) {
+function SurfaceCard({ s, aiReady }: { s: ContentSurface; aiReady: boolean }) {
   return (
-    <Link href={`/content/${s.id}`} className="block">
-      <Card className="h-full transition-shadow hover:shadow-md">
+    <Card className="flex h-full flex-col transition-shadow hover:shadow-md">
+      <Link href={`/content/${s.id}`} className="block flex-1">
         <CardBody className="space-y-2">
           <p className="text-base font-semibold text-gray-900">{s.name}</p>
           <p className="text-sm text-gray-500">{s.description}</p>
@@ -34,8 +35,11 @@ function SurfaceCard({ s }: { s: ContentSurface }) {
               : "Not loaded yet — open to load its texts"}
           </p>
         </CardBody>
-      </Card>
-    </Link>
+      </Link>
+      <div className="border-t border-gray-100 px-4 py-3">
+        <TranslateAppButton surface={s} disabled={!aiReady} />
+      </div>
+    </Card>
   );
 }
 
@@ -84,7 +88,7 @@ export default function ContentPage() {
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {items.map((s) => (
-                    <SurfaceCard key={s.id} s={s} />
+                    <SurfaceCard key={s.id} s={s} aiReady={Boolean(ai.data?.ready)} />
                   ))}
                 </div>
               </section>

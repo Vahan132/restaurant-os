@@ -2782,7 +2782,27 @@
     "changeState": {
       "done": "Done",
       "failed": "Failed",
-      "declined": "Cancelled"
+      "declined": "Cancelled",
+      "expired": "Expired, not run"
+    },
+    "sensitiveLabel": "Sensitive change to confirm",
+    "history": {
+      "title": "Chat history",
+      "empty": "No saved chats in this branch yet.",
+      "delete": "Delete",
+      "note": "Chats are saved for you only, in this branch. Chats untouched for 6 months are removed."
+    },
+    "settings": {
+      "title": "Assistant settings",
+      "sensitive": "Sensitive actions",
+      "on": "On",
+      "off": "Off",
+      "sensitiveHelp": "Lets the assistant handle passwords, staff PINs, keys and tokens, billing and plan changes, online payment and HDM settings and reports (including Z report), hubs and devices. Every change still needs a Confirm and the user’s own permissions. What is typed in the chat is saved in the chat history and sent to the AI provider.",
+      "changed": "Last changed {date}",
+      "ownerOnly": "Only the owner can change this.",
+      "turnOff": "Turn off",
+      "acknowledge": "I understand the risks and take responsibility for sensitive actions done through the assistant in this restaurant.",
+      "turnOn": "Turn on sensitive actions"
     }
   }
 }

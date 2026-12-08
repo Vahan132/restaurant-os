@@ -24,30 +24,33 @@ describe('buildCatalog', () => {
     }
   });
 
-  it('leaves out platform, sign-in, guest and hub-sync endpoints', () => {
+  it('leaves out platform, sign-in, guest, hub-sync and upload endpoints', () => {
     for (const a of catalog) {
       expect(a.path).not.toMatch(
-        /^\/(platform|platform-admin|public|consumer|auth|edge|edge-sync|devices|media)(\/|$)/,
+        /^\/(platform|platform-admin|public|consumer|auth|edge|edge-sync|media|assistant)(\/|$)/,
       );
     }
   });
 
-  it('leaves out secrets in inputs and in responses', () => {
-    expect(byKey('PATCH', '/users/{id}/password')).toBeUndefined();
-    expect(byKey('POST', '/users')).toBeUndefined(); // carries the new user's password
-    expect(byKey('GET', '/staff-pins/{userId}/pin')).toBeUndefined();
-    expect(byKey('POST', '/staff-pins/{userId}/reset')).toBeUndefined(); // returns the PIN once
-    expect(byKey('PUT', '/fiscal/settings/hdm')).toBeUndefined();
-    expect(byKey('PUT', '/payments/settings')).toBeUndefined();
-    expect(byKey('POST', '/staff-pins/{userId}/unlock')).toBeDefined();
+  it('lists secrets, billing, payments, HDM, hubs and devices as sensitive', () => {
+    const sensitive = (m: string, p: string) => byKey(m, p)?.sensitive;
+    expect(sensitive('PATCH', '/users/{id}/password')).toBe(true);
+    expect(sensitive('POST', '/users')).toBe(true); // carries the new user's password
+    expect(sensitive('GET', '/staff-pins/{userId}/pin')).toBe(true);
+    expect(sensitive('POST', '/staff-pins/{userId}/reset')).toBe(true); // returns the PIN once
+    expect(sensitive('PUT', '/fiscal/settings/hdm')).toBe(true);
+    expect(sensitive('POST', '/fiscal/device/report/z')).toBe(true);
+    expect(sensitive('PUT', '/payments/settings')).toBe(true);
+    expect(sensitive('POST', '/account/subscription/change-plan')).toBe(true);
+    expect(sensitive('POST', '/devices')).toBe(true);
+    expect(sensitive('POST', '/edge-nodes/pairing-code')).toBe(true);
   });
 
-  it('keeps billing, payments, HDM and hubs read-only', () => {
-    for (const a of catalog) {
-      if (/^\/(account|payments|fiscal|edge-nodes)\b/.test(a.path)) expect(a.kind).toBe('read');
-    }
-    expect(byKey('POST', '/fiscal/device/report/z')).toBeUndefined();
-    expect(byKey('GET', '/account')).toBeDefined();
+  it('keeps everyday actions and plain reads unlocked', () => {
+    expect(byKey('POST', '/staff-pins/{userId}/unlock')?.sensitive).toBe(false);
+    expect(byKey('POST', '/menu/items')?.sensitive).toBe(false);
+    expect(byKey('GET', '/fiscal/settings')?.sensitive).toBe(false);
+    expect(byKey('GET', '/account')?.sensitive).toBe(false);
   });
 
   it('skips file uploads', () => {

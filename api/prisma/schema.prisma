@@ -142,6 +142,8 @@ model Organization {
 
   // AI-2
   assistantUsage AssistantUsage[]
+  assistantSettings      AssistantSettings? // AI-4
+  assistantConversations AssistantConversation[] // AI-4
 
   @@map("organizations")
 }
@@ -2995,4 +2997,37 @@ model MonitorEvent {
   @@index([requestId])
   @@index([fingerprint, createdAt])
   @@map("monitor_events")
+}
+
+/// AI-4: per-account assistant options. Sensitive actions (secrets, billing,
+/// payments, HDM, hubs, devices) stay off until the owner turns them on.
+model AssistantSettings {
+  organizationId     String    @id @map("organization_id")
+  sensitiveActions   Boolean   @default(false) @map("sensitive_actions")
+  sensitiveChangedBy String?   @map("sensitive_changed_by")
+  sensitiveChangedAt DateTime? @map("sensitive_changed_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("assistant_settings")
+}
+
+/// AI-4: one saved chat. `messages` is the model history (OpenAI format),
+/// `bubbles` what the panel shows; both are written only by the server.
+model AssistantConversation {
+  id             String   @id @default(cuid())
+  organizationId String   @map("organization_id")
+  branchId       String   @map("branch_id")
+  userId         String   @map("user_id")
+  title          String
+  messages       Json     @default("[]")
+  bubbles        Json     @default("[]")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([userId, branchId, updatedAt])
+  @@map("assistant_conversations")
 }

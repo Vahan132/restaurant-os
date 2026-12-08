@@ -7,13 +7,19 @@ import { Icon } from '@/components/ui/icons';
 import { getErrorMessage } from '@/lib/api-error';
 import {
   useAssistantChat,
+  useAssistantSettings,
   useAssistantStatus,
   useAssistantStore,
   useConfirmChange,
+  useConversations,
   useDeclineChange,
+  useDeleteConversation,
+  useOpenConversation,
+  useSaveAssistantSettings,
   type Bubble,
-  type ChatMessage,
 } from '@/lib/assistant/use-assistant';
+import { usePermission } from '@/lib/auth/use-permission';
+import { PERMISSIONS } from '@/lib/permissions';
 import { useAuthStore } from '@/stores/auth';
 import { useActiveBranchStore } from '@/stores/active-branch';
 
@@ -45,19 +51,10 @@ const NAMED_TOOLS = new Set([
   'run_read_action',
 ]);
 
-/** The panel's text answer from one turn's new messages. */
-function lastAnswer(msgs: ChatMessage[]): string | null {
-  for (let i = msgs.length - 1; i >= 0; i--) {
-    const m = msgs[i];
-    if (m?.role === 'assistant' && m.content?.trim()) return m.content;
-  }
-  return null;
-}
-
 /**
- * AI-2 — the admin's AI assistant panel. It talks to /assistant/*, which reads
- * through the restaurant MCP tools as this user and stops at every change for
- * a Confirm card. Conversations live in memory only and restart per branch.
+ * AI-2/AI-4 — the admin's AI assistant panel. It talks to /assistant/*, which
+ * reads through the restaurant MCP tools as this user and stops at every change
+ * for a Confirm card. Chats are saved on the server per user and branch.
  */
 export function AssistantPanel() {
   const t = useTranslations('assistant');
@@ -74,9 +71,11 @@ export function AssistantPanel() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const busy = chat.isPending || confirm.isPending || decline.isPending;
-  const waiting = store.bubbles.some((b) => b.kind === 'change' && b.state === 'waiting');
+  const conv = store.conversation;
+  const bubbles = conv?.bubbles ?? [];
+  const waiting = conv?.waiting ?? false;
 
-  // A conversation belongs to one branch.
+  // A chat belongs to one branch.
   useEffect(() => {
     if (branchId !== store.branchId) store.reset(branchId);
   }, [branchId, store]);
@@ -96,85 +95,43 @@ export function AssistantPanel() {
   }, [status.data]);
 
   useEffect(() => {
-    if (store.open) setTimeout(() => inputRef.current?.focus(), 250);
-  }, [store.open]);
+    if (store.open && store.view === 'chat') setTimeout(() => inputRef.current?.focus(), 250);
+  }, [store.open, store.view]);
 
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight, behavior: 'smooth' });
-  }, [store.bubbles.length, busy]);
+  }, [bubbles.length, busy, store.sending]);
 
   if (!store.open || !status.data) return null;
-
-  /** Send the history to the server and show what comes back. */
-  async function run(history: ChatMessage[]) {
-    try {
-      const res = await chat.mutateAsync({ messages: history, locale });
-      const bubbles: Bubble[] = [];
-      const answer = res.reply ?? lastAnswer(res.messages);
-      if (answer) bubbles.push({ kind: 'assistant', text: answer, activity: res.activity });
-      else if (res.activity.length)
-        bubbles.push({ kind: 'assistant', text: '', activity: res.activity });
-      if (res.pending) bubbles.push({ kind: 'change', change: res.pending, state: 'waiting' });
-      store.append(res.messages, bubbles);
-    } catch (err) {
-      store.append([], [{ kind: 'error', text: getErrorMessage(err) }]);
-    }
-  }
 
   async function send(raw: string) {
     const q = raw.trim();
     if (!q || busy || waiting) return;
     setText('');
-    const msg: ChatMessage = { role: 'user', content: q };
-    store.append([msg], [{ kind: 'user', text: q }]);
-    await run([...useAssistantStore.getState().history]);
+    store.setSending(q);
+    try {
+      const view = await chat.mutateAsync({ conversationId: conv?.id, message: q, locale });
+      store.show(view);
+    } catch (err) {
+      store.setError(getErrorMessage(err));
+      setText(q);
+    }
   }
 
   async function onConfirm(id: string) {
     try {
-      const r = await confirm.mutateAsync(id);
-      store.updateChange(id, {
-        state: r.ok ? 'done' : 'failed',
-        note: r.ok ? undefined : r.result,
-      });
-      store.append([{ role: 'tool', tool_call_id: r.toolCallId, content: r.result }], []);
+      store.show(await confirm.mutateAsync({ id, locale }));
     } catch (err) {
-      store.updateChange(id, { state: 'failed', note: getErrorMessage(err) });
-      const change = store.bubbles.find((b) => b.kind === 'change' && b.change.id === id);
-      const callId = change && change.kind === 'change' ? change.change.toolCallId : null;
-      if (callId) {
-        store.append(
-          [
-            {
-              role: 'tool',
-              tool_call_id: callId,
-              content: JSON.stringify({ error: getErrorMessage(err) }),
-            },
-          ],
-          [],
-        );
-      }
+      store.setError(getErrorMessage(err));
     }
-    await run([...useAssistantStore.getState().history]);
   }
 
-  async function onDecline(id: string, toolCallId: string) {
-    store.updateChange(id, { state: 'declined' });
-    decline.mutate(id);
-    store.append(
-      [
-        {
-          role: 'tool',
-          tool_call_id: toolCallId,
-          content: JSON.stringify({
-            declined: true,
-            note: 'The user pressed Cancel. Do not retry unless they ask.',
-          }),
-        },
-      ],
-      [],
-    );
-    await run([...useAssistantStore.getState().history]);
+  async function onDecline(id: string) {
+    try {
+      store.show(await decline.mutateAsync(id));
+    } catch (err) {
+      store.setError(getErrorMessage(err));
+    }
   }
 
   const onSubmit = (e: FormEvent) => {
@@ -184,126 +141,348 @@ export function AssistantPanel() {
 
   const s = status.data;
   const firstName = user?.fullName?.split(' ')[0] ?? '';
+  const headerButton =
+    'grid h-9 w-9 place-items-center rounded-lg text-ink-muted hover:bg-canvas hover:text-ink disabled:opacity-50';
 
   return (
     <aside
       aria-label={t('title')}
       className="fixed bottom-0 right-0 top-[60px] z-40 flex w-full flex-col border-l border-line bg-white shadow-[-16px_0_40px_-18px_rgba(21,19,15,.35)] sm:w-[400px]"
     >
-      <div className="flex items-center gap-3 border-b border-line bg-gradient-to-r from-violet-50 to-white px-4 py-3">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-violet-600 text-white">
+      <div className="flex items-center gap-2 border-b border-line bg-gradient-to-r from-violet-50 to-white px-4 py-3">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-violet-600 text-white">
           <Icon name="spark" size={18} />
         </span>
         <div className="min-w-0 flex-1">
           <p className="font-display text-base font-extrabold text-ink">{t('title')}</p>
           <p className="truncate text-xs text-ink-muted">
-            {s.provider && s.model ? `${s.provider} · ${s.model}` : t('subtitle')}
+            {store.view === 'chat' && conv
+              ? conv.title
+              : s.provider && s.model
+                ? `${s.provider} · ${s.model}`
+                : t('subtitle')}
           </p>
         </div>
-        {store.bubbles.length > 0 && (
-          <button
-            type="button"
-            onClick={() => store.reset(branchId)}
-            disabled={busy}
-            className="rounded-lg border border-line px-2.5 py-1 text-xs font-semibold text-ink-muted hover:text-ink disabled:opacity-50"
-          >
-            {t('newChat')}
-          </button>
+        {s.available && (
+          <>
+            <button
+              type="button"
+              onClick={() => store.reset(branchId)}
+              disabled={busy}
+              aria-label={t('newChat')}
+              title={t('newChat')}
+              className="rounded-lg border border-line px-2.5 py-1 text-xs font-semibold text-ink-muted hover:text-ink disabled:opacity-50"
+            >
+              {t('newChat')}
+            </button>
+            <button
+              type="button"
+              onClick={() => store.setView(store.view === 'history' ? 'chat' : 'history')}
+              aria-label={t('history.title')}
+              title={t('history.title')}
+              aria-pressed={store.view === 'history'}
+              className={`${headerButton} ${store.view === 'history' ? 'bg-violet-50 text-violet-700' : ''}`}
+            >
+              <Icon name="folder" size={17} />
+            </button>
+            <button
+              type="button"
+              onClick={() => store.setView(store.view === 'settings' ? 'chat' : 'settings')}
+              aria-label={t('settings.title')}
+              title={t('settings.title')}
+              aria-pressed={store.view === 'settings'}
+              className={`${headerButton} ${store.view === 'settings' ? 'bg-violet-50 text-violet-700' : ''}`}
+            >
+              <Icon name="gear" size={17} />
+            </button>
+          </>
         )}
         <button
           type="button"
           onClick={() => store.setOpen(false)}
           aria-label={t('close')}
-          className="grid h-9 w-9 place-items-center rounded-lg text-ink-muted hover:bg-canvas hover:text-ink"
+          className={headerButton}
         >
           <Icon name="x" size={18} />
         </button>
       </div>
 
-      <div ref={bodyRef} className="flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
-        {!s.available ? (
-          <p className="rounded-xl bg-canvas p-4 text-sm text-ink-muted">
-            {t(`unavailable.${s.reason ?? 'PLATFORM_OFF'}`, { limit: s.limit })}
-          </p>
-        ) : store.bubbles.length === 0 ? (
-          <div className="space-y-4">
-            <p className="font-display text-xl font-extrabold leading-snug text-ink">
-              {t('hello', { name: firstName || 'empty' })}
-            </p>
-            <p className="text-sm text-ink-muted">{t('intro')}</p>
-            <div className="grid gap-2">
-              {SUGGESTIONS.map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => void send(t(`suggest.${k}`))}
-                  className="flex items-center gap-2.5 rounded-xl border border-line px-3 py-2.5 text-left text-sm text-ink transition hover:translate-x-0.5 hover:border-violet-400"
-                >
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-violet-50 text-violet-700">
-                    <Icon name={SUGGESTION_ICON[k]} size={14} />
-                  </span>
-                  {t(`suggest.${k}`)}
-                </button>
-              ))}
-            </div>
+      {store.view === 'history' && s.available ? (
+        <HistoryView />
+      ) : store.view === 'settings' && s.available ? (
+        <SettingsView />
+      ) : (
+        <>
+          <div ref={bodyRef} className="flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
+            {!s.available ? (
+              <p className="rounded-xl bg-canvas p-4 text-sm text-ink-muted">
+                {t(`unavailable.${s.reason ?? 'PLATFORM_OFF'}`, { limit: s.limit })}
+              </p>
+            ) : bubbles.length === 0 && !store.sending ? (
+              <div className="space-y-4">
+                <p className="font-display text-xl font-extrabold leading-snug text-ink">
+                  {t('hello', { name: firstName || 'empty' })}
+                </p>
+                <p className="text-sm text-ink-muted">{t('intro')}</p>
+                <div className="grid gap-2">
+                  {SUGGESTIONS.map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      onClick={() => void send(t(`suggest.${k}`))}
+                      className="flex items-center gap-2.5 rounded-xl border border-line px-3 py-2.5 text-left text-sm text-ink transition hover:translate-x-0.5 hover:border-violet-400"
+                    >
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-violet-50 text-violet-700">
+                        <Icon name={SUGGESTION_ICON[k]} size={14} />
+                      </span>
+                      {t(`suggest.${k}`)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              bubbles.map((b, i) => (
+                <BubbleView key={i} b={b} busy={busy} onConfirm={onConfirm} onDecline={onDecline} />
+              ))
+            )}
+            {store.sending && <BubbleView b={{ kind: 'user', text: store.sending }} busy />}
+            {store.error && <BubbleView b={{ kind: 'error', text: store.error }} busy />}
+            {busy && (
+              <div
+                className="inline-flex gap-1 rounded-2xl rounded-tl-md bg-canvas px-3 py-3"
+                aria-label={t('thinking')}
+              >
+                {[0, 1, 2].map((d) => (
+                  <span
+                    key={d}
+                    className="h-1.5 w-1.5 animate-bounce rounded-full bg-violet-500"
+                    style={{ animationDelay: `${d * 120}ms` }}
+                  />
+                ))}
+              </div>
+            )}
           </div>
-        ) : (
-          store.bubbles.map((b, i) => (
-            <BubbleView key={i} b={b} busy={busy} onConfirm={onConfirm} onDecline={onDecline} />
-          ))
-        )}
-        {chat.isPending && (
-          <div
-            className="inline-flex gap-1 rounded-2xl rounded-tl-md bg-canvas px-3 py-3"
-            aria-label={t('thinking')}
-          >
-            {[0, 1, 2].map((d) => (
-              <span
-                key={d}
-                className="h-1.5 w-1.5 animate-bounce rounded-full bg-violet-500"
-                style={{ animationDelay: `${d * 120}ms` }}
-              />
-            ))}
-          </div>
-        )}
-      </div>
 
-      <div className="border-t border-line p-3">
-        <form
-          onSubmit={onSubmit}
-          className="flex items-end gap-2 rounded-xl border border-line-strong p-1.5 pl-3 focus-within:border-violet-500 focus-within:ring-4 focus-within:ring-violet-100"
-        >
-          <textarea
-            ref={inputRef}
-            rows={1}
-            value={text}
-            maxLength={4000}
-            disabled={!s.available || waiting}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                void send(text);
-              }
-            }}
-            placeholder={waiting ? t('confirmFirst') : t('placeholder')}
-            aria-label={t('placeholder')}
-            className="max-h-32 min-h-[36px] flex-1 resize-none bg-transparent py-1.5 text-base text-ink outline-none placeholder:text-ink-faint disabled:opacity-60 sm:text-sm"
-          />
-          <button
-            type="submit"
-            disabled={!text.trim() || busy || waiting || !s.available}
-            aria-label={t('send')}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-violet-600 text-white disabled:opacity-40"
-          >
-            <Icon name="send" size={16} strokeWidth={2.2} />
-          </button>
-        </form>
-        <p className="mt-1.5 text-[11px] text-ink-faint">
-          {t('footer', { used: s.used, limit: s.limit })}
-        </p>
-      </div>
+          <div className="border-t border-line p-3">
+            <form
+              onSubmit={onSubmit}
+              className="flex items-end gap-2 rounded-xl border border-line-strong p-1.5 pl-3 focus-within:border-violet-500 focus-within:ring-4 focus-within:ring-violet-100"
+            >
+              <textarea
+                ref={inputRef}
+                rows={1}
+                value={text}
+                maxLength={4000}
+                disabled={!s.available || waiting}
+                onChange={(e) => setText(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    void send(text);
+                  }
+                }}
+                placeholder={waiting ? t('confirmFirst') : t('placeholder')}
+                aria-label={t('placeholder')}
+                className="max-h-32 min-h-[36px] flex-1 resize-none bg-transparent py-1.5 text-base text-ink outline-none placeholder:text-ink-faint disabled:opacity-60 sm:text-sm"
+              />
+              <button
+                type="submit"
+                disabled={!text.trim() || busy || waiting || !s.available}
+                aria-label={t('send')}
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-violet-600 text-white disabled:opacity-40"
+              >
+                <Icon name="send" size={16} strokeWidth={2.2} />
+              </button>
+            </form>
+            <p className="mt-1.5 text-[11px] text-ink-faint">
+              {t('footer', { used: conv?.used ?? s.used, limit: conv?.limit ?? s.limit })}
+            </p>
+          </div>
+        </>
+      )}
     </aside>
+  );
+}
+
+/** AI-4 — my saved chats in this branch. */
+function HistoryView() {
+  const t = useTranslations('assistant');
+  const locale = useLocale();
+  const store = useAssistantStore();
+  const list = useConversations(true);
+  const open = useOpenConversation();
+  const remove = useDeleteConversation();
+  const [confirmId, setConfirmId] = useState<string | null>(null);
+  const fmt = new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+
+  async function onOpen(id: string) {
+    try {
+      store.show(await open.mutateAsync(id));
+    } catch (err) {
+      store.setError(getErrorMessage(err));
+      store.setView('chat');
+    }
+  }
+
+  async function onDelete(id: string) {
+    setConfirmId(null);
+    await remove.mutateAsync(id).catch(() => undefined);
+    if (store.conversation?.id === id) store.show(null);
+  }
+
+  const rows = list.data ?? [];
+  return (
+    <div className="flex-1 overflow-y-auto p-4">
+      <p className="mb-3 font-display text-lg font-extrabold text-ink">{t('history.title')}</p>
+      {list.isLoading ? (
+        <p className="text-sm text-ink-muted">{t('thinking')}</p>
+      ) : rows.length === 0 ? (
+        <p className="rounded-xl bg-canvas p-4 text-sm text-ink-muted">{t('history.empty')}</p>
+      ) : (
+        <ul className="space-y-1.5">
+          {rows.map((c) => (
+            <li
+              key={c.id}
+              className={`group flex items-center gap-2 rounded-xl border px-3 py-2 ${
+                store.conversation?.id === c.id ? 'border-violet-400 bg-violet-50/60' : 'border-line'
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => void onOpen(c.id)}
+                disabled={open.isPending}
+                className="min-w-0 flex-1 text-left"
+              >
+                <span className="block truncate text-sm font-semibold text-ink">{c.title}</span>
+                <span className="block text-[11px] text-ink-faint">
+                  {fmt.format(new Date(c.updatedAt))}
+                </span>
+              </button>
+              {confirmId === c.id ? (
+                <span className="flex gap-1">
+                  <button
+                    type="button"
+                    onClick={() => void onDelete(c.id)}
+                    className="rounded-lg bg-red-600 px-2 py-1 text-xs font-semibold text-white"
+                  >
+                    {t('history.delete')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmId(null)}
+                    className="rounded-lg border border-line px-2 py-1 text-xs font-semibold text-ink-muted"
+                  >
+                    {t('cancel')}
+                  </button>
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmId(c.id)}
+                  aria-label={t('history.delete')}
+                  title={t('history.delete')}
+                  className="grid h-8 w-8 place-items-center rounded-lg text-ink-faint hover:bg-red-50 hover:text-red-700"
+                >
+                  <Icon name="trash" size={15} />
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-4 text-[11px] text-ink-faint">{t('history.note')}</p>
+    </div>
+  );
+}
+
+/** AI-4 — the account's sensitive-actions switch (owner changes it, everyone sees it). */
+function SettingsView() {
+  const t = useTranslations('assistant');
+  const locale = useLocale();
+  const canChange = usePermission(PERMISSIONS.ROLE_MANAGE, 'restaurant');
+  const settings = useAssistantSettings(true);
+  const save = useSaveAssistantSettings();
+  const [ack, setAck] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const on = settings.data?.sensitiveActions ?? false;
+
+  async function toggle(next: boolean) {
+    setError(null);
+    try {
+      await save.mutateAsync({ sensitiveActions: next, ...(next ? { acknowledge: true } : {}) });
+      setAck(false);
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
+  }
+
+  return (
+    <div className="flex-1 space-y-4 overflow-y-auto p-4">
+      <p className="font-display text-lg font-extrabold text-ink">{t('settings.title')}</p>
+      <div
+        className={`rounded-xl border-2 p-3 ${on ? 'border-red-300 bg-red-50/60' : 'border-line'}`}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="font-semibold text-ink">{t('settings.sensitive')}</p>
+            <p className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-ink-faint">
+              {on ? t('settings.on') : t('settings.off')}
+            </p>
+          </div>
+          <Icon name="key" size={18} />
+        </div>
+        <p className="mt-2 text-sm text-ink-muted">{t('settings.sensitiveHelp')}</p>
+        {settings.data?.changedAt && (
+          <p className="mt-2 text-[11px] text-ink-faint">
+            {t('settings.changed', {
+              date: new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(
+                new Date(settings.data.changedAt),
+              ),
+            })}
+          </p>
+        )}
+        {!canChange ? (
+          <p className="mt-3 rounded-lg bg-canvas px-3 py-2 text-xs text-ink-muted">
+            {t('settings.ownerOnly')}
+          </p>
+        ) : on ? (
+          <button
+            type="button"
+            onClick={() => void toggle(false)}
+            disabled={save.isPending}
+            className="mt-3 rounded-lg bg-ink px-3.5 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+          >
+            {t('settings.turnOff')}
+          </button>
+        ) : (
+          <div className="mt-3 space-y-2">
+            <label className="flex items-start gap-2 text-sm text-ink">
+              <input
+                type="checkbox"
+                checked={ack}
+                onChange={(e) => setAck(e.target.checked)}
+                className="mt-0.5 h-4 w-4 accent-red-600"
+              />
+              <span>{t('settings.acknowledge')}</span>
+            </label>
+            <button
+              type="button"
+              onClick={() => void toggle(true)}
+              disabled={!ack || save.isPending}
+              className="rounded-lg bg-red-600 px-3.5 py-1.5 text-sm font-semibold text-white disabled:opacity-40"
+            >
+              {t('settings.turnOn')}
+            </button>
+          </div>
+        )}
+        {error && <p className="mt-2 text-sm text-red-700">{error}</p>}
+      </div>
+    </div>
   );
 }
 
@@ -315,8 +494,8 @@ function BubbleView({
 }: {
   b: Bubble;
   busy: boolean;
-  onConfirm: (id: string) => void;
-  onDecline: (id: string, toolCallId: string) => void;
+  onConfirm?: (id: string) => void;
+  onDecline?: (id: string) => void;
 }) {
   const t = useTranslations('assistant');
   if (b.kind === 'user') {
@@ -354,32 +533,41 @@ function BubbleView({
     );
   }
   const { change, state } = b;
+  const danger = change.sensitive;
   return (
-    <div className="rounded-xl border-2 border-violet-200 bg-violet-50/60 p-3">
-      <p className="flex items-center gap-2 text-xs font-semibold text-violet-800">
-        <Icon name="check" size={13} />
-        {t('changeLabel')}
+    <div
+      className={`rounded-xl border-2 p-3 ${
+        danger ? 'border-red-300 bg-red-50/70' : 'border-violet-200 bg-violet-50/60'
+      }`}
+    >
+      <p
+        className={`flex items-center gap-2 text-xs font-semibold ${danger ? 'text-red-800' : 'text-violet-800'}`}
+      >
+        <Icon name={danger ? 'key' : 'check'} size={13} />
+        {danger ? t('sensitiveLabel') : t('changeLabel')}
       </p>
       <p className="mt-1 font-semibold text-ink">{change.title}</p>
-      <ul className="mt-1 space-y-0.5 text-sm text-ink-muted">
-        {change.details.map((d) => (
-          <li key={d}>{d}</li>
+      <ul className="mt-1 max-h-64 space-y-0.5 overflow-y-auto text-sm text-ink-muted">
+        {change.details.map((d, i) => (
+          <li key={i}>{d}</li>
         ))}
       </ul>
-      {state === 'waiting' ? (
+      {state === 'waiting' && onConfirm && onDecline ? (
         <div className="mt-3 flex gap-2">
           <button
             type="button"
             disabled={busy}
             onClick={() => onConfirm(change.id)}
-            className="rounded-lg bg-violet-600 px-3.5 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+            className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold text-white disabled:opacity-50 ${
+              danger ? 'bg-red-600' : 'bg-violet-600'
+            }`}
           >
             {t('confirm')}
           </button>
           <button
             type="button"
             disabled={busy}
-            onClick={() => onDecline(change.id, change.toolCallId)}
+            onClick={() => onDecline(change.id)}
             className="rounded-lg border border-line-strong bg-white px-3.5 py-1.5 text-sm font-semibold text-ink disabled:opacity-50"
           >
             {t('cancel')}
@@ -395,7 +583,7 @@ function BubbleView({
                 : 'text-ink-muted'
           }`}
         >
-          {t(`changeState.${state}`)}
+          {t(`changeState.${state === 'waiting' ? 'declined' : state}`)}
           {b.note ? ` · ${b.note.slice(0, 200)}` : ''}
         </p>
       )}
@@ -419,7 +607,7 @@ export function AssistantButton() {
       aria-expanded={open}
       aria-label={t('title')}
       title={`${t('title')} (Ctrl J)`}
-      className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-violet-600 hover:bg-violet-50 ${open ? 'bg-violet-50' : ''}`}
+      className={`ai-glow grid h-10 w-10 shrink-0 place-items-center rounded-xl text-violet-600 ${open ? 'ring-2 ring-violet-300' : ''}`}
     >
       <Icon name="spark" size={19} />
     </button>

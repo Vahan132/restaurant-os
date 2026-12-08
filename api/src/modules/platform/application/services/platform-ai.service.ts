@@ -308,6 +308,7 @@ export class PlatformAiService {
     sourceLocale: string,
     targetLocales: string[],
     items: TranslationItem[],
+    opts: { engine?: 'GEMINI' } = {},
   ): Promise<TranslateResult> {
     const targets = [...new Set(targetLocales)].filter((l) => l !== sourceLocale);
     const result: TranslateResult = { translations: {}, errors: [] };
@@ -319,7 +320,8 @@ export class PlatformAiService {
     }
     if (!targets.length || !work.length) return result;
 
-    const generate = await this.translationEngine();
+    const generate =
+      opts.engine === 'GEMINI' ? await this.geminiEngine() : await this.translationEngine();
     const chunks = chunkItems(work);
     let firstError: Error | null = null;
 
@@ -387,6 +389,21 @@ export class PlatformAiService {
     const conn = await this.connection(provider);
     if (!conn) throw AiNotConfigured();
     return (prompt) => this.compat.generateJson(conn, model, TRANSLATOR_SYSTEM_INSTRUCTION, prompt);
+  }
+
+  /**
+   * AI-4: restaurant menu translations always use Gemini, whichever provider
+   * translates platform content. Needs only a Gemini key, not the platform's
+   * content-translation switch.
+   */
+  private async geminiEngine(): Promise<
+    (prompt: string) => Promise<Record<string, Record<string, unknown>>>
+  > {
+    const { apiKey, model: savedModel } = await this.geminiCredentials(false);
+    const s = await this.getSettings();
+    const model = s.translation.provider === 'GEMINI' ? s.translation.model : savedModel;
+    return (prompt) =>
+      this.gemini.generateJson({ apiKey, model }, TRANSLATOR_SYSTEM_INSTRUCTION, prompt);
   }
 
   private async geminiCredentials(
