@@ -66,7 +66,7 @@ function Kpi({ label, value, tone }: { label: string; value: string; tone?: 'goo
     tone === 'good' ? 'text-green-700' : tone === 'bad' ? 'text-red-600' : 'text-gray-900';
   return (
     <div className="rounded-lg border border-gray-200 bg-white p-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</p>
+      <p className="hyphens-auto break-words text-xs font-medium uppercase tracking-wide text-gray-500">{label}</p>
       <p className={`mt-1 text-xl font-semibold tabular-nums ${color}`}>{value}</p>
     </div>
   );

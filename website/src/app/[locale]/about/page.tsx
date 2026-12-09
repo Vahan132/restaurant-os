@@ -22,7 +22,13 @@ export async function generateMetadata({
 }
 
 const valueKeys = ["craft", "calm", "fast", "honest"] as const;
-const teamKeys = ["0", "1", "2", "3"] as const;
+const flowSteps = [
+  { key: "qr", time: "19:02" },
+  { key: "pos", time: "19:03" },
+  { key: "kitchen", time: "19:03" },
+  { key: "receipt", time: "20:41" },
+  { key: "reports", time: "20:41" },
+] as const;
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -34,8 +40,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* Hero */}
       <section className="wash-warm layer-up pb-8 pt-20 sm:pt-28">
         <Container>
-          <div className="relative grid items-center gap-12 overflow-hidden min-[1025px]:grid-cols-[1fr_0.95fr] min-[1025px]:overflow-visible max-[1024px]:min-h-[500px]">
-            <div className="relative z-10 flex flex-col items-start gap-6 max-[1024px]:p-6">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="flex flex-col items-start gap-6">
               <Reveal trigger="mount">
                 <span className="eyebrow">{t("eyebrow")}</span>
               </Reveal>
@@ -50,19 +56,44 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 </p>
               </Reveal>
             </div>
-            <Reveal
-              delay={2}
-              className="max-[1024px]:absolute max-[1024px]:inset-y-0 max-[1024px]:right-0 max-[1024px]:z-0 max-[1024px]:w-[min(500px,100%)] min-[1025px]:relative"
-            >
+            <Reveal delay={2} className="relative">
               <div
-                className="w-full rounded-2xl border border-line shadow-lg min-[1025px]:aspect-[4/5] max-[1024px]:h-full"
                 role="img"
                 aria-label={t("heroImageAlt")}
+                className="relative mx-auto w-full max-w-md overflow-hidden rounded-[32px] border border-line p-6 shadow-lg sm:p-8"
                 style={{
                   background:
-                    "radial-gradient(120% 100% at 20% 10%, #f6ddc2 0%, #e7b079 40%, #c5612e 80%, #9c4520 100%)",
+                    "radial-gradient(90% 70% at 90% 0%, #f6dcc0 0%, rgba(246,220,192,0) 60%), linear-gradient(160deg, #e9b27c 0%, #c9612f 72%, #a44a22 100%)",
                 }}
-              />
+              >
+                <div className="rounded-2xl bg-paper/95 p-5 shadow-md backdrop-blur-sm sm:p-6">
+                  <p className="text-2xs font-semibold uppercase tracking-eyebrow text-terracotta-ink">
+                    {t("flow.title")}
+                  </p>
+                  <ol className="relative mt-5 flex flex-col gap-5">
+                    <span aria-hidden className="absolute bottom-3 left-[15px] top-3 w-px bg-line" />
+                    {flowSteps.map((step, i) => (
+                      <li key={step.key} className="relative flex items-start gap-4">
+                        <span
+                          className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+                            i === flowSteps.length - 1
+                              ? "bg-terracotta text-white"
+                              : "border border-line bg-cream text-ink-soft"
+                          }`}
+                        >
+                          {i + 1}
+                        </span>
+                        <div className="flex min-w-0 flex-1 items-baseline justify-between gap-3 pt-1">
+                          <span className="min-w-0 break-words text-sm font-medium leading-snug text-ink">
+                            {t(`flow.steps.${step.key}`)}
+                          </span>
+                          <span className="shrink-0 text-2xs tabular-nums text-muted">{step.time}</span>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
             </Reveal>
           </div>
         </Container>
@@ -99,39 +130,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             >
               <h3 className="font-display text-2xl leading-[1.2]">{t(`values.${k}.title`)}</h3>
               <p className="mt-3 text-pretty text-muted">{t(`values.${k}.body`)}</p>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* Team */}
-      <Section>
-        <SectionHeading
-          eyebrow={t("teamEyebrow")}
-          title={t("teamTitle")}
-          intro={t("teamIntro")}
-          titleClassName="leading-[1.2] sm:leading-[1.2]"
-        />
-        <div className="mt-14 grid gap-6 min-[650px]:grid-cols-2 lg:grid-cols-4 max-[649px]:mt-8 max-[649px]:gap-0 max-[649px]:divide-y max-[649px]:divide-line">
-          {teamKeys.map((k, i) => (
-            <Reveal
-              as="div"
-              key={k}
-              delay={i}
-              className="flex flex-col items-center text-center max-[649px]:flex-row max-[649px]:gap-4 max-[649px]:py-5 max-[649px]:text-left"
-            >
-              <div
-                className="mb-4 h-28 w-28 shrink-0 rounded-full border border-line shadow-sm max-[649px]:mb-0 max-[649px]:h-16 max-[649px]:w-16"
-                aria-hidden
-                style={{
-                  background: `radial-gradient(100% 100% at 30% 25%, rgb(var(--color-saffron)), rgb(var(--color-terracotta)))`,
-                }}
-              />
-              <div className="min-w-0">
-                <h3 className="font-display text-xl leading-[1.2]">{t(`team.${k}.name`)}</h3>
-                <p className="text-sm font-semibold text-terracotta-ink">{t(`team.${k}.role`)}</p>
-                <p className="mt-1 text-xs text-muted">{t(`team.${k}.from`)}</p>
-              </div>
             </Reveal>
           ))}
         </div>

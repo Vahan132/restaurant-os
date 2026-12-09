@@ -8,9 +8,9 @@ import { Frame } from "./Frame";
 export function POSVisual() {
   const t = useTranslations("home.visuals.pos");
   const items = [
-    { name: "Margherita", qty: 2, price: "18" },
-    { name: "Burrata & peach", qty: 1, price: "14" },
-    { name: "Negroni", qty: 2, price: "12" },
+    { name: "Margherita", qty: 2, price: "7 200" },
+    { name: "Burrata & peach", qty: 1, price: "3 900" },
+    { name: "Negroni", qty: 2, price: "5 400" },
   ];
   return (
     <Frame label={t("alt")}>
@@ -37,13 +37,13 @@ export function POSVisual() {
                 <span className="text-ink-soft">
                   <span className="font-semibold text-terracotta-ink">{it.qty}×</span> {it.name}
                 </span>
-                <span className="tabular-nums text-muted">${it.price}</span>
+                <span className="tabular-nums text-muted">{it.price} ֏</span>
               </div>
             ))}
           </div>
           <div className="mt-3 flex items-center justify-between border-t border-line pt-2 text-sm font-semibold">
             <span>{t("total")}</span>
-            <span className="tabular-nums text-terracotta-ink">$74</span>
+            <span className="tabular-nums text-terracotta-ink">16 500 ֏</span>
           </div>
         </div>
       </div>
@@ -175,7 +175,7 @@ export function ReportsVisual() {
           <div className="mb-3 flex items-end justify-between">
             <div>
               <p className="text-2xs uppercase tracking-eyebrow text-muted">{t("thisWeek")}</p>
-              <p className="font-display text-2xl text-ink">$28,940</p>
+              <p className="font-display text-2xl text-ink">11 940 000 ֏</p>
             </div>
             <span className="rounded-pill bg-sage-soft px-2 py-0.5 text-2xs font-semibold text-sage-deep">
               +12%
@@ -196,7 +196,7 @@ export function ReportsVisual() {
         <div className="flex flex-col gap-2.5">
           {[
             { l: t("covers"), v: "412" },
-            { l: t("avgCheck"), v: "$38" },
+            { l: t("avgCheck"), v: "8 400 ֏" },
             { l: t("topItem"), v: "Carbonara" },
           ].map((s) => (
             <div key={s.l} className="rounded-lg bg-cream p-2.5">

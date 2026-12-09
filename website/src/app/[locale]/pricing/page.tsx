@@ -9,6 +9,13 @@ import { ComparisonTable } from "@/components/pricing/ComparisonTable";
 import { FAQ } from "@/components/pricing/FAQ";
 import { site } from "@/config/site";
 import { localizedAlternates } from "@/i18n/metadata";
+import { getPlanPackages, KNOWN_MODULES } from "@/lib/plans";
+
+/**
+ * Rendered per request (never baked at build time, when the API is unreachable);
+ * the plans fetch itself is cached for 60 s, so Platform Admin edits show within a minute.
+ */
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -28,6 +35,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("pricing");
+  const tp = await getTranslations("plans");
+  const packages = await getPlanPackages();
 
   return (
     <>
@@ -53,14 +62,23 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       {/* Cards */}
       <section className="layer-up py-16 sm:py-20">
         <Container>
-          <PricingCards />
-          <Reveal>
-            <p className="mt-8 text-center text-sm text-muted">{t("footnote")}</p>
-          </Reveal>
+          {packages && packages.length ? (
+            <>
+              <PricingCards packages={packages} knownModules={[...KNOWN_MODULES]} />
+              <p className="mt-8 text-center text-sm text-muted">{t("footnote")}</p>
+            </>
+          ) : (
+            <div className="mx-auto flex max-w-lg flex-col items-center gap-4 rounded-2xl border border-line bg-paper p-8 text-center shadow-sm">
+              <h2 className="font-display text-2xl">{tp("unavailable.title")}</h2>
+              <p className="text-pretty text-muted">{tp("unavailable.body")}</p>
+              <ButtonLink href={site.routes.signup}>{t("ctaButton")}</ButtonLink>
+            </div>
+          )}
         </Container>
       </section>
 
       {/* Comparison */}
+      {packages && packages.length ? (
       <Section tone="cream" id="compare" className="overflow-x-clip">
         <SectionHeading
           eyebrow={t("compareEyebrow")}
@@ -69,9 +87,10 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           titleClassName="leading-[1.2] sm:leading-[1.2]"
         />
         <Reveal className="mt-12">
-          <ComparisonTable />
+          <ComparisonTable packages={packages} />
         </Reveal>
       </Section>
+      ) : null}
 
       {/* FAQ */}
       <Section tone="sand">

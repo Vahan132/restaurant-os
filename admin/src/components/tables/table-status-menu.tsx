@@ -49,6 +49,7 @@ export function TableStatusMenu({
       <Button
         size="sm"
         variant="secondary"
+        className="whitespace-nowrap"
         onClick={() => setOpen((o) => !o)}
         disabled={changeStatus.isPending}
         aria-haspopup="menu"

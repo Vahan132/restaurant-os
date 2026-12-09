@@ -54,6 +54,19 @@ h1 {
   white-space: nowrap;
 }
 
+/* Row actions and status pills inside those tables stay on one line too —
+   long hy/ru labels ("Վերականգնել գաղտնաբառը", "Сбросить пароль") otherwise
+   wrap inside the button. The wrapper scrolls instead. */
+.overflow-x-auto > table td button,
+.overflow-x-auto > table td a {
+  white-space: nowrap;
+}
+
+/* Long Armenian/Russian words must never spill out of a card or panel. */
+body {
+  overflow-wrap: break-word;
+}
+
 /* Horizontally scrollable tab bars without a visible scrollbar. */
 .no-scrollbar {
   scrollbar-width: none;

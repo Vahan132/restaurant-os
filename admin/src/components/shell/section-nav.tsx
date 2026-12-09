@@ -26,7 +26,7 @@ export function SectionNav() {
   const pinned = !!pageId && pins.includes(pageId);
 
   const item = (active: boolean, dim: boolean) =>
-    `flex min-h-10 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-semibold transition-colors ${
+    `flex min-h-10 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg lg:whitespace-normal lg:leading-snug px-2.5 py-1.5 text-sm font-semibold transition-colors ${
       active
         ? 'bg-[color-mix(in_srgb,var(--c)_12%,white)] text-[var(--c)] lg:shadow-[inset_3px_0_0_var(--c)]'
         : 'text-ink hover:bg-canvas'
@@ -47,7 +47,7 @@ export function SectionNav() {
             pg.needsCloud ? (
               <span key={pg.id} title={t('needsCloud')} className={item(false, true)}>
                 <Icon name={pg.icon} />
-                {pg.title}
+                <span className="min-w-0 break-words">{pg.title}</span>
               </span>
             ) : (
               <Link
@@ -57,7 +57,7 @@ export function SectionNav() {
                 className={item(pageId === pg.id, false)}
               >
                 <Icon name={pg.icon} />
-                {pg.title}
+                <span className="min-w-0 break-words">{pg.title}</span>
               </Link>
             ),
           )}
@@ -71,7 +71,7 @@ export function SectionNav() {
           className="mt-2 hidden items-center gap-2 rounded-lg border-t border-line px-2.5 pb-1 pt-3 text-left text-xs font-semibold text-ink-muted hover:text-ink lg:flex"
         >
           <Icon name="pinned" size={14} strokeWidth={pinned ? 2.4 : 1.8} />
-          {pinned ? t('unpinPage') : t('pinPage')}
+          <span className="min-w-0">{pinned ? t('unpinPage') : t('pinPage')}</span>
         </button>
       )}
     </nav>

@@ -69,8 +69,8 @@ function Tile({
   const color =
     tone === 'good' ? 'text-green-700' : tone === 'bad' ? 'text-red-600' : 'text-gray-900';
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-3">
-      <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</p>
+    <div className="min-w-0 rounded-lg border border-gray-200 bg-white p-3">
+      <p className="hyphens-auto break-words text-xs font-medium uppercase tracking-wide text-gray-500">{label}</p>
       <p className={`mt-1 text-lg font-semibold tabular-nums ${color}`}>{value}</p>
       {hint && <p className="text-xs text-gray-400">{hint}</p>}
     </div>
@@ -325,7 +325,7 @@ export function DailyInventoryReport() {
             <span className="text-xs text-gray-400">{report.timezone}</span>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-8">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 2xl:grid-cols-8">
             <Tile label={t('dailyOpening')} value={money(tot.openingValue)} />
             <Tile label={t('dailyReceived')} value={money(tot.receivedValue)} tone="good" />
             <Tile label={t('dailySold')} value={money(-tot.soldValue)} hint={t('dailySoldHint')} />

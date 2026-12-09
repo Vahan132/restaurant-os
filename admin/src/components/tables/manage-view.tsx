@@ -109,12 +109,13 @@ function FloorsPanel({
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
-        <h2 className="text-sm font-semibold text-gray-900">{t('floors')}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-4 py-3">
+        <h2 className="min-w-0 text-sm font-semibold text-gray-900">{t('floors')}</h2>
         <Can permission={PERMISSIONS.TABLE_MANAGE}>
           <Button
             size="sm"
             variant="primary"
+            className="whitespace-nowrap"
             onClick={() => {
               setEditing(null);
               setFormOpen(true);
@@ -158,8 +159,9 @@ function FloorsPanel({
                     </button>
                     {inactive && <Badge tone="gray">{t('inactive')}</Badge>}
                   </div>
+                  {active && (
                   <Can permission={PERMISSIONS.TABLE_MANAGE}>
-                    <div className="mt-1 flex flex-wrap items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1">
                       <Button
                         size="sm"
                         variant="ghost"
@@ -196,6 +198,7 @@ function FloorsPanel({
                       </Button>
                     </div>
                   </Can>
+                  )}
                 </li>
               );
             })}
@@ -248,12 +251,13 @@ function TablesPanel({ floorId, floors }: { floorId: string; floors: FloorRespon
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
-        <h2 className="text-sm font-semibold text-gray-900">{venue.w('tables')}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-4 py-3">
+        <h2 className="min-w-0 text-sm font-semibold text-gray-900">{venue.w('tables')}</h2>
         <Can permission={PERMISSIONS.TABLE_MANAGE}>
           <Button
             size="sm"
             variant="primary"
+            className="whitespace-nowrap"
             onClick={() => {
               setEditing(null);
               setFormOpen(true);
