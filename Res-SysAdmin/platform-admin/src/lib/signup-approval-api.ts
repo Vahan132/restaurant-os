@@ -41,3 +41,16 @@ export function useApproveSignup(orgId: string) {
     onSuccess: (r) => qc.setQueryData(key(orgId), r),
   });
 }
+
+/** SIGNUP-VERIFY-BYPASS-1 — confirm the owner's email for them (no link needed). */
+export function useConfirmOwnerEmail(orgId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      customInstance<SignupReview>({
+        url: `/platform/organizations/${orgId}/confirm-owner-email`,
+        method: "POST",
+      }),
+    onSuccess: (r) => qc.setQueryData(key(orgId), r),
+  });
+}

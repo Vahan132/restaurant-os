@@ -19,7 +19,7 @@ import { toList, formatDate, formatDateTime } from "@/lib/format";
 import { pickString } from "@/lib/obj";
 import { getErrorMessage } from "@/lib/errors";
 import { invalidateOrganizationFeatures } from "@/lib/features-api";
-import { useApproveSignup, useSignupReview } from "@/lib/signup-approval-api";
+import { useApproveSignup, useConfirmOwnerEmail, useSignupReview } from "@/lib/signup-approval-api";
 
 export function SubscriptionPanel({
   orgId,
@@ -50,8 +50,32 @@ export function SubscriptionPanel({
 
   // SIGNUP-APPROVAL-1: self-serve signups wait in PENDING until approved here.
   const isPending = currentStatus === "PENDING";
-  const review = useSignupReview(orgId, isPending);
+  // SIGNUP-VERIFY-BYPASS-1: loaded for every account — an approved owner can
+  // still be locked out by an unconfirmed email.
+  const review = useSignupReview(orgId);
   const approve = useApproveSignup(orgId);
+  const confirmEmail = useConfirmOwnerEmail(orgId);
+  const emailUnconfirmed = review.data?.ownerEmailVerified === false;
+
+  async function doConfirmEmail() {
+    const email = review.data?.ownerEmail ?? "the owner";
+    if (
+      !window.confirm(
+        `Mark ${email} as confirmed without the email link?\n\nOnly do this if you are sure the address belongs to the owner.`,
+      )
+    ) {
+      return;
+    }
+    try {
+      await confirmEmail.mutateAsync();
+      toast.success(
+        "Email marked as confirmed",
+        isPending ? "The account still needs your approval." : "The owner can sign in now.",
+      );
+    } catch (err) {
+      toast.error("Could not confirm the email", getErrorMessage(err));
+    }
+  }
 
   async function doApprove() {
     try {
@@ -138,13 +162,41 @@ export function SubscriptionPanel({
                   </div>
                 </dl>
               ) : null}
-              {review.data?.ownerEmailVerified === false ? (
+              {emailUnconfirmed ? (
                 <p className="text-xs">
-                  You can approve now; the owner still has to confirm the email before signing in.
+                  You can approve now; the owner still has to confirm the email before signing in —
+                  or confirm it for them.
                 </p>
               ) : null}
-              <Button onClick={doApprove} loading={approve.isPending}>
-                Approve &amp; start trial
+              <div className="flex flex-wrap gap-2">
+                <Button onClick={doApprove} loading={approve.isPending}>
+                  Approve &amp; start trial
+                </Button>
+                {emailUnconfirmed ? (
+                  <Button
+                    variant="secondary"
+                    onClick={doConfirmEmail}
+                    loading={confirmEmail.isPending}
+                  >
+                    Confirm email manually
+                  </Button>
+                ) : null}
+              </div>
+            </div>
+          ) : emailUnconfirmed ? (
+            <div className="space-y-3 rounded-md border border-yellow-200 bg-yellow-50 p-4 text-sm text-yellow-900">
+              <p className="font-semibold">Owner email not confirmed</p>
+              <p>
+                <b>{review.data?.ownerEmail ?? "The owner"}</b> can&apos;t sign in until the link in
+                the confirmation email is opened. If the email didn&apos;t arrive, you can confirm the
+                address for them.
+              </p>
+              <Button
+                variant="secondary"
+                onClick={doConfirmEmail}
+                loading={confirmEmail.isPending}
+              >
+                Confirm email manually
               </Button>
             </div>
           ) : null}
