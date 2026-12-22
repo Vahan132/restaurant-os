@@ -20,6 +20,7 @@ import { Paginated } from '../../../../shared/application/pagination';
 import { Public } from '../../../../shared/auth/public.decorator';
 import { ActivateOrganizationUseCase } from '../../application/commands/activate-organization.usecase';
 import { ApproveSignupUseCase } from '../../application/commands/approve-signup.usecase';
+import { ConfirmOwnerEmailUseCase } from '../../application/commands/confirm-owner-email.usecase';
 import { SignupReviewResponse } from '../../application/dto/signup-review.dto';
 import { PrismaSignupReviewReader } from '../../infrastructure/persistence/prisma-signup-review.reader';
 import { ProvisionOrganizationUseCase } from '../../application/commands/provision-organization.usecase';
@@ -58,6 +59,7 @@ export class OrganizationsController {
     private readonly suspend: SuspendOrganizationUseCase,
     private readonly activate: ActivateOrganizationUseCase,
     private readonly approveSignup: ApproveSignupUseCase,
+    private readonly confirmOwnerEmail: ConfirmOwnerEmailUseCase,
     private readonly signupReviews: PrismaSignupReviewReader,
   ) {}
 
@@ -88,6 +90,24 @@ export class OrganizationsController {
   ): Promise<SignupReviewResponse> {
     const r = await this.approveSignup.execute({ organizationId: id, platformUserId: actor.sub });
     return { ...r.review, ownerNotified: r.ownerNotified };
+  }
+
+  @Post(':id/confirm-owner-email')
+  @HttpCode(200)
+  @ApiOperation({
+    summary:
+      "Confirm the owner's email on their behalf (skips the confirmation link). Does not approve the account.",
+  })
+  @ApiOkResponse({ type: SignupReviewResponse })
+  async confirmEmail(
+    @CurrentPlatformUser() actor: PlatformAccessTokenPayload,
+    @Param('id') id: string,
+  ): Promise<SignupReviewResponse> {
+    const r = await this.confirmOwnerEmail.execute({
+      organizationId: id,
+      platformUserId: actor.sub,
+    });
+    return { ...r, ownerNotified: null };
   }
 
   @Post()

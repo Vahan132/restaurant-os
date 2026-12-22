@@ -110,5 +110,6 @@ Without a key (local dev, hubs), emails are not sent; the API logs them with the
 
 - The panel shows the owner, whether the email is confirmed, and the restaurant. Approving before the email is confirmed is allowed; the owner still has to confirm before signing in.
 - Pending signups: Platform Admin → Subscriptions → filter **PENDING** (yellow badge).
+- **Confirm email manually** (SIGNUP-VERIFY-BYPASS-1): Organizations → the org → Subscription → the button appears while the owner's email is unconfirmed, before or after approval. It marks the email as confirmed without the link (needs `organizations.manage`); it does not approve the account. Endpoint: `POST /platform/organizations/:id/confirm-owner-email`.
 - Endpoints: `GET /platform/organizations/:id/signup-review`, `POST /platform/organizations/:id/approve`.
 - Accounts created in Platform Admin are unchanged (TRIALING immediately). No payment step yet; converting to a paid plan after the trial is a later task.
