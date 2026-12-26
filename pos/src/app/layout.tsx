@@ -5,7 +5,7 @@ import { Providers } from '@/providers/Providers';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Restaurant POS',
+  title: 'ArtRestOS POS',
   description: 'Touch-first point-of-sale for waiters and cashiers.',
 };
 

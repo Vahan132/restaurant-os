@@ -1,6 +1,6 @@
 {
   "common": {
-    "brand": "Restaurant OS",
+    "brand": "ArtRestOS",
     "getStartedFree": "Get started free",
     "seePricing": "See pricing",
     "readDocs": "Read the docs",
@@ -8,50 +8,54 @@
     "interval": "{interval, select, month {/mo} year {/yr} other {/{interval}}}"
   },
   "metadata": {
-    "defaultTitle": "Restaurant OS — The operating system for modern restaurants.",
-    "siteDescription": "Restaurant OS unifies point-of-sale, kitchen display, tables & reservations, QR ordering and live reporting in one warm, fast platform — so your team can focus on the food.",
+    "defaultTitle": "ArtRestOS — The operating system for modern restaurants.",
+    "siteDescription": "ArtRestOS unifies point-of-sale, kitchen display, tables & reservations, QR ordering and live reporting in one warm, fast platform — so your team can focus on the food.",
     "home": {
-      "description": "Restaurant OS unifies point-of-sale, kitchen display, tables & reservations, QR ordering and live reporting in one warm, fast platform — so your team can focus on the food."
+      "description": "ArtRestOS unifies point-of-sale, kitchen display, tables & reservations, QR ordering and live reporting in one warm, fast platform — so your team can focus on the food."
     },
     "about": {
       "title": "About",
-      "description": "Restaurant OS is built by people who’ve worked the line — software that respects the craft and the pace of a restaurant."
+      "description": "ArtRestOS is built by people who’ve worked the line — software that respects the craft and the pace of a restaurant."
     },
     "pricing": {
       "title": "Pricing",
-      "description": "Simple, flat monthly pricing for Restaurant OS — Starter, Growth and Pro. No per-sale fees, 14-day free trial."
+      "description": "Simple, flat monthly pricing for ArtRestOS — Starter, Growth and Pro. No per-sale fees, 14-day free trial."
     },
     "docs": {
       "title": "Documentation",
-      "description": "Everything you need to set up and run Restaurant OS — from your first menu to live reporting."
+      "description": "Everything you need to set up and run ArtRestOS — from your first menu to live reporting."
     },
     "login": {
       "title": "Log in",
-      "description": "Sign in to your Restaurant OS account."
+      "description": "Sign in to your ArtRestOS account."
     },
     "signup": {
       "title": "Get started",
-      "description": "Create your Restaurant OS account and start serving today."
+      "description": "Create your ArtRestOS account and start serving today."
     },
     "forgot": {
       "title": "Forgot password",
-      "description": "Request a link to reset your Restaurant OS password."
+      "description": "Request a link to reset your ArtRestOS password."
     },
     "reset": {
       "title": "Reset password",
-      "description": "Choose a new password for your Restaurant OS account."
+      "description": "Choose a new password for your ArtRestOS account."
     },
     "account": {
       "title": "Account",
-      "description": "Manage your Restaurant OS account, subscription and billing."
+      "description": "Manage your ArtRestOS account, subscription and billing."
     },
     "privacy": {
       "title": "Privacy Policy",
-      "description": "How Restaurant OS collects, uses and protects personal data under Armenian data-protection law. Draft pending legal review."
+      "description": "How ArtRestOS collects, uses and protects personal data under Armenian data-protection law. Draft pending legal review."
     },
     "terms": {
       "title": "Terms & Conditions",
-      "description": "The agreement governing use of the Restaurant OS platform, including the 7-day free trial and billing terms. Draft pending legal review."
+      "description": "The agreement governing use of the ArtRestOS platform, including the 7-day free trial and billing terms. Draft pending legal review."
+    },
+    "verify": {
+      "title": "Confirm email",
+      "description": "Confirm the email address of your ArtRestOS account."
     }
   },
   "nav": {
@@ -109,31 +113,51 @@
         "eyebrow": "Point of sale",
         "title": "Take orders at the speed of a busy night",
         "body": "A POS built for muscle memory. Big tappable categories, modifiers that make sense, and split checks that never slow the line down.",
-        "points": ["One-tap modifiers & courses", "Split, merge & transfer checks", "Works offline, syncs instantly"]
+        "points": [
+          "One-tap modifiers & courses",
+          "Split, merge & transfer checks",
+          "Works offline, syncs instantly"
+        ]
       },
       "kds": {
         "eyebrow": "Kitchen display",
         "title": "A kitchen line that never loses a ticket",
         "body": "Orders fly from the floor to the pass in real time. Color-coded timers keep every station on pace, and bumped tickets clear cleanly.",
-        "points": ["Live tickets with prep timers", "Route by station automatically", "Recall & all-day counts"]
+        "points": [
+          "Live tickets with prep timers",
+          "Route by station automatically",
+          "Recall & all-day counts"
+        ]
       },
       "tables": {
         "eyebrow": "Tables & reservations",
         "title": "See the whole room at a glance",
         "body": "Design your floor, track turn times, and take reservations and walk-ins from the same view. Seat smarter, wait less.",
-        "points": ["Drag-and-drop floor plan", "Reservations & waitlist", "Turn-time insights"]
+        "points": [
+          "Drag-and-drop floor plan",
+          "Reservations & waitlist",
+          "Turn-time insights"
+        ]
       },
       "qr": {
         "eyebrow": "QR menu & ordering",
         "title": "Let guests order from the table",
         "body": "Publish a beautiful menu to a QR code in minutes. Guests browse, order, and pay — orders land straight on the line, no app required.",
-        "points": ["Branded, no-app web menu", "Order & pay at the table", "Live 86’ing & specials"]
+        "points": [
+          "Branded, no-app web menu",
+          "Order & pay at the table",
+          "Live 86’ing & specials"
+        ]
       },
       "reports": {
         "eyebrow": "Reports & dashboard",
         "title": "Know your numbers without the spreadsheet",
         "body": "Sales, covers, best-sellers and labor — updated as service happens. Clear enough to read on your phone between shifts.",
-        "points": ["Real-time sales & covers", "Best-seller & menu insights", "Export anywhere as CSV"]
+        "points": [
+          "Real-time sales & covers",
+          "Best-seller & menu insights",
+          "Export anywhere as CSV"
+        ]
       }
     },
     "howItWorks": {
@@ -141,18 +165,40 @@
       "title": "From sign-up to first order in an afternoon",
       "intro": "No long onboarding, no consultants. Three steps and you’re live.",
       "steps": {
-        "signup": { "title": "Sign up", "body": "Create your account in a couple of minutes. No hardware to buy and nothing to install." },
-        "subdomain": { "title": "Set your subdomain", "body": "Claim your-place.restaurantos.app, add your menu and design your floor — we’ll guide you through it." },
-        "serving": { "title": "Start serving", "body": "Open the POS, print your QR codes, and send your first ticket to the kitchen. That’s service." }
+        "signup": {
+          "title": "Sign up",
+          "body": "Create your account in a couple of minutes. No hardware to buy and nothing to install."
+        },
+        "subdomain": {
+          "title": "Set your subdomain",
+          "body": "Claim your-place.artrestos.am, add your menu and design your floor — we’ll guide you through it."
+        },
+        "serving": {
+          "title": "Start serving",
+          "body": "Open the POS, print your QR codes, and send your first ticket to the kitchen. That’s service."
+        }
       }
     },
-    "testimonials": {
-      "eyebrow": "Loved by operators",
-      "title": "Kitchens and dining rooms run calmer on Restaurant OS",
+    "local": {
+      "eyebrow": "Made for Armenia",
+      "title": "Ready for how restaurants work here",
       "items": {
-        "0": { "quote": "We switched mid-summer and our tickets times dropped within a week. The kitchen display alone was worth it.", "name": "Lena Petrosyan", "role": "Owner · Olive & Ember" },
-        "1": { "quote": "QR ordering took the pressure off the floor on weekends. Guests love it and our covers went up.", "name": "Marco Ferraro", "role": "GM · Trattoria Nonna" },
-        "2": { "quote": "Finally I can read my numbers from my phone between shifts. It just makes sense.", "name": "Aïda Khoury", "role": "Chef-owner · Za’atar House" }
+        "hdm": {
+          "title": "HDM fiscal receipts",
+          "body": "Fiscal receipts, X and Z reports straight from the POS — no second system at the till."
+        },
+        "lang": {
+          "title": "Armenian, Russian, English",
+          "body": "Every staff screen in the language your team speaks, chosen per person."
+        },
+        "offline": {
+          "title": "Keeps working offline",
+          "body": "A local hub in the restaurant keeps the POS and kitchen running when the internet drops, then syncs."
+        },
+        "iiko": {
+          "title": "Moving from iiko",
+          "body": "Bring your menu and sales history over instead of starting from scratch."
+        }
       }
     },
     "closing": {
@@ -161,13 +207,88 @@
       "body": "Start free, set up your menu and floor, and run real orders today. No card, no contracts — just a calmer night of service.",
       "ctaPrimary": "Get started free",
       "ctaSecondary": "See pricing"
+    },
+    "visuals": {
+      "hero": {
+        "alt": "An order on the POS, the same order on the kitchen screen, a printed HDM receipt and today's takings",
+        "newOrder": "New order",
+        "table": "Table {n}",
+        "sentToKitchen": "Sent to kitchen",
+        "today": "Today",
+        "kitchen": "Kitchen",
+        "receipt": "HDM receipt",
+        "printed": "Printed",
+        "total": "Total",
+        "send": "Send to kitchen",
+        "categories": {
+          "grill": "Grill",
+          "salads": "Salads",
+          "drinks": "Drinks",
+          "desserts": "Desserts"
+        },
+        "dishes": {
+          "khorovats": "Pork khorovats",
+          "tolma": "Tolma",
+          "salad": "Summer salad",
+          "coffee": "Armenian coffee"
+        }
+      },
+      "pos": {
+        "alt": "Point-of-sale order screen with a live ticket",
+        "table": "Table {n}",
+        "total": "Total"
+      },
+      "kds": {
+        "alt": "Kitchen display showing live order tickets",
+        "table": "Table {n}",
+        "takeaway": "Takeaway"
+      },
+      "tables": {
+        "alt": "Floor plan with table availability",
+        "zones": "Patio · Main"
+      },
+      "qr": {
+        "alt": "Customer scanning a QR menu on a phone",
+        "order": "Order"
+      },
+      "reports": {
+        "alt": "Sales report dashboard with a weekly revenue chart",
+        "thisWeek": "This week",
+        "covers": "Covers",
+        "avgCheck": "Avg. check",
+        "topItem": "Top item"
+      }
+    },
+    "venues": {
+      "eyebrow": "For every kind of place",
+      "title": "Restaurants, bars and entertainment venues",
+      "intro": "Tell us what kind of place you run — ArtRestOS adapts its wording, home screen and features to fit.",
+      "cta": "Start with this",
+      "types": {
+        "RESTAURANT": {
+          "name": "Restaurant / café",
+          "body": "Tables, kitchen display, QR menu and fiscal receipts."
+        },
+        "BAR": {
+          "name": "Bar / lounge",
+          "body": "Open tabs fast, bar and kitchen tickets, split bills."
+        },
+        "ENTERTAINMENT": {
+          "name": "Entertainment venue",
+          "body": "Game hubs, PlayStation clubs, karaoke, billiards — rooms and stations charged by the hour, with food and drinks on the same bill."
+        },
+        "MIXED": {
+          "name": "Mixed",
+          "body": "A restaurant with VIP rooms, or a lounge with consoles — tables and hourly rooms together."
+        }
+      }
     }
   },
   "pricing": {
     "eyebrow": "Pricing",
     "title": "One flat price. Everything to run service.",
     "intro": "No per-order fees and no surprises — just a plan that scales with your room. Every plan starts with a 14-day free trial.",
-    "footnote": "Prices shown per location, billed monthly. Save two months on annual billing.",
+    "footnote": "Every plan starts with a 14-day free trial — no card required.",
     "compareEyebrow": "Compare",
     "compareTitle": "Every feature, side by side",
     "compareIntro": "See exactly what’s included in each plan.",
@@ -180,79 +301,101 @@
   "plans": {
     "popularBadge": "Most popular",
     "priceSuffix": "/ {interval, select, month {month} year {year} other {{interval}}}",
-    "items": {
-      "starter": {
-        "name": "Starter",
-        "tagline": "For new spots & single counters finding their rhythm.",
-        "limit": "1 location · up to 2 terminals",
-        "cta": "Start with Starter"
-      },
-      "growth": {
-        "name": "Growth",
-        "tagline": "For busy dining rooms running full service.",
-        "limit": "1 location · up to 6 terminals",
-        "cta": "Choose Growth"
+    "perBranchSuffix": "per branch / {interval, select, month {month} year {year} other {{interval}}}",
+    "free": "Free",
+    "ctaGeneric": "Start free trial",
+    "billing": {
+      "label": "Billing period",
+      "monthly": "Monthly",
+      "annual": "Annual",
+      "save": "−{percent}%",
+      "saveLong": "You save {percent}% with annual billing",
+      "annualAvailable": "Annual billing available"
+    },
+    "limits": {
+      "single": "1 branch · unlimited staff & devices",
+      "multi": "Up to {n} branches · unlimited staff & devices"
+    },
+    "everythingIn": "Everything in {plan}, plus:",
+    "included": "Included:",
+    "moreModules": "+ {n} more — see the full comparison",
+    "unavailable": {
+      "title": "Prices are loading",
+      "body": "We couldn't load current prices right now. Start your free trial — you'll pick a plan when you sign up."
+    },
+    "packages": {
+      "start": {
+        "name": "Start",
+        "tagline": "Everything to take orders, run the kitchen and print fiscal receipts.",
+        "cta": "Start free trial"
       },
       "pro": {
         "name": "Pro",
-        "tagline": "For groups & multi-location operators.",
-        "limit": "Multi-location · unlimited terminals",
-        "cta": "Talk to us"
+        "tagline": "Control food cost, stock and profit — not just sales.",
+        "cta": "Start free trial"
+      },
+      "chain": {
+        "name": "Chain",
+        "tagline": "Run several branches from one admin, with branch reports and transfers.",
+        "cta": "Start free trial"
       }
     },
-    "features": {
-      "fastPos": "Fast POS order taking",
-      "menuMgmt": "Digital menu management",
-      "qrOrdering": "QR menu & customer ordering",
-      "oneKds": "1 kitchen display screen",
-      "dailySummary": "Daily sales summary",
-      "emailSupport": "Email support",
-      "everythingStarter": "Everything in Starter",
-      "tablesFloor": "Tables & floor plan",
-      "reservationsWaitlist": "Reservations & waitlist",
-      "unlimitedKds": "Unlimited kitchen displays",
-      "realtimeReports": "Real-time sales reports",
-      "staffRoles": "Staff roles & permissions",
-      "priorityChat": "Priority chat support",
-      "everythingGrowth": "Everything in Growth",
-      "multiLocation": "Multi-location management",
-      "consolidatedReporting": "Consolidated reporting",
-      "menuSync": "Menu sync across venues",
-      "advancedAnalytics": "Advanced analytics & exports",
-      "apiWebhooks": "API & webhooks access",
-      "dedicatedManager": "Dedicated success manager"
+    "modules": {
+      "POS": "POS for waiters & cashiers",
+      "ORDERS": "Orders & bills",
+      "TABLES": "Tables & floor plan",
+      "KDS": "Kitchen display",
+      "MENU": "Menu & modifiers",
+      "QR_MENU": "QR menu & guest orders",
+      "RESERVATIONS": "Reservations",
+      "ROOMS": "Rooms by the hour",
+      "CONSUMER_APP": "Listing in the guest app",
+      "STAFF": "Staff accounts",
+      "STAFF_PIN": "Quick PIN login",
+      "PAYMENTS": "Cash & card payments",
+      "ONLINE_PAYMENTS": "Online payments",
+      "FISCAL_HDM": "Fiscal receipts (HDM)",
+      "EDGE_HUB": "Offline local hub",
+      "RECIPES": "Recipes (tech cards)",
+      "INVENTORY": "Inventory & warehouses",
+      "FIFO_COST": "FIFO cost price",
+      "PRODUCTION": "Production & semi-finished goods",
+      "EXPENSES": "Expenses",
+      "SALES_IMPORT": "Sales import",
+      "SALES_REPORTS": "Sales reports",
+      "EXCEL_EXPORT_SALES": "Excel export of sales",
+      "PRODUCT_SALES_REPORT": "Product sales report",
+      "INVENTORY_DAILY_REPORT": "Daily stock report",
+      "PROFIT_REPORT": "Profit report",
+      "EXCEL_EXPORT_ALL": "Excel export of all reports",
+      "UNLIMITED_REPORT_HISTORY": "Unlimited report history",
+      "CUSTOM_ROLES": "Custom roles & permissions",
+      "AUDIT_LOG": "Audit log",
+      "AI_ASSISTANT": "AI assistant",
+      "MULTI_BRANCH": "Multiple branches",
+      "BRANCH_REPORTS": "Reports by branch",
+      "BRANCH_TRANSFERS": "Transfers between branches",
+      "BRANCH_SCOPED_ROLES": "Branch-level roles",
+      "IIKO_MIGRATION": "Migration from iiko"
     },
     "comparison": {
-      "caption": "Feature comparison across Restaurant OS plans",
+      "caption": "Feature comparison across ArtRestOS plans",
       "header": "Compare plans",
       "included": "Included",
       "notIncluded": "Not included",
       "groups": {
         "service": "Service",
-        "insights": "Insights",
-        "team": "Team & platform"
+        "payments": "Payments & fiscal",
+        "stock": "Stock & food cost",
+        "reports": "Reports",
+        "team": "Team & control",
+        "chain": "Multi-branch",
+        "other": "More"
       },
       "rows": {
-        "posOrderTaking": "POS order taking",
-        "kdsScreens": "Kitchen display screens",
-        "tablesFloor": "Tables & floor plan",
-        "reservationsWaitlist": "Reservations & waitlist",
-        "qrOrdering": "QR menu & customer ordering",
-        "dailySummary": "Daily sales summary",
-        "realtimeReports": "Real-time reports",
-        "advancedAnalytics": "Advanced analytics & exports",
-        "consolidatedReporting": "Consolidated multi-location reporting",
-        "terminals": "Terminals included",
-        "staffRoles": "Staff roles & permissions",
-        "apiWebhooks": "API & webhooks",
-        "support": "Support"
+        "branches": "Branches"
       },
-      "values": {
-        "unlimited": "Unlimited",
-        "email": "Email",
-        "priorityChat": "Priority chat",
-        "dedicatedManager": "Dedicated manager"
-      }
+      "upTo": "Up to {n}"
     },
     "faq": {
       "trial": {
@@ -265,7 +408,7 @@
       },
       "hardware": {
         "q": "What hardware do I need?",
-        "a": "Restaurant OS runs in the browser, so any reasonably modern tablet, laptop, or POS terminal works. Kitchen displays only need a screen and a browser."
+        "a": "ArtRestOS runs in the browser, so any reasonably modern tablet, laptop, or POS terminal works. Kitchen displays only need a screen and a browser."
       },
       "cut": {
         "q": "Do you take a cut of my sales?",
@@ -279,34 +422,49 @@
   },
   "about": {
     "eyebrow": "Our story",
-    "title": "Built by people who’ve worked the line",
-    "lead": "{brand} started in a 32-seat trattoria where the POS crashed every Friday and the kitchen ran on torn paper tickets. We knew restaurant software could feel as considered as the food it serves — so we built it.",
-    "heroImageAlt": "A warm dining room at golden hour",
+    "title": "Restaurant software made in Armenia",
+    "lead": "{brand} brings the whole service into one system — POS, kitchen display, QR menu, reservations, stock and HDM fiscal receipts — in Armenian, Russian and English, and it keeps working even when the internet doesn't.",
+    "heroImageAlt": "How one order moves through ArtRestOS",
     "missionEyebrow": "Our mission",
     "mission": "To give every restaurant — from the corner café to the group of twenty — software that’s as warm, fast and dependable as a great dining room.",
     "valuesEyebrow": "What we believe",
     "valuesTitle": "Values on every screen",
     "values": {
-      "craft": { "title": "Respect the craft", "body": "Great restaurants are made by people, not dashboards. Our job is to get out of the way so the team can do theirs." },
-      "calm": { "title": "Calm over clever", "body": "Service is chaotic enough. Every screen we make aims to lower the temperature, not raise it." },
-      "fast": { "title": "Fast where it counts", "body": "A second saved per ticket is hours back across a night. We obsess over the hot paths of service." },
-      "honest": { "title": "Honest by default", "body": "Flat pricing, portable data, no lock-in. We earn the renewal every month." }
-    },
-    "teamEyebrow": "Who we are",
-    "teamTitle": "A small team, a big appetite",
-    "teamIntro": "Operators, engineers and designers who care about both the food and the flow of service.",
-    "team": {
-      "0": { "name": "Sona Avetisyan", "role": "Co-founder · CEO", "from": "Ex line cook & GM" },
-      "1": { "name": "David Mkrtchyan", "role": "Co-founder · CTO", "from": "Ex payments infra" },
-      "2": { "name": "Hasmik Grigoryan", "role": "Head of Product", "from": "Ex hospitality ops" },
-      "3": { "name": "Levon Sargsyan", "role": "Head of Design", "from": "Ex editorial design" }
+      "craft": {
+        "title": "Respect the craft",
+        "body": "Great restaurants are made by people, not dashboards. Our job is to get out of the way so the team can do theirs."
+      },
+      "calm": {
+        "title": "Calm over clever",
+        "body": "Service is chaotic enough. Every screen we make aims to lower the temperature, not raise it."
+      },
+      "fast": {
+        "title": "Fast where it counts",
+        "body": "A second saved per ticket is hours back across a night. We obsess over the hot paths of service."
+      },
+      "honest": {
+        "title": "Honest by default",
+        "body": "Flat pricing, portable data, no lock-in. We earn the renewal every month."
+      }
     },
     "ctaTitle": "Come build calmer service with us",
     "ctaBody": "Whether you’re opening your first room or running your tenth, we’d love to help.",
     "ctaPrimary": "Get started free",
-    "ctaSecondary": "See pricing"
+    "ctaSecondary": "See pricing",
+    "flow": {
+      "title": "One order, start to finish",
+      "steps": {
+        "qr": "Guest scans the table QR",
+        "pos": "The order lands on the waiter's POS",
+        "kitchen": "The kitchen sees it instantly",
+        "receipt": "The HDM receipt is printed",
+        "reports": "Sales and stock update in reports"
+      }
+    }
   },
   "auth": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "passwordStrength": {
       "0": "Too short",
       "1": "Weak",
@@ -322,15 +480,17 @@
       "forgot": "Forgot password?",
       "submit": "Sign in",
       "submitting": "Signing in…",
-      "footer": "New to Restaurant OS? <link>Create an account</link>",
+      "footer": "New to ArtRestOS? <link>Create an account</link>",
       "toastSuccess": "Welcome back",
-      "toastError": "Couldn’t sign you in"
+      "toastError": "Couldn’t sign you in",
+      "unverifiedTitle": "Confirm your email first",
+      "unverifiedBody": "We sent a confirmation link to {email} when you signed up. Open it, then sign in."
     },
     "forgot": {
       "title": "Reset your password",
       "subtitle": "Enter your email and we’ll send you a link to set a new password.",
       "email": "Email",
-      "submit": "Send reset link",
+      "submit": "Send",
       "submitting": "Sending…",
       "backToSignin": "Back to sign in",
       "toastError": "Couldn’t send the reset link",
@@ -352,11 +512,35 @@
       "toastSuccess": "Password updated",
       "toastSuccessDesc": "You can now sign in with your new password.",
       "toastError": "Couldn’t reset your password"
+    },
+    "verify": {
+      "checkingTitle": "Confirming your email…",
+      "checkingSubtitle": "One moment.",
+      "doneTitle": "Email confirmed",
+      "doneSubtitle": "Thanks! Our team is reviewing your account. We’ll email you as soon as it’s approved, and your 14-day free trial starts then.",
+      "signIn": "Sign in",
+      "invalidTitle": "This link has expired",
+      "invalidSubtitle": "Confirmation links work for 48 hours and once only. Enter your email and we’ll send a new one.",
+      "email": "Email",
+      "backToSignin": "Back to sign in",
+      "resend": "Send the link again",
+      "resending": "Sending…",
+      "resendIn": "Send again in {seconds}s",
+      "resentTitle": "Link sent",
+      "resentBody": "If {email} is waiting for confirmation, a new link is on its way.",
+      "resendError": "Couldn’t send the link",
+      "requestTitle": "Confirm your email",
+      "requestSubtitle": "Enter the email you signed up with and we’ll send the confirmation link again.",
+      "backHome": "Back to the website"
     }
   },
   "signup": {
     "eyebrow": "Create your account",
-    "steps": { "account": "Account", "plan": "Plan", "restaurant": "Restaurant" },
+    "steps": {
+      "account": "Account",
+      "plan": "Plan",
+      "restaurant": "Restaurant"
+    },
     "account": {
       "title": "Let’s set up your account",
       "name": "Your name",
@@ -381,23 +565,41 @@
       "currency": "Currency",
       "language": "Language",
       "timezone": "Timezone",
-      "placeholder": "your-place"
+      "placeholder": "your-place",
+      "businessType": "What kind of place is it?",
+      "businessTypeHint": "You can change it later in Settings."
     },
     "slug": {
       "checking": "Checking availability…",
       "available": "✓ Available",
       "pick": "Pick an available subdomain"
     },
-    "nav": { "back": "Back", "continue": "Continue", "create": "Create account", "creating": "Creating account…" },
+    "email": {
+      "checking": "Checking availability…",
+      "available": "✓ Available"
+    },
+    "nav": {
+      "back": "Back",
+      "continue": "Continue",
+      "create": "Create account",
+      "creating": "Creating account…"
+    },
     "signin": "Already have an account? <link>Sign in</link>",
-    "toastSuccess": "Your account is ready",
-    "toastSuccessDesc": "Welcome to Restaurant OS.",
-    "toastError": "Couldn’t create your account"
+    "toastSuccess": "Account created",
+    "toastSuccessDesc": "Confirm your email to sign in.",
+    "toastError": "Couldn’t create your account",
+    "checkEmail": {
+      "title": "Check your inbox",
+      "body": "We sent a confirmation link to <email></email>. Open it to activate your account.",
+      "spam": "It comes from no-reply@artrestos.am. Not there in a few minutes? Check spam, or send it again.",
+      "signIn": "I’ve confirmed — sign in",
+      "trial": "Next, our team reviews your account. We’ll email you when it’s approved — your 14-day free trial starts then."
+    }
   },
   "account": {
     "eyebrow": "Your account",
     "fallbackName": "Account",
-    "logout": "Log out",
+    "logout": "Logout",
     "logoutToast": "Signed out",
     "loadingAria": "Loading",
     "nav": {
@@ -412,7 +614,7 @@
       "forbiddenTitle": "You don’t have access",
       "forbiddenBody": "Managing this account requires the <b>Account manage</b> permission. Ask an owner to grant it, or sign in with an owner account.",
       "errorTitle": "Something went wrong",
-      "retry": "Try again"
+      "retry": "Retry"
     },
     "status": {
       "TRIALING": "Trialing",
@@ -427,7 +629,7 @@
       "status": "Status",
       "trialEnds": "Trial ends",
       "periodEnds": "Current period ends",
-      "manageSub": "Manage subscription",
+      "manageSub": "Manage",
       "billing": "Billing",
       "platformTitle": "Your platform",
       "platformDesc": "Jump into the apps your team uses every day.",
@@ -444,7 +646,7 @@
       "ownerTitle": "Owner",
       "ownerName": "Name",
       "ownerEmail": "Email",
-      "editProfile": "Edit profile"
+      "editProfile": "Edit"
     },
     "profile": {
       "title": "Profile",
@@ -452,7 +654,7 @@
       "fullName": "Full name",
       "email": "Email",
       "emailHint": "Contact support to change the email on your account.",
-      "save": "Save changes",
+      "save": "Save",
       "saving": "Saving…",
       "toastSuccess": "Profile updated",
       "toastError": "Couldn’t update your profile"
@@ -464,7 +666,7 @@
       "email": "Billing email",
       "address": "Billing address",
       "taxId": "Tax ID",
-      "save": "Save billing details",
+      "save": "Save",
       "saving": "Saving…",
       "toastSuccess": "Billing details saved",
       "toastError": "Couldn’t save billing details",
@@ -478,7 +680,7 @@
       "passwordDesc": "Choose a strong password you don’t reuse.",
       "newPassword": "New password",
       "confirm": "Confirm new password",
-      "update": "Update password",
+      "update": "Update",
       "updating": "Updating…",
       "toastSuccess": "Password changed",
       "toastError": "Couldn’t change your password",
@@ -499,7 +701,7 @@
       "changeDesc": "Switch anytime. Plan changes don’t charge yet — billing is informational for now.",
       "loadingPlans": "Loading plans…",
       "current": "Current",
-      "currentPlan": "Current plan",
+      "currentPlan": "Current",
       "choose": "Choose",
       "switchedToast": "Switched to {plan}",
       "switchedDesc": "No charge today — billing is informational for now.",
@@ -520,18 +722,32 @@
       "statusChanged": "Status changed to {status}",
       "started": "Subscription started ({status})",
       "updated": "Subscription updated",
-      "by": { "SYSTEM": "System", "PLATFORM_USER": "Platform admin", "USER": "You" }
+      "by": {
+        "SYSTEM": "System",
+        "PLATFORM_USER": "Platform admin",
+        "USER": "You"
+      }
     }
   },
   "validation": {
-    "email": { "required": "Email is required", "invalid": "Enter a valid email" },
-    "password": { "required": "Password is required", "min8": "Use at least 8 characters" },
+    "email": {
+      "required": "Email is required",
+      "invalid": "Enter a valid email",
+      "taken": "This email is already registered"
+    },
+    "password": {
+      "required": "Password is required",
+      "min8": "Use at least 8 characters"
+    },
     "ownerName": "Tell us your name",
     "fullName": "Enter your name",
     "businessName": "Enter your business name",
     "restaurantName": "Enter your restaurant name",
     "timezone": "Select a timezone",
-    "confirm": { "required": "Please confirm your password", "mismatch": "Passwords don’t match" },
+    "confirm": {
+      "required": "Please confirm your password",
+      "mismatch": "Passwords don’t match"
+    },
     "agreeTerms": "Please accept the Terms & Privacy Policy to continue",
     "slug": {
       "required": "Enter a subdomain",
@@ -545,10 +761,37 @@
       "taken": "That subdomain is taken"
     }
   },
+  "errors": {
+    "INVALID_CREDENTIALS": "Invalid email or password.",
+    "ACCOUNT_BLOCKED": "Your account has been blocked. Please contact support.",
+    "ACCOUNT_SUSPENDED": "Your account is suspended. Please contact support.",
+    "INVALID_RESET_TOKEN": "This reset link is invalid or has expired.",
+    "EMAIL_TAKEN": "This email is already registered.",
+    "EMAIL_ALREADY_EXISTS": "This email is already registered.",
+    "SLUG_TAKEN": "This subdomain is already taken.",
+    "INVALID_SLUG": "That subdomain isn’t allowed.",
+    "PLAN_NOT_AVAILABLE": "That plan isn’t available.",
+    "PLAN_NOT_FOUND": "That plan could not be found.",
+    "NO_CHANGES": "Nothing to change — you’re already on this plan.",
+    "ACCOUNT_NOT_FOUND": "Account not found.",
+    "SUBSCRIPTION_NOT_FOUND": "Subscription not found.",
+    "VALIDATION_ERROR": "Please check the form and try again.",
+    "TOO_MANY_REQUESTS": "Too many attempts. Please wait a moment and try again.",
+    "UNAUTHORIZED": "Your session has expired. Please sign in again.",
+    "FORBIDDEN": "You don’t have permission to do that.",
+    "NOT_FOUND": "We couldn’t find what you were looking for.",
+    "CONFLICT": "That action conflicts with the current state.",
+    "INTERNAL_SERVER_ERROR": "Something went wrong on our end. Please try again.",
+    "NETWORK_ERROR": "Can’t reach the server. Check your connection and try again.",
+    "default": "Something went wrong. Please try again.",
+    "EMAIL_NOT_VERIFIED": "Confirm your email address first — check your inbox for the link.",
+    "INVALID_VERIFICATION_TOKEN": "This confirmation link is invalid or has expired.",
+    "ACCOUNT_PENDING_APPROVAL": "Your account is waiting for approval. We’ll email you as soon as it’s approved."
+  },
   "docs": {
     "index": {
       "eyebrow": "Documentation",
-      "title": "Run Restaurant OS like a pro",
+      "title": "Run ArtRestOS like a pro",
       "intro": "Practical guides for every part of the platform — set up your restaurant, build your menu and floor, run service, and grow with your numbers. New here? Start with <link>Getting started</link>."
     },
     "sections": {
@@ -577,7 +820,16 @@
     },
     "toc": "On this page",
     "mobileNav": "Browse documentation",
-    "pager": { "prev": "Previous", "next": "Next" }
+    "pager": {
+      "prev": "Previous",
+      "next": "Next",
+      "label": "Pagination"
+    },
+    "callout": {
+      "note": "Note",
+      "tip": "Tip",
+      "warning": "Heads up"
+    }
   },
   "legal": {
     "eyebrow": "Legal",

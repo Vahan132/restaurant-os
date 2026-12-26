@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { UseCase } from '../../../../shared/application/use-case';
+import { FeatureAccessService } from '../../../../shared/features/feature-access.service';
 import { Subscription } from '../../domain/entities/subscription';
 import { PLAN_REPOSITORY, PlanRepository } from '../../domain/repositories/plan.repository';
 import {
@@ -25,6 +26,7 @@ export class ChangePlanUseCase implements UseCase<ChangePlanInput, Subscription>
     @Inject(SUBSCRIPTION_REPOSITORY) private readonly subscriptions: SubscriptionRepository,
     @Inject(PLAN_REPOSITORY) private readonly plans: PlanRepository,
     private readonly history: SubscriptionHistoryAppender,
+    private readonly features: FeatureAccessService,
   ) {}
 
   async execute(input: ChangePlanInput): Promise<Subscription> {
@@ -48,6 +50,8 @@ export class ChangePlanUseCase implements UseCase<ChangePlanInput, Subscription>
       changedByUserId: input.changedByUserId ?? null,
       reason: input.reason ?? 'plan_changed',
     });
+    // FEATURES-1: the new plan's features apply immediately.
+    await this.features.recompute(input.organizationId);
     return subscription;
   }
 }

@@ -1,28 +1,35 @@
-import { Fraunces, Hanken_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
+
+/*
+ * Fonts are self-hosted (src/assets/fonts, SIL Open Font License) instead of
+ * next/font/google: the Google loader downloads at BUILD time and broke CI
+ * ("Cannot read properties of null (reading '1')" in next/font's Google loader).
+ * Local files make the Docker build offline-safe and identical every time.
+ * Source: @fontsource-variable/fraunces + @fontsource-variable/hanken-grotesk (latin).
+ */
 
 /**
- * Display face — Fraunces.
- * A warm, characterful "old-style" serif with soft, slightly wonky optical
- * details. It gives headlines an editorial, appetizing personality without
- * tipping into formality. Used only for headings + hero type.
+ * Display face — Fraunces (variable: weight + optical size).
+ * A warm, characterful "old-style" serif used only for headings + hero type.
  */
-export const fontDisplay = Fraunces({
-  subsets: ["latin"],
+export const fontDisplay = localFont({
+  src: [
+    { path: "../assets/fonts/fraunces-latin-opsz-wght.woff2", weight: "100 900", style: "normal" },
+  ],
   display: "swap",
-  // Variable font: omitting `weight` includes the full wght axis range, so the
-  // 480 display weight used in CSS resolves smoothly. Fraunces' optical-size
-  // axis is applied automatically.
   variable: "--font-display",
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
 /**
- * Body / UI face — Hanken Grotesk.
- * A clean, slightly humanist neutral sans with a warm tone that sits
- * comfortably beneath Fraunces. Handles all body copy, navigation and UI.
+ * Body / UI face — Hanken Grotesk (variable weight).
+ * A clean, slightly humanist sans for body copy, navigation and UI.
  */
-export const fontSans = Hanken_Grotesk({
-  subsets: ["latin"],
+export const fontSans = localFont({
+  src: [
+    { path: "../assets/fonts/hanken-grotesk-latin-wght.woff2", weight: "100 900", style: "normal" },
+  ],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"],
 });

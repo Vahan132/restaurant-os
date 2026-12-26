@@ -1,4 +1,14 @@
-import { Body, Controller, Get, HttpCode, Param, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  NotFoundException,
+  Param,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -9,6 +19,10 @@ import {
 import { Paginated } from '../../../../shared/application/pagination';
 import { Public } from '../../../../shared/auth/public.decorator';
 import { ActivateOrganizationUseCase } from '../../application/commands/activate-organization.usecase';
+import { ApproveSignupUseCase } from '../../application/commands/approve-signup.usecase';
+import { ConfirmOwnerEmailUseCase } from '../../application/commands/confirm-owner-email.usecase';
+import { SignupReviewResponse } from '../../application/dto/signup-review.dto';
+import { PrismaSignupReviewReader } from '../../infrastructure/persistence/prisma-signup-review.reader';
 import { ProvisionOrganizationUseCase } from '../../application/commands/provision-organization.usecase';
 import { SuspendOrganizationUseCase } from '../../application/commands/suspend-organization.usecase';
 import { CurrentPlatformUser } from '../platform-request';
@@ -23,6 +37,7 @@ import { GetOrganizationUseCase } from '../../application/queries/get-organizati
 import { ListOrganizationsUseCase } from '../../application/queries/list-organizations.usecase';
 import { ListOrganizationsQuery } from '../../application/dto/list-organizations.query';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformAnyOf, PlatformSection } from '../platform-access.decorator';
 import { Inject } from '@nestjs/common';
 import {
   PLATFORM_ADMIN_QUERY,
@@ -33,6 +48,7 @@ import {
 @ApiBearerAuth('platform-token')
 @Public()
 @UseGuards(PlatformAuthGuard)
+@PlatformSection('organizations')
 @Controller('platform/organizations')
 export class OrganizationsController {
   constructor(
@@ -42,7 +58,57 @@ export class OrganizationsController {
     @Inject(PLATFORM_ADMIN_QUERY) private readonly adminQuery: PlatformAdminQuery,
     private readonly suspend: SuspendOrganizationUseCase,
     private readonly activate: ActivateOrganizationUseCase,
+    private readonly approveSignup: ApproveSignupUseCase,
+    private readonly confirmOwnerEmail: ConfirmOwnerEmailUseCase,
+    private readonly signupReviews: PrismaSignupReviewReader,
   ) {}
+
+  @Get(':id/signup-review')
+  @ApiOperation({ summary: 'Self-serve signup review: owner, email confirmation, plan, status.' })
+  @ApiOkResponse({ type: SignupReviewResponse })
+  async signupReview(@Param('id') id: string): Promise<SignupReviewResponse> {
+    const r = await this.signupReviews.get(id);
+    if (!r) {
+      throw new NotFoundException({
+        code: 'ORGANIZATION_NOT_FOUND',
+        message: 'Organization not found.',
+      });
+    }
+    return { ...r, ownerNotified: null };
+  }
+
+  @Post(':id/approve')
+  @HttpCode(200)
+  @ApiOperation({
+    summary:
+      'Approve a pending self-serve signup: start the trial of the chosen plan and email the owner.',
+  })
+  @ApiOkResponse({ type: SignupReviewResponse })
+  async approve(
+    @CurrentPlatformUser() actor: PlatformAccessTokenPayload,
+    @Param('id') id: string,
+  ): Promise<SignupReviewResponse> {
+    const r = await this.approveSignup.execute({ organizationId: id, platformUserId: actor.sub });
+    return { ...r.review, ownerNotified: r.ownerNotified };
+  }
+
+  @Post(':id/confirm-owner-email')
+  @HttpCode(200)
+  @ApiOperation({
+    summary:
+      "Confirm the owner's email on their behalf (skips the confirmation link). Does not approve the account.",
+  })
+  @ApiOkResponse({ type: SignupReviewResponse })
+  async confirmEmail(
+    @CurrentPlatformUser() actor: PlatformAccessTokenPayload,
+    @Param('id') id: string,
+  ): Promise<SignupReviewResponse> {
+    const r = await this.confirmOwnerEmail.execute({
+      organizationId: id,
+      platformUserId: actor.sub,
+    });
+    return { ...r, ownerNotified: null };
+  }
 
   @Post()
   @ApiOperation({
@@ -62,6 +128,8 @@ export class OrganizationsController {
     });
   }
 
+  // Org list feeds the dashboard and the Users filter too.
+  @PlatformAnyOf('organizations.view', 'dashboard.view', 'users.view')
   @Get()
   @ApiOperation({ summary: 'List organizations (paginated, platform-wide).' })
   @ApiOkResponse({ type: [OrganizationSummaryResponse] })

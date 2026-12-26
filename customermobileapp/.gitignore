@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# Env
+.env
+.env.local
+.env*.local
+
+# Synced spec is committed so EAS cloud builds have it (refresh with `npm run sync:spec`).
+
+# Generated API client is committed so EAS cloud builds have it (`npm run generate:api`).
+
+# Misc
+*.log
+.DS_Store
+npm-debug.*
+yarn-error.*

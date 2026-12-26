@@ -136,7 +136,7 @@ export function ReservationFormModal({
         <Field label={t('customerName')} required error={errors.name}>
           <input className={inputClass} value={customerName} onChange={(e) => setCustomerName(e.target.value)} autoFocus />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('customerPhone')} required error={errors.phone}>
             <input className={inputClass} value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} />
           </Field>
@@ -144,7 +144,7 @@ export function ReservationFormModal({
             <input type="email" className={inputClass} value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} />
           </Field>
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Field label={t('date')} error={errors.time}>
             <input type="date" className={inputClass} value={date} onChange={(e) => setDate(e.target.value)} />
           </Field>

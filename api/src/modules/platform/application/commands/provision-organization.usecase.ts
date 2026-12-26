@@ -33,6 +33,12 @@ export interface ProvisionOrganizationInput {
   };
   owner: { fullName: string; email: string; password?: string };
   actorUserId?: string | null;
+  /**
+   * SIGNUP-ACTIVATE-1: self-serve signup. The subscription is created PENDING
+   * with the chosen plan attached and no trial dates; the account is turned on
+   * (trial starts) when the owner confirms the email.
+   */
+  pendingActivation?: boolean;
 }
 
 export interface ProvisionOrganizationOutput {
@@ -45,7 +51,7 @@ export interface ProvisionOrganizationOutput {
   passwordGenerated: boolean;
 }
 
-const TRIAL_DAYS = 14;
+export const TRIAL_DAYS = 14;
 
 /**
  * Provision a brand-new account in ONE transaction: organization + subscription
@@ -108,6 +114,7 @@ export class ProvisionOrganizationUseCase implements UseCase<
 
     const now = new Date();
     const trialEndsAt = new Date(now.getTime() + TRIAL_DAYS * 24 * 60 * 60 * 1000);
+    const pending = input.pendingActivation === true;
 
     const result = await this.provisioning.provision({
       maxRestaurants: plan.features.maxRestaurants,
@@ -115,10 +122,10 @@ export class ProvisionOrganizationUseCase implements UseCase<
       subscription: {
         id: subscriptionId,
         planId: plan.id,
-        status: 'TRIALING',
-        trialEndsAt,
-        currentPeriodStart: now,
-        currentPeriodEnd: trialEndsAt,
+        status: pending ? 'PENDING' : 'TRIALING',
+        trialEndsAt: pending ? null : trialEndsAt,
+        currentPeriodStart: pending ? null : now,
+        currentPeriodEnd: pending ? null : trialEndsAt,
       },
       restaurant: {
         id: restaurantId,
@@ -144,11 +151,11 @@ export class ProvisionOrganizationUseCase implements UseCase<
     await this.history.append({
       organizationId: result.organizationId,
       subscriptionId,
-      toStatus: 'TRIALING',
+      toStatus: pending ? 'PENDING' : 'TRIALING',
       toPlanId: plan.id,
       changedByType: input.actorUserId ? 'PLATFORM_USER' : 'SYSTEM',
       changedByUserId: input.actorUserId ?? null,
-      reason: 'created',
+      reason: pending ? 'created_awaiting_email_confirmation' : 'created',
     });
 
     await this.events.publish(

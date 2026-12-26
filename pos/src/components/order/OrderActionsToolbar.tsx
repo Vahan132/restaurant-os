@@ -16,36 +16,31 @@ interface OrderActionsToolbarProps {
 
 type Sheet = 'discount' | 'move' | 'cancelOrder' | null;
 
-/** Toolbar of order-management actions: discount, move table, mark served, cancel order. */
+/**
+ * Toolbar of order-management actions: discount, move table, cancel order.
+ * "Served" is per item — on each line of the order, not here.
+ */
 export function OrderActionsToolbar({ order, actions }: OrderActionsToolbarProps) {
   const t = useTranslations('actions');
   const [sheet, setSheet] = useState<Sheet>(null);
   const [overflow, setOverflow] = useState(false);
 
-  const anyReady = order.items.some((i) => i.status === 'READY');
-
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Can perform={PERMISSIONS.DISCOUNT_APPLY}>
+      {/* Any order editor can open the discount sheet. Holders of DISCOUNT_APPLY
+          apply directly; everyone else is taken through the manager-PIN step-up. */}
+      <Can perform={PERMISSIONS.ORDER_EDIT}>
         <ToolbarButton
           label={t('discount')}
+          highlight={Boolean(order.discountType)}
           disabled={!actions.allowDiscounts}
           title={!actions.allowDiscounts ? t('discountsDisabled') : undefined}
           onClick={() => setSheet('discount')}
         />
       </Can>
 
-      <Can perform={PERMISSIONS.ORDER_EDIT}>
+      <Can perform={PERMISSIONS.ORDER_MOVE_TABLE}>
         <ToolbarButton label={t('moveTable')} disabled={actions.moving} onClick={() => setSheet('move')} />
-      </Can>
-
-      <Can perform={PERMISSIONS.ORDER_EDIT}>
-        <ToolbarButton
-          label={t('markServed')}
-          disabled={actions.serving || order.items.length === 0}
-          highlight={anyReady}
-          onClick={() => actions.markServed()}
-        />
       </Can>
 
       <Can perform={PERMISSIONS.ORDER_CANCEL}>
@@ -120,20 +115,23 @@ function ToolbarButton({
   disabled,
   highlight,
   title,
+  testId,
 }: {
   label: string;
   onClick: () => void;
   disabled?: boolean;
   highlight?: boolean;
   title?: string;
+  testId?: string;
 }) {
   return (
     <button
       type="button"
+      data-testid={testId}
       onClick={onClick}
       disabled={disabled}
       title={title}
-      className={`min-h-tap select-none rounded-xl px-4 text-base font-semibold active:scale-95 disabled:opacity-40 ${
+      className={`h-11 select-none rounded-xl px-4 text-base font-semibold active:scale-95 disabled:opacity-40 ${
         highlight
           ? 'bg-green-600 text-white'
           : 'bg-white text-gray-700 ring-1 ring-gray-300'

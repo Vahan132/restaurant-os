@@ -3,8 +3,8 @@ import createNextIntlPlugin from 'next-intl/plugin';
 // Point next-intl at our request config (locale resolved from a cookie — no URL prefix).
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
-// Served behind one Tailscale host under /res/pos (path-based, no subdomains).
-const basePath = '/res/pos';
+// Served on {slug}.artrestos.am (cloud) and the hub LAN IP under this basePath.
+const basePath = '/pos';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

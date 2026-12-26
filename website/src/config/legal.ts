@@ -2,7 +2,7 @@
  * Legal content model + source text for the Privacy Policy and Terms &
  * Conditions pages (/legal/privacy, /legal/terms).
  *
- * IMPORTANT: This is ORIGINAL DRAFT content written for Restaurant OS. It has
+ * IMPORTANT: This is ORIGINAL DRAFT content written for ArtRestOS. It has
  * NOT been reviewed by a lawyer and is not legal advice. Square-bracketed
  * tokens like [LEGAL ENTITY NAME] are PLACEHOLDERS for the company to fill in;
  * the page renderer highlights them so they are impossible to miss in review.
@@ -52,7 +52,7 @@ export const legalLastUpdated = { iso: "2026-06-03", display: "3 June 2026" } as
 const privacyEn: LegalDoc = {
   title: "Privacy Policy",
   intro:
-    "How [LEGAL ENTITY NAME] collects, uses and protects personal data in connection with the Restaurant OS platform and this website.",
+    "How [LEGAL ENTITY NAME] collects, uses and protects personal data in connection with the ArtRestOS platform and this website.",
   sections: [
     {
       id: "about",
@@ -60,7 +60,7 @@ const privacyEn: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Restaurant OS is a business-to-business software platform provided by **[LEGAL ENTITY NAME]**, registration number **[REGISTRATION No.]**, registered in **Yerevan, Republic of Armenia** (the **\"Company\"**, **\"we\"**, **\"us\"**). This Privacy Policy explains how we handle personal data when you visit our website, create or manage an account, communicate with us, or when a subscribing restaurant uses the platform.",
+          text: "ArtRestOS is a business-to-business software platform provided by **[LEGAL ENTITY NAME]**, registration number **[REGISTRATION No.]**, registered in **Yerevan, Republic of Armenia** (the **\"Company\"**, **\"we\"**, **\"us\"**). This Privacy Policy explains how we handle personal data when you visit our website, create or manage an account, communicate with us, or when a subscribing restaurant uses the platform.",
         },
         {
           type: "p",
@@ -78,7 +78,7 @@ const privacyEn: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Because Restaurant OS serves both the businesses that subscribe and the people whose data those businesses handle, our role under data-protection law depends on the data in question.",
+          text: "Because ArtRestOS serves both the businesses that subscribe and the people whose data those businesses handle, our role under data-protection law depends on the data in question.",
         },
         {
           type: "sub",
@@ -115,7 +115,7 @@ const privacyEn: LegalDoc = {
           type: "callout",
           tone: "note",
           title: "What this means for end-customers",
-          text: "If you are a guest of a restaurant that uses Restaurant OS, the restaurant — not the Company — decides how your data is used. Please direct requests about that data to the restaurant. We will support the restaurant in responding. Our processing of operational data is governed by these terms and, where applicable, a **data-processing addendum (DPA)** with the restaurant.",
+          text: "If you are a guest of a restaurant that uses ArtRestOS, the restaurant — not the Company — decides how your data is used. Please direct requests about that data to the restaurant. We will support the restaurant in responding. Our processing of operational data is governed by these terms and, where applicable, a **data-processing addendum (DPA)** with the restaurant.",
         },
       ],
     },
@@ -318,7 +318,7 @@ const privacyEn: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Restaurant OS is a business tool and is **not directed at children**. We do not knowingly collect personal data from children. If you believe a child has provided us with data, contact **[DPO/PRIVACY EMAIL]** and we will take appropriate steps to delete it.",
+          text: "ArtRestOS is a business tool and is **not directed at children**. We do not knowingly collect personal data from children. If you believe a child has provided us with data, contact **[DPO/PRIVACY EMAIL]** and we will take appropriate steps to delete it.",
         },
       ],
     },
@@ -356,7 +356,7 @@ const privacyEn: LegalDoc = {
 const termsEn: LegalDoc = {
   title: "Terms & Conditions",
   intro:
-    "The agreement between [LEGAL ENTITY NAME] and the businesses that subscribe to the Restaurant OS platform.",
+    "The agreement between [LEGAL ENTITY NAME] and the businesses that subscribe to the ArtRestOS platform.",
   sections: [
     {
       id: "acceptance",
@@ -364,11 +364,11 @@ const termsEn: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "These Terms & Conditions (the **\"Terms\"**) form a binding agreement between **[LEGAL ENTITY NAME]**, registration number **[REGISTRATION No.]**, registered in **Yerevan, Republic of Armenia** (the **\"Company\"**, **\"we\"**, **\"us\"**), and the business that subscribes to Restaurant OS (the **\"Customer\"**, **\"you\"**).",
+          text: "These Terms & Conditions (the **\"Terms\"**) form a binding agreement between **[LEGAL ENTITY NAME]**, registration number **[REGISTRATION No.]**, registered in **Yerevan, Republic of Armenia** (the **\"Company\"**, **\"we\"**, **\"us\"**), and the business that subscribes to ArtRestOS (the **\"Customer\"**, **\"you\"**).",
         },
         {
           type: "p",
-          text: "By creating an account, starting a free trial, or using the platform, you accept these Terms. Restaurant OS is offered **for business use only**; by accepting you confirm that you are acting on behalf of a business and that the person accepting has authority to bind it. If you do not agree, do not use the platform.",
+          text: "By creating an account, starting a free trial, or using the platform, you accept these Terms. ArtRestOS is offered **for business use only**; by accepting you confirm that you are acting on behalf of a business and that the person accepting has authority to bind it. If you do not agree, do not use the platform.",
         },
       ],
     },
@@ -378,7 +378,7 @@ const termsEn: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Restaurant OS is a cloud platform for running a restaurant, which may include an **admin dashboard**, **point-of-sale (POS)**, **kitchen display (KDS)**, **tables & reservations**, and a **customer-facing QR menu and ordering** experience, together with the features described on our website for your plan.",
+          text: "ArtRestOS is a cloud platform for running a restaurant, which may include an **admin dashboard**, **point-of-sale (POS)**, **kitchen display (KDS)**, **tables & reservations**, and a **customer-facing QR menu and ordering** experience, together with the features described on our website for your plan.",
         },
         {
           type: "p",
@@ -404,7 +404,7 @@ const termsEn: LegalDoc = {
           type: "callout",
           tone: "warning",
           title: "The platform does not handle your taxes or fiscal receipts",
-          text: "Restaurant OS is operational software. It does **not** file your taxes, calculate your tax liability, or issue legally compliant fiscal receipts on your behalf. Meeting fiscal-device, receipt and tax requirements under Armenian law remains entirely your responsibility. **[Confirm fiscal/receipt scope with your accountant and legal adviser.]**",
+          text: "ArtRestOS is operational software. It does **not** file your taxes, calculate your tax liability, or issue legally compliant fiscal receipts on your behalf. Meeting fiscal-device, receipt and tax requirements under Armenian law remains entirely your responsibility. **[Confirm fiscal/receipt scope with your accountant and legal adviser.]**",
         },
       ],
     },
@@ -607,7 +607,7 @@ const termsEn: LegalDoc = {
 const privacyHy: LegalDoc = {
   title: "Գաղտնիության քաղաքականություն",
   intro:
-    "Թե ինչպես է **[LEGAL ENTITY NAME]**-ը հավաքում, օգտագործում և պաշտպանում անձնական տվյալները Restaurant OS հարթակի և սույն կայքի հետ կապված։",
+    "Թե ինչպես է **[LEGAL ENTITY NAME]**-ը հավաքում, օգտագործում և պաշտպանում անձնական տվյալները ArtRestOS հարթակի և սույն կայքի հետ կապված։",
   sections: [
     {
       id: "about",
@@ -615,7 +615,7 @@ const privacyHy: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Restaurant OS-ը բիզնեսից բիզնես [REVIEW] ծրագրային հարթակ է, որը տրամադրում է **[LEGAL ENTITY NAME]**-ը, գրանցման համարը՝ **[REGISTRATION No.]**, գրանցված է **Yerevan, Republic of Armenia**-ում (**«Ընկերություն»**, **«մենք»**, **«մեզ»**)։ Սույն Գաղտնիության քաղաքականությունը բացատրում է, թե ինչպես ենք մենք վերաբերվում անձնական տվյալներին, երբ դուք այցելում եք մեր կայք, ստեղծում կամ կառավարում եք հաշիվ, շփվում եք մեզ հետ, կամ երբ բաժանորդագրված ռեստորանն օգտագործում է հարթակը։",
+          text: "ArtRestOS-ը բիզնեսից բիզնես ծրագրային հարթակ է, որը տրամադրում է **[LEGAL ENTITY NAME]**-ը, գրանցման համարը՝ **[REGISTRATION No.]**, գրանցված է **Yerevan, Republic of Armenia**-ում (**«Ընկերություն»**, **«մենք»**, **«մեզ»**)։ Սույն Գաղտնիության քաղաքականությունը բացատրում է, թե ինչպես ենք մենք վերաբերվում անձնական տվյալներին, երբ դուք այցելում եք մեր կայք, ստեղծում կամ կառավարում եք հաշիվ, շփվում եք մեզ հետ, կամ երբ բաժանորդագրված ռեստորանն օգտագործում է հարթակը։",
         },
         {
           type: "p",
@@ -633,7 +633,7 @@ const privacyHy: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Քանի որ Restaurant OS-ը սպասարկում է թե՛ բաժանորդագրվող բիզնեսներին, թե՛ այն մարդկանց, ում տվյալները մշակում են այդ բիզնեսները, տվյալների պաշտպանության օրենսդրության համաձայն մեր դերը կախված է տվյալ տվյալներից։",
+          text: "Քանի որ ArtRestOS-ը սպասարկում է թե՛ բաժանորդագրվող բիզնեսներին, թե՛ այն մարդկանց, ում տվյալները մշակում են այդ բիզնեսները, տվյալների պաշտպանության օրենսդրության համաձայն մեր դերը կախված է տվյալ տվյալներից։",
         },
         {
           type: "sub",
@@ -641,7 +641,7 @@ const privacyHy: LegalDoc = {
         },
         {
           type: "p",
-          text: "Մենք հանդես ենք գալիս որպես **վերահսկող** [REVIEW] — որոշելով, թե ինչու և ինչպես են մշակվում տվյալները — հետևյալի համար՝",
+          text: "Մենք հանդես ենք գալիս որպես **վերահսկող** — որոշելով, թե ինչու և ինչպես են մշակվում տվյալները — հետևյալի համար՝",
         },
         {
           type: "list",
@@ -657,7 +657,7 @@ const privacyHy: LegalDoc = {
         },
         {
           type: "p",
-          text: "Այն գործառնական տվյալների համար, որ բաժանորդագրվող ռեստորանը մուտքագրում է հարթակ կամ ստեղծում է դրա միջոցով, **ռեստորանը վերահսկողն է**, իսկ մենք հանդես ենք գալիս որպես **մշակող** (հայկական օրենսդրությամբ՝ «լիազորված անձ» [REVIEW]), մշակելով այդ տվյալները միայն ռեստորանի անունից և նրա հրահանգներով։ Այս գործառնական տվյալները ներառում են, օրինակ՝",
+          text: "Այն գործառնական տվյալների համար, որ բաժանորդագրվող ռեստորանը մուտքագրում է հարթակ կամ ստեղծում է դրա միջոցով, **ռեստորանը վերահսկողն է**, իսկ մենք հանդես ենք գալիս որպես **մշակող** (հայկական օրենսդրությամբ՝ «լիազորված անձ»), մշակելով այդ տվյալները միայն ռեստորանի անունից և նրա հրահանգներով։ Այս գործառնական տվյալները ներառում են, օրինակ՝",
         },
         {
           type: "list",
@@ -670,7 +670,7 @@ const privacyHy: LegalDoc = {
           type: "callout",
           tone: "note",
           title: "Ի՞նչ է սա նշանակում վերջնական հաճախորդների համար",
-          text: "Եթե դուք Restaurant OS-ն օգտագործող ռեստորանի հյուր եք, ապա ռեստորանը, ոչ թե Ընկերությունը, որոշում է, թե ինչպես է օգտագործվում ձեր տվյալները։ Խնդրում ենք այդ տվյալների վերաբերյալ հարցումներն ուղղել ռեստորանին։ Մենք կաջակցենք ռեստորանին պատասխանելու հարցում։ Գործառնական տվյալների մեր մշակումը կարգավորվում է սույն պայմաններով և, կիրառելի դեպքերում, ռեստորանի հետ կնքված **տվյալների մշակման հավելվածով (DPA)**։",
+          text: "Եթե դուք ArtRestOS-ն օգտագործող ռեստորանի հյուր եք, ապա ռեստորանը, ոչ թե Ընկերությունը, որոշում է, թե ինչպես է օգտագործվում ձեր տվյալները։ Խնդրում ենք այդ տվյալների վերաբերյալ հարցումներն ուղղել ռեստորանին։ Մենք կաջակցենք ռեստորանին պատասխանելու հարցում։ Գործառնական տվյալների մեր մշակումը կարգավորվում է սույն պայմաններով և, կիրառելի դեպքերում, ռեստորանի հետ կնքված **տվյալների մշակման հավելվածով (DPA)**։",
         },
       ],
     },
@@ -798,7 +798,7 @@ const privacyHy: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Մեր հոստինգը և որոշ ենթամշակողներ կարող են պահել կամ մշակել տվյալները **Հայաստանի Հանրապետությունից դուրս**։ Հայկական օրենսդրությունը խիստ տվյալների տեղայնացում [REVIEW] չի պարտադրում, սակայն անդրսահմանային փոխանցումները ենթակա են պաշտպանական միջոցների։ Երբ տվյալները փոխանցվում են պաշտպանության համարժեք մակարդակ չապահովող երկիր, մենք անհրաժեշտության դեպքում ստանում ենք **Personal Data Protection Agency (PDPA)**-ի **հաստատումը** և կիրառում ենք համապատասխան պայմանագրային ու տեխնիկական պաշտպանական միջոցներ։",
+          text: "Մեր հոստինգը և որոշ ենթամշակողներ կարող են պահել կամ մշակել տվյալները **Հայաստանի Հանրապետությունից դուրս**։ Հայկական օրենսդրությունը խիստ տվյալների տեղայնացում չի պարտադրում, սակայն անդրսահմանային փոխանցումները ենթակա են պաշտպանական միջոցների։ Երբ տվյալները փոխանցվում են պաշտպանության համարժեք մակարդակ չապահովող երկիր, մենք անհրաժեշտության դեպքում ստանում ենք **Personal Data Protection Agency (PDPA)**-ի **հաստատումը** և կիրառում ենք համապատասխան պայմանագրային ու տեխնիկական պաշտպանական միջոցներ։",
         },
         {
           type: "callout",
@@ -873,7 +873,7 @@ const privacyHy: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Restaurant OS-ը բիզնես գործիք է և **ուղղված չէ երեխաներին**։ Մենք գիտակցաբար չենք հավաքում երեխաների անձնական տվյալներ։ Եթե կարծում եք, որ երեխան մեզ տրամադրել է տվյալներ, կապվեք **[DPO/PRIVACY EMAIL]** հասցեով, և մենք համապատասխան քայլեր կձեռնարկենք դրանք ջնջելու համար։",
+          text: "ArtRestOS-ը բիզնես գործիք է և **ուղղված չէ երեխաներին**։ Մենք գիտակցաբար չենք հավաքում երեխաների անձնական տվյալներ։ Եթե կարծում եք, որ երեխան մեզ տրամադրել է տվյալներ, կապվեք **[DPO/PRIVACY EMAIL]** հասցեով, և մենք համապատասխան քայլեր կձեռնարկենք դրանք ջնջելու համար։",
         },
       ],
     },
@@ -897,7 +897,7 @@ const privacyHy: LegalDoc = {
         },
         {
           type: "p",
-          text: "Եթե կարծում եք, որ ձեր տվյալները մշակվել են ապօրինի [REVIEW] կերպով, դուք կարող եք բողոք ներկայացնել Հայաստանի Հանրապետության արդարադատության նախարարության **Personal Data Protection Agency (PDPA)**-ին։",
+          text: "Եթե կարծում եք, որ ձեր տվյալները մշակվել են ապօրինի կերպով, դուք կարող եք բողոք ներկայացնել Հայաստանի Հանրապետության արդարադատության նախարարության **Personal Data Protection Agency (PDPA)**-ին։",
         },
       ],
     },
@@ -911,7 +911,7 @@ const privacyHy: LegalDoc = {
 const privacyRu: LegalDoc = {
   title: "Политика конфиденциальности",
   intro:
-    "Как **[LEGAL ENTITY NAME]** собирает, использует и защищает персональные данные в связи с платформой Restaurant OS и настоящим веб-сайтом.",
+    "Как **[LEGAL ENTITY NAME]** собирает, использует и защищает персональные данные в связи с платформой ArtRestOS и настоящим веб-сайтом.",
   sections: [
     {
       id: "about",
@@ -919,7 +919,7 @@ const privacyRu: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Restaurant OS — это программная платформа формата «бизнес для бизнеса», предоставляемая **[LEGAL ENTITY NAME]**, регистрационный номер **[REGISTRATION No.]**, зарегистрированной в **Yerevan, Republic of Armenia** (**«Компания»**, **«мы»**, **«нас»**). Настоящая Политика конфиденциальности объясняет, как мы обрабатываем персональные данные, когда вы посещаете наш веб-сайт, создаёте или управляете учётной записью, общаетесь с нами, или когда подписавшийся ресторан использует платформу.",
+          text: "ArtRestOS — это программная платформа формата «бизнес для бизнеса», предоставляемая **[LEGAL ENTITY NAME]**, регистрационный номер **[REGISTRATION No.]**, зарегистрированной в **Yerevan, Republic of Armenia** (**«Компания»**, **«мы»**, **«нас»**). Настоящая Политика конфиденциальности объясняет, как мы обрабатываем персональные данные, когда вы посещаете наш веб-сайт, создаёте или управляете учётной записью, общаетесь с нами, или когда подписавшийся ресторан использует платформу.",
         },
         {
           type: "p",
@@ -937,7 +937,7 @@ const privacyRu: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Поскольку Restaurant OS обслуживает как предприятия, которые оформляют подписку, так и лиц, чьи данные эти предприятия обрабатывают, наша роль согласно законодательству о защите данных зависит от рассматриваемых данных.",
+          text: "Поскольку ArtRestOS обслуживает как предприятия, которые оформляют подписку, так и лиц, чьи данные эти предприятия обрабатывают, наша роль согласно законодательству о защите данных зависит от рассматриваемых данных.",
         },
         {
           type: "sub",
@@ -945,7 +945,7 @@ const privacyRu: LegalDoc = {
         },
         {
           type: "p",
-          text: "Мы выступаем в роли **контролёра** [REVIEW] — определяя, зачем и как обрабатываются данные — в отношении:",
+          text: "Мы выступаем в роли **контролёра** — определяя, зачем и как обрабатываются данные — в отношении:",
         },
         {
           type: "list",
@@ -961,7 +961,7 @@ const privacyRu: LegalDoc = {
         },
         {
           type: "p",
-          text: "В отношении операционных данных, которые подписавшийся ресторан вводит в платформу или формирует через неё, **контролёром является ресторан**, а мы выступаем в роли **обработчика** («уполномоченного лица» [REVIEW] согласно армянскому законодательству), обрабатывая эти данные только от имени ресторана и по его указаниям. К таким операционным данным относятся, например:",
+          text: "В отношении операционных данных, которые подписавшийся ресторан вводит в платформу или формирует через неё, **контролёром является ресторан**, а мы выступаем в роли **обработчика** («уполномоченного лица» согласно армянскому законодательству), обрабатывая эти данные только от имени ресторана и по его указаниям. К таким операционным данным относятся, например:",
         },
         {
           type: "list",
@@ -974,7 +974,7 @@ const privacyRu: LegalDoc = {
           type: "callout",
           tone: "note",
           title: "Что это означает для конечных клиентов",
-          text: "Если вы являетесь гостем ресторана, использующего Restaurant OS, то именно ресторан, а не Компания, определяет, как используются ваши данные. Пожалуйста, направляйте запросы относительно этих данных в ресторан. Мы будем оказывать ресторану поддержку при ответе. Наша обработка операционных данных регулируется настоящими условиями и, где применимо, **дополнительным соглашением об обработке данных (DPA)** с рестораном.",
+          text: "Если вы являетесь гостем ресторана, использующего ArtRestOS, то именно ресторан, а не Компания, определяет, как используются ваши данные. Пожалуйста, направляйте запросы относительно этих данных в ресторан. Мы будем оказывать ресторану поддержку при ответе. Наша обработка операционных данных регулируется настоящими условиями и, где применимо, **дополнительным соглашением об обработке данных (DPA)** с рестораном.",
         },
       ],
     },
@@ -1102,7 +1102,7 @@ const privacyRu: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Наш хостинг и некоторые субобработчики могут хранить или обрабатывать данные **за пределами Республики Армения**. Армянское законодательство не предусматривает строгой локализации данных [REVIEW], однако трансграничная передача подлежит мерам защиты. Когда данные передаются в страну, не обеспечивающую достаточный уровень защиты, мы при необходимости получаем **одобрение Personal Data Protection Agency (PDPA)** и применяем соответствующие договорные и технические меры защиты.",
+          text: "Наш хостинг и некоторые субобработчики могут хранить или обрабатывать данные **за пределами Республики Армения**. Армянское законодательство не предусматривает строгой локализации данных, однако трансграничная передача подлежит мерам защиты. Когда данные передаются в страну, не обеспечивающую достаточный уровень защиты, мы при необходимости получаем **одобрение Personal Data Protection Agency (PDPA)** и применяем соответствующие договорные и технические меры защиты.",
         },
         {
           type: "callout",
@@ -1177,7 +1177,7 @@ const privacyRu: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Restaurant OS — это бизнес-инструмент, и он **не предназначен для детей**. Мы сознательно не собираем персональные данные детей. Если вы полагаете, что ребёнок предоставил нам данные, свяжитесь с **[DPO/PRIVACY EMAIL]**, и мы предпримем соответствующие шаги для их удаления.",
+          text: "ArtRestOS — это бизнес-инструмент, и он **не предназначен для детей**. Мы сознательно не собираем персональные данные детей. Если вы полагаете, что ребёнок предоставил нам данные, свяжитесь с **[DPO/PRIVACY EMAIL]**, и мы предпримем соответствующие шаги для их удаления.",
         },
       ],
     },
@@ -1215,7 +1215,7 @@ const privacyRu: LegalDoc = {
 const termsHy: LegalDoc = {
   title: "Պայմաններ և դրույթներ",
   intro:
-    "Համաձայնագիր **[LEGAL ENTITY NAME]**-ի և Restaurant OS հարթակին բաժանորդագրվող բիզնեսների միջև։",
+    "Համաձայնագիր **[LEGAL ENTITY NAME]**-ի և ArtRestOS հարթակին բաժանորդագրվող բիզնեսների միջև։",
   sections: [
     {
       id: "acceptance",
@@ -1223,11 +1223,11 @@ const termsHy: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Սույն Պայմանները և դրույթները (**«Պայմաններ»**) կազմում են պարտադիր համաձայնագիր **[LEGAL ENTITY NAME]**-ի, գրանցման համարը՝ **[REGISTRATION No.]**, գրանցված է **Yerevan, Republic of Armenia**-ում (**«Ընկերություն»**, **«մենք»**, **«մեզ»**), և Restaurant OS-ին բաժանորդագրվող բիզնեսի (**«Հաճախորդ»**, **«դուք»**) միջև։",
+          text: "Սույն Պայմանները և դրույթները (**«Պայմաններ»**) կազմում են պարտադիր համաձայնագիր **[LEGAL ENTITY NAME]**-ի, գրանցման համարը՝ **[REGISTRATION No.]**, գրանցված է **Yerevan, Republic of Armenia**-ում (**«Ընկերություն»**, **«մենք»**, **«մեզ»**), և ArtRestOS-ին բաժանորդագրվող բիզնեսի (**«Հաճախորդ»**, **«դուք»**) միջև։",
         },
         {
           type: "p",
-          text: "Հաշիվ ստեղծելով, անվճար փորձաշրջան սկսելով կամ հարթակն օգտագործելով՝ դուք ընդունում եք սույն Պայմանները։ Restaurant OS-ն առաջարկվում է **միայն բիզնես օգտագործման համար**․ ընդունելով՝ դուք հաստատում եք, որ գործում եք բիզնեսի անունից, և որ ընդունող անձն իրավասու է պարտավորեցնել այն։ Եթե համաձայն չեք, մի՛ օգտագործեք հարթակը։",
+          text: "Հաշիվ ստեղծելով, անվճար փորձաշրջան սկսելով կամ հարթակն օգտագործելով՝ դուք ընդունում եք սույն Պայմանները։ ArtRestOS-ն առաջարկվում է **միայն բիզնես օգտագործման համար**․ ընդունելով՝ դուք հաստատում եք, որ գործում եք բիզնեսի անունից, և որ ընդունող անձն իրավասու է պարտավորեցնել այն։ Եթե համաձայն չեք, մի՛ օգտագործեք հարթակը։",
         },
       ],
     },
@@ -1237,7 +1237,7 @@ const termsHy: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Restaurant OS-ը ռեստորան վարելու ամպային հարթակ է, որը կարող է ներառել **ադմինիստրատիվ վահանակ**, **վաճառքի կետ (POS)**, **խոհանոցի էկրան (KDS)**, **սեղաններ և ամրագրումներ** և **հաճախորդին ուղղված QR ճաշացանկ ու պատվիրման** փորձառություն՝ ձեր պլանի համար մեր կայքում նկարագրված հնարավորությունների հետ միասին։",
+          text: "ArtRestOS-ը ռեստորան վարելու ամպային հարթակ է, որը կարող է ներառել **ադմինիստրատիվ վահանակ**, **վաճառքի կետ (POS)**, **խոհանոցի էկրան (KDS)**, **սեղաններ և ամրագրումներ** և **հաճախորդին ուղղված QR ճաշացանկ ու պատվիրման** փորձառություն՝ ձեր պլանի համար մեր կայքում նկարագրված հնարավորությունների հետ միասին։",
         },
         {
           type: "p",
@@ -1263,7 +1263,7 @@ const termsHy: LegalDoc = {
           type: "callout",
           tone: "warning",
           title: "Հարթակը չի կարգավորում ձեր հարկերը կամ ֆիսկալ կտրոնները",
-          text: "Restaurant OS-ը գործառնական ծրագիր է։ Այն **չի** ներկայացնում ձեր հարկային հայտարարագրերը, չի հաշվարկում ձեր հարկային պարտավորությունը և չի թողարկում ձեր անունից օրինականորեն համապատասխան ֆիսկալ կտրոններ։ Հայկական օրենսդրությամբ ֆիսկալ սարքի, կտրոնի և հարկային պահանջները կատարելը մնում է ամբողջությամբ ձեր պատասխանատվությունը։ **[Confirm fiscal/receipt scope with your accountant and legal adviser.]**",
+          text: "ArtRestOS-ը գործառնական ծրագիր է։ Այն **չի** ներկայացնում ձեր հարկային հայտարարագրերը, չի հաշվարկում ձեր հարկային պարտավորությունը և չի թողարկում ձեր անունից օրինականորեն համապատասխան ֆիսկալ կտրոններ։ Հայկական օրենսդրությամբ ֆիսկալ սարքի, կտրոնի և հարկային պահանջները կատարելը մնում է ամբողջությամբ ձեր պատասխանատվությունը։ **[Confirm fiscal/receipt scope with your accountant and legal adviser.]**",
         },
       ],
     },
@@ -1328,9 +1328,9 @@ const termsHy: LegalDoc = {
         {
           type: "list",
           items: [
-            "օգտագործել հարթակն ապօրինի [REVIEW] կերպով, կամ պահել կամ փոխանցել ապօրինի, իրավունք խախտող կամ վնասակար բովանդակություն․",
+            "օգտագործել հարթակն ապօրինի կերպով, կամ պահել կամ փոխանցել ապօրինի, իրավունք խախտող կամ վնասակար բովանդակություն․",
             "փորձել ստանալ չթույլատրված մուտք, խաթարել կամ վտանգել հարթակը կամ դրա անվտանգությունը․",
-            "հակադարձ ինժեներիա [REVIEW] անել, պատճենել, վերավաճառել կամ ենթալիցենզավորել հարթակը, բացառությամբ օրենքով թույլատրված դեպքերի․",
+            "հակադարձ ինժեներիա անել, պատճենել, վերավաճառել կամ ենթալիցենզավորել հարթակը, բացառությամբ օրենքով թույլատրված դեպքերի․",
             "օգտագործել հարթակը չպահանջված հաղորդագրություններ ուղարկելու կամ առանց իրավական հիմքի տվյալներ մշակելու համար․ կամ",
             "խանգարել այլ հաճախորդների՝ ծառայության օգտագործմանը։",
           ],
@@ -1381,7 +1381,7 @@ const termsHy: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Հայկական օրենսդրությամբ թույլատրված չափով՝ Ընկերությունը պատասխանատու չէ անուղղակի, պատահական կամ հետևանքային կորուստների, կամ կորցրած շահույթի, եկամտի, գուդվիլի [REVIEW] կամ տվյալների համար։ **[Specify the aggregate liability cap — e.g. the fees paid in the preceding 12 months.]**",
+          text: "Հայկական օրենսդրությամբ թույլատրված չափով՝ Ընկերությունը պատասխանատու չէ անուղղակի, պատահական կամ հետևանքային կորուստների, կամ կորցրած շահույթի, եկամտի, գուդվիլի կամ տվյալների համար։ **[Specify the aggregate liability cap — e.g. the fees paid in the preceding 12 months.]**",
         },
         {
           type: "callout",
@@ -1466,7 +1466,7 @@ const termsHy: LegalDoc = {
 const termsRu: LegalDoc = {
   title: "Условия и положения",
   intro:
-    "Соглашение между **[LEGAL ENTITY NAME]** и предприятиями, которые оформляют подписку на платформу Restaurant OS.",
+    "Соглашение между **[LEGAL ENTITY NAME]** и предприятиями, которые оформляют подписку на платформу ArtRestOS.",
   sections: [
     {
       id: "acceptance",
@@ -1474,11 +1474,11 @@ const termsRu: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Настоящие Условия и положения (**«Условия»**) образуют обязательное соглашение между **[LEGAL ENTITY NAME]**, регистрационный номер **[REGISTRATION No.]**, зарегистрированной в **Yerevan, Republic of Armenia** (**«Компания»**, **«мы»**, **«нас»**), и предприятием, которое оформляет подписку на Restaurant OS (**«Клиент»**, **«вы»**).",
+          text: "Настоящие Условия и положения (**«Условия»**) образуют обязательное соглашение между **[LEGAL ENTITY NAME]**, регистрационный номер **[REGISTRATION No.]**, зарегистрированной в **Yerevan, Republic of Armenia** (**«Компания»**, **«мы»**, **«нас»**), и предприятием, которое оформляет подписку на ArtRestOS (**«Клиент»**, **«вы»**).",
         },
         {
           type: "p",
-          text: "Создавая учётную запись, начиная бесплатный пробный период или используя платформу, вы принимаете настоящие Условия. Restaurant OS предлагается **исключительно для делового использования**; принимая Условия, вы подтверждаете, что действуете от имени предприятия и что принимающее лицо имеет полномочия связать его обязательствами. Если вы не согласны, не используйте платформу.",
+          text: "Создавая учётную запись, начиная бесплатный пробный период или используя платформу, вы принимаете настоящие Условия. ArtRestOS предлагается **исключительно для делового использования**; принимая Условия, вы подтверждаете, что действуете от имени предприятия и что принимающее лицо имеет полномочия связать его обязательствами. Если вы не согласны, не используйте платформу.",
         },
       ],
     },
@@ -1488,7 +1488,7 @@ const termsRu: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Restaurant OS — это облачная платформа для управления рестораном, которая может включать **панель администрирования**, **точку продаж (POS)**, **кухонный дисплей (KDS)**, **столы и бронирования** и **обращённый к клиенту QR-меню и оформление заказов**, вместе с функциями, описанными на нашем веб-сайте для вашего тарифного плана.",
+          text: "ArtRestOS — это облачная платформа для управления рестораном, которая может включать **панель администрирования**, **точку продаж (POS)**, **кухонный дисплей (KDS)**, **столы и бронирования** и **обращённый к клиенту QR-меню и оформление заказов**, вместе с функциями, описанными на нашем веб-сайте для вашего тарифного плана.",
         },
         {
           type: "p",
@@ -1514,7 +1514,7 @@ const termsRu: LegalDoc = {
           type: "callout",
           tone: "warning",
           title: "Платформа не занимается вашими налогами или фискальными чеками",
-          text: "Restaurant OS — это операционное программное обеспечение. Оно **не** подаёт ваши налоговые декларации, не рассчитывает вашу налоговую обязанность и не выпускает от вашего имени юридически соответствующие фискальные чеки. Выполнение требований к фискальному устройству, чекам и налогам согласно армянскому законодательству остаётся полностью вашей ответственностью. **[Confirm fiscal/receipt scope with your accountant and legal adviser.]**",
+          text: "ArtRestOS — это операционное программное обеспечение. Оно **не** подаёт ваши налоговые декларации, не рассчитывает вашу налоговую обязанность и не выпускает от вашего имени юридически соответствующие фискальные чеки. Выполнение требований к фискальному устройству, чекам и налогам согласно армянскому законодательству остаётся полностью вашей ответственностью. **[Confirm fiscal/receipt scope with your accountant and legal adviser.]**",
         },
       ],
     },

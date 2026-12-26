@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsEmail, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
+import { IsEmail, IsIn, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
+import { IsRestaurantTimeZone } from '../../../../shared/validation/time-zone.decorator';
 import { DEFAULT_LIMIT, DEFAULT_PAGE, MAX_LIMIT } from '../../../../shared/application/pagination';
 
 export class SignupDto {
@@ -13,14 +14,28 @@ export class SignupDto {
   @ApiProperty({ description: 'Desired subdomain (a-z0-9-, 3–63).' }) @IsString() slug!: string;
   @ApiPropertyOptional() @IsOptional() @IsString() currency?: string;
   @ApiPropertyOptional() @IsOptional() @IsString() defaultLanguage?: string;
-  @ApiPropertyOptional() @IsOptional() @IsString() timezone?: string;
+  @ApiPropertyOptional() @IsOptional() @IsRestaurantTimeZone() timezone?: string;
+  @ApiPropertyOptional({
+    enum: ['hy', 'ru', 'en'],
+    description: 'Language of the confirmation email.',
+  })
+  @IsOptional()
+  @IsIn(['hy', 'ru', 'en'])
+  locale?: string;
+  @ApiPropertyOptional({
+    enum: ['RESTAURANT', 'BAR', 'ENTERTAINMENT', 'MIXED'],
+    description: 'BIZTYPE-1: kind of business (default RESTAURANT).',
+  })
+  @IsOptional()
+  @IsIn(['RESTAURANT', 'BAR', 'ENTERTAINMENT', 'MIXED'])
+  businessType?: 'RESTAURANT' | 'BAR' | 'ENTERTAINMENT' | 'MIXED';
 }
 
 export class ChangePlanDto {
   @ApiProperty() @IsString() @MinLength(1) planCode!: string;
 }
 
-export class UpdateProfileDto {
+export class UpdateAccountProfileDto {
   @ApiPropertyOptional() @IsOptional() @IsString() @MinLength(1) fullName?: string;
 }
 

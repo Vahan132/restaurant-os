@@ -2,6 +2,8 @@ import { AggregateRoot } from '../../../../shared/domain/aggregate-root';
 import { SubscriptionStatusChangedEvent } from '../events/platform-events';
 
 export enum SubscriptionStatus {
+  /** SIGNUP-ACTIVATE-1: self-serve signup, waiting for email confirmation. */
+  PENDING = 'PENDING',
   TRIALING = 'TRIALING',
   ACTIVE = 'ACTIVE',
   PAST_DUE = 'PAST_DUE',
@@ -65,6 +67,18 @@ export class Subscription extends AggregateRoot<string> {
   changePlan(planId: string): void {
     this.props.planId = planId;
     this.touch();
+  }
+
+  /**
+   * SIGNUP-ACTIVATE-1 — turn the account on: start the trial of the attached
+   * plan now (trial + first period = `trialDays` from `now`).
+   */
+  startTrial(now: Date, trialDays: number): void {
+    const end = new Date(now.getTime() + trialDays * 24 * 60 * 60 * 1000);
+    this.props.trialEndsAt = end;
+    this.props.currentPeriodStart = now;
+    this.props.currentPeriodEnd = end;
+    this.setStatus(SubscriptionStatus.TRIALING);
   }
 
   setStatus(status: SubscriptionStatus): void {

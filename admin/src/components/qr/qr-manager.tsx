@@ -97,7 +97,7 @@ export function QrManager() {
   if (!canManage) {
     return (
       <div className="space-y-4">
-        <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+        <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
         <p className="rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center text-sm text-gray-500">
           {t('intro')}
         </p>
@@ -111,7 +111,7 @@ export function QrManager() {
     <div className="space-y-6">
       <div className="qr-no-print flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">{t('title')}</h1>
+          <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">{t('title')}</h1>
           <p className="mt-1 text-sm text-gray-500">{t('intro')}</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -151,49 +151,51 @@ export function QrManager() {
               <section key={floor.id}>
                 <h2 className="mb-2 text-sm font-semibold text-gray-900">{floor.name}</h2>
                 <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
-                  <table className="w-full border-collapse text-sm">
-                    <thead>
-                      <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-                        <th className="px-4 py-2 font-medium" />
-                        <th className="px-4 py-2 font-medium">{t('table')}</th>
-                        <th className="px-4 py-2 font-medium">{t('identifier')}</th>
-                        <th className="px-4 py-2" />
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {floorTables.map((tbl) => (
-                        <tr key={tbl.id} className="border-b border-gray-100">
-                          <td className="px-4 py-2">
-                            <input
-                              type="checkbox"
-                              checked={selected.has(tbl.id)}
-                              disabled={!tbl.qrIdentifier}
-                              onChange={() => toggle(tbl.id)}
-                              aria-label={t('select')}
-                            />
-                          </td>
-                          <td className="px-4 py-2 font-medium text-gray-800">{tbl.name}</td>
-                          <td className="px-4 py-2">
-                            {tbl.qrIdentifier ? (
-                              <span className="font-mono text-xs text-gray-600">{tbl.qrIdentifier}</span>
-                            ) : (
-                              <Badge tone="gray">{t('notSet')}</Badge>
-                            )}
-                          </td>
-                          <td className="px-4 py-2 text-right">
-                            <Button
-                              size="sm"
-                              variant="secondary"
-                              onClick={() => generateOne(tbl)}
-                              disabled={pendingId === tbl.id}
-                            >
-                              {tbl.qrIdentifier ? t('regenerate') : t('generate')}
-                            </Button>
-                          </td>
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse text-sm">
+                      <thead>
+                        <tr className="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
+                          <th className="px-4 py-2 font-medium" />
+                          <th className="px-4 py-2 font-medium">{t('table')}</th>
+                          <th className="px-4 py-2 font-medium">{t('identifier')}</th>
+                          <th className="px-4 py-2" />
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {floorTables.map((tbl) => (
+                          <tr key={tbl.id} className="border-b border-gray-100">
+                            <td className="px-4 py-2">
+                              <input
+                                type="checkbox"
+                                checked={selected.has(tbl.id)}
+                                disabled={!tbl.qrIdentifier}
+                                onChange={() => toggle(tbl.id)}
+                                aria-label={t('select')}
+                              />
+                            </td>
+                            <td className="px-4 py-2 font-medium text-gray-800">{tbl.name}</td>
+                            <td className="px-4 py-2">
+                              {tbl.qrIdentifier ? (
+                                <span className="font-mono text-xs text-gray-600">{tbl.qrIdentifier}</span>
+                              ) : (
+                                <Badge tone="gray">{t('notSet')}</Badge>
+                              )}
+                            </td>
+                            <td className="px-4 py-2 text-right">
+                              <Button
+                                size="sm"
+                                variant="secondary"
+                                onClick={() => generateOne(tbl)}
+                                disabled={pendingId === tbl.id}
+                              >
+                                {tbl.qrIdentifier ? t('regenerate') : t('generate')}
+                              </Button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </section>
             );

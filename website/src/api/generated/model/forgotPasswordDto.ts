@@ -8,4 +8,6 @@
 
 export interface ForgotPasswordDto {
   email: string;
+  /** Language of the email + link. */
+  locale?: 'hy' | 'ru' | 'en';
 }

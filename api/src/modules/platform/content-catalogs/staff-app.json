@@ -1,0 +1,6364 @@
+{
+  "defaultLocale": "en",
+  "locales": [
+    "en",
+    "hy",
+    "ru"
+  ],
+  "entries": [
+    {
+      "key": "common.appName",
+      "format": "text",
+      "values": {
+        "en": "Restaurant POS",
+        "hy": "Ռեստորան POS",
+        "ru": "Ресторан POS"
+      }
+    },
+    {
+      "key": "common.signOut",
+      "format": "text",
+      "values": {
+        "en": "Sign out",
+        "hy": "Դուրս գալ",
+        "ru": "Выйти"
+      }
+    },
+    {
+      "key": "common.loading",
+      "format": "text",
+      "values": {
+        "en": "Loading…",
+        "hy": "Բեռնվում է…",
+        "ru": "Загрузка…"
+      }
+    },
+    {
+      "key": "common.retry",
+      "format": "text",
+      "values": {
+        "en": "Retry",
+        "hy": "Կրկնել",
+        "ru": "Повторить"
+      }
+    },
+    {
+      "key": "common.language",
+      "format": "text",
+      "values": {
+        "en": "Language",
+        "hy": "Լեզու",
+        "ru": "Язык"
+      }
+    },
+    {
+      "key": "common.cancel",
+      "format": "text",
+      "values": {
+        "en": "Cancel",
+        "hy": "Չեղարկել",
+        "ru": "Отмена"
+      }
+    },
+    {
+      "key": "common.confirm",
+      "format": "text",
+      "values": {
+        "en": "Confirm",
+        "hy": "Հաստատել",
+        "ru": "Подтвердить"
+      }
+    },
+    {
+      "key": "common.back",
+      "format": "text",
+      "values": {
+        "en": "Back",
+        "hy": "Հետ",
+        "ru": "Назад"
+      }
+    },
+    {
+      "key": "common.switchUser",
+      "format": "text",
+      "values": {
+        "en": "Change account",
+        "hy": "Փոխել հաշիվը",
+        "ru": "Сменить аккаунт"
+      }
+    },
+    {
+      "key": "common.shiftReport",
+      "format": "text",
+      "values": {
+        "en": "Shift report",
+        "hy": "Հերթափոխի հաշվետվություն",
+        "ru": "Отчёт смены"
+      }
+    },
+    {
+      "key": "connection.offline",
+      "format": "text",
+      "values": {
+        "en": "Connection lost — trying to reconnect…",
+        "hy": "Կապը կորել է — վերակապակցում…",
+        "ru": "Соединение потеряно — переподключение…"
+      }
+    },
+    {
+      "key": "connection.reconnected",
+      "format": "text",
+      "values": {
+        "en": "Back online",
+        "hy": "Կրկին առցանց",
+        "ru": "Снова в сети"
+      }
+    },
+    {
+      "key": "hub.label",
+      "format": "text",
+      "values": {
+        "en": "Local hub",
+        "hy": "Տեղային հանգույց",
+        "ru": "Локальный хаб"
+      }
+    },
+    {
+      "key": "hub.connecting",
+      "format": "text",
+      "values": {
+        "en": "Connecting to hub…",
+        "hy": "Միանում է հանգույցին…",
+        "ru": "Подключение к хабу…"
+      }
+    },
+    {
+      "key": "hub.synced",
+      "format": "text",
+      "values": {
+        "en": "Local hub — synced",
+        "hy": "Տեղային հանգույց — համաժամացված",
+        "ru": "Локальный хаб — синхронизирован"
+      }
+    },
+    {
+      "key": "hub.offline",
+      "format": "text",
+      "values": {
+        "en": "Local hub — offline",
+        "hy": "Տեղային հանգույց — անցանց",
+        "ru": "Локальный хаб — офлайн"
+      }
+    },
+    {
+      "key": "hub.reconnecting",
+      "format": "text",
+      "values": {
+        "en": "Reconnecting to hub",
+        "hy": "Վերակապակցում հանգույցին",
+        "ru": "Переподключение к хабу"
+      }
+    },
+    {
+      "key": "hub.unreachable",
+      "format": "text",
+      "values": {
+        "en": "Hub unreachable",
+        "hy": "Հանգույցն անհասանելի է",
+        "ru": "Хаб недоступен"
+      }
+    },
+    {
+      "key": "hub.mismatch",
+      "format": "text",
+      "values": {
+        "en": "Hub branch mismatch",
+        "hy": "Հանգույցի մասնաճյուղի անհամապատասխանություն",
+        "ru": "Несоответствие филиала хаба"
+      }
+    },
+    {
+      "key": "hub.offlineBanner",
+      "format": "text",
+      "values": {
+        "en": "Operating locally — the hub is online but the internet is down. Orders still work.",
+        "hy": "Աշխատում ենք տեղային ռեժիմում — հանգույցը ցանցում է, բայց ինտերնետն անհասանելի է: Պատվերները շարունակում են աշխատել:",
+        "ru": "Работаем локально — хаб в сети, но интернет недоступен. Заказы по-прежнему работают."
+      }
+    },
+    {
+      "key": "hub.reconnectingBanner",
+      "format": "text",
+      "values": {
+        "en": "Reconnecting to the hub…",
+        "hy": "Վերակապակցում հանգույցին…",
+        "ru": "Переподключение к хабу…"
+      }
+    },
+    {
+      "key": "hub.unreachableTitle",
+      "format": "text",
+      "values": {
+        "en": "Can't reach the hub",
+        "hy": "Հանգույցին հնարավոր չէ միանալ",
+        "ru": "Не удаётся связаться с хабом"
+      }
+    },
+    {
+      "key": "hub.unreachableBody",
+      "format": "text",
+      "values": {
+        "en": "This terminal is set to its Local hub, but the hub isn't responding. Orders can't be taken until it's back. Check the hub and the network, then retry.",
+        "hy": "Այս տերմինալը կարգավորված է տեղային հանգույցի վրա, բայց հանգույցը չի պատասխանում: Պատվերներ ընդունել հնարավոր չէ, մինչև այն վերականգնվի: Ստուգեք հանգույցը և ցանցը, ապա կրկնեք:",
+        "ru": "Этот терминал настроен на локальный хаб, но хаб не отвечает. Принимать заказы нельзя, пока он не восстановится. Проверьте хаб и сеть, затем повторите."
+      }
+    },
+    {
+      "key": "hub.mismatchTitle",
+      "format": "text",
+      "values": {
+        "en": "Hub configuration mismatch",
+        "hy": "Հանգույցի կարգավորման անհամապատասխանություն",
+        "ru": "Несоответствие конфигурации хаба"
+      }
+    },
+    {
+      "key": "hub.mismatchBody",
+      "format": "text",
+      "values": {
+        "en": "The hub at this address serves a different branch, or isn't an edge hub. Fix the hub address or this terminal's branch.",
+        "hy": "Այս հասցեի հանգույցը սպասարկում է այլ մասնաճյուղ կամ edge-հանգույց չէ: Ուղղեք հանգույցի հասցեն կամ այս տերմինալի մասնաճյուղը:",
+        "ru": "Хаб по этому адресу обслуживает другой филиал или не является edge-хабом. Исправьте адрес хаба или филиал этого терминала."
+      }
+    },
+    {
+      "key": "hub.retry",
+      "format": "text",
+      "values": {
+        "en": "Retry",
+        "hy": "Կրկնել",
+        "ru": "Повторить"
+      }
+    },
+    {
+      "key": "hub.openSettings",
+      "format": "text",
+      "values": {
+        "en": "Device settings",
+        "hy": "Սարքի կարգավորումներ",
+        "ru": "Настройки устройства"
+      }
+    },
+    {
+      "key": "hub.settingsTitle",
+      "format": "text",
+      "values": {
+        "en": "Device endpoint",
+        "hy": "Սարքի վերջնակետ",
+        "ru": "Конечная точка устройства"
+      }
+    },
+    {
+      "key": "hub.settingsSubtitle",
+      "format": "text",
+      "values": {
+        "en": "Choose where this terminal sends orders. This is a per-device setting and won't sign you out.",
+        "hy": "Ընտրեք, թե ուր է այս տերմինալն ուղարկում պատվերները: Սա սարքի կարգավորում է և ձեզ դուրս չի գրի:",
+        "ru": "Выберите, куда этот терминал отправляет заказы. Это настройка устройства, выход из аккаунта не произойдёт."
+      }
+    },
+    {
+      "key": "hub.targetCloud",
+      "format": "text",
+      "values": {
+        "en": "Cloud",
+        "hy": "Ամպ",
+        "ru": "Облако"
+      }
+    },
+    {
+      "key": "hub.targetCloudHint",
+      "format": "text",
+      "values": {
+        "en": "Default. Connect to the cloud backend over the internet.",
+        "hy": "Կանխադրված: Միացում ամպային սերվերին ինտերնետի միջոցով:",
+        "ru": "По умолчанию. Подключение к облачному серверу через интернет."
+      }
+    },
+    {
+      "key": "hub.targetHub",
+      "format": "text",
+      "values": {
+        "en": "Local hub",
+        "hy": "Տեղային հանգույց",
+        "ru": "Локальный хаб"
+      }
+    },
+    {
+      "key": "hub.targetHubHint",
+      "format": "text",
+      "values": {
+        "en": "Connect to an on-site hub on your local network.",
+        "hy": "Միացում տեղում գտնվող հանգույցին ձեր ցանցում:",
+        "ru": "Подключение к локальному хабу в вашей сети."
+      }
+    },
+    {
+      "key": "hub.hubUrlLabel",
+      "format": "text",
+      "values": {
+        "en": "Hub address",
+        "hy": "Հանգույցի հասցե",
+        "ru": "Адрес хаба"
+      }
+    },
+    {
+      "key": "hub.hubUrlPlaceholder",
+      "format": "text",
+      "values": {
+        "en": "http://192.168.1.50:3001",
+        "hy": "http://192.168.1.50:3001",
+        "ru": "http://192.168.1.50:3001"
+      }
+    },
+    {
+      "key": "hub.hubUrlHint",
+      "format": "text",
+      "values": {
+        "en": "The hub's address on the local network, including port.",
+        "hy": "Հանգույցի հասցեն տեղային ցանցում՝ ներառյալ պորտը:",
+        "ru": "Адрес хаба в локальной сети, включая порт."
+      }
+    },
+    {
+      "key": "hub.invalidUrl",
+      "format": "text",
+      "values": {
+        "en": "Enter the hub's address, e.g. http://192.168.1.50:3001",
+        "hy": "Մուտքագրեք հանգույցի հասցեն, օր.՝ http://192.168.1.50:3001",
+        "ru": "Введите адрес хаба, например http://192.168.1.50:3001"
+      }
+    },
+    {
+      "key": "hub.save",
+      "format": "text",
+      "values": {
+        "en": "Save",
+        "hy": "Պահպանել",
+        "ru": "Сохранить"
+      }
+    },
+    {
+      "key": "hub.cancel",
+      "format": "text",
+      "values": {
+        "en": "Cancel",
+        "hy": "Չեղարկել",
+        "ru": "Отмена"
+      }
+    },
+    {
+      "key": "hub.current",
+      "format": "text",
+      "values": {
+        "en": "Current target",
+        "hy": "Ընթացիկ թիրախ",
+        "ru": "Текущая цель"
+      }
+    },
+    {
+      "key": "branch.loading",
+      "format": "text",
+      "values": {
+        "en": "Loading branches…",
+        "hy": "Մասնաճյուղերը բեռնվում են…",
+        "ru": "Загрузка филиалов…"
+      }
+    },
+    {
+      "key": "branch.loadError",
+      "format": "text",
+      "values": {
+        "en": "Couldn't load your branches.",
+        "hy": "Չհաջողվեց բեռնել ձեր մասնաճյուղերը։",
+        "ru": "Не удалось загрузить ваши филиалы."
+      }
+    },
+    {
+      "key": "branch.retry",
+      "format": "text",
+      "values": {
+        "en": "Retry",
+        "hy": "Կրկնել",
+        "ru": "Повторить"
+      }
+    },
+    {
+      "key": "branch.noneTitle",
+      "format": "text",
+      "values": {
+        "en": "No branch access",
+        "hy": "Մասնաճյուղի հասանելիություն չկա",
+        "ru": "Нет доступа к филиалам"
+      }
+    },
+    {
+      "key": "branch.noneBody",
+      "format": "text",
+      "values": {
+        "en": "Your account isn't assigned to any branch. Ask a manager to grant access.",
+        "hy": "Ձեր հաշիվը կցված չէ որևէ մասնաճյուղի։ Խնդրեք մենեջերին տրամադրել հասանելիություն։",
+        "ru": "Ваша учётная запись не привязана ни к одному филиалу. Попросите менеджера предоставить доступ."
+      }
+    },
+    {
+      "key": "branch.pickerTitle",
+      "format": "text",
+      "values": {
+        "en": "Choose this terminal's branch",
+        "hy": "Ընտրեք այս տերմինալի մասնաճյուղը",
+        "ru": "Выберите филиал этого терминала"
+      }
+    },
+    {
+      "key": "branch.pickerSubtitle",
+      "format": "text",
+      "values": {
+        "en": "Which branch is this terminal at? Menu, prices, tables and orders are shown for the branch you pick.",
+        "hy": "Ո՞ր մասնաճյուղում է այս տերմինալը։ Ընտրված մասնաճյուղի համար են ցուցադրվում ճաշացանկը, գները, սեղաններն ու պատվերները։",
+        "ru": "К какому филиалу относится этот терминал? Меню, цены, столы и заказы показываются для выбранного филиала."
+      }
+    },
+    {
+      "key": "branch.default",
+      "format": "text",
+      "values": {
+        "en": "Default",
+        "hy": "Կանխադրված",
+        "ru": "По умолчанию"
+      }
+    },
+    {
+      "key": "branch.signOut",
+      "format": "text",
+      "values": {
+        "en": "Sign out",
+        "hy": "Դուրս գալ",
+        "ru": "Выйти"
+      }
+    },
+    {
+      "key": "branch.select",
+      "format": "text",
+      "values": {
+        "en": "Select branch",
+        "hy": "Ընտրել մասնաճյուղ",
+        "ru": "Выбрать филиал"
+      }
+    },
+    {
+      "key": "branch.switchTo",
+      "format": "text",
+      "values": {
+        "en": "Switch branch",
+        "hy": "Փոխել մասնաճյուղը",
+        "ru": "Сменить филиал"
+      }
+    },
+    {
+      "key": "branch.confirmTitle",
+      "format": "text",
+      "values": {
+        "en": "Switch branch?",
+        "hy": "Փոխե՞լ մասնաճյուղը",
+        "ru": "Сменить филиал?"
+      }
+    },
+    {
+      "key": "branch.confirmBody",
+      "format": "icu",
+      "values": {
+        "en": "Switch this terminal to {branch}? Its menu, prices, tables and orders will reload.",
+        "hy": "Փոխարկե՞լ այս տերմինալը {branch}-ին։ Դրա ճաշացանկը, գները, սեղաններն ու պատվերները կվերաբեռնվեն։",
+        "ru": "Переключить этот терминал на {branch}? Его меню, цены, столы и заказы будут перезагружены."
+      }
+    },
+    {
+      "key": "branch.confirmSwitch",
+      "format": "text",
+      "values": {
+        "en": "Switch",
+        "hy": "Փոխարկել",
+        "ru": "Переключить"
+      }
+    },
+    {
+      "key": "branch.blockedTitle",
+      "format": "text",
+      "values": {
+        "en": "Close the open order first",
+        "hy": "Նախ փակեք բաց պատվերը",
+        "ru": "Сначала закройте открытый заказ"
+      }
+    },
+    {
+      "key": "branch.blockedBody",
+      "format": "text",
+      "values": {
+        "en": "An order is open. Close or discard it before switching branch — menu, prices and tables differ per branch.",
+        "hy": "Բաց պատվեր կա։ Փակեք կամ չեղարկեք այն մինչ մասնաճյուղը փոխելը — ճաշացանկը, գներն ու սեղանները տարբերվում են ըստ մասնաճյուղի։",
+        "ru": "Есть открытый заказ. Закройте или отмените его перед сменой филиала — меню, цены и столы различаются по филиалам."
+      }
+    },
+    {
+      "key": "branch.blockedAck",
+      "format": "text",
+      "values": {
+        "en": "Got it",
+        "hy": "Հասկացա",
+        "ru": "Понятно"
+      }
+    },
+    {
+      "key": "branch.switchedTitle",
+      "format": "text",
+      "values": {
+        "en": "Branch switched",
+        "hy": "Մասնաճյուղը փոխվեց",
+        "ru": "Филиал изменён"
+      }
+    },
+    {
+      "key": "branch.switchedBody",
+      "format": "text",
+      "values": {
+        "en": "Now showing this branch's menu, tables and orders.",
+        "hy": "Այժմ ցուցադրվում են այս մասնաճյուղի ճաշացանկը, սեղաններն ու պատվերները։",
+        "ru": "Теперь показаны меню, столы и заказы этого филиала."
+      }
+    },
+    {
+      "key": "login.title",
+      "format": "text",
+      "values": {
+        "en": "Sign in",
+        "hy": "Մուտք",
+        "ru": "Вход"
+      }
+    },
+    {
+      "key": "login.subtitle",
+      "format": "text",
+      "values": {
+        "en": "Sign in to start your shift",
+        "hy": "Մուտք գործեք՝ հերթափոխը սկսելու համար",
+        "ru": "Войдите, чтобы начать смену"
+      }
+    },
+    {
+      "key": "login.email",
+      "format": "text",
+      "values": {
+        "en": "Email",
+        "hy": "Էլ. փոստ",
+        "ru": "Эл. почта"
+      }
+    },
+    {
+      "key": "login.emailPlaceholder",
+      "format": "text",
+      "values": {
+        "en": "you@restaurant.com",
+        "hy": "you@restaurant.com",
+        "ru": "you@restaurant.com"
+      }
+    },
+    {
+      "key": "login.password",
+      "format": "text",
+      "values": {
+        "en": "Password",
+        "hy": "Գաղտնաբառ",
+        "ru": "Пароль"
+      }
+    },
+    {
+      "key": "login.passwordPlaceholder",
+      "format": "text",
+      "values": {
+        "en": "Your password",
+        "hy": "Ձեր գաղտնաբառը",
+        "ru": "Ваш пароль"
+      }
+    },
+    {
+      "key": "login.submit",
+      "format": "text",
+      "values": {
+        "en": "Sign in",
+        "hy": "Մուտք",
+        "ru": "Войти"
+      }
+    },
+    {
+      "key": "login.submitting",
+      "format": "text",
+      "values": {
+        "en": "Signing in…",
+        "hy": "Մուտք…",
+        "ru": "Вход…"
+      }
+    },
+    {
+      "key": "login.error",
+      "format": "text",
+      "values": {
+        "en": "Sign in failed. Check your email and password.",
+        "hy": "Մուտքը ձախողվեց։ Ստուգեք էլ. փոստը և գաղտնաբառը։",
+        "ru": "Не удалось войти. Проверьте почту и пароль."
+      }
+    },
+    {
+      "key": "enroll.loading",
+      "format": "text",
+      "values": {
+        "en": "Loading…",
+        "hy": "Բեռնվում է…",
+        "ru": "Загрузка…"
+      }
+    },
+    {
+      "key": "enroll.title",
+      "format": "text",
+      "values": {
+        "en": "Enroll this device",
+        "hy": "Գրանցեք այս սարքը",
+        "ru": "Регистрация устройства"
+      }
+    },
+    {
+      "key": "enroll.subtitle",
+      "format": "text",
+      "values": {
+        "en": "This terminal isn't set up yet. A manager signs in once to register it for the POS.",
+        "hy": "Այս տերմինալը դեռ կարգավորված չէ։ Մենեջերը մեկ անգամ մուտք է գործում՝ այն POS-ի համար գրանցելու համար։",
+        "ru": "Этот терминал ещё не настроен. Менеджер один раз входит, чтобы зарегистрировать его для POS."
+      }
+    },
+    {
+      "key": "enroll.deviceLabel",
+      "format": "text",
+      "values": {
+        "en": "Device name",
+        "hy": "Սարքի անունը",
+        "ru": "Название устройства"
+      }
+    },
+    {
+      "key": "enroll.deviceLabelPlaceholder",
+      "format": "text",
+      "values": {
+        "en": "e.g. Front counter POS",
+        "hy": "օր.՝ Առջևի վաճառասեղանի POS",
+        "ru": "напр. POS у стойки"
+      }
+    },
+    {
+      "key": "enroll.managerHint",
+      "format": "text",
+      "values": {
+        "en": "A manager must sign in to enroll this device. This is a one-time setup.",
+        "hy": "Սարքը գրանցելու համար մենեջերը պետք է մուտք գործի։ Սա միանվագ կարգավորում է։",
+        "ru": "Чтобы зарегистрировать устройство, менеджер должен войти. Это разовая настройка."
+      }
+    },
+    {
+      "key": "enroll.managerEmail",
+      "format": "text",
+      "values": {
+        "en": "Manager email",
+        "hy": "Մենեջերի էլ. փոստ",
+        "ru": "Эл. почта менеджера"
+      }
+    },
+    {
+      "key": "enroll.managerEmailPlaceholder",
+      "format": "text",
+      "values": {
+        "en": "manager@restaurant.com",
+        "hy": "manager@restaurant.com",
+        "ru": "manager@restaurant.com"
+      }
+    },
+    {
+      "key": "enroll.managerPassword",
+      "format": "text",
+      "values": {
+        "en": "Manager password",
+        "hy": "Մենեջերի գաղտնաբառ",
+        "ru": "Пароль менеджера"
+      }
+    },
+    {
+      "key": "enroll.managerPasswordPlaceholder",
+      "format": "text",
+      "values": {
+        "en": "Manager password",
+        "hy": "Մենեջերի գաղտնաբառ",
+        "ru": "Пароль менеджера"
+      }
+    },
+    {
+      "key": "enroll.enroll",
+      "format": "text",
+      "values": {
+        "en": "Enroll device",
+        "hy": "Գրանցել սարքը",
+        "ru": "Зарегистрировать устройство"
+      }
+    },
+    {
+      "key": "enroll.enrolling",
+      "format": "text",
+      "values": {
+        "en": "Enrolling…",
+        "hy": "Գրանցվում է…",
+        "ru": "Регистрация…"
+      }
+    },
+    {
+      "key": "enroll.errorLabelRequired",
+      "format": "text",
+      "values": {
+        "en": "Give this device a name.",
+        "hy": "Տվեք այս սարքին անուն։",
+        "ru": "Укажите название устройства."
+      }
+    },
+    {
+      "key": "enroll.errorBadCredentials",
+      "format": "text",
+      "values": {
+        "en": "Invalid manager credentials.",
+        "hy": "Մենեջերի մուտքի տվյալները սխալ են։",
+        "ru": "Неверные данные менеджера."
+      }
+    },
+    {
+      "key": "enroll.errorNoCapability",
+      "format": "text",
+      "values": {
+        "en": "This account can't enroll devices for this branch.",
+        "hy": "Այս հաշիվը չի կարող սարքեր գրանցել այս մասնաճյուղի համար։",
+        "ru": "Эта учётная запись не может регистрировать устройства для этого филиала."
+      }
+    },
+    {
+      "key": "enroll.error",
+      "format": "text",
+      "values": {
+        "en": "Couldn't enroll this device. Please try again.",
+        "hy": "Չհաջողվեց գրանցել սարքը։ Փորձեք նորից։",
+        "ru": "Не удалось зарегистрировать устройство. Попробуйте ещё раз."
+      }
+    },
+    {
+      "key": "staffLogin.title",
+      "format": "text",
+      "values": {
+        "en": "Who's signing in?",
+        "hy": "Ո՞վ է մուտք գործում",
+        "ru": "Кто входит?"
+      }
+    },
+    {
+      "key": "staffLogin.subtitle",
+      "format": "text",
+      "values": {
+        "en": "Tap your name, then enter your PIN.",
+        "hy": "Հպեք ձեր անունին, ապա մուտքագրեք PIN-ը։",
+        "ru": "Нажмите своё имя, затем введите PIN."
+      }
+    },
+    {
+      "key": "staffLogin.loading",
+      "format": "text",
+      "values": {
+        "en": "Loading staff…",
+        "hy": "Անձնակազմը բեռնվում է…",
+        "ru": "Загрузка сотрудников…"
+      }
+    },
+    {
+      "key": "staffLogin.loadError",
+      "format": "text",
+      "values": {
+        "en": "Couldn't load the staff list.",
+        "hy": "Չհաջողվեց բեռնել անձնակազմի ցանկը։",
+        "ru": "Не удалось загрузить список сотрудников."
+      }
+    },
+    {
+      "key": "staffLogin.retry",
+      "format": "text",
+      "values": {
+        "en": "Retry",
+        "hy": "Կրկնել",
+        "ru": "Повторить"
+      }
+    },
+    {
+      "key": "staffLogin.empty",
+      "format": "text",
+      "values": {
+        "en": "No staff to show for this branch.",
+        "hy": "Այս մասնաճյուղի համար անձնակազմ չկա։",
+        "ru": "Нет сотрудников для этого филиала."
+      }
+    },
+    {
+      "key": "staffLogin.back",
+      "format": "text",
+      "values": {
+        "en": "Back",
+        "hy": "Հետ",
+        "ru": "Назад"
+      }
+    },
+    {
+      "key": "staffLogin.enterPin",
+      "format": "text",
+      "values": {
+        "en": "Enter your 6-digit PIN",
+        "hy": "Մուտքագրեք ձեր 6 նիշանոց PIN-ը",
+        "ru": "Введите 6-значный PIN"
+      }
+    },
+    {
+      "key": "staffLogin.invalidPin",
+      "format": "text",
+      "values": {
+        "en": "Incorrect PIN. Try again.",
+        "hy": "Սխալ PIN։ Փորձեք նորից։",
+        "ru": "Неверный PIN. Попробуйте ещё раз."
+      }
+    },
+    {
+      "key": "staffLogin.locked",
+      "format": "icu",
+      "values": {
+        "en": "Too many attempts. Try again in {seconds}s.",
+        "hy": "Չափից շատ փորձեր։ Կրկնեք {seconds} վրկ հետո։",
+        "ru": "Слишком много попыток. Повторите через {seconds} с."
+      }
+    },
+    {
+      "key": "staffLogin.backspace",
+      "format": "text",
+      "values": {
+        "en": "Delete",
+        "hy": "Ջնջել",
+        "ru": "Удалить"
+      }
+    },
+    {
+      "key": "staffLogin.verifying",
+      "format": "text",
+      "values": {
+        "en": "Signing in…",
+        "hy": "Մուտք…",
+        "ru": "Вход…"
+      }
+    },
+    {
+      "key": "home.title",
+      "format": "text",
+      "values": {
+        "en": "Select a table",
+        "hy": "Ընտրեք սեղան",
+        "ru": "Выберите стол"
+      }
+    },
+    {
+      "key": "home.noFloors",
+      "format": "text",
+      "values": {
+        "en": "No floors configured yet.",
+        "hy": "Հարկերը դեռ կարգավորված չեն։",
+        "ru": "Залы ещё не настроены."
+      }
+    },
+    {
+      "key": "home.loadError",
+      "format": "text",
+      "values": {
+        "en": "Failed to load the floor plan.",
+        "hy": "Չհաջողվեց բեռնել սրահի հատակագիծը։",
+        "ru": "Не удалось загрузить схему зала."
+      }
+    },
+    {
+      "key": "home.legend",
+      "format": "text",
+      "values": {
+        "en": "Legend",
+        "hy": "Լեգենդ",
+        "ru": "Легенда"
+      }
+    },
+    {
+      "key": "home.seats",
+      "format": "icu",
+      "values": {
+        "en": "{count, plural, one {# seat} other {# seats}}",
+        "hy": "{count, plural, one {# տեղ} other {# տեղ}}",
+        "ru": "{count, plural, one {# место} few {# места} other {# мест}}"
+      }
+    },
+    {
+      "key": "home.allFloors",
+      "format": "text",
+      "values": {
+        "en": "All",
+        "hy": "Բոլորը",
+        "ru": "Все"
+      }
+    },
+    {
+      "key": "home.myOrders",
+      "format": "text",
+      "values": {
+        "en": "My orders",
+        "hy": "Իմ պատվերները",
+        "ru": "Мои заказы"
+      }
+    },
+    {
+      "key": "home.newTakeaway",
+      "format": "text",
+      "values": {
+        "en": "New takeaway",
+        "hy": "Նոր տարովի",
+        "ru": "Новый навынос"
+      }
+    },
+    {
+      "key": "home.orderNo",
+      "format": "icu",
+      "values": {
+        "en": "#{number}",
+        "hy": "#{number}",
+        "ru": "№{number}"
+      }
+    },
+    {
+      "key": "home.items",
+      "format": "icu",
+      "values": {
+        "en": "{count, plural, one {# item} other {# items}}",
+        "hy": "{count, plural, one {# դիրք} other {# դիրք}}",
+        "ru": "{count, plural, one {# позиция} few {# позиции} other {# позиций}}"
+      }
+    },
+    {
+      "key": "table.status.AVAILABLE",
+      "format": "text",
+      "values": {
+        "en": "Available",
+        "hy": "Ազատ",
+        "ru": "Свободен"
+      }
+    },
+    {
+      "key": "table.status.OCCUPIED",
+      "format": "text",
+      "values": {
+        "en": "Occupied",
+        "hy": "Զբաղված",
+        "ru": "Занят"
+      }
+    },
+    {
+      "key": "table.status.RESERVED",
+      "format": "text",
+      "values": {
+        "en": "Reserved",
+        "hy": "Ամրագրված",
+        "ru": "Забронирован"
+      }
+    },
+    {
+      "key": "table.status.CLEANING",
+      "format": "text",
+      "values": {
+        "en": "Cleaning",
+        "hy": "Մաքրում",
+        "ru": "Уборка"
+      }
+    },
+    {
+      "key": "table.status.DISABLED",
+      "format": "text",
+      "values": {
+        "en": "Disabled",
+        "hy": "Անջատված",
+        "ru": "Отключён"
+      }
+    },
+    {
+      "key": "table.disabledTitle",
+      "format": "text",
+      "values": {
+        "en": "Table disabled",
+        "hy": "Սեղանն անջատված է",
+        "ru": "Стол отключён"
+      }
+    },
+    {
+      "key": "table.disabledBody",
+      "format": "text",
+      "values": {
+        "en": "This table is not in service.",
+        "hy": "Այս սեղանը սպասարկման մեջ չէ։",
+        "ru": "Этот стол не обслуживается."
+      }
+    },
+    {
+      "key": "confirm.reservedTitle",
+      "format": "text",
+      "values": {
+        "en": "Seat guests & open order?",
+        "hy": "Նստեցնե՞լ հյուրերին և բացել պատվեր",
+        "ru": "Посадить гостей и открыть заказ?"
+      }
+    },
+    {
+      "key": "confirm.reservedBody",
+      "format": "icu",
+      "values": {
+        "en": "Seat guests at {table} and open a new dine-in order?",
+        "hy": "Նստեցնե՞լ հյուրերին {table} սեղանի մոտ և բացել նոր պատվեր սրահում։",
+        "ru": "Посадить гостей за {table} и открыть новый заказ в зале?"
+      }
+    },
+    {
+      "key": "confirm.reservedConfirm",
+      "format": "text",
+      "values": {
+        "en": "Seat & open",
+        "hy": "Նստեցնել և բացել",
+        "ru": "Посадить и открыть"
+      }
+    },
+    {
+      "key": "confirm.cleaningTitle",
+      "format": "text",
+      "values": {
+        "en": "Table needs cleaning",
+        "hy": "Սեղանը մաքրման կարիք ունի",
+        "ru": "Стол требует уборки"
+      }
+    },
+    {
+      "key": "confirm.cleaningBody",
+      "format": "icu",
+      "values": {
+        "en": "Mark {table} as cleaned? You can then open a new order.",
+        "hy": "Նշե՞լ {table} սեղանը որպես մաքրված։ Այնուհետև կարող եք բացել պատվեր։",
+        "ru": "Отметить {table} как убранный? После этого можно открыть заказ."
+      }
+    },
+    {
+      "key": "confirm.cleaningConfirm",
+      "format": "text",
+      "values": {
+        "en": "Mark cleaned",
+        "hy": "Նշել մաքրված",
+        "ru": "Отметить убранным"
+      }
+    },
+    {
+      "key": "flow.noPermissionTitle",
+      "format": "text",
+      "values": {
+        "en": "Not allowed",
+        "hy": "Թույլատրված չէ",
+        "ru": "Нет доступа"
+      }
+    },
+    {
+      "key": "flow.noPermissionOpen",
+      "format": "text",
+      "values": {
+        "en": "You don't have permission to open orders.",
+        "hy": "Դուք իրավունք չունեք բացելու պատվերներ։",
+        "ru": "У вас нет прав открывать заказы."
+      }
+    },
+    {
+      "key": "flow.noPermissionResume",
+      "format": "text",
+      "values": {
+        "en": "You don't have permission to edit orders.",
+        "hy": "Դուք իրավունք չունեք խմբագրելու պատվերներ։",
+        "ru": "У вас нет прав редактировать заказы."
+      }
+    },
+    {
+      "key": "flow.resumingExistingTitle",
+      "format": "text",
+      "values": {
+        "en": "Resuming existing order",
+        "hy": "Վերսկսում ենք պատվերը",
+        "ru": "Возобновление заказа"
+      }
+    },
+    {
+      "key": "flow.resumingExistingBody",
+      "format": "text",
+      "values": {
+        "en": "This table already had an open order.",
+        "hy": "Այս սեղանն արդեն ուներ բաց պատվեր։",
+        "ru": "У этого стола уже был открытый заказ."
+      }
+    },
+    {
+      "key": "flow.openFailedTitle",
+      "format": "text",
+      "values": {
+        "en": "Couldn't open order",
+        "hy": "Չհաջողվեց բացել պատվերը",
+        "ru": "Не удалось открыть заказ"
+      }
+    },
+    {
+      "key": "flow.noOpenOrderTitle",
+      "format": "text",
+      "values": {
+        "en": "No open order",
+        "hy": "Բաց պատվեր չկա",
+        "ru": "Нет открытого заказа"
+      }
+    },
+    {
+      "key": "flow.noOpenOrderBody",
+      "format": "text",
+      "values": {
+        "en": "This table has no open order right now.",
+        "hy": "Այս սեղանը հիմա բաց պատվեր չունի։",
+        "ru": "У этого стола сейчас нет открытого заказа."
+      }
+    },
+    {
+      "key": "flow.resumeFailedTitle",
+      "format": "text",
+      "values": {
+        "en": "Couldn't resume order",
+        "hy": "Չհաջողվեց վերսկսել պատվերը",
+        "ru": "Не удалось возобновить заказ"
+      }
+    },
+    {
+      "key": "flow.cleanedTitle",
+      "format": "text",
+      "values": {
+        "en": "Table cleaned",
+        "hy": "Սեղանը մաքրված է",
+        "ru": "Стол убран"
+      }
+    },
+    {
+      "key": "flow.cleanedBody",
+      "format": "text",
+      "values": {
+        "en": "The table is now available.",
+        "hy": "Սեղանն այժմ ազատ է։",
+        "ru": "Стол теперь свободен."
+      }
+    },
+    {
+      "key": "flow.cleanFailedTitle",
+      "format": "text",
+      "values": {
+        "en": "Couldn't update table",
+        "hy": "Չհաջողվեց թարմացնել սեղանը",
+        "ru": "Не удалось обновить стол"
+      }
+    },
+    {
+      "key": "flow.takeawayFailedTitle",
+      "format": "text",
+      "values": {
+        "en": "Couldn't start takeaway",
+        "hy": "Չհաջողվեց ստեղծել տարովի պատվեր",
+        "ru": "Не удалось создать заказ навынос"
+      }
+    },
+    {
+      "key": "notifications.orderReady",
+      "format": "text",
+      "values": {
+        "en": "Order ready",
+        "hy": "Պատվերը պատրաստ է",
+        "ru": "Заказ готов"
+      }
+    },
+    {
+      "key": "notifications.orderReadyForTable",
+      "format": "icu",
+      "values": {
+        "en": "Order for {table} is ready to serve",
+        "hy": "{table} սեղանի պատվերը պատրաստ է մատուցման",
+        "ru": "Заказ для стола {table} готов к подаче"
+      }
+    },
+    {
+      "key": "order.title",
+      "format": "text",
+      "values": {
+        "en": "Order",
+        "hy": "Պատվեր",
+        "ru": "Заказ"
+      }
+    },
+    {
+      "key": "order.loadError",
+      "format": "text",
+      "values": {
+        "en": "Failed to load this order.",
+        "hy": "Չհաջողվեց բեռնել պատվերը։",
+        "ru": "Не удалось загрузить заказ."
+      }
+    },
+    {
+      "key": "order.number",
+      "format": "text",
+      "values": {
+        "en": "Order number",
+        "hy": "Պատվերի համար",
+        "ru": "Номер заказа"
+      }
+    },
+    {
+      "key": "order.table",
+      "format": "text",
+      "values": {
+        "en": "Table",
+        "hy": "Սեղան",
+        "ru": "Стол"
+      }
+    },
+    {
+      "key": "order.takeaway",
+      "format": "text",
+      "values": {
+        "en": "Takeaway",
+        "hy": "Տարովի",
+        "ru": "Навынос"
+      }
+    },
+    {
+      "key": "order.noTable",
+      "format": "text",
+      "values": {
+        "en": "No table (takeaway)",
+        "hy": "Առանց սեղանի (տարովի)",
+        "ru": "Без стола (навынос)"
+      }
+    },
+    {
+      "key": "order.status",
+      "format": "text",
+      "values": {
+        "en": "Status",
+        "hy": "Կարգավիճակ",
+        "ru": "Статус"
+      }
+    },
+    {
+      "key": "order.total",
+      "format": "text",
+      "values": {
+        "en": "Total",
+        "hy": "Ընդամենը",
+        "ru": "Итого"
+      }
+    },
+    {
+      "key": "order.placeholderNote",
+      "format": "text",
+      "values": {
+        "en": "Order builder coming soon (P3). This page confirms routing and data.",
+        "hy": "Պատվերի կառուցիչը շուտով (P3)։ Այս էջը հաստատում է երթուղին և տվյալները։",
+        "ru": "Конструктор заказа скоро (P3). Эта страница подтверждает маршрутизацию и данные."
+      }
+    },
+    {
+      "key": "builder.menuLoadError",
+      "format": "text",
+      "values": {
+        "en": "Failed to load the menu.",
+        "hy": "Չհաջողվեց բեռնել մենյուն։",
+        "ru": "Не удалось загрузить меню."
+      }
+    },
+    {
+      "key": "builder.searchMenu",
+      "format": "text",
+      "values": {
+        "en": "Search menu…",
+        "hy": "Որոնել մենյուում…",
+        "ru": "Поиск по меню…"
+      }
+    },
+    {
+      "key": "builder.noItems",
+      "format": "text",
+      "values": {
+        "en": "No items here.",
+        "hy": "Այստեղ դիրքեր չկան։",
+        "ru": "Здесь нет позиций."
+      }
+    },
+    {
+      "key": "builder.orderLoadError",
+      "format": "text",
+      "values": {
+        "en": "Failed to load this order.",
+        "hy": "Չհաջողվեց բեռնել պատվերը։",
+        "ru": "Не удалось загрузить заказ."
+      }
+    },
+    {
+      "key": "builder.takeaway",
+      "format": "text",
+      "values": {
+        "en": "Takeaway",
+        "hy": "Տարովի",
+        "ru": "Навынос"
+      }
+    },
+    {
+      "key": "builder.tableFallback",
+      "format": "text",
+      "values": {
+        "en": "Table",
+        "hy": "Սեղան",
+        "ru": "Стол"
+      }
+    },
+    {
+      "key": "builder.fiscalError",
+      "format": "text",
+      "values": {
+        "en": "Fiscal error",
+        "hy": "Հարկային սխալ",
+        "ru": "Ошибка фискализации"
+      }
+    },
+    {
+      "key": "builder.total",
+      "format": "text",
+      "values": {
+        "en": "Total",
+        "hy": "Ընդամենը",
+        "ru": "Итого"
+      }
+    },
+    {
+      "key": "builder.subtotal",
+      "format": "text",
+      "values": {
+        "en": "Subtotal",
+        "hy": "Միջանկյալ գումար",
+        "ru": "Подытог"
+      }
+    },
+    {
+      "key": "builder.discount",
+      "format": "text",
+      "values": {
+        "en": "Discount",
+        "hy": "Զեղչ",
+        "ru": "Скидка"
+      }
+    },
+    {
+      "key": "builder.serviceFee",
+      "format": "text",
+      "values": {
+        "en": "Service fee",
+        "hy": "Սպասարկման վճար",
+        "ru": "Сервисный сбор"
+      }
+    },
+    {
+      "key": "builder.emptyOrder",
+      "format": "text",
+      "values": {
+        "en": "No items yet. Tap a menu item to start.",
+        "hy": "Դեռ դատարկ է։ Ընտրեք մենյուի դիրք։",
+        "ru": "Пока пусто. Нажмите позицию меню."
+      }
+    },
+    {
+      "key": "builder.orderNotePlaceholder",
+      "format": "text",
+      "values": {
+        "en": "Order note (optional)",
+        "hy": "Պատվերի նշում (ըստ ցանկության)",
+        "ru": "Примечание к заказу (необязательно)"
+      }
+    },
+    {
+      "key": "builder.itemNotePlaceholder",
+      "format": "text",
+      "values": {
+        "en": "Item note",
+        "hy": "Դիրքի նշում",
+        "ru": "Примечание к позиции"
+      }
+    },
+    {
+      "key": "builder.sendToKitchen",
+      "format": "text",
+      "values": {
+        "en": "Send to kitchen",
+        "hy": "Ուղարկել խոհանոց",
+        "ru": "Отправить на кухню"
+      }
+    },
+    {
+      "key": "builder.sending",
+      "format": "text",
+      "values": {
+        "en": "Sending…",
+        "hy": "Ուղարկվում է…",
+        "ru": "Отправка…"
+      }
+    },
+    {
+      "key": "builder.remove",
+      "format": "text",
+      "values": {
+        "en": "Remove",
+        "hy": "Հեռացնել",
+        "ru": "Удалить"
+      }
+    },
+    {
+      "key": "builder.quantity",
+      "format": "text",
+      "values": {
+        "en": "Quantity",
+        "hy": "Քանակ",
+        "ru": "Количество"
+      }
+    },
+    {
+      "key": "builder.note",
+      "format": "text",
+      "values": {
+        "en": "Note",
+        "hy": "Նշում",
+        "ru": "Примечание"
+      }
+    },
+    {
+      "key": "builder.notePlaceholder",
+      "format": "text",
+      "values": {
+        "en": "e.g. no onions",
+        "hy": "օր․՝ առանց սոխի",
+        "ru": "напр. без лука"
+      }
+    },
+    {
+      "key": "builder.addForPrice",
+      "format": "icu",
+      "values": {
+        "en": "Add · {price}",
+        "hy": "Ավելացնել · {price}",
+        "ru": "Добавить · {price}"
+      }
+    },
+    {
+      "key": "builder.chooseOne",
+      "format": "text",
+      "values": {
+        "en": "Choose one",
+        "hy": "Ընտրեք մեկը",
+        "ru": "Выберите один"
+      }
+    },
+    {
+      "key": "builder.optional",
+      "format": "text",
+      "values": {
+        "en": "Optional",
+        "hy": "Ըստ ցանկության",
+        "ru": "Необязательно"
+      }
+    },
+    {
+      "key": "builder.chooseRange",
+      "format": "icu",
+      "values": {
+        "en": "Choose {min}–{max}",
+        "hy": "Ընտրեք {min}–{max}",
+        "ru": "Выберите {min}–{max}"
+      }
+    },
+    {
+      "key": "builder.chooseUpTo",
+      "format": "icu",
+      "values": {
+        "en": "Up to {max}",
+        "hy": "Մինչև {max}",
+        "ru": "До {max}"
+      }
+    },
+    {
+      "key": "builder.sentTitle",
+      "format": "text",
+      "values": {
+        "en": "Sent to kitchen",
+        "hy": "Ուղարկվեց խոհանոց",
+        "ru": "Отправлено на кухню"
+      }
+    },
+    {
+      "key": "builder.sentBody",
+      "format": "text",
+      "values": {
+        "en": "New items were fired to the kitchen.",
+        "hy": "Նոր դիրքերն ուղարկվեցին խոհանոց։",
+        "ru": "Новые позиции отправлены на кухню."
+      }
+    },
+    {
+      "key": "builder.sendFailed",
+      "format": "text",
+      "values": {
+        "en": "Couldn't send to kitchen",
+        "hy": "Չհաջողվեց ուղարկել խոհանոց",
+        "ru": "Не удалось отправить на кухню"
+      }
+    },
+    {
+      "key": "builder.addFailed",
+      "format": "text",
+      "values": {
+        "en": "Couldn't add item",
+        "hy": "Չհաջողվեց ավելացնել դիրքը",
+        "ru": "Не удалось добавить позицию"
+      }
+    },
+    {
+      "key": "builder.editFailed",
+      "format": "text",
+      "values": {
+        "en": "Couldn't update item",
+        "hy": "Չհաջողվեց թարմացնել դիրքը",
+        "ru": "Не удалось обновить позицию"
+      }
+    },
+    {
+      "key": "builder.removeFailed",
+      "format": "text",
+      "values": {
+        "en": "Couldn't remove item",
+        "hy": "Չհաջողվեց հեռացնել դիրքը",
+        "ru": "Не удалось удалить позицию"
+      }
+    },
+    {
+      "key": "builder.noteFailed",
+      "format": "text",
+      "values": {
+        "en": "Couldn't save note",
+        "hy": "Չհաջողվեց պահել նշումը",
+        "ru": "Не удалось сохранить примечание"
+      }
+    },
+    {
+      "key": "builder.noPermissionTitle",
+      "format": "text",
+      "values": {
+        "en": "Not allowed",
+        "hy": "Թույլատրված չէ",
+        "ru": "Нет доступа"
+      }
+    },
+    {
+      "key": "builder.noPermissionAdd",
+      "format": "text",
+      "values": {
+        "en": "You don't have permission to add items.",
+        "hy": "Դուք իրավունք չունեք ավելացնելու դիրքեր։",
+        "ru": "У вас нет прав добавлять позиции."
+      }
+    },
+    {
+      "key": "builder.noPermissionEdit",
+      "format": "text",
+      "values": {
+        "en": "You don't have permission to edit this order.",
+        "hy": "Դուք իրավունք չունեք խմբագրելու այս պատվերը։",
+        "ru": "У вас нет прав редактировать этот заказ."
+      }
+    },
+    {
+      "key": "builder.noPermissionSend",
+      "format": "text",
+      "values": {
+        "en": "You don't have permission to send orders.",
+        "hy": "Դուք իրավունք չունեք ուղարկելու պատվերներ։",
+        "ru": "У вас нет прав отправлять заказы."
+      }
+    },
+    {
+      "key": "itemStatus.NEW",
+      "format": "text",
+      "values": {
+        "en": "New",
+        "hy": "Նոր",
+        "ru": "Новый"
+      }
+    },
+    {
+      "key": "itemStatus.SENT",
+      "format": "text",
+      "values": {
+        "en": "Sent",
+        "hy": "Ուղարկված",
+        "ru": "Отправлен"
+      }
+    },
+    {
+      "key": "itemStatus.PREPARING",
+      "format": "text",
+      "values": {
+        "en": "Preparing",
+        "hy": "Պատրաստվում է",
+        "ru": "Готовится"
+      }
+    },
+    {
+      "key": "itemStatus.READY",
+      "format": "text",
+      "values": {
+        "en": "Ready",
+        "hy": "Պատրաստ",
+        "ru": "Готов"
+      }
+    },
+    {
+      "key": "itemStatus.SERVED",
+      "format": "text",
+      "values": {
+        "en": "Served",
+        "hy": "Մատուցված",
+        "ru": "Подан"
+      }
+    },
+    {
+      "key": "itemStatus.CANCELLED",
+      "format": "text",
+      "values": {
+        "en": "Cancelled",
+        "hy": "Չեղարկված",
+        "ru": "Отменён"
+      }
+    },
+    {
+      "key": "orderStatus.DRAFT",
+      "format": "text",
+      "values": {
+        "en": "Draft",
+        "hy": "Սևագիր",
+        "ru": "Черновик"
+      }
+    },
+    {
+      "key": "orderStatus.SENT_TO_KITCHEN",
+      "format": "text",
+      "values": {
+        "en": "Sent",
+        "hy": "Ուղարկված",
+        "ru": "Отправлен"
+      }
+    },
+    {
+      "key": "orderStatus.PREPARING",
+      "format": "text",
+      "values": {
+        "en": "Preparing",
+        "hy": "Պատրաստվում է",
+        "ru": "Готовится"
+      }
+    },
+    {
+      "key": "orderStatus.READY",
+      "format": "text",
+      "values": {
+        "en": "Ready",
+        "hy": "Պատրաստ",
+        "ru": "Готов"
+      }
+    },
+    {
+      "key": "orderStatus.SERVED",
+      "format": "text",
+      "values": {
+        "en": "Served",
+        "hy": "Մատուցված",
+        "ru": "Подан"
+      }
+    },
+    {
+      "key": "orderStatus.CLOSED",
+      "format": "text",
+      "values": {
+        "en": "Closed",
+        "hy": "Փակված",
+        "ru": "Закрыт"
+      }
+    },
+    {
+      "key": "orderStatus.CANCELLED",
+      "format": "text",
+      "values": {
+        "en": "Cancelled",
+        "hy": "Չեղարկված",
+        "ru": "Отменён"
+      }
+    },
+    {
+      "key": "actions.notAllowed",
+      "format": "text",
+      "values": {
+        "en": "Not allowed",
+        "hy": "Անհասանելի",
+        "ru": "Недоступно"
+      }
+    },
+    {
+      "key": "actions.discountsDisabled",
+      "format": "text",
+      "values": {
+        "en": "Discounts are disabled for this restaurant.",
+        "hy": "Զեղչերն անջատված են այս ռեստորանի համար։",
+        "ru": "Скидки отключены для этого ресторана."
+      }
+    },
+    {
+      "key": "actions.cancellationDisabled",
+      "format": "text",
+      "values": {
+        "en": "Order cancellation is disabled for this restaurant.",
+        "hy": "Պատվերի չեղարկումն անջատված է այս ռեստորանի համար։",
+        "ru": "Отмена заказов отключена для этого ресторана."
+      }
+    },
+    {
+      "key": "actions.editDisabled",
+      "format": "text",
+      "values": {
+        "en": "You don't have permission to edit this order.",
+        "hy": "Դուք իրավունք չունեք խմբագրելու այս պատվերը։",
+        "ru": "У вас нет прав редактировать этот заказ."
+      }
+    },
+    {
+      "key": "actions.discount",
+      "format": "text",
+      "values": {
+        "en": "Discount",
+        "hy": "Զեղչ",
+        "ru": "Скидка"
+      }
+    },
+    {
+      "key": "actions.typePercent",
+      "format": "text",
+      "values": {
+        "en": "Percent",
+        "hy": "Տոկոս",
+        "ru": "Процент"
+      }
+    },
+    {
+      "key": "actions.typeFixed",
+      "format": "text",
+      "values": {
+        "en": "Amount",
+        "hy": "Գումար",
+        "ru": "Сумма"
+      }
+    },
+    {
+      "key": "actions.percentLabel",
+      "format": "text",
+      "values": {
+        "en": "Percentage (%)",
+        "hy": "Տոկոս (%)",
+        "ru": "Процент (%)"
+      }
+    },
+    {
+      "key": "actions.amountLabel",
+      "format": "text",
+      "values": {
+        "en": "Amount",
+        "hy": "Գումար",
+        "ru": "Сумма"
+      }
+    },
+    {
+      "key": "actions.discountPreview",
+      "format": "text",
+      "values": {
+        "en": "Discount",
+        "hy": "Զեղչ",
+        "ru": "Скидка"
+      }
+    },
+    {
+      "key": "actions.newTotal",
+      "format": "text",
+      "values": {
+        "en": "New total",
+        "hy": "Նոր գումար",
+        "ru": "Новый итог"
+      }
+    },
+    {
+      "key": "actions.applyDiscount",
+      "format": "text",
+      "values": {
+        "en": "Apply discount",
+        "hy": "Կիրառել զեղչը",
+        "ru": "Применить скидку"
+      }
+    },
+    {
+      "key": "actions.removeDiscount",
+      "format": "text",
+      "values": {
+        "en": "Remove discount",
+        "hy": "Հեռացնել զեղչը",
+        "ru": "Убрать скидку"
+      }
+    },
+    {
+      "key": "actions.discountApplied",
+      "format": "text",
+      "values": {
+        "en": "Discount applied",
+        "hy": "Զեղչը կիրառվեց",
+        "ru": "Скидка применена"
+      }
+    },
+    {
+      "key": "actions.discountRemoved",
+      "format": "text",
+      "values": {
+        "en": "Discount removed",
+        "hy": "Զեղչը հեռացվեց",
+        "ru": "Скидка убрана"
+      }
+    },
+    {
+      "key": "actions.discountFailed",
+      "format": "text",
+      "values": {
+        "en": "Couldn't update discount",
+        "hy": "Չհաջողվեց փոխել զեղչը",
+        "ru": "Не удалось изменить скидку"
+      }
+    },
+    {
+      "key": "actions.moveTable",
+      "format": "text",
+      "values": {
+        "en": "Move table",
+        "hy": "Փոխել սեղանը",
+        "ru": "Сменить стол"
+      }
+    },
+    {
+      "key": "actions.noTables",
+      "format": "text",
+      "values": {
+        "en": "No available tables to move to.",
+        "hy": "Տեղափոխելու հասանելի սեղաններ չկան։",
+        "ru": "Нет доступных столов для перемещения."
+      }
+    },
+    {
+      "key": "actions.movedTable",
+      "format": "text",
+      "values": {
+        "en": "Order moved",
+        "hy": "Պատվերը տեղափոխվեց",
+        "ru": "Заказ перемещён"
+      }
+    },
+    {
+      "key": "actions.moveFailed",
+      "format": "text",
+      "values": {
+        "en": "Couldn't move table",
+        "hy": "Չհաջողվեց փոխել սեղանը",
+        "ru": "Не удалось сменить стол"
+      }
+    },
+    {
+      "key": "actions.moveConflict",
+      "format": "text",
+      "values": {
+        "en": "That table already has an open order.",
+        "hy": "Այդ սեղանն արդեն ունի բաց պատվեր։",
+        "ru": "На этом столе уже есть открытый заказ."
+      }
+    },
+    {
+      "key": "actions.markServed",
+      "format": "text",
+      "values": {
+        "en": "Mark served",
+        "hy": "Նշել մատուցված",
+        "ru": "Отметить поданным"
+      }
+    },
+    {
+      "key": "actions.served",
+      "format": "text",
+      "values": {
+        "en": "Marked as served",
+        "hy": "Նշվեց որպես մատուցված",
+        "ru": "Отмечено как подано"
+      }
+    },
+    {
+      "key": "actions.serveFailed",
+      "format": "text",
+      "values": {
+        "en": "Couldn't mark served",
+        "hy": "Չհաջողվեց նշել մատուցված",
+        "ru": "Не удалось отметить поданным"
+      }
+    },
+    {
+      "key": "actions.cancelItem",
+      "format": "text",
+      "values": {
+        "en": "Cancel item",
+        "hy": "Չեղարկել դիրքը",
+        "ru": "Отменить позицию"
+      }
+    },
+    {
+      "key": "actions.cancelItemTitle",
+      "format": "text",
+      "values": {
+        "en": "Cancel this item?",
+        "hy": "Չեղարկե՞լ այս դիրքը",
+        "ru": "Отменить эту позицию?"
+      }
+    },
+    {
+      "key": "actions.itemCancelled",
+      "format": "text",
+      "values": {
+        "en": "Item cancelled",
+        "hy": "Դիրքը չեղարկվեց",
+        "ru": "Позиция отменена"
+      }
+    },
+    {
+      "key": "actions.cancelFailed",
+      "format": "text",
+      "values": {
+        "en": "Couldn't cancel",
+        "hy": "Չհաջողվեց չեղարկել",
+        "ru": "Не удалось отменить"
+      }
+    },
+    {
+      "key": "actions.cancelOrder",
+      "format": "text",
+      "values": {
+        "en": "Cancel order",
+        "hy": "Չեղարկել պատվերը",
+        "ru": "Отменить заказ"
+      }
+    },
+    {
+      "key": "actions.cancelOrderTitle",
+      "format": "text",
+      "values": {
+        "en": "Cancel the whole order?",
+        "hy": "Չեղարկե՞լ ամբողջ պատվերը",
+        "ru": "Отменить весь заказ?"
+      }
+    },
+    {
+      "key": "actions.cancelOrderBody",
+      "format": "text",
+      "values": {
+        "en": "This releases the table and cannot be undone.",
+        "hy": "Սա ազատում է սեղանը և չի կարող հետարկվել։",
+        "ru": "Стол будет освобождён, отменить нельзя."
+      }
+    },
+    {
+      "key": "actions.orderCancelled",
+      "format": "text",
+      "values": {
+        "en": "Order cancelled",
+        "hy": "Պատվերը չեղարկվեց",
+        "ru": "Заказ отменён"
+      }
+    },
+    {
+      "key": "actions.reasonLabel",
+      "format": "text",
+      "values": {
+        "en": "Reason",
+        "hy": "Պատճառ",
+        "ru": "Причина"
+      }
+    },
+    {
+      "key": "actions.reasonPlaceholder",
+      "format": "text",
+      "values": {
+        "en": "Why is this being cancelled?",
+        "hy": "Ինչու՞ է չեղարկվում",
+        "ru": "Почему отменяется?"
+      }
+    },
+    {
+      "key": "actions.checkout",
+      "format": "text",
+      "values": {
+        "en": "Checkout / Pay",
+        "hy": "Վճարում",
+        "ru": "К оплате"
+      }
+    },
+    {
+      "key": "approval.title",
+      "format": "text",
+      "values": {
+        "en": "Manager approval required",
+        "hy": "Պահանջվում է մենեջերի հաստատում",
+        "ru": "Требуется одобрение менеджера"
+      }
+    },
+    {
+      "key": "approval.subtitle",
+      "format": "text",
+      "values": {
+        "en": "A manager must approve this action.",
+        "hy": "Մենեջերը պետք է հաստատի այս գործողությունը։",
+        "ru": "Менеджер должен одобрить это действие."
+      }
+    },
+    {
+      "key": "approval.email",
+      "format": "text",
+      "values": {
+        "en": "Manager email",
+        "hy": "Մենեջերի էլ. փոստ",
+        "ru": "Эл. почта менеджера"
+      }
+    },
+    {
+      "key": "approval.password",
+      "format": "text",
+      "values": {
+        "en": "Manager password",
+        "hy": "Մենեջերի գաղտնաբառ",
+        "ru": "Пароль менеджера"
+      }
+    },
+    {
+      "key": "approval.verify",
+      "format": "text",
+      "values": {
+        "en": "Approve",
+        "hy": "Հաստատել",
+        "ru": "Одобрить"
+      }
+    },
+    {
+      "key": "approval.verifying",
+      "format": "text",
+      "values": {
+        "en": "Verifying…",
+        "hy": "Ստուգվում է…",
+        "ru": "Проверка…"
+      }
+    },
+    {
+      "key": "approval.badCredentials",
+      "format": "text",
+      "values": {
+        "en": "Invalid manager credentials.",
+        "hy": "Մենեջերի սխալ տվյալներ։",
+        "ru": "Неверные учётные данные менеджера."
+      }
+    },
+    {
+      "key": "approval.missingPermission",
+      "format": "text",
+      "values": {
+        "en": "That user can't approve this action.",
+        "hy": "Այդ օգտատերը չի կարող հաստատել այս գործողությունը։",
+        "ru": "У этого пользователя нет прав для одобрения."
+      }
+    },
+    {
+      "key": "stepup.title",
+      "format": "text",
+      "values": {
+        "en": "Manager authorization",
+        "hy": "Մենեջերի թույլտվություն",
+        "ru": "Авторизация менеджера"
+      }
+    },
+    {
+      "key": "stepup.subtitle",
+      "format": "text",
+      "values": {
+        "en": "Enter a manager's PIN to authorize this discount.",
+        "hy": "Մուտքագրեք մենեջերի PIN-ը՝ զեղչը հաստատելու համար։",
+        "ru": "Введите PIN-код менеджера, чтобы подтвердить скидку."
+      }
+    },
+    {
+      "key": "stepup.authorizing",
+      "format": "text",
+      "values": {
+        "en": "Authorizing…",
+        "hy": "Հաստատվում է…",
+        "ru": "Авторизация…"
+      }
+    },
+    {
+      "key": "stepup.failed",
+      "format": "text",
+      "values": {
+        "en": "Authorization failed. Try again.",
+        "hy": "Թույլտվությունը ձախողվեց։ Կրկնեք։",
+        "ru": "Авторизация не удалась. Попробуйте ещё раз."
+      }
+    },
+    {
+      "key": "stepup.lockout",
+      "format": "text",
+      "values": {
+        "en": "Too many attempts. Try again shortly.",
+        "hy": "Չափից շատ փորձեր։ Կրկնեք քիչ անց։",
+        "ru": "Слишком много попыток. Повторите позже."
+      }
+    },
+    {
+      "key": "stepup.lockoutCountdown",
+      "format": "icu",
+      "values": {
+        "en": "Too many attempts. Try again in {seconds}s.",
+        "hy": "Չափից շատ փորձեր։ Կրկնեք {seconds} վրկ հետո։",
+        "ru": "Слишком много попыток. Повторите через {seconds} с."
+      }
+    },
+    {
+      "key": "checkout.title",
+      "format": "text",
+      "values": {
+        "en": "Checkout",
+        "hy": "Վճարում",
+        "ru": "Оплата"
+      }
+    },
+    {
+      "key": "checkout.amountDue",
+      "format": "text",
+      "values": {
+        "en": "Amount due",
+        "hy": "Վճարման ենթակա",
+        "ru": "К оплате"
+      }
+    },
+    {
+      "key": "checkout.placeholderNote",
+      "format": "text",
+      "values": {
+        "en": "Payment, split & receipt coming soon (P5). This page confirms routing.",
+        "hy": "Վճարումը, բաժանումը և անդորրագիրը շուտով (P5)։ Այս էջը հաստատում է երթուղին։",
+        "ru": "Оплата, разделение и чек скоро (P5). Эта страница подтверждает маршрутизацию."
+      }
+    },
+    {
+      "key": "pay.title",
+      "format": "text",
+      "values": {
+        "en": "Checkout",
+        "hy": "Վճարում",
+        "ru": "Оплата"
+      }
+    },
+    {
+      "key": "pay.loadError",
+      "format": "text",
+      "values": {
+        "en": "Failed to load this order.",
+        "hy": "Չհաջողվեց բեռնել պատվերը։",
+        "ru": "Не удалось загрузить заказ."
+      }
+    },
+    {
+      "key": "pay.notAllowed",
+      "format": "text",
+      "values": {
+        "en": "Not allowed",
+        "hy": "Անհասանելի",
+        "ru": "Недоступно"
+      }
+    },
+    {
+      "key": "pay.noPermissionPay",
+      "format": "text",
+      "values": {
+        "en": "You don't have permission to process payments.",
+        "hy": "Դուք իրավունք չունեք մշակելու վճարումներ։",
+        "ru": "У вас нет прав обрабатывать платежи."
+      }
+    },
+    {
+      "key": "pay.noPermissionSplit",
+      "format": "text",
+      "values": {
+        "en": "You don't have permission to split this order.",
+        "hy": "Դուք իրավունք չունեք բաժանելու այս պատվերը։",
+        "ru": "У вас нет прав разделять этот заказ."
+      }
+    },
+    {
+      "key": "pay.paid",
+      "format": "text",
+      "values": {
+        "en": "Paid",
+        "hy": "Վճարված",
+        "ru": "Оплачено"
+      }
+    },
+    {
+      "key": "pay.remaining",
+      "format": "text",
+      "values": {
+        "en": "Remaining",
+        "hy": "Մնացորդ",
+        "ru": "Остаток"
+      }
+    },
+    {
+      "key": "pay.paymentStatus",
+      "format": "text",
+      "values": {
+        "en": "Payment status",
+        "hy": "Վճարման կարգավիճակ",
+        "ru": "Статус оплаты"
+      }
+    },
+    {
+      "key": "pay.payments",
+      "format": "text",
+      "values": {
+        "en": "Payments",
+        "hy": "Վճարումներ",
+        "ru": "Платежи"
+      }
+    },
+    {
+      "key": "pay.void",
+      "format": "text",
+      "values": {
+        "en": "Void",
+        "hy": "Չեղարկել",
+        "ru": "Аннулировать"
+      }
+    },
+    {
+      "key": "pay.amount",
+      "format": "text",
+      "values": {
+        "en": "Amount",
+        "hy": "Գումար",
+        "ru": "Сумма"
+      }
+    },
+    {
+      "key": "pay.useRemaining",
+      "format": "icu",
+      "values": {
+        "en": "Use remaining ({amount})",
+        "hy": "Ամբողջ մնացորդը ({amount})",
+        "ru": "Весь остаток ({amount})"
+      }
+    },
+    {
+      "key": "pay.tendered",
+      "format": "text",
+      "values": {
+        "en": "Cash tendered",
+        "hy": "Տրված կանխիկ",
+        "ru": "Получено наличными"
+      }
+    },
+    {
+      "key": "pay.change",
+      "format": "text",
+      "values": {
+        "en": "Change",
+        "hy": "Մանր",
+        "ru": "Сдача"
+      }
+    },
+    {
+      "key": "pay.recordPayment",
+      "format": "text",
+      "values": {
+        "en": "Record payment",
+        "hy": "Գրանցել վճարումը",
+        "ru": "Внести платёж"
+      }
+    },
+    {
+      "key": "pay.paymentRecorded",
+      "format": "text",
+      "values": {
+        "en": "Payment recorded",
+        "hy": "Վճարումը գրանցվեց",
+        "ru": "Платёж внесён"
+      }
+    },
+    {
+      "key": "pay.changeDue",
+      "format": "icu",
+      "values": {
+        "en": "Change: {amount}",
+        "hy": "Մանր՝ {amount}",
+        "ru": "Сдача: {amount}"
+      }
+    },
+    {
+      "key": "pay.paymentFailed",
+      "format": "text",
+      "values": {
+        "en": "Couldn't record payment",
+        "hy": "Չհաջողվեց գրանցել վճարումը",
+        "ru": "Не удалось внести платёж"
+      }
+    },
+    {
+      "key": "pay.voidFailed",
+      "format": "text",
+      "values": {
+        "en": "Couldn't void payment",
+        "hy": "Չհաջողվեց չեղարկել վճարումը",
+        "ru": "Не удалось аннулировать платёж"
+      }
+    },
+    {
+      "key": "pay.paymentVoided",
+      "format": "text",
+      "values": {
+        "en": "Payment voided",
+        "hy": "Վճարումը չեղարկվեց",
+        "ru": "Платёж аннулирован"
+      }
+    },
+    {
+      "key": "pay.splitParts",
+      "format": "text",
+      "values": {
+        "en": "Number of people",
+        "hy": "Հյուրերի թիվ",
+        "ru": "Число гостей"
+      }
+    },
+    {
+      "key": "pay.splitEven",
+      "format": "text",
+      "values": {
+        "en": "Split evenly",
+        "hy": "Բաժանել հավասար",
+        "ru": "Разделить поровну"
+      }
+    },
+    {
+      "key": "pay.shares",
+      "format": "icu",
+      "values": {
+        "en": "{count} shares",
+        "hy": "{count} բաժին",
+        "ru": "{count} долей"
+      }
+    },
+    {
+      "key": "pay.clear",
+      "format": "text",
+      "values": {
+        "en": "Clear",
+        "hy": "Մաքրել",
+        "ru": "Очистить"
+      }
+    },
+    {
+      "key": "pay.splitHint",
+      "format": "text",
+      "values": {
+        "en": "Tap a share to prefill the payment amount.",
+        "hy": "Հպեք բաժնին՝ վճարման գումարը լրացնելու համար։",
+        "ru": "Нажмите долю, чтобы подставить сумму платежа."
+      }
+    },
+    {
+      "key": "pay.splitItems",
+      "format": "text",
+      "values": {
+        "en": "Split items",
+        "hy": "Բաժանել դիրքերը",
+        "ru": "Разделить позиции"
+      }
+    },
+    {
+      "key": "pay.splitItemsHint",
+      "format": "text",
+      "values": {
+        "en": "Select items to move to a new check.",
+        "hy": "Ընտրեք դիրքերը նոր հաշվի համար։",
+        "ru": "Выберите позиции для нового счёта."
+      }
+    },
+    {
+      "key": "pay.moveToNewCheck",
+      "format": "text",
+      "values": {
+        "en": "Move to new check",
+        "hy": "Տեղափոխել նոր հաշիվ",
+        "ru": "В новый счёт"
+      }
+    },
+    {
+      "key": "pay.splitDoneTitle",
+      "format": "text",
+      "values": {
+        "en": "Items moved",
+        "hy": "Դիրքերը տեղափոխվեցին",
+        "ru": "Позиции перенесены"
+      }
+    },
+    {
+      "key": "pay.newCheckCreated",
+      "format": "icu",
+      "values": {
+        "en": "New check #{number} created.",
+        "hy": "Ստեղծվեց նոր հաշիվ #{number}։",
+        "ru": "Создан новый счёт №{number}."
+      }
+    },
+    {
+      "key": "pay.bothChecksNote",
+      "format": "text",
+      "values": {
+        "en": "The table stays occupied until BOTH checks are closed.",
+        "hy": "Սեղանը մնում է զբաղված, մինչև ԵՐԿՈՒ հաշիվներն էլ փակվեն։",
+        "ru": "Стол остаётся занятым, пока не закрыты ОБА счёта."
+      }
+    },
+    {
+      "key": "pay.stayHere",
+      "format": "text",
+      "values": {
+        "en": "Stay here",
+        "hy": "Մնալ այստեղ",
+        "ru": "Остаться"
+      }
+    },
+    {
+      "key": "pay.openNewCheck",
+      "format": "text",
+      "values": {
+        "en": "Open new check",
+        "hy": "Բացել նոր հաշիվը",
+        "ru": "Открыть новый счёт"
+      }
+    },
+    {
+      "key": "pay.splitItemsDone",
+      "format": "text",
+      "values": {
+        "en": "Items moved to a new check",
+        "hy": "Դիրքերը տեղափոխվեցին նոր հաշիվ",
+        "ru": "Позиции перенесены в новый счёт"
+      }
+    },
+    {
+      "key": "pay.splitFailed",
+      "format": "text",
+      "values": {
+        "en": "Couldn't split",
+        "hy": "Չհաջողվեց բաժանել",
+        "ru": "Не удалось разделить"
+      }
+    },
+    {
+      "key": "pay.closeBill",
+      "format": "text",
+      "values": {
+        "en": "Close bill",
+        "hy": "Փակել հաշիվը",
+        "ru": "Закрыть счёт"
+      }
+    },
+    {
+      "key": "pay.closing",
+      "format": "text",
+      "values": {
+        "en": "Closing…",
+        "hy": "Փակվում է…",
+        "ru": "Закрытие…"
+      }
+    },
+    {
+      "key": "pay.closed",
+      "format": "text",
+      "values": {
+        "en": "Bill closed",
+        "hy": "Հաշիվը փակվեց",
+        "ru": "Счёт закрыт"
+      }
+    },
+    {
+      "key": "pay.closeFailed",
+      "format": "text",
+      "values": {
+        "en": "Couldn't close bill",
+        "hy": "Չհաջողվեց փակել հաշիվը",
+        "ru": "Не удалось закрыть счёт"
+      }
+    },
+    {
+      "key": "pay.remainingToClose",
+      "format": "icu",
+      "values": {
+        "en": "Remaining to pay: {amount}",
+        "hy": "Մնում է վճարել՝ {amount}",
+        "ru": "Осталось оплатить: {amount}"
+      }
+    },
+    {
+      "key": "pay.viewReceipt",
+      "format": "text",
+      "values": {
+        "en": "View receipt",
+        "hy": "Տեսնել անդորրագիրը",
+        "ru": "Показать чек"
+      }
+    },
+    {
+      "key": "pay.orderClosedNotice",
+      "format": "text",
+      "values": {
+        "en": "This order is closed.",
+        "hy": "Այս պատվերը փակված է։",
+        "ru": "Этот заказ закрыт."
+      }
+    },
+    {
+      "key": "pay.orderCancelledNotice",
+      "format": "text",
+      "values": {
+        "en": "This order was cancelled.",
+        "hy": "Այս պատվերը չեղարկվել է։",
+        "ru": "Этот заказ отменён."
+      }
+    },
+    {
+      "key": "pay.backHome",
+      "format": "text",
+      "values": {
+        "en": "Back to tables",
+        "hy": "Դեպի սեղաններ",
+        "ru": "К столам"
+      }
+    },
+    {
+      "key": "pay.method.CASH",
+      "format": "text",
+      "values": {
+        "en": "Cash",
+        "hy": "Կանխիկ",
+        "ru": "Наличные"
+      }
+    },
+    {
+      "key": "pay.method.CARD",
+      "format": "text",
+      "values": {
+        "en": "Card",
+        "hy": "Քարտ",
+        "ru": "Карта"
+      }
+    },
+    {
+      "key": "pay.method.BANK_TRANSFER",
+      "format": "text",
+      "values": {
+        "en": "Transfer",
+        "hy": "Փոխանցում",
+        "ru": "Перевод"
+      }
+    },
+    {
+      "key": "pay.method.OTHER",
+      "format": "text",
+      "values": {
+        "en": "Other",
+        "hy": "Այլ",
+        "ru": "Другое"
+      }
+    },
+    {
+      "key": "pay.status.UNPAID",
+      "format": "text",
+      "values": {
+        "en": "Unpaid",
+        "hy": "Չվճարված",
+        "ru": "Не оплачен"
+      }
+    },
+    {
+      "key": "pay.status.PARTIALLY_PAID",
+      "format": "text",
+      "values": {
+        "en": "Partial",
+        "hy": "Մասնակի",
+        "ru": "Частично"
+      }
+    },
+    {
+      "key": "pay.status.PAID",
+      "format": "text",
+      "values": {
+        "en": "Paid",
+        "hy": "Վճարված",
+        "ru": "Оплачен"
+      }
+    },
+    {
+      "key": "receipt.orderNumber",
+      "format": "text",
+      "values": {
+        "en": "Order",
+        "hy": "Պատվեր",
+        "ru": "Заказ"
+      }
+    },
+    {
+      "key": "receipt.table",
+      "format": "text",
+      "values": {
+        "en": "Table",
+        "hy": "Սեղան",
+        "ru": "Стол"
+      }
+    },
+    {
+      "key": "receipt.servedBy",
+      "format": "text",
+      "values": {
+        "en": "Served by",
+        "hy": "Մատուցեց",
+        "ru": "Обслужил"
+      }
+    },
+    {
+      "key": "receipt.date",
+      "format": "text",
+      "values": {
+        "en": "Date",
+        "hy": "Ամսաթիվ",
+        "ru": "Дата"
+      }
+    },
+    {
+      "key": "receipt.subtotal",
+      "format": "text",
+      "values": {
+        "en": "Subtotal",
+        "hy": "Միջանկյալ գումար",
+        "ru": "Подытог"
+      }
+    },
+    {
+      "key": "receipt.discount",
+      "format": "text",
+      "values": {
+        "en": "Discount",
+        "hy": "Զեղչ",
+        "ru": "Скидка"
+      }
+    },
+    {
+      "key": "receipt.serviceFee",
+      "format": "text",
+      "values": {
+        "en": "Service fee",
+        "hy": "Սպասարկման վճար",
+        "ru": "Сервисный сбор"
+      }
+    },
+    {
+      "key": "receipt.total",
+      "format": "text",
+      "values": {
+        "en": "Total",
+        "hy": "Ընդամենը",
+        "ru": "Итого"
+      }
+    },
+    {
+      "key": "receipt.cashReceived",
+      "format": "text",
+      "values": {
+        "en": "Cash received",
+        "hy": "Ստացված կանխիկ",
+        "ru": "Получено наличными"
+      }
+    },
+    {
+      "key": "receipt.change",
+      "format": "text",
+      "values": {
+        "en": "Change",
+        "hy": "Մնացորդ",
+        "ru": "Сдача"
+      }
+    },
+    {
+      "key": "receipt.print",
+      "format": "text",
+      "values": {
+        "en": "Print",
+        "hy": "Տպել",
+        "ru": "Печать"
+      }
+    },
+    {
+      "key": "receipt.done",
+      "format": "text",
+      "values": {
+        "en": "Done",
+        "hy": "Պատրաստ է",
+        "ru": "Готово"
+      }
+    },
+    {
+      "key": "requests.title",
+      "format": "text",
+      "values": {
+        "en": "Incoming requests",
+        "hy": "Մուտքային հարցումներ",
+        "ru": "Входящие запросы"
+      }
+    },
+    {
+      "key": "requests.empty",
+      "format": "text",
+      "values": {
+        "en": "No pending requests.",
+        "hy": "Սպասող հարցումներ չկան։",
+        "ru": "Нет ожидающих запросов."
+      }
+    },
+    {
+      "key": "requests.tableFallback",
+      "format": "text",
+      "values": {
+        "en": "Table",
+        "hy": "Սեղան",
+        "ru": "Стол"
+      }
+    },
+    {
+      "key": "requests.total",
+      "format": "text",
+      "values": {
+        "en": "Total",
+        "hy": "Ընդամենը",
+        "ru": "Итого"
+      }
+    },
+    {
+      "key": "requests.confirm",
+      "format": "text",
+      "values": {
+        "en": "Confirm",
+        "hy": "Հաստատել",
+        "ru": "Подтвердить"
+      }
+    },
+    {
+      "key": "requests.reject",
+      "format": "text",
+      "values": {
+        "en": "Reject",
+        "hy": "Մերժել",
+        "ru": "Отклонить"
+      }
+    },
+    {
+      "key": "requests.rejectTitle",
+      "format": "text",
+      "values": {
+        "en": "Reject request?",
+        "hy": "Մերժե՞լ հարցումը",
+        "ru": "Отклонить запрос?"
+      }
+    },
+    {
+      "key": "requests.confirmed",
+      "format": "text",
+      "values": {
+        "en": "Order confirmed",
+        "hy": "Պատվերը հաստատվեց",
+        "ru": "Заказ подтверждён"
+      }
+    },
+    {
+      "key": "requests.confirmedTitle",
+      "format": "text",
+      "values": {
+        "en": "Order confirmed",
+        "hy": "Պատվերը հաստատվեց",
+        "ru": "Заказ подтверждён"
+      }
+    },
+    {
+      "key": "requests.openOrderPrompt",
+      "format": "icu",
+      "values": {
+        "en": "Order #{number} is ready — open it?",
+        "hy": "Պատվեր #{number}-ը պատրաստ է — բացե՞լ",
+        "ru": "Заказ №{number} готов — открыть?"
+      }
+    },
+    {
+      "key": "requests.openOrder",
+      "format": "text",
+      "values": {
+        "en": "Open order",
+        "hy": "Բացել պատվերը",
+        "ru": "Открыть заказ"
+      }
+    },
+    {
+      "key": "requests.dismiss",
+      "format": "text",
+      "values": {
+        "en": "Dismiss",
+        "hy": "Փակել",
+        "ru": "Закрыть"
+      }
+    },
+    {
+      "key": "requests.rejected",
+      "format": "text",
+      "values": {
+        "en": "Request rejected",
+        "hy": "Հարցումը մերժվեց",
+        "ru": "Запрос отклонён"
+      }
+    },
+    {
+      "key": "requests.newTitle",
+      "format": "text",
+      "values": {
+        "en": "New order request",
+        "hy": "Նոր պատվերի հարցում",
+        "ru": "Новый запрос заказа"
+      }
+    },
+    {
+      "key": "requests.newBody",
+      "format": "text",
+      "values": {
+        "en": "A customer just submitted an order.",
+        "hy": "Հաճախորդը հենց նոր ուղարկեց պատվեր։",
+        "ru": "Клиент только что отправил заказ."
+      }
+    },
+    {
+      "key": "requests.alreadyHandledTitle",
+      "format": "text",
+      "values": {
+        "en": "Already handled",
+        "hy": "Արդեն մշակված է",
+        "ru": "Уже обработан"
+      }
+    },
+    {
+      "key": "requests.alreadyHandledBody",
+      "format": "text",
+      "values": {
+        "en": "Another waiter already handled this request.",
+        "hy": "Մեկ այլ մատուցող արդեն մշակել է այս հարցումը։",
+        "ru": "Другой официант уже обработал этот запрос."
+      }
+    },
+    {
+      "key": "requests.actionFailed",
+      "format": "text",
+      "values": {
+        "en": "Action failed",
+        "hy": "Գործողությունը ձախողվեց",
+        "ru": "Не удалось выполнить"
+      }
+    },
+    {
+      "key": "requests.notAllowed",
+      "format": "text",
+      "values": {
+        "en": "Not allowed",
+        "hy": "Անհասանելի",
+        "ru": "Недоступно"
+      }
+    },
+    {
+      "key": "requests.noPermissionConfirm",
+      "format": "text",
+      "values": {
+        "en": "You don't have permission to confirm requests.",
+        "hy": "Դուք իրավունք չունեք հաստատելու հարցումներ։",
+        "ru": "У вас нет прав подтверждать запросы."
+      }
+    },
+    {
+      "key": "requests.noPermissionReject",
+      "format": "text",
+      "values": {
+        "en": "You don't have permission to reject requests.",
+        "hy": "Դուք իրավունք չունեք մերժելու հարցումներ։",
+        "ru": "У вас нет прав отклонять запросы."
+      }
+    },
+    {
+      "key": "requests.noPermissionView",
+      "format": "text",
+      "values": {
+        "en": "You don't have permission to view requests.",
+        "hy": "Դուք իրավունք չունեք դիտելու հարցումները։",
+        "ru": "У вас нет прав просматривать запросы."
+      }
+    },
+    {
+      "key": "requests.mute",
+      "format": "text",
+      "values": {
+        "en": "Mute alert sound",
+        "hy": "Անջատել ձայնը",
+        "ru": "Выключить звук"
+      }
+    },
+    {
+      "key": "requests.unmute",
+      "format": "text",
+      "values": {
+        "en": "Unmute alert sound",
+        "hy": "Միացնել ձայնը",
+        "ru": "Включить звук"
+      }
+    },
+    {
+      "key": "fiscal.title",
+      "format": "text",
+      "values": {
+        "en": "Fiscalization",
+        "hy": "Ֆիսկալացում",
+        "ru": "Фискализация"
+      }
+    },
+    {
+      "key": "fiscal.fiscalize",
+      "format": "text",
+      "values": {
+        "en": "Fiscalize",
+        "hy": "Ֆիսկալացնել",
+        "ru": "Фискализировать"
+      }
+    },
+    {
+      "key": "fiscal.fiscalizing",
+      "format": "text",
+      "values": {
+        "en": "Fiscalizing…",
+        "hy": "Ֆիսկալացվում է…",
+        "ru": "Фискализация…"
+      }
+    },
+    {
+      "key": "fiscal.retry",
+      "format": "text",
+      "values": {
+        "en": "Retry",
+        "hy": "Կրկնել",
+        "ru": "Повторить"
+      }
+    },
+    {
+      "key": "fiscal.reprint",
+      "format": "text",
+      "values": {
+        "en": "Reprint fiscal receipt",
+        "hy": "Վերատպել ֆիսկալ կտրոնը",
+        "ru": "Печать фискального чека"
+      }
+    },
+    {
+      "key": "fiscal.fiscalizedTitle",
+      "format": "text",
+      "values": {
+        "en": "Fiscalized",
+        "hy": "Ֆիսկալացված է",
+        "ru": "Фискализировано"
+      }
+    },
+    {
+      "key": "fiscal.fiscalizedBody",
+      "format": "text",
+      "values": {
+        "en": "The fiscal receipt was issued.",
+        "hy": "Ֆիսկալ կտրոնը թողարկվեց։",
+        "ru": "Фискальный чек выпущен."
+      }
+    },
+    {
+      "key": "fiscal.fatalTitle",
+      "format": "text",
+      "values": {
+        "en": "Fiscalization failed",
+        "hy": "Ֆիսկալացումը ձախողվեց",
+        "ru": "Ошибка фискализации"
+      }
+    },
+    {
+      "key": "fiscal.fatalBody",
+      "format": "icu",
+      "values": {
+        "en": "The device rejected this receipt (code {code}). It can’t be fiscalized from the POS.",
+        "hy": "Սարքը մերժեց այս կտրոնը (կոդ՝ {code})։ Հնարավոր չէ ֆիսկալացնել POS-ից։",
+        "ru": "Устройство отклонило чек (код {code}). Его нельзя фискализировать из POS."
+      }
+    },
+    {
+      "key": "fiscal.deviceSyncTitle",
+      "format": "text",
+      "values": {
+        "en": "Device needs sync",
+        "hy": "Սարքը պետք է համաժամացվի",
+        "ru": "Требуется синхронизация устройства"
+      }
+    },
+    {
+      "key": "fiscal.deviceSyncBody",
+      "format": "text",
+      "values": {
+        "en": "This device must sync with the tax authority before this receipt can be fiscalized. Try again once it’s synced.",
+        "hy": "Այս սարքը պետք է համաժամացվի հարկային մարմնի հետ՝ նախքան այս կտրոնը ֆիսկալացնելը։ Փորձեք կրկին համաժամացումից հետո։",
+        "ru": "Устройство должно синхронизироваться с налоговым органом, прежде чем чек можно будет фискализировать. Повторите после синхронизации."
+      }
+    },
+    {
+      "key": "fiscal.retryableTitle",
+      "format": "text",
+      "values": {
+        "en": "Device unreachable",
+        "hy": "Սարքն անհասանելի է",
+        "ru": "Устройство недоступно"
+      }
+    },
+    {
+      "key": "fiscal.retryableBody",
+      "format": "text",
+      "values": {
+        "en": "Couldn’t reach the fiscal device. Try again.",
+        "hy": "Չհաջողվեց կապ հաստատել ֆիսկալ սարքի հետ։ Փորձեք կրկին։",
+        "ru": "Не удалось связаться с фискальным устройством. Повторите попытку."
+      }
+    },
+    {
+      "key": "fiscal.notAllowed",
+      "format": "text",
+      "values": {
+        "en": "Not allowed",
+        "hy": "Չի թույլատրվում",
+        "ru": "Недоступно"
+      }
+    },
+    {
+      "key": "fiscal.noPermission",
+      "format": "text",
+      "values": {
+        "en": "You don’t have permission to fiscalize.",
+        "hy": "Դուք չունեք ֆիսկալացման թույլտվություն։",
+        "ru": "У вас нет прав на фискализацию."
+      }
+    },
+    {
+      "key": "fiscal.receiptTitle",
+      "format": "text",
+      "values": {
+        "en": "Fiscal receipt",
+        "hy": "Ֆիսկալ կտրոն",
+        "ru": "Фискальный чек"
+      }
+    },
+    {
+      "key": "fiscal.fiscalNumber",
+      "format": "text",
+      "values": {
+        "en": "Fiscal number",
+        "hy": "Ֆիսկալ համար",
+        "ru": "Фискальный номер"
+      }
+    },
+    {
+      "key": "fiscal.receiptId",
+      "format": "text",
+      "values": {
+        "en": "Receipt ID",
+        "hy": "Կտրոնի ID",
+        "ru": "ID чека"
+      }
+    },
+    {
+      "key": "fiscal.issuedAt",
+      "format": "text",
+      "values": {
+        "en": "Issued",
+        "hy": "Թողարկվել է",
+        "ru": "Выпущен"
+      }
+    },
+    {
+      "key": "fiscal.qrHint",
+      "format": "text",
+      "values": {
+        "en": "QR code",
+        "hy": "QR կոդ",
+        "ru": "QR-код"
+      }
+    },
+    {
+      "key": "fiscal.loadError",
+      "format": "text",
+      "values": {
+        "en": "Couldn’t load the fiscal receipt.",
+        "hy": "Չհաջողվեց բեռնել ֆիսկալ կտրոնը։",
+        "ru": "Не удалось загрузить фискальный чек."
+      }
+    },
+    {
+      "key": "fiscal.print",
+      "format": "text",
+      "values": {
+        "en": "Print",
+        "hy": "Տպել",
+        "ru": "Печать"
+      }
+    },
+    {
+      "key": "fiscal.done",
+      "format": "text",
+      "values": {
+        "en": "Done",
+        "hy": "Պատրաստ է",
+        "ru": "Готово"
+      }
+    },
+    {
+      "key": "fiscal.hint.111",
+      "format": "text",
+      "values": {
+        "en": "The HDM rejected the operator PIN. Check the operator PIN in admin → Settings → HDM, then press Retry.",
+        "hy": "ՀԴՄ-ն մերժեց օպերատորի PIN-ը։ Ստուգեք օպերատորի PIN-ը ադմին → Կարգավորումներ → ՀԴՄ բաժնում, ապա սեղմեք «Կրկնել»։",
+        "ru": "ККМ отклонила PIN оператора. Проверьте PIN оператора в админке → Настройки → ККМ и нажмите «Повторить»."
+      }
+    },
+    {
+      "key": "fiscal.hint.112",
+      "format": "text",
+      "values": {
+        "en": "The HDM has no such operator. Enter a valid operator code (and its PIN) in admin → Settings → HDM — use Test connection on the POS to see the operators — then press Retry.",
+        "hy": "ՀԴՄ-ում նման օպերատոր չկա։ Մուտքագրեք ճիշտ օպերատորի կոդ (և PIN) ադմին → Կարգավորումներ → ՀԴՄ բաժնում (օպերատորները երևում են POS-ի «Ստուգել կապը» կոճակով), ապա սեղմեք «Կրկնել»։",
+        "ru": "На ККМ нет такого оператора. Укажите правильный код оператора (и его PIN) в админке → Настройки → ККМ — список операторов видно по «Проверить связь» в POS — и нажмите «Повторить»."
+      }
+    },
+    {
+      "key": "fiscal.hint.113",
+      "format": "text",
+      "values": {
+        "en": "This HDM operator is inactive on the device. Activate it on the HDM or pick another operator in admin → Settings → HDM, then press Retry.",
+        "hy": "Այս ՀԴՄ օպերատորը սարքում ակտիվ չէ։ Ակտիվացրեք այն ՀԴՄ-ում կամ ընտրեք այլ օպերատոր ադմին → Կարգավորումներ → ՀԴՄ բաժնում, ապա սեղմեք «Կրկնել»։",
+        "ru": "Этот оператор ККМ неактивен на устройстве. Активируйте его на ККМ или выберите другого в админке → Настройки → ККМ и нажмите «Повторить»."
+      }
+    },
+    {
+      "key": "fiscal.hint.151",
+      "format": "text",
+      "values": {
+        "en": "The HDM operator is not allowed to sell in this department. Assign the department to the operator on the HDM, then press Retry.",
+        "hy": "ՀԴՄ օպերատորը իրավունք չունի վաճառելու այս բաժնում։ ՀԴՄ-ում բաժինը կցեք օպերատորին, ապա սեղմեք «Կրկնել»։",
+        "ru": "Оператору ККМ не разрешено продавать в этом отделе. Назначьте отдел оператору на ККМ и нажмите «Повторить»."
+      }
+    },
+    {
+      "key": "fiscal.hint.152",
+      "format": "text",
+      "values": {
+        "en": "The amount sent to the HDM is different from the receipt total (e.g. a discount or service fee). Check the bill, then press Retry.",
+        "hy": "ՀԴՄ ուղարկված գումարը տարբերվում է կտրոնի ընդհանուր գումարից (օր․՝ զեղչ կամ սպասարկման վճար)։ Ստուգեք հաշիվը, ապա սեղմեք «Կրկնել»։",
+        "ru": "Сумма, отправленная в ККМ, отличается от итога чека (например, скидка или сервисный сбор). Проверьте счёт и нажмите «Повторить»."
+      }
+    },
+    {
+      "key": "fiscal.hint.183",
+      "format": "text",
+      "values": {
+        "en": "The HDM does not accept the ATG code of a dish on this bill. Correct the code in admin → Menu → Fiscal codes (ask your accountant for the right ATG code), then press Retry.",
+        "hy": "ՀԴՄ-ն չի ընդունում այս հաշվի ուտեստներից մեկի ԱՏԳ կոդը։ Ուղղեք կոդը ադմին → Մենյու → Ֆիսկալ կոդեր բաժնում (ճիշտ ԱՏԳ կոդը ճշտեք հաշվապահի հետ), ապա սեղմեք «Կրկնել»։",
+        "ru": "ККМ не принимает код АТГ одного из блюд в счёте. Исправьте код в админке → Меню → Фискальные коды (уточните правильный код АТГ у бухгалтера) и нажмите «Повторить»."
+      }
+    },
+    {
+      "key": "fiscal.hint.192",
+      "format": "text",
+      "values": {
+        "en": "Some dishes on this bill have no ADG (classification) code. Add it in admin → Menu → Fiscal codes, then press Retry.",
+        "hy": "Հաշվի որոշ ուտեստներ չունեն ԱԴԳ (դասակարգման) կոդ։ Ավելացրեք այն ադմին → Մենյու → Ֆիսկալ կոդեր բաժնում, ապա սեղմեք «Կրկնել»։",
+        "ru": "У некоторых блюд в счёте нет кода АДГ (классификатора). Добавьте его в админке → Меню → Фискальные коды и нажмите «Повторить»."
+      }
+    },
+    {
+      "key": "fiscal.hint.DEP_REQUIRED",
+      "format": "text",
+      "values": {
+        "en": "Some dishes on this bill have no HDM department. Set it in admin → Menu → Fiscal codes, then press Retry.",
+        "hy": "Հաշվի որոշ ուտեստներ չունեն ՀԴՄ բաժին։ Նշեք այն ադմին → Մենյու → Ֆիսկալ կոդեր բաժնում, ապա սեղմեք «Կրկնել»։",
+        "ru": "У некоторых блюд в счёте не указан отдел ККМ. Укажите его в админке → Меню → Фискальные коды и нажмите «Повторить»."
+      }
+    },
+    {
+      "key": "shiftReport.title",
+      "format": "text",
+      "values": {
+        "en": "Shift report",
+        "hy": "Հերթափոխի հաշվետվություն",
+        "ru": "Отчёт смены"
+      }
+    },
+    {
+      "key": "shiftReport.subtitle",
+      "format": "text",
+      "values": {
+        "en": "Today's take at this branch",
+        "hy": "Այսօրվա մուտքերն այս մասնաճյուղում",
+        "ru": "Выручка филиала за сегодня"
+      }
+    },
+    {
+      "key": "shiftReport.forDay",
+      "format": "icu",
+      "values": {
+        "en": "Payments taken on {date} at this branch",
+        "hy": "{date}-ին այս մասնաճյուղում ստացված վճարումները",
+        "ru": "Платежи за {date} в этом филиале"
+      }
+    },
+    {
+      "key": "shiftReport.total",
+      "format": "text",
+      "values": {
+        "en": "Total",
+        "hy": "Ընդամենը",
+        "ru": "Итого"
+      }
+    },
+    {
+      "key": "shiftReport.paymentCount",
+      "format": "icu",
+      "values": {
+        "en": "{count, plural, one {# payment} other {# payments}}",
+        "hy": "{count, plural, one {# վճարում} other {# վճարում}}",
+        "ru": "{count, plural, one {# платёж} few {# платежа} many {# платежей} other {# платежа}}"
+      }
+    },
+    {
+      "key": "shiftReport.orderCount",
+      "format": "icu",
+      "values": {
+        "en": "{count, plural, one {# closed bill} other {# closed bills}}",
+        "hy": "{count, plural, one {# փակված հաշիվ} other {# փակված հաշիվ}}",
+        "ru": "{count, plural, one {# закрытый счёт} few {# закрытых счёта} many {# закрытых счетов} other {# закрытых счёта}}"
+      }
+    },
+    {
+      "key": "shiftReport.empty",
+      "format": "text",
+      "values": {
+        "en": "No payments have been taken yet today.",
+        "hy": "Այսօր դեռ վճարումներ չեն կատարվել։",
+        "ru": "Сегодня платежей ещё не было."
+      }
+    },
+    {
+      "key": "shiftReport.loadError",
+      "format": "text",
+      "values": {
+        "en": "Couldn't load the shift report.",
+        "hy": "Չհաջողվեց բեռնել հաշվետվությունը։",
+        "ru": "Не удалось загрузить отчёт смены."
+      }
+    },
+    {
+      "key": "shiftReport.refresh",
+      "format": "text",
+      "values": {
+        "en": "Refresh",
+        "hy": "Թարմացնել",
+        "ru": "Обновить"
+      }
+    },
+    {
+      "key": "shiftReport.noPermission",
+      "format": "text",
+      "values": {
+        "en": "You don't have permission to view the shift report.",
+        "hy": "Դուք չունեք հերթափոխի հաշվետվությունը դիտելու թույլտվություն։",
+        "ru": "У вас нет прав на просмотр отчёта смены."
+      }
+    },
+    {
+      "key": "shiftReport.basisNote",
+      "format": "text",
+      "values": {
+        "en": "Counts every active payment on bills closed today.",
+        "hy": "Հաշվարկվում են այսօր փակված հաշիվների բոլոր ակտիվ վճարումները։",
+        "ru": "Учитываются все активные платежи по счетам, закрытым сегодня."
+      }
+    },
+    {
+      "key": "hdm.button",
+      "format": "text",
+      "values": {
+        "en": "HDM",
+        "hy": "ՀԴՄ",
+        "ru": "ККМ"
+      }
+    },
+    {
+      "key": "hdm.title",
+      "format": "text",
+      "values": {
+        "en": "Fiscal device (HDM)",
+        "hy": "Ֆիսկալ սարք (ՀԴՄ)",
+        "ru": "Фискальное устройство (ККМ)"
+      }
+    },
+    {
+      "key": "hdm.close",
+      "format": "text",
+      "values": {
+        "en": "Close",
+        "hy": "Փակել",
+        "ru": "Закрыть"
+      }
+    },
+    {
+      "key": "hdm.needsHub",
+      "format": "text",
+      "values": {
+        "en": "This terminal uses the cloud. The HDM is on the restaurant network — switch to the local hub (gear icon) to use these actions.",
+        "hy": "Այս տերմինալը աշխատում է cloud-ով։ ՀԴՄ-ն ռեստորանի ցանցում է — միացեք տեղային hub-ին (ատամնանիվի պատկերակ)։",
+        "ru": "Этот терминал работает через облако. ККМ в сети ресторана — переключитесь на локальный хаб (значок шестерёнки)."
+      }
+    },
+    {
+      "key": "hdm.probe",
+      "format": "text",
+      "values": {
+        "en": "Test connection",
+        "hy": "Ստուգել կապը",
+        "ru": "Проверить связь"
+      }
+    },
+    {
+      "key": "hdm.testLogin",
+      "format": "text",
+      "values": {
+        "en": "Test operator login",
+        "hy": "Ստուգել օպերատորի մուտքը",
+        "ru": "Проверить вход оператора"
+      }
+    },
+    {
+      "key": "hdm.printLastCopy",
+      "format": "text",
+      "values": {
+        "en": "Reprint last receipt",
+        "hy": "Վերջին կտրոնի կրկնօրինակ",
+        "ru": "Копия последнего чека"
+      }
+    },
+    {
+      "key": "hdm.xReport",
+      "format": "text",
+      "values": {
+        "en": "X report",
+        "hy": "X հաշվետվություն",
+        "ru": "X-отчёт"
+      }
+    },
+    {
+      "key": "hdm.zReport",
+      "format": "text",
+      "values": {
+        "en": "Z report (close shift)",
+        "hy": "Z հաշվետվություն (փակել հերթափոխը)",
+        "ru": "Z-отчёт (закрыть смену)"
+      }
+    },
+    {
+      "key": "hdm.zConfirm",
+      "format": "text",
+      "values": {
+        "en": "Tap again to print Z",
+        "hy": "Սեղմեք կրկին՝ Z տպելու համար",
+        "ru": "Нажмите ещё раз для Z"
+      }
+    },
+    {
+      "key": "hdm.sync",
+      "format": "text",
+      "values": {
+        "en": "Sync with tax service",
+        "hy": "Համաժամեցնել ՊԵԿ-ի հետ",
+        "ru": "Синхронизация с налоговой"
+      }
+    },
+    {
+      "key": "hdm.working",
+      "format": "text",
+      "values": {
+        "en": "Working…",
+        "hy": "Կատարվում է…",
+        "ru": "Выполняется…"
+      }
+    },
+    {
+      "key": "hdm.failed",
+      "format": "text",
+      "values": {
+        "en": "HDM action failed",
+        "hy": "ՀԴՄ գործողությունը ձախողվեց",
+        "ru": "Ошибка операции ККМ"
+      }
+    },
+    {
+      "key": "hdm.unreachable",
+      "format": "text",
+      "values": {
+        "en": "The HDM could not be reached.",
+        "hy": "ՀԴՄ-ին հնարավոր չէ միանալ։",
+        "ru": "Не удалось подключиться к ККМ."
+      }
+    },
+    {
+      "key": "hdm.loginOk",
+      "format": "text",
+      "values": {
+        "en": "Operator login OK.",
+        "hy": "Օպերատորի մուտքը հաջողվեց։",
+        "ru": "Вход оператора успешен."
+      }
+    },
+    {
+      "key": "hdm.printed",
+      "format": "text",
+      "values": {
+        "en": "Sent to the HDM printer.",
+        "hy": "Ուղարկվեց ՀԴՄ տպիչին։",
+        "ru": "Отправлено на принтер ККМ."
+      }
+    },
+    {
+      "key": "hdm.synced",
+      "format": "text",
+      "values": {
+        "en": "HDM synchronised.",
+        "hy": "ՀԴՄ-ն համաժամեցված է։",
+        "ru": "ККМ синхронизирована."
+      }
+    },
+    {
+      "key": "hdm.probeOk",
+      "format": "icu",
+      "values": {
+        "en": "Connected to {host}:{port} ({ms} ms).",
+        "hy": "Միացված է {host}:{port} ({ms} մվ)։",
+        "ru": "Подключено к {host}:{port} ({ms} мс)."
+      }
+    },
+    {
+      "key": "hdm.probeFail",
+      "format": "icu",
+      "values": {
+        "en": "No connection to {host}:{port}.",
+        "hy": "Կապ չկա {host}:{port}-ի հետ։",
+        "ru": "Нет связи с {host}:{port}."
+      }
+    },
+    {
+      "key": "hdm.operatorMissing",
+      "format": "text",
+      "values": {
+        "en": "The configured operator code was not found on this HDM.",
+        "hy": "Նշված օպերատորի կոդը այս ՀԴՄ-ում չի գտնվել։",
+        "ru": "Указанный код оператора не найден на этой ККМ."
+      }
+    },
+    {
+      "key": "hdm.operators",
+      "format": "text",
+      "values": {
+        "en": "Operators",
+        "hy": "Օպերատորներ",
+        "ru": "Операторы"
+      }
+    },
+    {
+      "key": "hdm.departments",
+      "format": "text",
+      "values": {
+        "en": "Departments",
+        "hy": "Բաժիններ",
+        "ru": "Отделы"
+      }
+    },
+    {
+      "key": "hdm.taxType",
+      "format": "icu",
+      "values": {
+        "en": "tax type {type}",
+        "hy": "հարկման տեսակ {type}",
+        "ru": "тип налога {type}"
+      }
+    },
+    {
+      "key": "hdm.hubIps",
+      "format": "text",
+      "values": {
+        "en": "Hub IPs",
+        "hy": "Hub IP",
+        "ru": "IP хаба"
+      }
+    },
+    {
+      "key": "kds.app.title",
+      "format": "text",
+      "values": {
+        "en": "Kitchen Display",
+        "hy": "Խոհանոցի էկրան",
+        "ru": "Кухонный дисплей"
+      }
+    },
+    {
+      "key": "kds.login.title",
+      "format": "text",
+      "values": {
+        "en": "Kitchen Sign In",
+        "hy": "Խոհանոցի մուտք",
+        "ru": "Вход для кухни"
+      }
+    },
+    {
+      "key": "kds.login.email",
+      "format": "text",
+      "values": {
+        "en": "Email",
+        "hy": "Էլ. փոստ",
+        "ru": "Эл. почта"
+      }
+    },
+    {
+      "key": "kds.login.password",
+      "format": "text",
+      "values": {
+        "en": "Password",
+        "hy": "Գաղտնաբառ",
+        "ru": "Пароль"
+      }
+    },
+    {
+      "key": "kds.login.signIn",
+      "format": "text",
+      "values": {
+        "en": "Sign in",
+        "hy": "Մուտք",
+        "ru": "Войти"
+      }
+    },
+    {
+      "key": "kds.login.signingIn",
+      "format": "text",
+      "values": {
+        "en": "Signing in…",
+        "hy": "Մուտք…",
+        "ru": "Вход…"
+      }
+    },
+    {
+      "key": "kds.login.invalid",
+      "format": "text",
+      "values": {
+        "en": "Invalid email or password.",
+        "hy": "Սխալ էլ. փոստ կամ գաղտնաբառ։",
+        "ru": "Неверная почта или пароль."
+      }
+    },
+    {
+      "key": "kds.login.error",
+      "format": "text",
+      "values": {
+        "en": "Could not sign in. Please try again.",
+        "hy": "Չհաջողվեց մուտք գործել։ Կրկին փորձեք։",
+        "ru": "Не удалось войти. Попробуйте снова."
+      }
+    },
+    {
+      "key": "kds.enroll.title",
+      "format": "text",
+      "values": {
+        "en": "Set up this kitchen screen",
+        "hy": "Կարգավորեք այս խոհանոցի էկրանը",
+        "ru": "Настройка кухонного экрана"
+      }
+    },
+    {
+      "key": "kds.enroll.subtitle",
+      "format": "text",
+      "values": {
+        "en": "A manager signs in once to register this device. After that, kitchen staff sign in with a PIN.",
+        "hy": "Մենեջերը մեկ անգամ մուտք է գործում՝ սարքը գրանցելու համար։ Այնուհետև խոհանոցի աշխատակիցները մուտք են գործում PIN-ով։",
+        "ru": "Менеджер входит один раз, чтобы зарегистрировать это устройство. После этого сотрудники кухни входят по PIN-коду."
+      }
+    },
+    {
+      "key": "kds.enroll.deviceLabel",
+      "format": "text",
+      "values": {
+        "en": "Screen name",
+        "hy": "Էկրանի անվանումը",
+        "ru": "Название экрана"
+      }
+    },
+    {
+      "key": "kds.enroll.deviceLabelPlaceholder",
+      "format": "text",
+      "values": {
+        "en": "e.g. Hot line display",
+        "hy": "օր․՝ Տաք գծի էկրան",
+        "ru": "напр. Экран горячего цеха"
+      }
+    },
+    {
+      "key": "kds.enroll.managerEmail",
+      "format": "text",
+      "values": {
+        "en": "Manager email",
+        "hy": "Մենեջերի էլ. փոստ",
+        "ru": "Эл. почта менеджера"
+      }
+    },
+    {
+      "key": "kds.enroll.managerPassword",
+      "format": "text",
+      "values": {
+        "en": "Manager password",
+        "hy": "Մենեջերի գաղտնաբառ",
+        "ru": "Пароль менеджера"
+      }
+    },
+    {
+      "key": "kds.enroll.enroll",
+      "format": "text",
+      "values": {
+        "en": "Register this device",
+        "hy": "Գրանցել այս սարքը",
+        "ru": "Зарегистрировать устройство"
+      }
+    },
+    {
+      "key": "kds.enroll.enrolling",
+      "format": "text",
+      "values": {
+        "en": "Registering…",
+        "hy": "Գրանցում…",
+        "ru": "Регистрация…"
+      }
+    },
+    {
+      "key": "kds.enroll.invalid",
+      "format": "text",
+      "values": {
+        "en": "Invalid email or password.",
+        "hy": "Սխալ էլ. փոստ կամ գաղտնաբառ։",
+        "ru": "Неверная почта или пароль."
+      }
+    },
+    {
+      "key": "kds.enroll.forbidden",
+      "format": "text",
+      "values": {
+        "en": "This account can't register devices. Ask an administrator.",
+        "hy": "Այս հաշիվը չի կարող սարքեր գրանցել։ Դիմեք ադմինիստրատորին։",
+        "ru": "Этот аккаунт не может регистрировать устройства. Обратитесь к администратору."
+      }
+    },
+    {
+      "key": "kds.enroll.error",
+      "format": "text",
+      "values": {
+        "en": "Could not register this device. Please try again.",
+        "hy": "Չհաջողվեց գրանցել սարքը։ Կրկին փորձեք։",
+        "ru": "Не удалось зарегистрировать устройство. Попробуйте снова."
+      }
+    },
+    {
+      "key": "kds.staff.title",
+      "format": "text",
+      "values": {
+        "en": "Who's signing in?",
+        "hy": "Ո՞վ է մուտք գործում",
+        "ru": "Кто входит?"
+      }
+    },
+    {
+      "key": "kds.staff.subtitle",
+      "format": "text",
+      "values": {
+        "en": "Tap your name, then enter your PIN.",
+        "hy": "Հպեք ձեր անունին, ապա մուտքագրեք PIN-ը։",
+        "ru": "Нажмите своё имя, затем введите PIN-код."
+      }
+    },
+    {
+      "key": "kds.staff.loading",
+      "format": "text",
+      "values": {
+        "en": "Loading staff…",
+        "hy": "Աշխատակիցները բեռնվում են…",
+        "ru": "Загрузка сотрудников…"
+      }
+    },
+    {
+      "key": "kds.staff.loadError",
+      "format": "text",
+      "values": {
+        "en": "Could not load staff. Check the connection.",
+        "hy": "Չհաջողվեց բեռնել աշխատակիցներին։ Ստուգեք կապը։",
+        "ru": "Не удалось загрузить сотрудников. Проверьте подключение."
+      }
+    },
+    {
+      "key": "kds.staff.retry",
+      "format": "text",
+      "values": {
+        "en": "Retry",
+        "hy": "Կրկնել",
+        "ru": "Повторить"
+      }
+    },
+    {
+      "key": "kds.staff.empty",
+      "format": "text",
+      "values": {
+        "en": "No staff available for this branch.",
+        "hy": "Այս մասնաճյուղի համար աշխատակիցներ չկան։",
+        "ru": "Для этого филиала нет сотрудников."
+      }
+    },
+    {
+      "key": "kds.staff.back",
+      "format": "text",
+      "values": {
+        "en": "Back",
+        "hy": "Հետ",
+        "ru": "Назад"
+      }
+    },
+    {
+      "key": "kds.staff.enterPin",
+      "format": "text",
+      "values": {
+        "en": "Enter your 6-digit PIN",
+        "hy": "Մուտքագրեք ձեր 6-նիշանոց PIN-ը",
+        "ru": "Введите 6-значный PIN-код"
+      }
+    },
+    {
+      "key": "kds.staff.checking",
+      "format": "text",
+      "values": {
+        "en": "Checking…",
+        "hy": "Ստուգում…",
+        "ru": "Проверка…"
+      }
+    },
+    {
+      "key": "kds.staff.wrongPin",
+      "format": "text",
+      "values": {
+        "en": "Wrong PIN. Try again.",
+        "hy": "Սխալ PIN։ Կրկին փորձեք։",
+        "ru": "Неверный PIN-код. Попробуйте снова."
+      }
+    },
+    {
+      "key": "kds.staff.locked",
+      "format": "icu",
+      "values": {
+        "en": "Too many attempts. Locked — try again in {seconds}s.",
+        "hy": "Չափից շատ փորձեր։ Արգելափակված է — փորձեք {seconds} վրկ հետո։",
+        "ru": "Слишком много попыток. Блокировка — повторите через {seconds} с."
+      }
+    },
+    {
+      "key": "kds.staff.mustRotate",
+      "format": "text",
+      "values": {
+        "en": "Your PIN was reset. Please set a new one soon.",
+        "hy": "Ձեր PIN-ը վերակայվել է։ Շուտով սահմանեք նորը։",
+        "ru": "Ваш PIN-код был сброшен. Скоро задайте новый."
+      }
+    },
+    {
+      "key": "kds.staff.cancel",
+      "format": "text",
+      "values": {
+        "en": "Cancel",
+        "hy": "Չեղարկել",
+        "ru": "Отмена"
+      }
+    },
+    {
+      "key": "kds.access.noAccessTitle",
+      "format": "text",
+      "values": {
+        "en": "No kitchen access",
+        "hy": "Խոհանոցի մուտքն արգելված է",
+        "ru": "Нет доступа к кухне"
+      }
+    },
+    {
+      "key": "kds.access.noAccessBody",
+      "format": "text",
+      "values": {
+        "en": "This account does not have permission to use the Kitchen Display. Ask an administrator to grant KDS access.",
+        "hy": "Այս հաշիվը չունի Խոհանոցի էկրանի թույլտվություն։ Խնդրեք ադմինիստրատորին տրամադրել KDS մուտք։",
+        "ru": "У этого аккаунта нет прав для кухонного дисплея. Попросите администратора предоставить доступ KDS."
+      }
+    },
+    {
+      "key": "kds.access.noAccessHereBody",
+      "format": "text",
+      "values": {
+        "en": "This account does not have Kitchen Display access at this branch. Choose a branch where you have access, or ask an administrator.",
+        "hy": "Այս հաշիվը չունի Խոհանոցի էկրանի մուտք այս մասնաճյուղում։ Ընտրեք մասնաճյուղ, որտեղ ունեք մուտք, կամ դիմեք ադմինիստրատորին։",
+        "ru": "У этого аккаунта нет доступа к кухонному дисплею в этом филиале. Выберите филиал, где у вас есть доступ, или обратитесь к администратору."
+      }
+    },
+    {
+      "key": "kds.access.changeBranch",
+      "format": "text",
+      "values": {
+        "en": "Change branch",
+        "hy": "Փոխել մասնաճյուղը",
+        "ru": "Сменить филиал"
+      }
+    },
+    {
+      "key": "kds.access.logout",
+      "format": "text",
+      "values": {
+        "en": "Log out",
+        "hy": "Ելք",
+        "ru": "Выйти"
+      }
+    },
+    {
+      "key": "kds.setup.title",
+      "format": "text",
+      "values": {
+        "en": "Set up this screen",
+        "hy": "Կարգավորեք այս էկրանը",
+        "ru": "Настройка экрана"
+      }
+    },
+    {
+      "key": "kds.setup.hint",
+      "format": "text",
+      "values": {
+        "en": "Pin this display to a branch and a station. It will only show that branch's tickets for that station.",
+        "hy": "Ամրագրեք այս էկրանը մասնաճյուղին և կայանին։ Այն ցույց կտա միայն այդ մասնաճյուղի՝ տվյալ կայանի պատվերները։",
+        "ru": "Закрепите этот экран за филиалом и станцией. Он будет показывать только заказы этого филиала для этой станции."
+      }
+    },
+    {
+      "key": "kds.setup.stationOnlyHint",
+      "format": "text",
+      "values": {
+        "en": "Choose the station this screen will show tickets for.",
+        "hy": "Ընտրեք կայանը, որի պատվերները ցույց կտա այս էկրանը։",
+        "ru": "Выберите станцию, заказы которой будет показывать этот экран."
+      }
+    },
+    {
+      "key": "kds.setup.branchLabel",
+      "format": "text",
+      "values": {
+        "en": "Branch",
+        "hy": "Մասնաճյուղ",
+        "ru": "Филиал"
+      }
+    },
+    {
+      "key": "kds.setup.stationLabel",
+      "format": "text",
+      "values": {
+        "en": "Station",
+        "hy": "Կայան",
+        "ru": "Станция"
+      }
+    },
+    {
+      "key": "kds.setup.confirm",
+      "format": "text",
+      "values": {
+        "en": "Start",
+        "hy": "Սկսել",
+        "ru": "Начать"
+      }
+    },
+    {
+      "key": "kds.setup.change",
+      "format": "text",
+      "values": {
+        "en": "Change branch / station",
+        "hy": "Փոխել մասնաճյուղը / կայանը",
+        "ru": "Сменить филиал / станцию"
+      }
+    },
+    {
+      "key": "kds.setup.loadingBranches",
+      "format": "text",
+      "values": {
+        "en": "Loading branches…",
+        "hy": "Մասնաճյուղերը բեռնվում են…",
+        "ru": "Загрузка филиалов…"
+      }
+    },
+    {
+      "key": "kds.setup.branchesError",
+      "format": "text",
+      "values": {
+        "en": "Could not load branches.",
+        "hy": "Չհաջողվեց բեռնել մասնաճյուղերը։",
+        "ru": "Не удалось загрузить филиалы."
+      }
+    },
+    {
+      "key": "kds.setup.retry",
+      "format": "text",
+      "values": {
+        "en": "Retry",
+        "hy": "Կրկնել",
+        "ru": "Повторить"
+      }
+    },
+    {
+      "key": "kds.setup.noBranches",
+      "format": "text",
+      "values": {
+        "en": "No branches available for this account.",
+        "hy": "Այս հաշվի համար հասանելի մասնաճյուղեր չկան։",
+        "ru": "Для этого аккаунта нет доступных филиалов."
+      }
+    },
+    {
+      "key": "kds.station.KITCHEN",
+      "format": "text",
+      "values": {
+        "en": "Kitchen",
+        "hy": "Խոհանոց",
+        "ru": "Кухня"
+      }
+    },
+    {
+      "key": "kds.station.BAR",
+      "format": "text",
+      "values": {
+        "en": "Bar",
+        "hy": "Բար",
+        "ru": "Бар"
+      }
+    },
+    {
+      "key": "kds.station.DESSERT",
+      "format": "text",
+      "values": {
+        "en": "Dessert",
+        "hy": "Աղանդեր",
+        "ru": "Десерты"
+      }
+    },
+    {
+      "key": "kds.station.OTHER",
+      "format": "text",
+      "values": {
+        "en": "Other",
+        "hy": "Այլ",
+        "ru": "Прочее"
+      }
+    },
+    {
+      "key": "kds.board.empty",
+      "format": "text",
+      "values": {
+        "en": "No active tickets right now.",
+        "hy": "Այս պահին ակտիվ պատվերներ չկան։",
+        "ru": "Сейчас нет активных заказов."
+      }
+    },
+    {
+      "key": "kds.board.loading",
+      "format": "text",
+      "values": {
+        "en": "Loading tickets…",
+        "hy": "Բեռնվում է…",
+        "ru": "Загрузка заказов…"
+      }
+    },
+    {
+      "key": "kds.board.error",
+      "format": "text",
+      "values": {
+        "en": "Could not load tickets.",
+        "hy": "Չհաջողվեց բեռնել պատվերները։",
+        "ru": "Не удалось загрузить заказы."
+      }
+    },
+    {
+      "key": "kds.board.takeaway",
+      "format": "text",
+      "values": {
+        "en": "Takeaway",
+        "hy": "Տանող",
+        "ru": "На вынос"
+      }
+    },
+    {
+      "key": "kds.board.start",
+      "format": "text",
+      "values": {
+        "en": "Start",
+        "hy": "Սկսել",
+        "ru": "Начать"
+      }
+    },
+    {
+      "key": "kds.board.ready",
+      "format": "text",
+      "values": {
+        "en": "Ready",
+        "hy": "Պատրաստ է",
+        "ru": "Готово"
+      }
+    },
+    {
+      "key": "kds.board.markOrderReady",
+      "format": "text",
+      "values": {
+        "en": "Mark order ready",
+        "hy": "Ամբողջ պատվերը պատրաստ է",
+        "ru": "Весь заказ готов"
+      }
+    },
+    {
+      "key": "kds.board.awaitingPickup",
+      "format": "text",
+      "values": {
+        "en": "Awaiting pickup",
+        "hy": "Սպասում է վերցնելու",
+        "ru": "Ожидает выдачи"
+      }
+    },
+    {
+      "key": "kds.board.bump",
+      "format": "text",
+      "values": {
+        "en": "Bump",
+        "hy": "Հեռացնել",
+        "ru": "Убрать"
+      }
+    },
+    {
+      "key": "kds.board.actionError",
+      "format": "text",
+      "values": {
+        "en": "Action failed. Please try again.",
+        "hy": "Գործողությունը ձախողվեց։ Կրկին փորձեք։",
+        "ru": "Не удалось выполнить действие. Попробуйте снова."
+      }
+    },
+    {
+      "key": "kds.board.status.SENT",
+      "format": "text",
+      "values": {
+        "en": "New",
+        "hy": "Նոր",
+        "ru": "Новый"
+      }
+    },
+    {
+      "key": "kds.board.status.PREPARING",
+      "format": "text",
+      "values": {
+        "en": "Cooking",
+        "hy": "Պատրաստվում է",
+        "ru": "Готовится"
+      }
+    },
+    {
+      "key": "kds.board.status.READY",
+      "format": "text",
+      "values": {
+        "en": "Ready",
+        "hy": "Պատրաստ է",
+        "ru": "Готово"
+      }
+    },
+    {
+      "key": "kds.board.status.delayed",
+      "format": "text",
+      "values": {
+        "en": "Delayed",
+        "hy": "Ուշացում",
+        "ru": "Задержка"
+      }
+    },
+    {
+      "key": "kds.nav.tickets",
+      "format": "text",
+      "values": {
+        "en": "Tickets",
+        "hy": "Պատվերներ",
+        "ru": "Заказы"
+      }
+    },
+    {
+      "key": "kds.nav.processes",
+      "format": "text",
+      "values": {
+        "en": "Processes",
+        "hy": "Գործընթացներ",
+        "ru": "Процессы"
+      }
+    },
+    {
+      "key": "kds.processes.loading",
+      "format": "text",
+      "values": {
+        "en": "Loading processes…",
+        "hy": "Բեռնվում են գործընթացները…",
+        "ru": "Загрузка процессов…"
+      }
+    },
+    {
+      "key": "kds.processes.error",
+      "format": "text",
+      "values": {
+        "en": "Could not load processes.",
+        "hy": "Չհաջողվեց բեռնել գործընթացները։",
+        "ru": "Не удалось загрузить процессы."
+      }
+    },
+    {
+      "key": "kds.processes.empty",
+      "format": "text",
+      "values": {
+        "en": "No processes for this branch.",
+        "hy": "Այս մասնաճյուղի համար գործընթացներ չկան։",
+        "ru": "Для этого филиала нет процессов."
+      }
+    },
+    {
+      "key": "kds.processes.uses",
+      "format": "text",
+      "values": {
+        "en": "Uses",
+        "hy": "Օգտագործում է",
+        "ru": "Расходует"
+      }
+    },
+    {
+      "key": "kds.processes.makes",
+      "format": "text",
+      "values": {
+        "en": "Makes",
+        "hy": "Արտադրում է",
+        "ru": "Производит"
+      }
+    },
+    {
+      "key": "kds.processes.onHand",
+      "format": "icu",
+      "values": {
+        "en": "on hand {qty}",
+        "hy": "պահեստում՝ {qty}",
+        "ru": "в наличии {qty}"
+      }
+    },
+    {
+      "key": "kds.processes.short",
+      "format": "text",
+      "values": {
+        "en": "Short",
+        "hy": "Պակաս",
+        "ru": "Нехватка"
+      }
+    },
+    {
+      "key": "kds.processes.low",
+      "format": "text",
+      "values": {
+        "en": "Low",
+        "hy": "Քիչ",
+        "ru": "Мало"
+      }
+    },
+    {
+      "key": "kds.processes.primary",
+      "format": "text",
+      "values": {
+        "en": "Primary",
+        "hy": "Հիմնական",
+        "ru": "Основной"
+      }
+    },
+    {
+      "key": "kds.processes.noInputs",
+      "format": "text",
+      "values": {
+        "en": "No inputs.",
+        "hy": "Մուտքեր չկան։",
+        "ru": "Нет входных компонентов."
+      }
+    },
+    {
+      "key": "kds.processes.unknownItem",
+      "format": "text",
+      "values": {
+        "en": "Item",
+        "hy": "Ապրանք",
+        "ru": "Позиция"
+      }
+    },
+    {
+      "key": "kds.processes.run",
+      "format": "text",
+      "values": {
+        "en": "Run",
+        "hy": "Գործարկել",
+        "ru": "Запустить"
+      }
+    },
+    {
+      "key": "kds.processes.running",
+      "format": "text",
+      "values": {
+        "en": "Running…",
+        "hy": "Կատարվում է…",
+        "ru": "Выполняется…"
+      }
+    },
+    {
+      "key": "kds.processes.increase",
+      "format": "text",
+      "values": {
+        "en": "Increase batch",
+        "hy": "Ավելացնել քանակը",
+        "ru": "Увеличить партию"
+      }
+    },
+    {
+      "key": "kds.processes.decrease",
+      "format": "text",
+      "values": {
+        "en": "Decrease batch",
+        "hy": "Նվազեցնել քանակը",
+        "ru": "Уменьшить партию"
+      }
+    },
+    {
+      "key": "kds.processes.ranOk",
+      "format": "text",
+      "values": {
+        "en": "Process run complete.",
+        "hy": "Գործընթացը կատարված է։",
+        "ru": "Процесс выполнен."
+      }
+    },
+    {
+      "key": "kds.processes.ranNegative",
+      "format": "text",
+      "values": {
+        "en": "Run complete — an input went negative.",
+        "hy": "Կատարված է՝ մուտքերից մեկը բացասական դարձավ։",
+        "ru": "Выполнено — один из компонентов ушёл в минус."
+      }
+    },
+    {
+      "key": "kds.processes.runError",
+      "format": "text",
+      "values": {
+        "en": "Could not run this process. Please try again.",
+        "hy": "Չհաջողվեց գործարկել գործընթացը։ Կրկին փորձեք։",
+        "ru": "Не удалось запустить процесс. Попробуйте ещё раз."
+      }
+    },
+    {
+      "key": "kds.processes.units.GRAM",
+      "format": "text",
+      "values": {
+        "en": "g",
+        "hy": "գ",
+        "ru": "г"
+      }
+    },
+    {
+      "key": "kds.processes.units.MILLILITER",
+      "format": "text",
+      "values": {
+        "en": "ml",
+        "hy": "մլ",
+        "ru": "мл"
+      }
+    },
+    {
+      "key": "kds.processes.units.PIECE",
+      "format": "text",
+      "values": {
+        "en": "pcs",
+        "hy": "հատ",
+        "ru": "шт"
+      }
+    },
+    {
+      "key": "kds.topbar.logout",
+      "format": "text",
+      "values": {
+        "en": "Log out",
+        "hy": "Ելք",
+        "ru": "Выйти"
+      }
+    },
+    {
+      "key": "kds.topbar.fullscreen",
+      "format": "text",
+      "values": {
+        "en": "Fullscreen",
+        "hy": "Լրիվ էկրան",
+        "ru": "Полный экран"
+      }
+    },
+    {
+      "key": "kds.topbar.exitFullscreen",
+      "format": "text",
+      "values": {
+        "en": "Exit fullscreen",
+        "hy": "Դուրս գալ լրիվ էկրանից",
+        "ru": "Выйти из полного экрана"
+      }
+    },
+    {
+      "key": "kds.topbar.language",
+      "format": "text",
+      "values": {
+        "en": "Language",
+        "hy": "Լեզու",
+        "ru": "Язык"
+      }
+    },
+    {
+      "key": "kds.topbar.sound",
+      "format": "text",
+      "values": {
+        "en": "Sound",
+        "hy": "Ձայն",
+        "ru": "Звук"
+      }
+    },
+    {
+      "key": "kds.topbar.muted",
+      "format": "text",
+      "values": {
+        "en": "Muted",
+        "hy": "Անձայն",
+        "ru": "Без звука"
+      }
+    },
+    {
+      "key": "kds.topbar.mute",
+      "format": "text",
+      "values": {
+        "en": "Mute new-ticket sound",
+        "hy": "Անջատել նոր պատվերի ձայնը",
+        "ru": "Отключить звук нового заказа"
+      }
+    },
+    {
+      "key": "kds.topbar.unmute",
+      "format": "text",
+      "values": {
+        "en": "Unmute new-ticket sound",
+        "hy": "Միացնել նոր պատվերի ձայնը",
+        "ru": "Включить звук нового заказа"
+      }
+    },
+    {
+      "key": "kds.topbar.switchUser",
+      "format": "text",
+      "values": {
+        "en": "Change account",
+        "hy": "Փոխել հաշիվը",
+        "ru": "Сменить аккаунт"
+      }
+    },
+    {
+      "key": "kds.connection.connected",
+      "format": "text",
+      "values": {
+        "en": "Connected",
+        "hy": "Միացված է",
+        "ru": "Подключено"
+      }
+    },
+    {
+      "key": "kds.connection.connecting",
+      "format": "text",
+      "values": {
+        "en": "Connecting…",
+        "hy": "Միացում…",
+        "ru": "Подключение…"
+      }
+    },
+    {
+      "key": "kds.connection.disconnected",
+      "format": "text",
+      "values": {
+        "en": "Connection lost — reconnecting. Tickets may be out of date.",
+        "hy": "Կապը կորել է — վերամիացում։ Տվյալները կարող են հնացած լինել։",
+        "ru": "Связь потеряна — переподключение. Данные могут устареть."
+      }
+    },
+    {
+      "key": "kds.connection.hubSynced",
+      "format": "text",
+      "values": {
+        "en": "Local hub — synced",
+        "hy": "Տեղական հանգույց — համաժամացված",
+        "ru": "Локальный хаб — синхронизирован"
+      }
+    },
+    {
+      "key": "kds.connection.hubOffline",
+      "format": "text",
+      "values": {
+        "en": "Local hub — offline",
+        "hy": "Տեղական հանգույց — առանց ինտերնետի",
+        "ru": "Локальный хаб — без интернета"
+      }
+    },
+    {
+      "key": "kds.connection.hubReconnecting",
+      "format": "text",
+      "values": {
+        "en": "Reconnecting to hub…",
+        "hy": "Վերամիացում հանգույցին…",
+        "ru": "Переподключение к хабу…"
+      }
+    },
+    {
+      "key": "kds.connection.hubUnreachable",
+      "format": "text",
+      "values": {
+        "en": "Hub unreachable",
+        "hy": "Հանգույցն անհասանելի է",
+        "ru": "Хаб недоступен"
+      }
+    },
+    {
+      "key": "kds.endpoint.label",
+      "format": "text",
+      "values": {
+        "en": "Connection",
+        "hy": "Կապ",
+        "ru": "Подключение"
+      }
+    },
+    {
+      "key": "kds.endpoint.cloud",
+      "format": "text",
+      "values": {
+        "en": "Cloud",
+        "hy": "Ամպ",
+        "ru": "Облако"
+      }
+    },
+    {
+      "key": "kds.endpoint.localHub",
+      "format": "text",
+      "values": {
+        "en": "Local hub",
+        "hy": "Տեղական հանգույց",
+        "ru": "Локальный хаб"
+      }
+    },
+    {
+      "key": "kds.endpoint.hubUrlLabel",
+      "format": "text",
+      "values": {
+        "en": "Hub address (LAN)",
+        "hy": "Հանգույցի հասցե (LAN)",
+        "ru": "Адрес хаба (LAN)"
+      }
+    },
+    {
+      "key": "kds.endpoint.hubUrlPlaceholder",
+      "format": "text",
+      "values": {
+        "en": "http://192.168.1.50:3001",
+        "hy": "http://192.168.1.50:3001",
+        "ru": "http://192.168.1.50:3001"
+      }
+    },
+    {
+      "key": "kds.endpoint.hubUrlHint",
+      "format": "text",
+      "values": {
+        "en": "The hub's address on the local network. All tickets and updates will come from it.",
+        "hy": "Հանգույցի հասցեն տեղական ցանցում։ Բոլոր պատվերներն ու թարմացումները կգան այնտեղից։",
+        "ru": "Адрес хаба в локальной сети. Все заказы и обновления будут приходить с него."
+      }
+    },
+    {
+      "key": "rooms.perHour",
+      "format": "icu",
+      "values": {
+        "en": "{rate} / hour",
+        "hy": "{rate} / ժամ",
+        "ru": "{rate} / час"
+      }
+    },
+    {
+      "key": "rooms.hoursSoFar",
+      "format": "icu",
+      "values": {
+        "en": "{count, plural, one {# hour} other {# hours}}",
+        "hy": "{count} ժ",
+        "ru": "{count, plural, one {# час} few {# часа} other {# часов}}"
+      }
+    },
+    {
+      "key": "rooms.rateLine",
+      "format": "icu",
+      "values": {
+        "en": "{rate} per started hour · since {since}",
+        "hy": "{rate} յուրաքանչյուր սկսված ժամի համար · {since}-ից",
+        "ru": "{rate} за начатый час · с {since}"
+      }
+    },
+    {
+      "key": "rooms.rateOnly",
+      "format": "icu",
+      "values": {
+        "en": "{rate} per started hour",
+        "hy": "{rate} յուրաքանչյուր սկսված ժամի համար",
+        "ru": "{rate} за начатый час"
+      }
+    },
+    {
+      "key": "rooms.grace",
+      "format": "icu",
+      "values": {
+        "en": "{minutes} free min",
+        "hy": "{minutes} անվճար րոպե",
+        "ru": "{minutes} бесплатных мин"
+      }
+    },
+    {
+      "key": "rooms.notRunning",
+      "format": "text",
+      "values": {
+        "en": "Timer is not running",
+        "hy": "Ժամաչափը միացված չէ",
+        "ru": "Таймер не запущен"
+      }
+    },
+    {
+      "key": "rooms.start",
+      "format": "text",
+      "values": {
+        "en": "Start timer",
+        "hy": "Սկսել ժամաչափը",
+        "ru": "Запустить таймер"
+      }
+    },
+    {
+      "key": "rooms.stop",
+      "format": "text",
+      "values": {
+        "en": "Stop & add to bill",
+        "hy": "Կանգնեցնել և ավելացնել հաշվին",
+        "ru": "Остановить и добавить в счёт"
+      }
+    },
+    {
+      "key": "rooms.discard",
+      "format": "text",
+      "values": {
+        "en": "Cancel timer",
+        "hy": "Չեղարկել ժամաչափը",
+        "ru": "Отменить таймер"
+      }
+    },
+    {
+      "key": "rooms.started",
+      "format": "text",
+      "values": {
+        "en": "Timer started",
+        "hy": "Ժամաչափը սկսվեց",
+        "ru": "Таймер запущен"
+      }
+    },
+    {
+      "key": "rooms.stopped",
+      "format": "icu",
+      "values": {
+        "en": "{hours} h added to the bill ({amount})",
+        "hy": "{hours} ժ ավելացվեց հաշվին ({amount})",
+        "ru": "{hours} ч добавлено в счёт ({amount})"
+      }
+    },
+    {
+      "key": "rooms.discarded",
+      "format": "text",
+      "values": {
+        "en": "Timer cancelled — nothing charged",
+        "hy": "Ժամաչափը չեղարկվեց․ ոչինչ չի գանձվել",
+        "ru": "Таймер отменён — ничего не начислено"
+      }
+    },
+    {
+      "key": "rooms.failed",
+      "format": "text",
+      "values": {
+        "en": "Room timer",
+        "hy": "Սենյակի ժամաչափ",
+        "ru": "Таймер комнаты"
+      }
+    },
+    {
+      "key": "rooms.stopTitle",
+      "format": "text",
+      "values": {
+        "en": "Stop the timer?",
+        "hy": "Կանգնեցնե՞լ ժամաչափը",
+        "ru": "Остановить таймер?"
+      }
+    },
+    {
+      "key": "rooms.stopBody",
+      "format": "icu",
+      "values": {
+        "en": "{hours} h ({amount}) will be added to this bill.",
+        "hy": "{hours} ժ ({amount}) կավելացվի այս հաշվին։",
+        "ru": "{hours} ч ({amount}) будет добавлено в этот счёт."
+      }
+    },
+    {
+      "key": "rooms.discardTitle",
+      "format": "text",
+      "values": {
+        "en": "Cancel the timer without charging?",
+        "hy": "Չեղարկե՞լ ժամաչափը առանց գանձման",
+        "ru": "Отменить таймер без оплаты?"
+      }
+    },
+    {
+      "key": "rooms.discardBody",
+      "format": "text",
+      "values": {
+        "en": "Use this only if the timer was started by mistake. Nothing is added to the bill.",
+        "hy": "Օգտագործեք միայն, եթե ժամաչափը սխալմամբ է սկսվել։ Հաշվին ոչինչ չի ավելացվի։",
+        "ru": "Только если таймер запустили по ошибке. В счёт ничего не добавится."
+      }
+    },
+    {
+      "key": "venue.ENTERTAINMENT.title",
+      "format": "text",
+      "values": {
+        "en": "Select a room or station",
+        "hy": "Ընտրեք սենյակ կամ կայան",
+        "ru": "Выберите комнату или станцию"
+      }
+    },
+    {
+      "key": "venue.ENTERTAINMENT.seats",
+      "format": "icu",
+      "values": {
+        "en": "{count, plural, one {# player} other {# players}}",
+        "hy": "{count, plural, one {# խաղացող} other {# խաղացող}}",
+        "ru": "{count, plural, one {# игрок} few {# игрока} other {# игроков}}"
+      }
+    },
+    {
+      "key": "venue.MIXED.title",
+      "format": "text",
+      "values": {
+        "en": "Select a table or room",
+        "hy": "Ընտրեք սեղան կամ սենյակ",
+        "ru": "Выберите стол или комнату"
+      }
+    },
+    {
+      "key": "venue.MIXED.seats",
+      "format": "icu",
+      "values": {
+        "en": "{count, plural, one {# seat} other {# seats}}",
+        "hy": "{count, plural, one {# տեղ} other {# տեղ}}",
+        "ru": "{count, plural, one {# место} few {# места} other {# мест}}"
+      }
+    },
+    {
+      "key": "venue.runningNow",
+      "format": "text",
+      "values": {
+        "en": "Running now",
+        "hy": "Ընթացքում",
+        "ru": "Сейчас идут"
+      }
+    },
+    {
+      "key": "venue.freeNow",
+      "format": "text",
+      "values": {
+        "en": "Free now",
+        "hy": "Ազատ",
+        "ru": "Свободны"
+      }
+    },
+    {
+      "key": "staff.appName",
+      "format": "text",
+      "values": {
+        "en": "ArtRestOS Staff",
+        "hy": "ArtRestOS Staff",
+        "ru": "ArtRestOS Staff"
+      }
+    },
+    {
+      "key": "staff.tabs.tables",
+      "format": "text",
+      "values": {
+        "en": "Tables",
+        "hy": "Սեղաններ",
+        "ru": "Столы"
+      }
+    },
+    {
+      "key": "staff.tabs.orders",
+      "format": "text",
+      "values": {
+        "en": "Orders",
+        "hy": "Պատվերներ",
+        "ru": "Заказы"
+      }
+    },
+    {
+      "key": "staff.tabs.reservations",
+      "format": "text",
+      "values": {
+        "en": "Reservations",
+        "hy": "Ամրագրումներ",
+        "ru": "Брони"
+      }
+    },
+    {
+      "key": "staff.tabs.requests",
+      "format": "text",
+      "values": {
+        "en": "Requests",
+        "hy": "Հարցումներ",
+        "ru": "Запросы"
+      }
+    },
+    {
+      "key": "staff.tabs.more",
+      "format": "text",
+      "values": {
+        "en": "More",
+        "hy": "Ավելին",
+        "ru": "Ещё"
+      }
+    },
+    {
+      "key": "staff.tabs.kitchen",
+      "format": "text",
+      "values": {
+        "en": "Kitchen",
+        "hy": "Խոհանոց",
+        "ru": "Кухня"
+      }
+    },
+    {
+      "key": "staff.tabs.tablesEntertainment",
+      "format": "text",
+      "values": {
+        "en": "Rooms",
+        "hy": "Սենյակներ",
+        "ru": "Комнаты"
+      }
+    },
+    {
+      "key": "staff.tabs.tablesMixed",
+      "format": "text",
+      "values": {
+        "en": "Tables & rooms",
+        "hy": "Սեղաններ և սենյակներ",
+        "ru": "Столы и комнаты"
+      }
+    },
+    {
+      "key": "staff.enroll.title",
+      "format": "text",
+      "values": {
+        "en": "Set up this device",
+        "hy": "Կարգավորել սարքը",
+        "ru": "Настройка устройства"
+      }
+    },
+    {
+      "key": "staff.enroll.subtitle",
+      "format": "text",
+      "values": {
+        "en": "A manager sets up each phone or tablet once. Staff then sign in with their PIN.",
+        "hy": "Մենեջերը յուրաքանչյուր հեռախոս կամ պլանշետ կարգավորում է մեկ անգամ։ Այնուհետև աշխատակիցները մուտք են գործում իրենց PIN-ով։",
+        "ru": "Менеджер настраивает каждый телефон или планшет один раз. Затем сотрудники входят по PIN-коду."
+      }
+    },
+    {
+      "key": "staff.enroll.mode",
+      "format": "text",
+      "values": {
+        "en": "This device is a…",
+        "hy": "Այս սարքը…",
+        "ru": "Это устройство —"
+      }
+    },
+    {
+      "key": "staff.enroll.modePos",
+      "format": "text",
+      "values": {
+        "en": "Waiter / POS / Host",
+        "hy": "Մատուցող / POS / Հոսթ",
+        "ru": "Официант / POS / Хостес"
+      }
+    },
+    {
+      "key": "staff.enroll.modePosHint",
+      "format": "text",
+      "values": {
+        "en": "Tables, orders, payments and reservations",
+        "hy": "Սեղաններ, պատվերներ, վճարումներ և ամրագրումներ",
+        "ru": "Столы, заказы, оплаты и брони"
+      }
+    },
+    {
+      "key": "staff.enroll.modeKds",
+      "format": "text",
+      "values": {
+        "en": "Kitchen display",
+        "hy": "Խոհանոցի էկրան",
+        "ru": "Кухонный экран"
+      }
+    },
+    {
+      "key": "staff.enroll.modeKdsHint",
+      "format": "text",
+      "values": {
+        "en": "Kitchen or bar ticket board",
+        "hy": "Խոհանոցի կամ բարի պատվերների տախտակ",
+        "ru": "Доска заказов кухни или бара"
+      }
+    },
+    {
+      "key": "staff.enroll.server",
+      "format": "text",
+      "values": {
+        "en": "Server",
+        "hy": "Սերվեր",
+        "ru": "Сервер"
+      }
+    },
+    {
+      "key": "staff.enroll.serverCloud",
+      "format": "text",
+      "values": {
+        "en": "Cloud",
+        "hy": "Ամպ",
+        "ru": "Облако"
+      }
+    },
+    {
+      "key": "staff.enroll.serverHub",
+      "format": "text",
+      "values": {
+        "en": "Local hub",
+        "hy": "Տեղային հաբ",
+        "ru": "Локальный хаб"
+      }
+    },
+    {
+      "key": "staff.enroll.apiUrl",
+      "format": "text",
+      "values": {
+        "en": "API address",
+        "hy": "API հասցե",
+        "ru": "Адрес API"
+      }
+    },
+    {
+      "key": "staff.enroll.apiUrlHint",
+      "format": "text",
+      "values": {
+        "en": "For example https://api.artrestos.am",
+        "hy": "Օրինակ՝ https://api.artrestos.am",
+        "ru": "Например https://api.artrestos.am"
+      }
+    },
+    {
+      "key": "staff.enroll.hubUrl",
+      "format": "text",
+      "values": {
+        "en": "Hub address",
+        "hy": "Հաբի հասցե",
+        "ru": "Адрес хаба"
+      }
+    },
+    {
+      "key": "staff.enroll.hubUrlHint",
+      "format": "text",
+      "values": {
+        "en": "For example http://192.168.1.20:3001",
+        "hy": "Օրինակ՝ http://192.168.1.20:3001",
+        "ru": "Например http://192.168.1.20:3001"
+      }
+    },
+    {
+      "key": "staff.enroll.test",
+      "format": "text",
+      "values": {
+        "en": "Test connection",
+        "hy": "Ստուգել կապը",
+        "ru": "Проверить связь"
+      }
+    },
+    {
+      "key": "staff.enroll.testOk",
+      "format": "text",
+      "values": {
+        "en": "Server reachable",
+        "hy": "Սերվերը հասանելի է",
+        "ru": "Сервер доступен"
+      }
+    },
+    {
+      "key": "staff.enroll.testFail",
+      "format": "text",
+      "values": {
+        "en": "Can't reach the server",
+        "hy": "Սերվերը հասանելի չէ",
+        "ru": "Сервер недоступен"
+      }
+    },
+    {
+      "key": "staff.enroll.deviceLabel",
+      "format": "text",
+      "values": {
+        "en": "Device name",
+        "hy": "Սարքի անուն",
+        "ru": "Название устройства"
+      }
+    },
+    {
+      "key": "staff.enroll.deviceLabelPlaceholder",
+      "format": "text",
+      "values": {
+        "en": "e.g. Waiter phone 1",
+        "hy": "օր.՝ Մատուցողի հեռախոս 1",
+        "ru": "напр. Телефон официанта 1"
+      }
+    },
+    {
+      "key": "staff.enroll.managerHint",
+      "format": "text",
+      "values": {
+        "en": "Manager sign-in (used once to authorize this device)",
+        "hy": "Մենեջերի մուտք (միայն սարքը թույլատրելու համար)",
+        "ru": "Вход менеджера (только для авторизации устройства)"
+      }
+    },
+    {
+      "key": "staff.enroll.managerEmail",
+      "format": "text",
+      "values": {
+        "en": "Manager email",
+        "hy": "Մենեջերի էլ. փոստ",
+        "ru": "Email менеджера"
+      }
+    },
+    {
+      "key": "staff.enroll.managerPassword",
+      "format": "text",
+      "values": {
+        "en": "Manager password",
+        "hy": "Մենեջերի գաղտնաբառ",
+        "ru": "Пароль менеджера"
+      }
+    },
+    {
+      "key": "staff.enroll.enroll",
+      "format": "text",
+      "values": {
+        "en": "Set up device",
+        "hy": "Կարգավորել սարքը",
+        "ru": "Настроить устройство"
+      }
+    },
+    {
+      "key": "staff.enroll.enrolling",
+      "format": "text",
+      "values": {
+        "en": "Setting up…",
+        "hy": "Կարգավորվում է…",
+        "ru": "Настройка…"
+      }
+    },
+    {
+      "key": "staff.enroll.useHubKey",
+      "format": "text",
+      "values": {
+        "en": "Use the hub's device key",
+        "hy": "Օգտագործել հաբի սարքի բանալին",
+        "ru": "Использовать ключ устройства хаба"
+      }
+    },
+    {
+      "key": "staff.enroll.errorLabelRequired",
+      "format": "text",
+      "values": {
+        "en": "Enter a device name.",
+        "hy": "Մուտքագրեք սարքի անունը։",
+        "ru": "Введите название устройства."
+      }
+    },
+    {
+      "key": "staff.enroll.errorServer",
+      "format": "text",
+      "values": {
+        "en": "Enter the server address.",
+        "hy": "Մուտքագրեք սերվերի հասցեն։",
+        "ru": "Введите адрес сервера."
+      }
+    },
+    {
+      "key": "staff.enroll.errorBadCredentials",
+      "format": "text",
+      "values": {
+        "en": "Wrong manager email or password.",
+        "hy": "Մենեջերի էլ. փոստը կամ գաղտնաբառը սխալ է։",
+        "ru": "Неверный email или пароль менеджера."
+      }
+    },
+    {
+      "key": "staff.enroll.errorNoCapability",
+      "format": "text",
+      "values": {
+        "en": "This account can't set up devices.",
+        "hy": "Այս հաշիվը չի կարող սարքեր կարգավորել։",
+        "ru": "Эта учётная запись не может настраивать устройства."
+      }
+    },
+    {
+      "key": "staff.enroll.error",
+      "format": "text",
+      "values": {
+        "en": "Couldn't set up the device.",
+        "hy": "Չհաջողվեց կարգավորել սարքը։",
+        "ru": "Не удалось настроить устройство."
+      }
+    },
+    {
+      "key": "staff.more.title",
+      "format": "text",
+      "values": {
+        "en": "More",
+        "hy": "Ավելին",
+        "ru": "Ещё"
+      }
+    },
+    {
+      "key": "staff.more.signedInAs",
+      "format": "text",
+      "values": {
+        "en": "Signed in as",
+        "hy": "Մուտք է գործել",
+        "ru": "Вы вошли как"
+      }
+    },
+    {
+      "key": "staff.more.device",
+      "format": "text",
+      "values": {
+        "en": "Device",
+        "hy": "Սարք",
+        "ru": "Устройство"
+      }
+    },
+    {
+      "key": "staff.more.deviceMode",
+      "format": "text",
+      "values": {
+        "en": "Mode",
+        "hy": "Ռեժիմ",
+        "ru": "Режим"
+      }
+    },
+    {
+      "key": "staff.more.branch",
+      "format": "text",
+      "values": {
+        "en": "Branch",
+        "hy": "Մասնաճյուղ",
+        "ru": "Филиал"
+      }
+    },
+    {
+      "key": "staff.more.server",
+      "format": "text",
+      "values": {
+        "en": "Server",
+        "hy": "Սերվեր",
+        "ru": "Сервер"
+      }
+    },
+    {
+      "key": "staff.more.language",
+      "format": "text",
+      "values": {
+        "en": "Language",
+        "hy": "Լեզու",
+        "ru": "Язык"
+      }
+    },
+    {
+      "key": "staff.more.shiftReport",
+      "format": "text",
+      "values": {
+        "en": "Shift report",
+        "hy": "Հերթափոխի հաշվետվություն",
+        "ru": "Отчёт смены"
+      }
+    },
+    {
+      "key": "staff.more.switchUser",
+      "format": "text",
+      "values": {
+        "en": "Change account",
+        "hy": "Փոխել հաշիվը",
+        "ru": "Сменить пользователя"
+      }
+    },
+    {
+      "key": "staff.more.signOut",
+      "format": "text",
+      "values": {
+        "en": "Sign out",
+        "hy": "Դուրս գալ",
+        "ru": "Выйти"
+      }
+    },
+    {
+      "key": "staff.more.unenroll",
+      "format": "text",
+      "values": {
+        "en": "Reset this device",
+        "hy": "Վերակայել սարքը",
+        "ru": "Сбросить устройство"
+      }
+    },
+    {
+      "key": "staff.more.unenrollTitle",
+      "format": "text",
+      "values": {
+        "en": "Reset this device?",
+        "hy": "Վերակայե՞լ սարքը",
+        "ru": "Сбросить устройство?"
+      }
+    },
+    {
+      "key": "staff.more.unenrollBody",
+      "format": "text",
+      "values": {
+        "en": "Staff won't be able to sign in here until a manager sets the device up again.",
+        "hy": "Աշխատակիցները չեն կարողանա մուտք գործել, մինչև մենեջերը նորից կարգավորի սարքը։",
+        "ru": "Сотрудники не смогут войти, пока менеджер снова не настроит устройство."
+      }
+    },
+    {
+      "key": "staff.more.version",
+      "format": "text",
+      "values": {
+        "en": "Version",
+        "hy": "Տարբերակ",
+        "ru": "Версия"
+      }
+    },
+    {
+      "key": "staff.more.connected",
+      "format": "text",
+      "values": {
+        "en": "Live updates on",
+        "hy": "Ուղիղ թարմացումները միացված են",
+        "ru": "Онлайн-обновления включены"
+      }
+    },
+    {
+      "key": "staff.more.disconnected",
+      "format": "text",
+      "values": {
+        "en": "Live updates off",
+        "hy": "Ուղիղ թարմացումներ չկան",
+        "ru": "Нет онлайн-обновлений"
+      }
+    },
+    {
+      "key": "staff.more.fiscalDevice",
+      "format": "text",
+      "values": {
+        "en": "Fiscal device (HDM)",
+        "hy": "ՀԴՄ սարք",
+        "ru": "ККМ (HDM)"
+      }
+    },
+    {
+      "key": "staff.more.xReport",
+      "format": "text",
+      "values": {
+        "en": "X report",
+        "hy": "X հաշվետվություն",
+        "ru": "X-отчёт"
+      }
+    },
+    {
+      "key": "staff.more.zReport",
+      "format": "text",
+      "values": {
+        "en": "Z report (close shift)",
+        "hy": "Z հաշվետվություն (փակել հերթափոխը)",
+        "ru": "Z-отчёт (закрыть смену)"
+      }
+    },
+    {
+      "key": "staff.more.zReportConfirm",
+      "format": "text",
+      "values": {
+        "en": "Print the Z report? This closes the fiscal shift on the device.",
+        "hy": "Տպե՞լ Z հաշվետվությունը։ Սա փակում է ՀԴՄ հերթափոխը։",
+        "ru": "Напечатать Z-отчёт? Это закроет фискальную смену."
+      }
+    },
+    {
+      "key": "staff.more.printLastCopy",
+      "format": "text",
+      "values": {
+        "en": "Reprint last receipt",
+        "hy": "Վերատպել վերջին կտրոնը",
+        "ru": "Повторить последний чек"
+      }
+    },
+    {
+      "key": "staff.more.hdmDone",
+      "format": "text",
+      "values": {
+        "en": "Sent to the fiscal device",
+        "hy": "Ուղարկվեց ՀԴՄ-ին",
+        "ru": "Отправлено на ККМ"
+      }
+    },
+    {
+      "key": "staff.more.hdmFailed",
+      "format": "text",
+      "values": {
+        "en": "Fiscal device error",
+        "hy": "ՀԴՄ սխալ",
+        "ru": "Ошибка ККМ"
+      }
+    },
+    {
+      "key": "staff.more.hdmHubOnly",
+      "format": "text",
+      "values": {
+        "en": "The fiscal device works only through the Local hub.",
+        "hy": "ՀԴՄ-ն աշխատում է միայն տեղային հաբի միջոցով։",
+        "ru": "ККМ работает только через локальный хаб."
+      }
+    },
+    {
+      "key": "staff.more.station",
+      "format": "text",
+      "values": {
+        "en": "Station",
+        "hy": "Կայան",
+        "ru": "Станция"
+      }
+    },
+    {
+      "key": "staff.more.changeStation",
+      "format": "text",
+      "values": {
+        "en": "Change station",
+        "hy": "Փոխել",
+        "ru": "Сменить"
+      }
+    },
+    {
+      "key": "staff.more.sound",
+      "format": "text",
+      "values": {
+        "en": "New ticket sound",
+        "hy": "Նոր պատվերի ազդանշան",
+        "ru": "Сигнал нового заказа"
+      }
+    },
+    {
+      "key": "staff.more.on",
+      "format": "text",
+      "values": {
+        "en": "On",
+        "hy": "Միաց.",
+        "ru": "Вкл"
+      }
+    },
+    {
+      "key": "staff.more.off",
+      "format": "text",
+      "values": {
+        "en": "Off",
+        "hy": "Անջ.",
+        "ru": "Выкл"
+      }
+    },
+    {
+      "key": "staff.orders.title",
+      "format": "text",
+      "values": {
+        "en": "Orders",
+        "hy": "Պատվերներ",
+        "ru": "Заказы"
+      }
+    },
+    {
+      "key": "staff.orders.mine",
+      "format": "text",
+      "values": {
+        "en": "Mine",
+        "hy": "Իմ",
+        "ru": "Мои"
+      }
+    },
+    {
+      "key": "staff.orders.all",
+      "format": "text",
+      "values": {
+        "en": "All open",
+        "hy": "Բոլոր բացերը",
+        "ru": "Все открытые"
+      }
+    },
+    {
+      "key": "staff.orders.empty",
+      "format": "text",
+      "values": {
+        "en": "No open orders.",
+        "hy": "Բաց պատվերներ չկան։",
+        "ru": "Нет открытых заказов."
+      }
+    },
+    {
+      "key": "staff.orders.takeaway",
+      "format": "text",
+      "values": {
+        "en": "Takeaway",
+        "hy": "Տանելու",
+        "ru": "С собой"
+      }
+    },
+    {
+      "key": "staff.orders.table",
+      "format": "icu",
+      "values": {
+        "en": "Table {name}",
+        "hy": "Սեղան {name}",
+        "ru": "Стол {name}"
+      }
+    },
+    {
+      "key": "staff.orders.waiter",
+      "format": "text",
+      "values": {
+        "en": "Waiter",
+        "hy": "Մատուցող",
+        "ru": "Официант"
+      }
+    },
+    {
+      "key": "staff.order.menu",
+      "format": "text",
+      "values": {
+        "en": "Menu",
+        "hy": "Մենյու",
+        "ru": "Меню"
+      }
+    },
+    {
+      "key": "staff.order.bill",
+      "format": "text",
+      "values": {
+        "en": "Bill",
+        "hy": "Հաշիվ",
+        "ru": "Счёт"
+      }
+    },
+    {
+      "key": "staff.order.items",
+      "format": "text",
+      "values": {
+        "en": "Order",
+        "hy": "Պատվեր",
+        "ru": "Заказ"
+      }
+    },
+    {
+      "key": "staff.order.addNote",
+      "format": "text",
+      "values": {
+        "en": "Note",
+        "hy": "Նշում",
+        "ru": "Комментарий"
+      }
+    },
+    {
+      "key": "staff.order.saveNote",
+      "format": "text",
+      "values": {
+        "en": "Save note",
+        "hy": "Պահել նշումը",
+        "ru": "Сохранить"
+      }
+    },
+    {
+      "key": "staff.order.more",
+      "format": "text",
+      "values": {
+        "en": "Actions",
+        "hy": "Գործողություններ",
+        "ru": "Действия"
+      }
+    },
+    {
+      "key": "staff.order.unavailable",
+      "format": "text",
+      "values": {
+        "en": "Unavailable",
+        "hy": "Հասանելի չէ",
+        "ru": "Нет в наличии"
+      }
+    },
+    {
+      "key": "staff.order.added",
+      "format": "icu",
+      "values": {
+        "en": "Added {name}",
+        "hy": "Ավելացվեց՝ {name}",
+        "ru": "Добавлено: {name}"
+      }
+    },
+    {
+      "key": "staff.order.qty",
+      "format": "text",
+      "values": {
+        "en": "Qty",
+        "hy": "Քանակ",
+        "ru": "Кол-во"
+      }
+    },
+    {
+      "key": "staff.reservations.title",
+      "format": "text",
+      "values": {
+        "en": "Reservations",
+        "hy": "Ամրագրումներ",
+        "ru": "Брони"
+      }
+    },
+    {
+      "key": "staff.reservations.today",
+      "format": "text",
+      "values": {
+        "en": "Today",
+        "hy": "Այսօր",
+        "ru": "Сегодня"
+      }
+    },
+    {
+      "key": "staff.reservations.tomorrow",
+      "format": "text",
+      "values": {
+        "en": "Tomorrow",
+        "hy": "Վաղը",
+        "ru": "Завтра"
+      }
+    },
+    {
+      "key": "staff.reservations.empty",
+      "format": "text",
+      "values": {
+        "en": "No reservations for this day.",
+        "hy": "Այս օրվա համար ամրագրումներ չկան։",
+        "ru": "На этот день броней нет."
+      }
+    },
+    {
+      "key": "staff.reservations.new",
+      "format": "text",
+      "values": {
+        "en": "New reservation",
+        "hy": "Նոր ամրագրում",
+        "ru": "Новая бронь"
+      }
+    },
+    {
+      "key": "staff.reservations.edit",
+      "format": "text",
+      "values": {
+        "en": "Edit",
+        "hy": "Խմբագրել",
+        "ru": "Изменить"
+      }
+    },
+    {
+      "key": "staff.reservations.guests",
+      "format": "icu",
+      "values": {
+        "en": "{count, plural, one {# guest} other {# guests}}",
+        "hy": "{count} հյուր",
+        "ru": "{count, plural, one {# гость} few {# гостя} many {# гостей} other {# гостя}}"
+      }
+    },
+    {
+      "key": "staff.reservations.table",
+      "format": "text",
+      "values": {
+        "en": "Table",
+        "hy": "Սեղան",
+        "ru": "Стол"
+      }
+    },
+    {
+      "key": "staff.reservations.noTable",
+      "format": "text",
+      "values": {
+        "en": "No table",
+        "hy": "Առանց սեղանի",
+        "ru": "Без стола"
+      }
+    },
+    {
+      "key": "staff.reservations.assignTable",
+      "format": "text",
+      "values": {
+        "en": "Assign table",
+        "hy": "Նշանակել սեղան",
+        "ru": "Назначить стол"
+      }
+    },
+    {
+      "key": "staff.reservations.clearTable",
+      "format": "text",
+      "values": {
+        "en": "Clear table",
+        "hy": "Հանել սեղանը",
+        "ru": "Снять стол"
+      }
+    },
+    {
+      "key": "staff.reservations.notes",
+      "format": "text",
+      "values": {
+        "en": "Notes",
+        "hy": "Նշումներ",
+        "ru": "Заметки"
+      }
+    },
+    {
+      "key": "staff.reservations.customerNote",
+      "format": "text",
+      "values": {
+        "en": "Guest note",
+        "hy": "Հյուրի նշում",
+        "ru": "Комментарий гостя"
+      }
+    },
+    {
+      "key": "staff.reservations.source",
+      "format": "text",
+      "values": {
+        "en": "Source",
+        "hy": "Աղբյուր",
+        "ru": "Источник"
+      }
+    },
+    {
+      "key": "staff.reservations.duration",
+      "format": "text",
+      "values": {
+        "en": "Duration (min)",
+        "hy": "Տևողություն (րոպե)",
+        "ru": "Длительность (мин)"
+      }
+    },
+    {
+      "key": "staff.reservations.name",
+      "format": "text",
+      "values": {
+        "en": "Guest name",
+        "hy": "Հյուրի անուն",
+        "ru": "Имя гостя"
+      }
+    },
+    {
+      "key": "staff.reservations.phone",
+      "format": "text",
+      "values": {
+        "en": "Phone",
+        "hy": "Հեռախոս",
+        "ru": "Телефон"
+      }
+    },
+    {
+      "key": "staff.reservations.email",
+      "format": "text",
+      "values": {
+        "en": "Email (optional)",
+        "hy": "Էլ. փոստ (ըստ ցանկության)",
+        "ru": "Email (необязательно)"
+      }
+    },
+    {
+      "key": "staff.reservations.date",
+      "format": "text",
+      "values": {
+        "en": "Date",
+        "hy": "Ամսաթիվ",
+        "ru": "Дата"
+      }
+    },
+    {
+      "key": "staff.reservations.time",
+      "format": "text",
+      "values": {
+        "en": "Time",
+        "hy": "Ժամ",
+        "ru": "Время"
+      }
+    },
+    {
+      "key": "staff.reservations.guestCount",
+      "format": "text",
+      "values": {
+        "en": "Guests",
+        "hy": "Հյուրեր",
+        "ru": "Гости"
+      }
+    },
+    {
+      "key": "staff.reservations.confirmNow",
+      "format": "text",
+      "values": {
+        "en": "Mark as confirmed",
+        "hy": "Նշել որպես հաստատված",
+        "ru": "Сразу подтвердить"
+      }
+    },
+    {
+      "key": "staff.reservations.save",
+      "format": "text",
+      "values": {
+        "en": "Save",
+        "hy": "Պահել",
+        "ru": "Сохранить"
+      }
+    },
+    {
+      "key": "staff.reservations.saved",
+      "format": "text",
+      "values": {
+        "en": "Reservation saved",
+        "hy": "Ամրագրումը պահվեց",
+        "ru": "Бронь сохранена"
+      }
+    },
+    {
+      "key": "staff.reservations.created",
+      "format": "text",
+      "values": {
+        "en": "Reservation created",
+        "hy": "Ամրագրումը ստեղծվեց",
+        "ru": "Бронь создана"
+      }
+    },
+    {
+      "key": "staff.reservations.failed",
+      "format": "text",
+      "values": {
+        "en": "Couldn't save the reservation",
+        "hy": "Չհաջողվեց պահել ամրագրումը",
+        "ru": "Не удалось сохранить бронь"
+      }
+    },
+    {
+      "key": "staff.reservations.actionDone",
+      "format": "text",
+      "values": {
+        "en": "Updated",
+        "hy": "Թարմացվեց",
+        "ru": "Обновлено"
+      }
+    },
+    {
+      "key": "staff.reservations.actionFailed",
+      "format": "text",
+      "values": {
+        "en": "Action failed",
+        "hy": "Գործողությունը ձախողվեց",
+        "ru": "Не удалось выполнить"
+      }
+    },
+    {
+      "key": "staff.reservations.call",
+      "format": "text",
+      "values": {
+        "en": "Call",
+        "hy": "Զանգել",
+        "ru": "Позвонить"
+      }
+    },
+    {
+      "key": "staff.reservations.cancelReason",
+      "format": "text",
+      "values": {
+        "en": "Cancel reason",
+        "hy": "Չեղարկման պատճառ",
+        "ru": "Причина отмены"
+      }
+    },
+    {
+      "key": "staff.reservations.cancelTitle",
+      "format": "text",
+      "values": {
+        "en": "Cancel this reservation?",
+        "hy": "Չեղարկե՞լ ամրագրումը",
+        "ru": "Отменить бронь?"
+      }
+    },
+    {
+      "key": "staff.reservations.noPermission",
+      "format": "text",
+      "values": {
+        "en": "You don't have permission to manage reservations.",
+        "hy": "Դուք ամրագրումներ կառավարելու իրավունք չունեք։",
+        "ru": "У вас нет прав на управление бронями."
+      }
+    },
+    {
+      "key": "staff.reservations.disabled",
+      "format": "text",
+      "values": {
+        "en": "Reservations are turned off for this restaurant.",
+        "hy": "Ամրագրումներն անջատված են այս ռեստորանի համար։",
+        "ru": "Бронирование отключено для этого ресторана."
+      }
+    },
+    {
+      "key": "staff.reservations.invalidTime",
+      "format": "text",
+      "values": {
+        "en": "Enter time as HH:MM",
+        "hy": "Մուտքագրեք ժամը ԺԺ:ՐՐ ձևաչափով",
+        "ru": "Введите время в формате ЧЧ:ММ"
+      }
+    },
+    {
+      "key": "staff.reservations.invalidDate",
+      "format": "text",
+      "values": {
+        "en": "Enter date as YYYY-MM-DD",
+        "hy": "Մուտքագրեք ամսաթիվը ՏՏՏՏ-ԱԱ-ՕՕ ձևաչափով",
+        "ru": "Введите дату в формате ГГГГ-ММ-ДД"
+      }
+    },
+    {
+      "key": "staff.reservations.requiredName",
+      "format": "text",
+      "values": {
+        "en": "Enter the guest name.",
+        "hy": "Մուտքագրեք հյուրի անունը։",
+        "ru": "Введите имя гостя."
+      }
+    },
+    {
+      "key": "staff.reservations.status.PENDING",
+      "format": "text",
+      "values": {
+        "en": "Pending",
+        "hy": "Սպասման մեջ",
+        "ru": "Ожидает"
+      }
+    },
+    {
+      "key": "staff.reservations.status.CONFIRMED",
+      "format": "text",
+      "values": {
+        "en": "Confirmed",
+        "hy": "Հաստատված",
+        "ru": "Подтверждена"
+      }
+    },
+    {
+      "key": "staff.reservations.status.ARRIVED",
+      "format": "text",
+      "values": {
+        "en": "Arrived",
+        "hy": "Եկել է",
+        "ru": "Пришли"
+      }
+    },
+    {
+      "key": "staff.reservations.status.SEATED",
+      "format": "text",
+      "values": {
+        "en": "Seated",
+        "hy": "Նստած",
+        "ru": "Посажены"
+      }
+    },
+    {
+      "key": "staff.reservations.status.COMPLETED",
+      "format": "text",
+      "values": {
+        "en": "Completed",
+        "hy": "Ավարտված",
+        "ru": "Завершена"
+      }
+    },
+    {
+      "key": "staff.reservations.status.CANCELLED",
+      "format": "text",
+      "values": {
+        "en": "Cancelled",
+        "hy": "Չեղարկված",
+        "ru": "Отменена"
+      }
+    },
+    {
+      "key": "staff.reservations.status.NO_SHOW",
+      "format": "text",
+      "values": {
+        "en": "No-show",
+        "hy": "Չի եկել",
+        "ru": "Не пришли"
+      }
+    },
+    {
+      "key": "staff.reservations.sourceType.STAFF",
+      "format": "text",
+      "values": {
+        "en": "Staff",
+        "hy": "Աշխատակից",
+        "ru": "Сотрудник"
+      }
+    },
+    {
+      "key": "staff.reservations.sourceType.PUBLIC",
+      "format": "text",
+      "values": {
+        "en": "Online",
+        "hy": "Առցանց",
+        "ru": "Онлайн"
+      }
+    },
+    {
+      "key": "staff.reservations.sourceType.PHONE",
+      "format": "text",
+      "values": {
+        "en": "Phone",
+        "hy": "Հեռախոս",
+        "ru": "Телефон"
+      }
+    },
+    {
+      "key": "staff.reservations.action.confirm",
+      "format": "text",
+      "values": {
+        "en": "Confirm",
+        "hy": "Հաստատել",
+        "ru": "Подтвердить"
+      }
+    },
+    {
+      "key": "staff.reservations.action.arrive",
+      "format": "text",
+      "values": {
+        "en": "Arrived",
+        "hy": "Եկավ",
+        "ru": "Пришли"
+      }
+    },
+    {
+      "key": "staff.reservations.action.seat",
+      "format": "text",
+      "values": {
+        "en": "Seat",
+        "hy": "Նստեցնել",
+        "ru": "Посадить"
+      }
+    },
+    {
+      "key": "staff.reservations.action.complete",
+      "format": "text",
+      "values": {
+        "en": "Complete",
+        "hy": "Ավարտել",
+        "ru": "Завершить"
+      }
+    },
+    {
+      "key": "staff.reservations.action.noShow",
+      "format": "text",
+      "values": {
+        "en": "No-show",
+        "hy": "Չեկավ",
+        "ru": "Не пришли"
+      }
+    },
+    {
+      "key": "staff.reservations.action.cancel",
+      "format": "text",
+      "values": {
+        "en": "Cancel",
+        "hy": "Չեղարկել",
+        "ru": "Отменить"
+      }
+    },
+    {
+      "key": "staff.reservations.missedCalls",
+      "format": "text",
+      "values": {
+        "en": "Missed calls",
+        "hy": "Բաց թողնված զանգեր",
+        "ru": "Пропущенные"
+      }
+    },
+    {
+      "key": "staff.reservations.missedEmpty",
+      "format": "text",
+      "values": {
+        "en": "No missed calls.",
+        "hy": "Բաց թողնված զանգեր չկան։",
+        "ru": "Пропущенных звонков нет."
+      }
+    },
+    {
+      "key": "staff.reservations.handled",
+      "format": "text",
+      "values": {
+        "en": "Handled",
+        "hy": "Մշակված է",
+        "ru": "Обработан"
+      }
+    },
+    {
+      "key": "staff.reservations.dismiss",
+      "format": "text",
+      "values": {
+        "en": "Dismiss",
+        "hy": "Անտեսել",
+        "ru": "Скрыть"
+      }
+    },
+    {
+      "key": "staff.reservations.book",
+      "format": "text",
+      "values": {
+        "en": "Book",
+        "hy": "Ամրագրել",
+        "ru": "Забронировать"
+      }
+    },
+    {
+      "key": "staff.reservations.callerUnknown",
+      "format": "text",
+      "values": {
+        "en": "Unknown caller",
+        "hy": "Անհայտ զանգող",
+        "ru": "Неизвестный номер"
+      }
+    },
+    {
+      "key": "staff.reservations.requiredPhone",
+      "format": "text",
+      "values": {
+        "en": "Enter the guest's phone number.",
+        "hy": "Մուտքագրեք հյուրի հեռախոսահամարը։",
+        "ru": "Введите телефон гостя."
+      }
+    },
+    {
+      "key": "staff.requests.title",
+      "format": "text",
+      "values": {
+        "en": "Requests",
+        "hy": "Հարցումներ",
+        "ru": "Запросы"
+      }
+    },
+    {
+      "key": "staff.requests.noPermission",
+      "format": "text",
+      "values": {
+        "en": "You don't have permission to view requests.",
+        "hy": "Դուք հարցումները դիտելու իրավունք չունեք։",
+        "ru": "У вас нет прав на просмотр запросов."
+      }
+    },
+    {
+      "key": "staff.requests.itemsCount",
+      "format": "icu",
+      "values": {
+        "en": "{count, plural, one {# item} other {# items}}",
+        "hy": "{count} ապրանք",
+        "ru": "{count, plural, one {# позиция} few {# позиции} many {# позиций} other {# позиции}}"
+      }
+    },
+    {
+      "key": "staff.kitchen.pickStation",
+      "format": "text",
+      "values": {
+        "en": "Choose this screen's station",
+        "hy": "Ընտրեք այս էկրանի կայանը",
+        "ru": "Выберите станцию этого экрана"
+      }
+    },
+    {
+      "key": "staff.kitchen.pickStationHint",
+      "format": "text",
+      "values": {
+        "en": "This device will show tickets for one station.",
+        "hy": "Սարքը ցույց կտա մեկ կայանի պատվերները։",
+        "ru": "Устройство будет показывать заказы одной станции."
+      }
+    },
+    {
+      "key": "staff.kitchen.station.KITCHEN",
+      "format": "text",
+      "values": {
+        "en": "Kitchen",
+        "hy": "Խոհանոց",
+        "ru": "Кухня"
+      }
+    },
+    {
+      "key": "staff.kitchen.station.BAR",
+      "format": "text",
+      "values": {
+        "en": "Bar",
+        "hy": "Բար",
+        "ru": "Бар"
+      }
+    },
+    {
+      "key": "staff.kitchen.station.DESSERT",
+      "format": "text",
+      "values": {
+        "en": "Dessert",
+        "hy": "Աղանդեր",
+        "ru": "Десерты"
+      }
+    },
+    {
+      "key": "staff.kitchen.station.OTHER",
+      "format": "text",
+      "values": {
+        "en": "Other",
+        "hy": "Այլ",
+        "ru": "Другое"
+      }
+    },
+    {
+      "key": "staff.kitchen.noAccess",
+      "format": "text",
+      "values": {
+        "en": "No kitchen access",
+        "hy": "Խոհանոցի հասանելիություն չկա",
+        "ru": "Нет доступа к кухне"
+      }
+    },
+    {
+      "key": "staff.kitchen.noAccessBody",
+      "format": "text",
+      "values": {
+        "en": "Your role can't use the kitchen display at this branch.",
+        "hy": "Ձեր դերը չի կարող օգտագործել խոհանոցի էկրանը այս մասնաճյուղում։",
+        "ru": "Ваша роль не может использовать кухонный экран в этом филиале."
+      }
+    },
+    {
+      "key": "staff.kitchen.empty",
+      "format": "text",
+      "values": {
+        "en": "No tickets. All caught up!",
+        "hy": "Պատվերներ չկան։ Ամեն ինչ պատրաստ է։",
+        "ru": "Заказов нет. Всё готово!"
+      }
+    },
+    {
+      "key": "staff.kitchen.loadError",
+      "format": "text",
+      "values": {
+        "en": "Couldn't load tickets.",
+        "hy": "Չհաջողվեց բեռնել պատվերները։",
+        "ru": "Не удалось загрузить заказы."
+      }
+    },
+    {
+      "key": "staff.kitchen.start",
+      "format": "text",
+      "values": {
+        "en": "Start",
+        "hy": "Սկսել",
+        "ru": "Начать"
+      }
+    },
+    {
+      "key": "staff.kitchen.ready",
+      "format": "text",
+      "values": {
+        "en": "Ready",
+        "hy": "Պատրաստ է",
+        "ru": "Готово"
+      }
+    },
+    {
+      "key": "staff.kitchen.allReady",
+      "format": "text",
+      "values": {
+        "en": "All ready",
+        "hy": "Բոլորը պատրաստ են",
+        "ru": "Всё готово"
+      }
+    },
+    {
+      "key": "staff.kitchen.bump",
+      "format": "text",
+      "values": {
+        "en": "Bump",
+        "hy": "Հեռացնել",
+        "ru": "Убрать"
+      }
+    },
+    {
+      "key": "staff.kitchen.showBumped",
+      "format": "icu",
+      "values": {
+        "en": "Show bumped ({count})",
+        "hy": "Ցույց տալ հեռացվածները ({count})",
+        "ru": "Показать убранные ({count})"
+      }
+    },
+    {
+      "key": "staff.kitchen.table",
+      "format": "icu",
+      "values": {
+        "en": "Table {name}",
+        "hy": "Սեղան {name}",
+        "ru": "Стол {name}"
+      }
+    },
+    {
+      "key": "staff.kitchen.takeaway",
+      "format": "text",
+      "values": {
+        "en": "Takeaway",
+        "hy": "Տանելու",
+        "ru": "С собой"
+      }
+    },
+    {
+      "key": "staff.kitchen.order",
+      "format": "icu",
+      "values": {
+        "en": "#{number}",
+        "hy": "#{number}",
+        "ru": "#{number}"
+      }
+    },
+    {
+      "key": "staff.kitchen.settings",
+      "format": "text",
+      "values": {
+        "en": "Settings",
+        "hy": "Կարգավորումներ",
+        "ru": "Настройки"
+      }
+    },
+    {
+      "key": "staff.kitchen.featureOff",
+      "format": "text",
+      "values": {
+        "en": "Kitchen display is off",
+        "hy": "Խոհանոցի էկրանն անջատված է",
+        "ru": "Кухонный дисплей отключён"
+      }
+    },
+    {
+      "key": "staff.kitchen.featureOffBody",
+      "format": "text",
+      "values": {
+        "en": "The kitchen display is not included in this restaurant’s plan. Contact ArtRestOS support to enable it.",
+        "hy": "Խոհանոցի էկրանը ներառված չէ այս ռեստորանի փաթեթում։ Միացնելու համար դիմեք ArtRestOS-ի աջակցությանը։",
+        "ru": "Кухонный дисплей не входит в тариф этого ресторана. Чтобы включить, обратитесь в поддержку ArtRestOS."
+      }
+    },
+    {
+      "key": "staff.common.loading",
+      "format": "text",
+      "values": {
+        "en": "Loading…",
+        "hy": "Բեռնվում է…",
+        "ru": "Загрузка…"
+      }
+    },
+    {
+      "key": "staff.common.retry",
+      "format": "text",
+      "values": {
+        "en": "Retry",
+        "hy": "Կրկնել",
+        "ru": "Повторить"
+      }
+    },
+    {
+      "key": "staff.common.close",
+      "format": "text",
+      "values": {
+        "en": "Close",
+        "hy": "Փակել",
+        "ru": "Закрыть"
+      }
+    },
+    {
+      "key": "staff.common.save",
+      "format": "text",
+      "values": {
+        "en": "Save",
+        "hy": "Պահել",
+        "ru": "Сохранить"
+      }
+    },
+    {
+      "key": "staff.common.yes",
+      "format": "text",
+      "values": {
+        "en": "Yes",
+        "hy": "Այո",
+        "ru": "Да"
+      }
+    },
+    {
+      "key": "staff.common.no",
+      "format": "text",
+      "values": {
+        "en": "No",
+        "hy": "Ոչ",
+        "ru": "Нет"
+      }
+    },
+    {
+      "key": "staff.common.back",
+      "format": "text",
+      "values": {
+        "en": "Back",
+        "hy": "Հետ",
+        "ru": "Назад"
+      }
+    },
+    {
+      "key": "staff.common.offline",
+      "format": "text",
+      "values": {
+        "en": "Offline — reconnecting…",
+        "hy": "Կապ չկա — վերամիացում…",
+        "ru": "Нет связи — переподключение…"
+      }
+    }
+  ]
+}

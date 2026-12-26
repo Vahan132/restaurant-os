@@ -9,6 +9,7 @@ import { DomainEventPublisher } from '../../../../shared/infrastructure/events/d
 import { SubscriptionNotFound } from '../application.errors';
 import { ChangedByType } from '../ports/subscription-history.repository';
 import { SubscriptionHistoryAppender } from '../services/subscription-history-appender';
+import { TRIAL_DAYS } from './provision-organization.usecase';
 
 export interface SetSubscriptionStatusInput {
   organizationId: string;
@@ -36,7 +37,12 @@ export class SetSubscriptionStatusUseCase implements UseCase<
       throw SubscriptionNotFound();
     }
     const fromStatus = subscription.status;
-    subscription.setStatus(input.status);
+    if (fromStatus === SubscriptionStatus.PENDING && input.status === SubscriptionStatus.TRIALING) {
+      // SIGNUP-ACTIVATE-1: turning a pending signup on by hand starts its trial now.
+      subscription.startTrial(new Date(), TRIAL_DAYS);
+    } else {
+      subscription.setStatus(input.status);
+    }
     await this.subscriptions.update(subscription);
     await this.history.append({
       organizationId: input.organizationId,

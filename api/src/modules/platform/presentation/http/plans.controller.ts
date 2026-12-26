@@ -8,11 +8,13 @@ import { CreatePlanDto, UpdatePlanDto } from '../../application/dto/plan.dto';
 import { PlanResponse } from '../../application/dto/responses';
 import { ListPlansUseCase } from '../../application/queries/list-plans.usecase';
 import { PlatformAuthGuard } from '../platform-auth.guard';
+import { PlatformAnyOf, PlatformSection } from '../platform-access.decorator';
 
 @ApiTags('platform-plans')
 @ApiBearerAuth('platform-token')
 @Public()
 @UseGuards(PlatformAuthGuard)
+@PlatformSection('plans')
 @Controller('platform/plans')
 export class PlansController {
   constructor(
@@ -22,6 +24,8 @@ export class PlansController {
     private readonly deactivatePlan: DeactivatePlanUseCase,
   ) {}
 
+  // Plan list is needed to change an organization's plan.
+  @PlatformAnyOf('plans.view', 'organizations.view')
   @Get()
   @ApiOperation({ summary: 'List all plans (including inactive).' })
   @ApiOkResponse({ type: [PlanResponse] })

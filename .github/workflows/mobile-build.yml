@@ -1,0 +1,86 @@
+# ── MOBILE-1 — start an EAS build (and optional store upload) from GitHub ─────
+# Manual only (Actions → mobile-build → Run workflow). Builds run on Expo's
+# servers; this job only uploads the project and exits (--no-wait), so it takes
+# ~2 minutes of runner time. Follow progress on expo.dev.
+#
+# One-time setup (docs/mobile-apps-build.md, Part G):
+#   - repo secret EXPO_TOKEN (expo.dev → Account settings → Access tokens)
+#   - do the FIRST build of each app/platform from your PC (it creates the
+#     signing credentials interactively); after that this workflow can build.
+#   - iOS upload: App Store Connect API key stored in EAS + ascAppId in eas.json
+#   - Play upload: service-account key stored in EAS, first .aab uploaded by hand
+name: mobile-build
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App
+        type: choice
+        options: [staff, guest, missed-calls]
+        default: staff
+      platform:
+        description: Platform (Missed Calls is Android only)
+        type: choice
+        options: [all, ios, android]
+        default: all
+      profile:
+        description: "production = TestFlight / Play .aab · preview = installable APK / ad-hoc iOS"
+        type: choice
+        options: [production, preview]
+        default: production
+      submit:
+        description: Upload production builds to TestFlight / Play internal testing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve app folder
+        id: app
+        run: |
+          case "${{ inputs.app }}" in
+            staff)        dir=staffmobileapp ;;
+            guest)        dir=customermobileapp ;;
+            missed-calls) dir=mobile-reservation/android-missed-call-sync ;;
+          esac
+          platform="${{ inputs.platform }}"
+          if [ "${{ inputs.app }}" = "missed-calls" ]; then platform=android; fi
+          flags="--non-interactive --no-wait"
+          if [ "${{ inputs.profile }}" = "production" ] && [ "${{ inputs.submit }}" = "true" ] \
+             && [ "${{ inputs.app }}" != "missed-calls" ]; then
+            flags="$flags --auto-submit"
+          fi
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "platform=$platform" >> "$GITHUB_OUTPUT"
+          echo "flags=$flags" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ steps.app.outputs.dir }}/package-lock.json
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install
+        working-directory: ${{ steps.app.outputs.dir }}
+        run: npm ci
+
+      - name: EAS build
+        working-directory: ${{ steps.app.outputs.dir }}
+        run: >-
+          eas build
+          --platform ${{ steps.app.outputs.platform }}
+          --profile ${{ inputs.profile }}
+          ${{ steps.app.outputs.flags }}

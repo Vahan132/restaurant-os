@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "ArtRestOS Missed Calls",
+    "slug": "artrestos-missed-calls",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "missedcallsync",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": false,
+    "platforms": [
+      "android"
+    ],
+    "android": {
+      "package": "am.artrestos.missedcalls",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.READ_CALL_LOG",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+      ],
+      "blockedPermissions": [],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#23201A"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-dev-client",
+      [
+        "./plugins/withMissedCallService",
+        {
+          "foregroundServiceType": "dataSync"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a372363f-7ae8-490a-bad9-6fce130d54d1"
+      }
+    },
+    "icon": "./assets/icon.png",
+    "owner": "vahan888"
+  }
+}

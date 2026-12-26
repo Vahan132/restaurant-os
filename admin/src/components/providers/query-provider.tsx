@@ -5,6 +5,16 @@ import { useState, type ReactNode } from 'react';
 
 import { getErrorMessage, isApiError } from '@/lib/api-error';
 import { toast } from '@/stores/toast';
+import { initMonitor } from '@/lib/monitor';
+import { API_BASE_URL } from '@/api/mutator';
+
+// MONITOR-1: report crashes / failed API calls (with the user's last steps)
+// to Platform Admin → Monitoring. Listeners attach in the browser only.
+initMonitor({
+  source: 'admin',
+  apiBase: API_BASE_URL,
+  appVersion: process.env.NEXT_PUBLIC_APP_VERSION,
+});
 
 function makeQueryClient(): QueryClient {
   return new QueryClient({

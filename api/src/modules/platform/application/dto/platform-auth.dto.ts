@@ -25,3 +25,16 @@ export class PlatformLogoutDto {
   @MinLength(10)
   refreshToken!: string;
 }
+
+/** PLATFORM-PW-1 */
+export class PlatformChangePasswordDto {
+  @ApiProperty()
+  @IsString()
+  @MinLength(1)
+  currentPassword!: string;
+
+  @ApiProperty({ minLength: 8, description: 'At least 8 characters with a letter and a number.' })
+  @IsString()
+  @MinLength(8)
+  newPassword!: string;
+}

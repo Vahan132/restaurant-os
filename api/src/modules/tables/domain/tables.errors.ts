@@ -25,3 +25,11 @@ export class TableNotDeletableError extends DomainError {
     super('Cannot delete a table that is OCCUPIED or RESERVED.');
   }
 }
+
+export class RoomRateRequiredError extends DomainError {
+  readonly code = 'ROOM_RATE_REQUIRED';
+  override readonly httpStatus = 400;
+  constructor() {
+    super('A room needs an hourly rate (0 or more) and grace minutes between 0 and 59.');
+  }
+}

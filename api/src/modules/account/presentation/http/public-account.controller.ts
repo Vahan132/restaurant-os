@@ -8,15 +8,16 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { Public } from '../../../../shared/auth/public.decorator';
-import { UserResponse } from '../../../identity/application/dto/responses';
 import { SignupDto } from '../../application/dto/account.dto';
 import {
+  EmailAvailableResponse,
   PublicPlanResponse,
   SignupResponse,
   SubdomainAvailableResponse,
 } from '../../application/dto/responses';
 import { SignupUseCase } from '../../application/commands/signup.usecase';
 import { CheckSubdomainUseCase } from '../../application/queries/check-subdomain.usecase';
+import { CheckEmailUseCase } from '../../application/queries/check-email.usecase';
 import { GetPlansUseCase } from '../../application/queries/get-plans.usecase';
 
 /**
@@ -32,6 +33,7 @@ export class PublicAccountController {
   constructor(
     private readonly getPlans: GetPlansUseCase,
     private readonly checkSubdomain: CheckSubdomainUseCase,
+    private readonly checkEmail: CheckEmailUseCase,
     private readonly signup: SignupUseCase,
   ) {}
 
@@ -50,19 +52,22 @@ export class PublicAccountController {
     return this.checkSubdomain.execute({ slug: slug ?? '' });
   }
 
+  @Get('email-available')
+  @ApiOperation({ summary: 'Check whether an email is valid + not already registered.' })
+  @ApiQuery({ name: 'email', required: true })
+  @ApiOkResponse({ type: EmailAvailableResponse })
+  emailAvailable(@Query('email') email?: string): Promise<EmailAvailableResponse> {
+    return this.checkEmail.execute({ email: email ?? '' });
+  }
+
   @Post('signup')
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @HttpCode(201)
   @ApiOperation({
-    summary: 'Self-serve signup — provisions an account and auto-logs in the owner.',
+    summary: 'Self-serve signup — provisions the account and emails the owner a confirmation link.',
   })
   @ApiCreatedResponse({ type: SignupResponse })
   async createAccount(@Body() dto: SignupDto): Promise<SignupResponse> {
-    const result = await this.signup.execute(dto);
-    return {
-      accessToken: result.accessToken,
-      refreshToken: result.refreshToken,
-      user: UserResponse.from(result.user),
-    };
+    return this.signup.execute(dto);
   }
 }

@@ -99,12 +99,13 @@ export function CategoriesPanel({
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
-        <h2 className="text-sm font-semibold text-gray-900">{t('categories')}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-4 py-3">
+        <h2 className="min-w-0 text-sm font-semibold text-gray-900">{t('categories')}</h2>
         <Can permission={PERMISSIONS.MENU_MANAGE}>
           <Button
             size="sm"
             variant="primary"
+            className="whitespace-nowrap"
             onClick={() => {
               setEditing(null);
               setFormOpen(true);
@@ -149,8 +150,12 @@ export function CategoriesPanel({
                     {inactive && <Badge tone="gray">{t('inactive')}</Badge>}
                   </div>
 
+                  {/* Actions only for the selected category: an invisible row on
+                      every item used to reserve space (and wrapped to several
+                      lines in hy/ru), leaving big gaps between categories. */}
+                  {active && (
                   <Can permission={PERMISSIONS.MENU_MANAGE}>
-                    <div className="mt-1 flex flex-wrap items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1">
                       <Button
                         size="sm"
                         variant="ghost"
@@ -187,6 +192,7 @@ export function CategoriesPanel({
                       </Button>
                     </div>
                   </Can>
+                  )}
                 </li>
               );
             })}

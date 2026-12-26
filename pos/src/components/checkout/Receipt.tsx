@@ -36,7 +36,7 @@ export function Receipt({ orderId, onDone }: ReceiptProps) {
 
   return (
     <div className="fixed inset-0 z-[55] flex items-center justify-center bg-black/50 p-4">
-      <div className="flex max-h-[92vh] w-full max-w-sm flex-col rounded-2xl bg-white shadow-xl">
+      <div className="flex max-h-[calc(100dvh-2rem)] w-full max-w-sm flex-col rounded-2xl bg-white shadow-xl">
         {isLoading || !receipt ? (
           <div className="p-8 text-center text-lg text-gray-500">{tc('loading')}</div>
         ) : (
@@ -101,7 +101,15 @@ export function Receipt({ orderId, onDone }: ReceiptProps) {
                   <div className="my-3 border-t border-dashed border-gray-400" />
                   <div className="space-y-0.5">
                     {receipt.payments.map((p, i) => (
-                      <Line key={i} label={tMethod(p.method)} value={format(p.amount)} />
+                      <div key={i}>
+                        <Line label={tMethod(p.method)} value={format(p.amount)} />
+                        {p.method === 'CASH' && p.tenderedAmount != null ? (
+                          <>
+                            <Line label={t('cashReceived')} value={format(p.tenderedAmount)} />
+                            <Line label={t('change')} value={format(p.changeAmount)} />
+                          </>
+                        ) : null}
+                      </div>
                     ))}
                   </div>
                 </>

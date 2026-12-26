@@ -42,4 +42,11 @@ export class PrismaPlatformRefreshTokenRepository implements PlatformRefreshToke
       data: { revokedAt: new Date() },
     });
   }
+
+  async revokeAllForUser(platformUserId: string): Promise<void> {
+    await this.prisma.platformRefreshToken.updateMany({
+      where: { platformUserId, revokedAt: null },
+      data: { revokedAt: new Date() },
+    });
+  }
 }

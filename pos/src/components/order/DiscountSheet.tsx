@@ -21,10 +21,20 @@ interface DiscountSheetProps {
 export function DiscountSheet({ order, busy, onApply, onRemove, onClose }: DiscountSheetProps) {
   const t = useTranslations('actions');
   const tc = useTranslations('common');
-  const { format, toMinor } = useMoney();
+  const { format, toMinor, fromMinor } = useMoney();
 
-  const [type, setType] = useState<ApplyDiscountDtoType>('PERCENT');
-  const [valueStr, setValueStr] = useState('');
+  // The discount already on the order: shown at the top and pre-filled, so the
+  // cashier sees what is applied before changing or removing it.
+  const hasDiscount = Boolean(order.discountType) && order.discountValue != null;
+  const currentType: ApplyDiscountDtoType = order.discountType === 'FIXED' ? 'FIXED' : 'PERCENT';
+  const currentValue = order.discountValue ?? 0;
+  // PERCENT is stored as basis points, FIXED as minor units.
+  const currentInput = hasDiscount
+    ? String(currentType === 'PERCENT' ? currentValue / 100 : fromMinor(currentValue))
+    : '';
+
+  const [type, setType] = useState<ApplyDiscountDtoType>(hasDiscount ? currentType : 'PERCENT');
+  const [valueStr, setValueStr] = useState(currentInput);
 
   const subtotal = order.totals.subtotalAmount;
   const serviceFee = order.totals.serviceFeeAmount;
@@ -46,15 +56,41 @@ export function DiscountSheet({ order, busy, onApply, onRemove, onClose }: Disco
   }
   const newTotal = Math.max(0, subtotal - previewDiscount) + serviceFee;
 
-  const hasDiscount = Boolean(order.discountType);
-
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center" onClick={onClose}>
       <div
-        className="w-full max-w-md rounded-t-2xl bg-white p-5 shadow-xl sm:rounded-2xl"
+        className="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-2xl bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-xl sm:max-h-[calc(100dvh-2rem)] sm:rounded-2xl sm:p-5"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-2xl font-bold text-gray-900">{t('discount')}</h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-2xl font-bold text-gray-900">{t('discount')}</h2>
+          <button
+            type="button"
+            data-testid="discount-close"
+            onClick={onClose}
+            aria-label={tc('close')}
+            className="flex h-11 w-11 shrink-0 select-none items-center justify-center rounded-xl border border-gray-300 text-xl font-bold text-gray-600 active:scale-95"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div
+          data-testid="discount-current"
+          className={`mt-3 flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-base ${
+            hasDiscount ? 'bg-green-50 text-green-800' : 'bg-gray-50 text-gray-500'
+          }`}
+        >
+          <span className="font-semibold">{t('currentDiscount')}</span>
+          {hasDiscount ? (
+            <span className="text-right font-bold">
+              {currentType === 'PERCENT' ? `${currentValue / 100}%` : format(currentValue)}
+              <span className="ml-2 font-semibold">(− {format(order.totals.discountAmount)})</span>
+            </span>
+          ) : (
+            <span className="font-semibold">{t('noDiscount')}</span>
+          )}
+        </div>
 
         <div className="mt-4 flex gap-2">
           {(['PERCENT', 'FIXED'] as const).map((tp) => (
@@ -100,23 +136,14 @@ export function DiscountSheet({ order, busy, onApply, onRemove, onClose }: Disco
           </div>
         </div>
 
-        <div className="mt-5 flex gap-3">
-          <button
-            type="button"
-            onClick={onClose}
-            className="h-14 flex-1 select-none rounded-xl border border-gray-300 text-lg font-semibold text-gray-700 active:scale-[0.98]"
-          >
-            {tc('cancel')}
-          </button>
-          <button
-            type="button"
-            onClick={() => onApply({ type, value: sendValue })}
-            disabled={!valid || busy}
-            className="h-14 flex-[2] select-none rounded-xl bg-gray-900 text-lg font-bold text-white active:scale-[0.98] disabled:opacity-50"
-          >
-            {t('applyDiscount')}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => onApply({ type, value: sendValue })}
+          disabled={!valid || busy}
+          className="mt-5 h-14 w-full select-none rounded-xl bg-gray-900 text-lg font-bold text-white active:scale-[0.98] disabled:opacity-50"
+        >
+          {t('applyDiscount')}
+        </button>
 
         {hasDiscount ? (
           <button

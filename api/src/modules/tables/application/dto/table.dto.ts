@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsInt, IsOptional, IsString, Min, MinLength } from 'class-validator';
-import { TableStatus } from '../../domain/enums';
+import { IsEnum, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
+import { TableKind, TableStatus } from '../../domain/enums';
 
 export class CreateTableDto {
   @ApiProperty({ description: 'Floor id (must belong to your restaurant).' })
@@ -22,6 +22,40 @@ export class CreateTableDto {
   @IsOptional()
   @IsString()
   qrIdentifier?: string;
+  @ApiPropertyOptional({
+    enum: TableKind,
+    description: 'ROOMS-1: TABLE (default) or ROOM (rented by the hour).',
+  })
+  @IsOptional()
+  @IsEnum(TableKind)
+  kind?: TableKind;
+
+  @ApiPropertyOptional({ description: 'ROOM: price per started hour, minor units.', minimum: 0 })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  hourlyRateAmount?: number;
+
+  @ApiPropertyOptional({
+    description: 'ROOM: minutes over a full hour that are not charged.',
+    minimum: 0,
+    maximum: 59,
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(59)
+  graceMinutes?: number;
+
+  @ApiPropertyOptional({ description: 'ROOM: fiscal ATG code for the room-time line.' })
+  @IsOptional()
+  @IsString()
+  timeAdgCode?: string;
+
+  @ApiPropertyOptional({ description: 'ROOM: fiscal department for the room-time line.' })
+  @IsOptional()
+  @IsString()
+  timeDep?: string;
 }
 
 export class UpdateTableDto {
@@ -46,6 +80,40 @@ export class UpdateTableDto {
   @IsOptional()
   @IsString()
   qrIdentifier?: string;
+  @ApiPropertyOptional({
+    enum: TableKind,
+    description: 'ROOMS-1: TABLE (default) or ROOM (rented by the hour).',
+  })
+  @IsOptional()
+  @IsEnum(TableKind)
+  kind?: TableKind;
+
+  @ApiPropertyOptional({ description: 'ROOM: price per started hour, minor units.', minimum: 0 })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  hourlyRateAmount?: number;
+
+  @ApiPropertyOptional({
+    description: 'ROOM: minutes over a full hour that are not charged.',
+    minimum: 0,
+    maximum: 59,
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(59)
+  graceMinutes?: number;
+
+  @ApiPropertyOptional({ description: 'ROOM: fiscal ATG code for the room-time line.' })
+  @IsOptional()
+  @IsString()
+  timeAdgCode?: string;
+
+  @ApiPropertyOptional({ description: 'ROOM: fiscal department for the room-time line.' })
+  @IsOptional()
+  @IsString()
+  timeDep?: string;
 }
 
 export class ChangeTableStatusDto {

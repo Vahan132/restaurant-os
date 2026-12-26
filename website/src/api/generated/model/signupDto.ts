@@ -19,4 +19,6 @@ export interface SignupDto {
   currency?: string;
   defaultLanguage?: string;
   timezone?: string;
+  /** Language of the confirmation email. */
+  locale?: 'hy' | 'ru' | 'en';
 }

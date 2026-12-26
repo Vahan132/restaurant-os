@@ -3,18 +3,28 @@
  * Uses Intl only (no extra deps); DST edges are acceptable for reporting buckets.
  */
 
-function localParts(date: Date, timeZone: string): { year: number; month: number; day: number } {
+function localParts(
+  date: Date,
+  timeZone: string,
+): { year: number; month: number; day: number; hour: number } {
   const dtf = new Intl.DateTimeFormat('en-US', {
     timeZone,
+    hourCycle: 'h23',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
+    hour: '2-digit',
   });
   const p = dtf.formatToParts(date).reduce<Record<string, string>>((a, x) => {
     a[x.type] = x.value;
     return a;
   }, {});
-  return { year: Number(p.year), month: Number(p.month), day: Number(p.day) };
+  return {
+    year: Number(p.year),
+    month: Number(p.month),
+    day: Number(p.day),
+    hour: Number(p.hour) % 24,
+  };
 }
 
 function tzOffsetMs(date: Date, timeZone: string): number {
@@ -78,9 +88,18 @@ export function inclusiveDayRange(
   };
 }
 
-/** Bucket label for a UTC instant, in tz: day -> YYYY-MM-DD (Monday for week), month -> YYYY-MM. */
-export function bucketKey(date: Date, timeZone: string, groupBy: 'day' | 'week' | 'month'): string {
-  const { year, month, day } = localParts(date, timeZone);
+/** Time-series bucket size. `hour` (HOME-2) is meant for a single business day. */
+export type ReportGroupBy = 'hour' | 'day' | 'week' | 'month';
+
+/**
+ * Bucket label for a UTC instant, in tz: hour -> YYYY-MM-DDTHH, day -> YYYY-MM-DD
+ * (Monday for week), month -> YYYY-MM.
+ */
+export function bucketKey(date: Date, timeZone: string, groupBy: ReportGroupBy): string {
+  const { year, month, day, hour } = localParts(date, timeZone);
+  if (groupBy === 'hour') {
+    return `${year}-${pad(month)}-${pad(day)}T${pad(hour)}`;
+  }
   if (groupBy === 'month') {
     return `${year}-${pad(month)}`;
   }

@@ -1,5 +1,5 @@
-import { ComingSoon } from '@/components/ui/coming-soon';
+import { OrdersView } from '@/components/orders/orders-view';
 
 export default function OrdersPage() {
-  return <ComingSoon titleKey="orders" />;
+  return <OrdersView />;
 }

@@ -1,3 +1,5 @@
+import { FloorLayout } from '../../domain/floor-layout';
+
 export const FLOOR_PLAN_READER = Symbol('FloorPlanReader');
 
 export interface FloorPlanTable {
@@ -6,6 +8,10 @@ export interface FloorPlanTable {
   seatCapacity: number;
   status: string;
   qrIdentifier: string | null;
+  /** ROOMS-1 */
+  kind: string;
+  hourlyRateAmount: number | null;
+  graceMinutes: number;
 }
 
 export interface FloorPlanFloor {
@@ -13,6 +19,8 @@ export interface FloorPlanFloor {
   name: string;
   description: string | null;
   displayOrder: number;
+  /** FLOOR-PLAN-1: room plan, null until drawn in admin. */
+  layout: FloorLayout | null;
   tables: FloorPlanTable[];
 }
 
@@ -21,5 +29,5 @@ export interface FloorPlanFloor {
  * with current status. INACTIVE floors + soft-deleted rows are excluded.
  */
 export interface FloorPlanReader {
-  getFloorPlan(restaurantId: string): Promise<FloorPlanFloor[]>;
+  getFloorPlan(restaurantId: string, branchId: string): Promise<FloorPlanFloor[]>;
 }

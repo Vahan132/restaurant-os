@@ -7,6 +7,7 @@ import {
   PlatformUserNotActiveError,
   PlatformUserNotBlockedError,
 } from '../platform.errors';
+import { grants, normalizePermissions } from '../platform-permissions';
 
 export enum PlatformRole {
   SUPER_ADMIN = 'SUPER_ADMIN',
@@ -24,6 +25,10 @@ export interface PlatformUserProps {
   fullName: string;
   role: PlatformRole;
   status: PlatformUserStatus;
+  /** TEAM-1: section permissions (ignored for SUPER_ADMIN). */
+  permissions: string[];
+  /** TEAM-1: must set a new password before doing anything else. */
+  mustChangePassword: boolean;
   lastLoginAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
@@ -46,6 +51,36 @@ export class PlatformUser extends AggregateRoot<string> {
     return new PlatformUser(id, props);
   }
 
+  /**
+   * TEAM-1 — a new team member created by a super admin. Starts active with a
+   * temporary password that must be changed at first sign-in.
+   */
+  static create(
+    id: string,
+    input: {
+      email: Email;
+      passwordHash: PasswordHash;
+      fullName: string;
+      role: PlatformRole;
+      permissions: string[];
+    },
+    now: Date = new Date(),
+  ): PlatformUser {
+    return new PlatformUser(id, {
+      email: input.email,
+      passwordHash: input.passwordHash,
+      fullName: input.fullName.trim(),
+      role: input.role,
+      status: PlatformUserStatus.ACTIVE,
+      permissions: input.role === PlatformRole.SUPER_ADMIN ? [] : normalizePermissions(input.permissions),
+      mustChangePassword: true,
+      lastLoginAt: null,
+      createdAt: now,
+      updatedAt: now,
+      deletedAt: null,
+    });
+  }
+
   get email(): Email {
     return this.props.email;
   }
@@ -60,6 +95,15 @@ export class PlatformUser extends AggregateRoot<string> {
   }
   get status(): PlatformUserStatus {
     return this.props.status;
+  }
+  get permissions(): string[] {
+    return [...this.props.permissions];
+  }
+  get mustChangePassword(): boolean {
+    return this.props.mustChangePassword;
+  }
+  get deletedAt(): Date | null {
+    return this.props.deletedAt;
   }
   get lastLoginAt(): Date | null {
     return this.props.lastLoginAt;
@@ -99,8 +143,48 @@ export class PlatformUser extends AggregateRoot<string> {
     this.touch();
   }
 
+  /** Own password change — also clears a pending forced change. */
   changePassword(passwordHash: PasswordHash): void {
     this.props.passwordHash = passwordHash;
+    this.props.mustChangePassword = false;
+    this.touch();
+  }
+
+  isSuperAdmin(): boolean {
+    return this.props.role === PlatformRole.SUPER_ADMIN;
+  }
+
+  /** TEAM-1 — SUPER_ADMIN can do everything; others need the permission. */
+  can(permission: string): boolean {
+    return this.isSuperAdmin() || grants(this.props.permissions, permission);
+  }
+
+  rename(fullName: string): void {
+    this.props.fullName = fullName.trim();
+    this.touch();
+  }
+
+  setRole(role: PlatformRole): void {
+    this.props.role = role;
+    if (role === PlatformRole.SUPER_ADMIN) this.props.permissions = [];
+    this.touch();
+  }
+
+  setPermissions(permissions: string[]): void {
+    this.props.permissions =
+      this.props.role === PlatformRole.SUPER_ADMIN ? [] : normalizePermissions(permissions);
+    this.touch();
+  }
+
+  /** An admin set a temporary password: the user must replace it at sign-in. */
+  resetPassword(passwordHash: PasswordHash): void {
+    this.props.passwordHash = passwordHash;
+    this.props.mustChangePassword = true;
+    this.touch();
+  }
+
+  markDeleted(at: Date = new Date()): void {
+    this.props.deletedAt = at;
     this.touch();
   }
 

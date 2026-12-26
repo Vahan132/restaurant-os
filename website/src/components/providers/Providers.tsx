@@ -3,6 +3,16 @@
 import { useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "sonner";
+import { initMonitor } from "@/lib/monitor";
+import { API_BASE_URL } from "@/api/http-client";
+
+// MONITOR-1: report crashes / failed API calls (with the user's last steps)
+// to Platform Admin → Monitoring. Listeners attach in the browser only.
+initMonitor({
+  source: "website",
+  apiBase: API_BASE_URL,
+  appVersion: process.env.NEXT_PUBLIC_APP_VERSION,
+});
 
 /**
  * Client providers mounted once at the root: React Query + a warm,

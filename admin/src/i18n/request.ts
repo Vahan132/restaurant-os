@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import { getRequestConfig } from 'next-intl/server';
+import { applyMessageOverrides, getContentOverrides } from '@/lib/content-overrides';
 
 import { defaultLocale, isLocale, LOCALE_COOKIE } from './config';
 
@@ -14,6 +15,10 @@ export default getRequestConfig(async () => {
 
   return {
     locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
+    // CONTENT-2: Platform Admin edits (Content) over the bundled text.
+    messages: applyMessageOverrides(
+      (await import(`../../messages/${locale}.json`)).default,
+      await getContentOverrides(locale),
+    ),
   };
 });

@@ -1,4 +1,5 @@
-import { Body, Controller, Get, HttpCode, Post, Req } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post, Req, UseGuards } from '@nestjs/common';
+import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import {
   ApiBearerAuth,
   ApiOkResponse,
@@ -17,7 +18,15 @@ import { ResetPasswordUseCase } from '../../application/commands/reset-password.
 import { LogoutUseCase } from '../../application/commands/logout.usecase';
 import { RefreshTokenUseCase } from '../../application/commands/refresh-token.usecase';
 import { LoginDto, LogoutDto, RefreshDto } from '../../application/dto/auth.dto';
-import { ForgotPasswordDto, ResetPasswordDto } from '../../application/dto/reset.dto';
+import {
+  ForgotPasswordDto,
+  ResendVerificationDto,
+  ResetPasswordDto,
+  VerifyEmailDto,
+  VerifyEmailResponse,
+} from '../../application/dto/reset.dto';
+import { VerifyEmailUseCase } from '../../application/commands/verify-email.usecase';
+import { ResendVerificationUseCase } from '../../application/commands/resend-verification.usecase';
 import { AuthTokensResponse, MeResponse, UserResponse } from '../../application/dto/responses';
 import { RoleResponse } from '../../application/dto/responses';
 import { GetMeUseCase } from '../../application/queries/get-me.usecase';
@@ -33,6 +42,8 @@ export class AuthController {
     private readonly forgotPasswordUseCase: ForgotPasswordUseCase,
     private readonly resetPasswordUseCase: ResetPasswordUseCase,
     private readonly tenantResolver: TenantResolverService,
+    private readonly verifyEmailUseCase: VerifyEmailUseCase,
+    private readonly resendVerificationUseCase: ResendVerificationUseCase,
   ) {}
 
   @Public()
@@ -52,6 +63,7 @@ export class AuthController {
       organizationId: resolved?.organizationId ?? null,
       ip: req.ip ?? null,
       userAgent: req.headers['user-agent'] ?? null,
+      deviceSecret: dto.deviceSecret ?? null,
     });
 
     return {
@@ -81,10 +93,37 @@ export class AuthController {
   @Public()
   @Post('forgot-password')
   @HttpCode(200)
+  @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @ApiOperation({ summary: 'Request a password reset link (always 200; never reveals existence).' })
   @ApiOkResponse({ schema: { example: { success: true } } })
   async forgotPassword(@Body() dto: ForgotPasswordDto): Promise<{ success: true }> {
-    await this.forgotPasswordUseCase.execute({ email: dto.email });
+    await this.forgotPasswordUseCase.execute({ email: dto.email, locale: dto.locale });
+    return { success: true };
+  }
+
+  @Public()
+  @Post('verify-email')
+  @HttpCode(200)
+  @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
+  @ApiOperation({ summary: 'Confirm a signup email address with the emailed token.' })
+  @ApiOkResponse({ type: VerifyEmailResponse })
+  verifyEmail(@Body() dto: VerifyEmailDto): Promise<VerifyEmailResponse> {
+    return this.verifyEmailUseCase.execute({ token: dto.token });
+  }
+
+  @Public()
+  @Post('resend-verification')
+  @HttpCode(200)
+  @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { limit: 3, ttl: 60_000 } })
+  @ApiOperation({
+    summary: 'Email the signup confirmation link again (always 200; never reveals existence).',
+  })
+  @ApiOkResponse({ schema: { example: { success: true } } })
+  async resendVerification(@Body() dto: ResendVerificationDto): Promise<{ success: true }> {
+    await this.resendVerificationUseCase.execute({ email: dto.email, locale: dto.locale });
     return { success: true };
   }
 
@@ -121,6 +160,14 @@ export class AuthController {
       user: UserResponse.from(result.user),
       role: result.role ? RoleResponse.from(result.role) : null,
       permissions: result.permissions,
+      allBranches: result.branchAccess.allBranches,
+      accessibleBranches: result.branchAccess.branches.map((b) => ({
+        id: b.id,
+        name: b.name,
+        isDefault: b.isDefault,
+        permissions: b.permissions,
+      })),
+      defaultBranchId: result.branchAccess.defaultBranchId,
     };
   }
 }

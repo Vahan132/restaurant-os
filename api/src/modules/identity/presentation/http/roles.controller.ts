@@ -18,6 +18,7 @@ import { CreateRoleDto, UpdateRoleDto } from '../../application/dto/role.dto';
 import { GetPermissionsUseCase } from '../../application/queries/get-permissions.usecase';
 import { ListRolesUseCase } from '../../application/queries/list-roles.usecase';
 import { PERMISSIONS } from '../../domain/permissions.catalog';
+import { RequiresFeature } from '../../../../shared/features/requires-feature.decorator';
 
 /**
  * Roles + permission catalog. Reads require only authentication; writes require
@@ -43,6 +44,7 @@ export class RolesController {
     return roles.map(RoleResponse.from);
   }
 
+  @RequiresFeature('CUSTOM_ROLES')
   @Post('roles')
   @RequirePermissions(PERMISSIONS.ROLE_MANAGE)
   @ApiForbiddenResponse({ description: 'Missing ROLE_MANAGE permission.' })
@@ -61,6 +63,7 @@ export class RolesController {
     return RoleResponse.from(role);
   }
 
+  @RequiresFeature('CUSTOM_ROLES')
   @Patch('roles/:id')
   @RequirePermissions(PERMISSIONS.ROLE_MANAGE)
   @ApiForbiddenResponse({ description: 'Missing ROLE_MANAGE permission.' })
@@ -80,6 +83,7 @@ export class RolesController {
     return RoleResponse.from(role);
   }
 
+  @RequiresFeature('CUSTOM_ROLES')
   @Delete('roles/:id')
   @RequirePermissions(PERMISSIONS.ROLE_MANAGE)
   @HttpCode(200)

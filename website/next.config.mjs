@@ -3,8 +3,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 
-// Served behind one Tailscale host under /res/* (path-based, no subdomains).
-const basePath = "/res";
+// Served on {slug}.artrestos.am (cloud) and the hub LAN IP under this basePath.
+const basePath = "";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

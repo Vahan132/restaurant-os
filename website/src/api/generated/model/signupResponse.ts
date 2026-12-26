@@ -5,10 +5,9 @@
  * Multi-tenant SaaS restaurant platform — backend API.
  * OpenAPI spec version: 0.1.0
  */
-import type { UserResponse } from './userResponse';
 
+/** SIGNUP-VERIFY-1: no tokens — the owner confirms the email, then signs in. */
 export interface SignupResponse {
-  accessToken: string;
-  refreshToken: string;
-  user: UserResponse;
+  email: string;
+  verificationRequired: true;
 }

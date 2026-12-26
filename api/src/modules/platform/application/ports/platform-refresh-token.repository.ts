@@ -20,4 +20,6 @@ export interface PlatformRefreshTokenRepository {
   create(token: NewPlatformRefreshToken): Promise<void>;
   findByHash(tokenHash: string): Promise<PlatformRefreshTokenRecord | null>;
   revoke(id: string): Promise<void>;
+  /** Revoke every active refresh token of the user (password change). */
+  revokeAllForUser(platformUserId: string): Promise<void>;
 }

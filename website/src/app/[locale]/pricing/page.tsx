@@ -9,6 +9,13 @@ import { ComparisonTable } from "@/components/pricing/ComparisonTable";
 import { FAQ } from "@/components/pricing/FAQ";
 import { site } from "@/config/site";
 import { localizedAlternates } from "@/i18n/metadata";
+import { getPlanPackages, KNOWN_MODULES } from "@/lib/plans";
+
+/**
+ * Rendered per request (never baked at build time, when the API is unreachable);
+ * the plans fetch itself is cached for 60 s, so Platform Admin edits show within a minute.
+ */
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -28,6 +35,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("pricing");
+  const tp = await getTranslations("plans");
+  const packages = await getPlanPackages();
 
   return (
     <>
@@ -39,7 +48,9 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
               <span className="eyebrow">{t("eyebrow")}</span>
             </Reveal>
             <Reveal trigger="mount" delay={1}>
-              <h1 className="text-balance font-display text-5xl sm:text-6xl">{t("title")}</h1>
+              <h1 className="text-balance font-display text-4xl leading-[1.2] sm:text-5xl/[1.2]">
+                {t("title")}
+              </h1>
             </Reveal>
             <Reveal trigger="mount" delay={2}>
               <p className="text-pretty text-lg text-muted">{t("intro")}</p>
@@ -51,28 +62,39 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       {/* Cards */}
       <section className="layer-up py-16 sm:py-20">
         <Container>
-          <PricingCards />
-          <Reveal>
-            <p className="mt-8 text-center text-sm text-muted">{t("footnote")}</p>
-          </Reveal>
+          {packages && packages.length ? (
+            <>
+              <PricingCards packages={packages} knownModules={[...KNOWN_MODULES]} />
+              <p className="mt-8 text-center text-sm text-muted">{t("footnote")}</p>
+            </>
+          ) : (
+            <div className="mx-auto flex max-w-lg flex-col items-center gap-4 rounded-2xl border border-line bg-paper p-8 text-center shadow-sm">
+              <h2 className="font-display text-2xl">{tp("unavailable.title")}</h2>
+              <p className="text-pretty text-muted">{tp("unavailable.body")}</p>
+              <ButtonLink href={site.routes.signup}>{t("ctaButton")}</ButtonLink>
+            </div>
+          )}
         </Container>
       </section>
 
       {/* Comparison */}
-      <Section tone="cream" id="compare">
+      {packages && packages.length ? (
+      <Section tone="cream" id="compare" className="overflow-x-clip">
         <SectionHeading
           eyebrow={t("compareEyebrow")}
           title={t("compareTitle")}
           intro={t("compareIntro")}
+          titleClassName="leading-[1.2] sm:leading-[1.2]"
         />
         <Reveal className="mt-12">
-          <ComparisonTable />
+          <ComparisonTable packages={packages} />
         </Reveal>
       </Section>
+      ) : null}
 
       {/* FAQ */}
       <Section tone="sand">
-        <SectionHeading eyebrow={t("faqEyebrow")} title={t("faqTitle")} />
+        <SectionHeading eyebrow={t("faqEyebrow")} title={t("faqTitle")} titleClassName="leading-[1.2] sm:leading-[1.2]" />
         <Reveal className="mt-12">
           <FAQ />
         </Reveal>
@@ -81,7 +103,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       {/* CTA */}
       <Section>
         <Reveal className="flex flex-col items-center gap-6 text-center">
-          <h2 className="text-balance font-display text-4xl sm:text-5xl">
+          <h2 className="text-balance font-display text-4xl leading-[1.2] sm:text-5xl/[1.2]">
             {t("ctaTitle", { brand: site.name })}
           </h2>
           <p className="max-w-xl text-pretty text-lg text-muted">{t("ctaBody")}</p>
