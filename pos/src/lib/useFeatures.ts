@@ -22,7 +22,10 @@ export type FeatureCode =
   | 'SALES_IMPORT'
   | 'AUDIT_LOG'
   | 'CUSTOM_ROLES'
-  | 'CONSUMER_APP';
+  | 'CONSUMER_APP'
+  | 'AI_ASSISTANT'
+  /** APPFN-1: per-item "served" on the POS order screen. */
+  | 'POS_SERVED';
 
 /** BIZTYPE-1 — kind of business (wording + home layout; not limits). */
 export type BusinessType = 'RESTAURANT' | 'BAR' | 'ENTERTAINMENT' | 'MIXED';

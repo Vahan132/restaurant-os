@@ -22,7 +22,7 @@ import {
   type BaseUnit,
 } from '@/lib/inventory/units';
 import { getErrorMessage } from '@/lib/api-error';
-import { formatMoney } from '@/lib/money';
+import { formatMoney, formatMoneyPrecise } from '@/lib/money';
 import { downloadXlsxTables, fmtReportDate, type XlsxColumn } from '@/lib/reports/xlsx-export';
 import { useRestaurant } from '@/lib/restaurant/use-restaurant';
 import { toast } from '@/stores/toast';
@@ -50,9 +50,9 @@ function fmtQty(qty: number, row: Pick<DailyItemRowView, 'baseUnit' | 'alternate
 function fmtUnitPrice(micro: string | null, baseUnit: string, currency: string): string {
   if (micro == null) return '—';
   const perBase = Number(micro) / 1_000_000;
-  if (baseUnit === 'GRAM') return `${formatMoney(perBase * 1000, currency)} / kg`;
-  if (baseUnit === 'MILLILITER') return `${formatMoney(perBase * 1000, currency)} / L`;
-  return `${formatMoney(perBase, currency)} / ${abbr(baseUnit)}`;
+  if (baseUnit === 'GRAM') return `${formatMoneyPrecise(perBase * 1000, currency)} / kg`;
+  if (baseUnit === 'MILLILITER') return `${formatMoneyPrecise(perBase * 1000, currency)} / L`;
+  return `${formatMoneyPrecise(perBase, currency)} / ${abbr(baseUnit)}`;
 }
 
 function Tile({

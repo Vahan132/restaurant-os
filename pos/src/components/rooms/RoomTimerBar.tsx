@@ -8,8 +8,8 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Can, PERMISSIONS } from '@/lib/permissions';
 import { toast } from '@/lib/toast';
 import { useMoney } from '@/lib/useMoney';
+import { LiveElapsed } from './LiveElapsed';
 import {
-  elapsedLabel,
   liveHours,
   roomGrace,
   roomRate,
@@ -62,7 +62,7 @@ export function RoomTimerBar({ table, compact = false }: { table: TableResponse;
         {timer ? (
           <div>
             <p className="text-xl font-bold tabular-nums text-gray-900">
-              {elapsedLabel(timer.startedAt, now)}
+              <LiveElapsed startedAt={timer.startedAt} />
               <span className="ml-2 text-base font-semibold text-amber-800">
                 {t('hoursSoFar', { count: hours })} · {format(hours * rate)}
               </span>
@@ -70,7 +70,11 @@ export function RoomTimerBar({ table, compact = false }: { table: TableResponse;
             <p className="text-xs text-gray-600">
               {t('rateLine', {
                 rate: format(rate),
-                since: new Date(timer.startedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                since: new Date(timer.startedAt).toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  second: '2-digit',
+                }),
               })}
               {timer.graceMinutes > 0 ? ` · ${t('grace', { minutes: timer.graceMinutes })}` : ''}
             </p>

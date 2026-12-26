@@ -38,7 +38,7 @@ export function RoomTimerBar({ table, flush }: { table: TableResponse; flush?: b
   const t = useTranslations('rooms');
   const tc = useTranslations('common');
   const { format } = useMoney();
-  const now = useNow(15_000);
+  const now = useNow(1_000);
   const perms = useEffectivePermissions();
   const { byTable } = useRoomTimers();
   const actions = useRoomTimerActions();

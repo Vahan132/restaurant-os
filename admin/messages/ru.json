@@ -1207,7 +1207,8 @@
       "reservations": "Бронирования",
       "kds": "Кухонный экран",
       "tables": "Столы",
-      "customer": "Клиент / QR-меню"
+      "customer": "Клиент / QR-меню",
+      "prices": "Цены"
     },
     "toggle": {
       "allowDiscounts": "Разрешить скидки",
@@ -1229,7 +1230,9 @@
       "enableCustomerOrdering": "Заказы клиентов",
       "enableCustomerOrderingDesc": "Клиенты могут оформлять заказы со своего телефона (нужен QR на столе).",
       "orderingRequiresQr": "Сначала включите QR-меню.",
-      "orderingInactiveHint": "QR-меню выключено, поэтому заказы клиентов неактивны."
+      "orderingInactiveHint": "QR-меню выключено, поэтому заказы клиентов неактивны.",
+      "showPriceDecimals": "Показывать копейки в ценах",
+      "showPriceDecimalsDesc": "Выкл: цены показываются целыми (1 500). Вкл: с дробной частью (1 500,00). Действует в админке, на кассе и в других приложениях."
     },
     "security": {
       "adminLoginTitle": "Вход администратора",

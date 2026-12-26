@@ -23,8 +23,10 @@ import {
   BUSINESS_TYPES,
   BusinessType,
   CORE_FEATURES,
+  FEATURE_APPS,
   FEATURE_CATALOG,
   FEATURE_CODES,
+  isAppFunction,
 } from '../../../../shared/features/feature-catalog';
 import {
   FeatureAccessService,
@@ -38,6 +40,11 @@ export class FeatureDefinitionResponse {
   @ApiProperty() name!: string;
   @ApiProperty() description!: string;
   @ApiProperty() group!: string;
+  @ApiPropertyOptional({
+    enum: FEATURE_APPS,
+    description: 'APPFN-1: set when this is a function of one app (not sold by plan).',
+  })
+  app?: string;
 }
 
 export class FeatureCatalogResponse {
@@ -100,7 +107,7 @@ function toResponse(st: OrganizationFeatureState): OrganizationFeaturesResponse 
     businessType: st.businessType,
     features: FEATURE_CODES.map((code) => ({
       code,
-      inPlan: st.planModules === null ? true : st.planModules.includes(code),
+      inPlan: st.planModules === null || isAppFunction(code) ? true : st.planModules.includes(code),
       typeDefault: !typeOff.includes(code),
       override: typeof st.overrides[code] === 'boolean' ? st.overrides[code]! : null,
       enabled: st.effective.includes(code),

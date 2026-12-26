@@ -54,6 +54,10 @@ export class RestaurantSettingsResponse {
   @ApiProperty() enableCustomerOrdering!: boolean;
   @ApiProperty({ description: '3A: admin login allowed from any device when true.' })
   allowUnanchoredAdminLogin!: boolean;
+  @ApiProperty({
+    description: 'PRICE-1: show the fraction part of prices (false: whole amounts).',
+  })
+  showPriceDecimals!: boolean;
 
   static from(s: RestaurantSettings): RestaurantSettingsResponse {
     const p = s.snapshot;
@@ -78,6 +82,7 @@ export class RestaurantSettingsResponse {
       enableQrMenu: p.enableQrMenu,
       enableCustomerOrdering: p.enableCustomerOrdering,
       allowUnanchoredAdminLogin: p.allowUnanchoredAdminLogin,
+      showPriceDecimals: p.showPriceDecimals,
     };
   }
 }
@@ -105,7 +110,10 @@ export class BranchResponse {
   ipBindingMode!: string;
   @ApiProperty({ type: [String], description: '3A: allowed source CIDRs (STRICT mode).' })
   ipAllowlist!: string[];
-  @ApiProperty({ type: BranchOrderingConfigResponse, description: 'ORDER-1: ordering flow config.' })
+  @ApiProperty({
+    type: BranchOrderingConfigResponse,
+    description: 'ORDER-1: ordering flow config.',
+  })
   orderingConfig!: BranchOrderingConfigResponse;
 
   static from(b: Branch): BranchResponse {

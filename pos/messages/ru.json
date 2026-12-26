@@ -9,7 +9,8 @@
     "confirm": "Подтвердить",
     "back": "Назад",
     "switchUser": "Сменить аккаунт",
-    "shiftReport": "Отчёт смены"
+    "shiftReport": "Отчёт смены",
+    "close": "Закрыть"
   },
   "connection": {
     "offline": "Соединение потеряно — переподключение…",
@@ -260,7 +261,12 @@
     "orderCancelled": "Заказ отменён",
     "reasonLabel": "Причина",
     "reasonPlaceholder": "Почему отменяется?",
-    "checkout": "К оплате"
+    "checkout": "К оплате",
+    "currentDiscount": "Текущая скидка",
+    "noDiscount": "Нет",
+    "serveItem": "Подано",
+    "keepItem": "Оставить",
+    "cancelItemReason": "Отменено на кассе"
   },
   "approval": {
     "title": "Требуется одобрение менеджера",
@@ -428,7 +434,15 @@
     "loadError": "Не удалось загрузить отчёт смены.",
     "refresh": "Обновить",
     "noPermission": "У вас нет прав на просмотр отчёта смены.",
-    "basisNote": "Учитываются все активные платежи по счетам, закрытым сегодня."
+    "basisNote": "Учитываются все активные платежи по счетам, закрытым сегодня.",
+    "print": "Печать",
+    "cashDrawer": "Касса",
+    "cashTaken": "Получено наличными",
+    "expenses": "Расходы за день",
+    "cashLeft": "Остаток в кассе",
+    "printedAt": "Напечатано: {time}",
+    "printedBy": "Кассир: {name}",
+    "signature": "Подпись"
   },
   "hdm": {
     "button": "ККМ",

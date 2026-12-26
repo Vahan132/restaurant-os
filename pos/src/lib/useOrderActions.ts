@@ -2,7 +2,7 @@
 
 import { useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import {
   useOrdersControllerDiscount,
@@ -10,13 +10,13 @@ import {
   useOrdersControllerCancelOrderItem,
   useOrdersControllerCancel,
   useOrdersControllerMove,
-  useOrdersControllerServe,
   getOrdersControllerGetQueryKey,
 } from '@/api/generated/orders/orders';
 import type { ApplyDiscountDtoType, OrderResponse } from '@/api/generated/model';
-import type { ApiError } from '@/api/mutator';
+import apiRequest, { type ApiError } from '@/api/mutator';
 import { toast } from '@/lib/toast';
 import { useSettings } from '@/lib/useSettings';
+import { useFeature } from '@/lib/useFeatures';
 import { useFloorDataInvalidator } from '@/lib/useActiveOrders';
 import { PERMISSIONS, useEffectivePermissions } from '@/lib/permissions';
 import { getDeviceSecret } from '@/lib/device/deviceSecretStore';
@@ -33,7 +33,7 @@ function retryAfterSeconds(err: ApiError): number | undefined {
 }
 
 /**
- * Order-management actions: discount, cancel item / order, move table, mark served.
+ * Order-management actions: discount, cancel item / order, move table, serve item.
  * Each action is gated by BOTH its permission and the relevant settings toggle,
  * and runs the manager-approval flow when the matching approval toggle is on.
  * Mutations write the returned order into cache and invalidate as a safety net.
@@ -55,7 +55,14 @@ export function useOrderActions(
   const cancelItemM = useOrdersControllerCancelOrderItem();
   const cancelOrderM = useOrdersControllerCancel();
   const moveM = useOrdersControllerMove();
-  const serveM = useOrdersControllerServe();
+  // Per-item serve (POST /orders/:id/items/:itemId/serve). Hand-written: the
+  // endpoint is newer than the checked-in openapi.json.
+  const serveItemM = useMutation({
+    mutationFn: (itemId: string) =>
+      apiRequest<OrderResponse>({ url: `/orders/${orderId}/items/${itemId}/serve`, method: 'POST' }),
+  });
+  // APPFN-1: Platform Admin can switch the POS "served" function off per account.
+  const servedOn = useFeature('POS_SERVED');
 
   const can = useCallback((perm: string) => permissions.includes(perm), [permissions]);
 
@@ -256,20 +263,24 @@ export function useOrderActions(
     [can, moveM, orderId, writeOrder, invalidateFloor, refetch, t],
   );
 
-  const markServed = useCallback(async () => {
-    if (!canEdit) {
-      toast.error(t('notAllowed'), t('editDisabled'));
-      return;
-    }
-    try {
-      const order = await serveM.mutateAsync({ id: orderId });
-      writeOrder(order);
-      toast.success(t('served'));
-    } catch (err) {
-      toast.error(t('serveFailed'), (err as ApiError)?.message);
-      refetch();
-    }
-  }, [canEdit, serveM, orderId, writeOrder, refetch, t]);
+  /** Mark ONE item as served; the order turns SERVED after its last item. */
+  const serveItem = useCallback(
+    async (itemId: string) => {
+      if (!canEdit || !servedOn) {
+        toast.error(t('notAllowed'), t('editDisabled'));
+        return;
+      }
+      try {
+        const order = await serveItemM.mutateAsync(itemId);
+        writeOrder(order);
+        invalidateFloor();
+      } catch (err) {
+        toast.error(t('serveFailed'), (err as ApiError)?.message);
+        refetch();
+      }
+    },
+    [canEdit, servedOn, serveItemM, writeOrder, invalidateFloor, refetch, t],
+  );
 
   return {
     applyDiscount,
@@ -277,19 +288,23 @@ export function useOrderActions(
     cancelItem,
     cancelOrder,
     moveTable,
-    markServed,
+    serveItem,
     // gating
     canDiscount,
     canRequestDiscount,
     canCancel,
     canEdit,
+    /** Per-item served: needs ORDER_EDIT and the POS_SERVED function. */
+    canServe: canEdit && servedOn,
+    /** A manager must approve cancellations (the approval popup is the confirmation). */
+    cancelNeedsApproval: Boolean(settings?.requireApprovalForCancellation),
     allowDiscounts,
     allowCancellation,
     settingsLoaded: Boolean(settings),
     // busy
     discounting: discount.isPending || clearDiscount.isPending,
     moving: moveM.isPending,
-    serving: serveM.isPending,
+    servingItemId: serveItemM.isPending ? (serveItemM.variables ?? null) : null,
     cancelling: cancelItemM.isPending || cancelOrderM.isPending,
   };
 }

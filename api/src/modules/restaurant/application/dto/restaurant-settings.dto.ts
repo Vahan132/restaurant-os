@@ -133,4 +133,12 @@ export class UpdateRestaurantSettingsDto {
   @IsOptional()
   @IsBoolean()
   allowUnanchoredAdminLogin?: boolean;
+
+  @ApiPropertyOptional({
+    description:
+      'PRICE-1: show the fraction part of prices in every app (default false: whole amounts).',
+  })
+  @IsOptional()
+  @IsBoolean()
+  showPriceDecimals?: boolean;
 }

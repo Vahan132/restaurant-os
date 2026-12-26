@@ -22,15 +22,26 @@ export const FEATURE_CODES = [
   'CUSTOM_ROLES',
   'CONSUMER_APP',
   'AI_ASSISTANT',
+  'POS_SERVED',
 ] as const;
 
 export type FeatureCode = (typeof FEATURE_CODES)[number];
+
+/** Apps a function can belong to (APPFN-1). */
+export const FEATURE_APPS = ['POS', 'ADMIN', 'KDS', 'QR_MENU', 'STAFF_APP', 'GUEST_APP'] as const;
+export type FeatureApp = (typeof FEATURE_APPS)[number];
 
 export interface FeatureDefinition {
   code: FeatureCode;
   name: string;
   description: string;
-  group: 'Operations' | 'Guests' | 'Finance' | 'Back office';
+  group: 'Operations' | 'Guests' | 'Finance' | 'Back office' | 'App functions';
+  /**
+   * APPFN-1: set for a function of ONE app (a button or step inside it, not a
+   * whole module). Platform Admin lists these per app. They are not part of a
+   * plan: on unless a super admin switches them off for the account.
+   */
+  app?: FeatureApp;
 }
 
 export const FEATURE_CATALOG: readonly FeatureDefinition[] = [
@@ -119,7 +130,24 @@ export const FEATURE_CATALOG: readonly FeatureDefinition[] = [
     description: 'Create and edit staff roles (otherwise the default roles only).',
     group: 'Back office',
   },
+  {
+    code: 'POS_SERVED',
+    name: 'Mark items served',
+    description:
+      'Waiters mark each dish as served on the POS order screen. Off: the Served button is hidden and dishes stay as the kitchen left them.',
+    group: 'App functions',
+    app: 'POS',
+  },
 ];
+
+/** APPFN-1 — per-app functions: plan-independent, on by default. */
+export const APP_FUNCTION_CODES: readonly FeatureCode[] = FEATURE_CATALOG.filter(
+  (f) => f.app !== undefined,
+).map((f) => f.code);
+
+export function isAppFunction(code: string): boolean {
+  return (APP_FUNCTION_CODES as readonly string[]).includes(code);
+}
 
 /**
  * AI-2 — opt-in features: never on "by default". Only a plan that lists them or
@@ -179,6 +207,8 @@ export function resolveFeatures(
   return FEATURE_CODES.filter((code) => {
     const o = overrides[code];
     if (typeof o === 'boolean') return o;
+    // APPFN-1: a per-app function is not sold by plan — on unless forced off.
+    if (isAppFunction(code)) return true;
     if (typeOff.includes(code)) return false;
     // No subscription/plan → everything on (legacy and internal accounts),
     // except the opt-in features, which need a plan or an override.

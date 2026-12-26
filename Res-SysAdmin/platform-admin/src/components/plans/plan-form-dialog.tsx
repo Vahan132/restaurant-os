@@ -60,7 +60,11 @@ export function PlanFormDialog({
   // FEATURES-1: switchable features (enforced by the API + apps) come from the
   // server catalog; any other module codes on the plan are labels only.
   const catalog = useFeatureCatalog();
-  const switchable = useMemo(() => catalog.data?.features ?? [], [catalog.data]);
+  // APPFN-1: per-app functions are not sold by plan, so they are not offered here.
+  const switchable = useMemo(
+    () => (catalog.data?.features ?? []).filter((f) => !f.app),
+    [catalog.data],
+  );
   const moduleOptions = useMemo(() => {
     const enforced = new Set(switchable.map((f) => f.code));
     const set = new Set<string>([...DEFAULT_MODULES, ...modules]);

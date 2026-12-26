@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { useLocale } from '@/i18n';
 import { useRestaurantControllerProfile } from '@/api/generated/restaurant/restaurant';
 import { useAuthStore } from '@/stores/auth';
+import { useSettings } from '@/lib/useSettings';
 import { formatMoney, toMinor, fromMinor } from '@/lib/money';
 
 const DEFAULT_CURRENCY = 'AMD';
@@ -26,9 +27,16 @@ export function useMoney() {
   const currency = useCurrency();
   const locale = useLocale();
 
+  // PRICE-1: admin setting, off by default (whole amounts). Not in the
+  // generated model until the client is regenerated.
+  const { data: settings } = useSettings();
+  const showDecimals = Boolean(
+    (settings as { showPriceDecimals?: boolean } | undefined)?.showPriceDecimals,
+  );
+
   const format = useCallback(
-    (minor: number) => formatMoney(minor, currency, locale),
-    [currency, locale],
+    (minor: number) => formatMoney(minor, currency, locale, showDecimals),
+    [currency, locale, showDecimals],
   );
   const toMinorUnits = useCallback((major: number) => toMinor(major, currency), [currency]);
   const fromMinorUnits = useCallback((minor: number) => fromMinor(minor, currency), [currency]);

@@ -277,6 +277,12 @@ export class OrderItem {
     this.touch();
   }
 
+  /** Handed to the guest: SENT/PREPARING/READY -> SERVED. */
+  markServed(): void {
+    this.props.status = OrderItemStatus.SERVED;
+    this.touch();
+  }
+
   /** ROOMS-1: a room-time line never goes to the kitchen — it is served at once. */
   markServedWithoutKitchen(): void {
     this.props.status = OrderItemStatus.SERVED;

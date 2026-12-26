@@ -51,6 +51,12 @@ export interface BranchPaymentMethodsData {
   paymentCount: number;
   /** Closed orders at this branch in the window that carry at least one payment. */
   orderCount: number;
+  /** Cash taken in the window (the CASH row; 0 when there is none). */
+  cashAmount: number;
+  /** Expenses recorded at this branch in the window (paid out of the till). */
+  expensesAmount: number;
+  /** What should be left in the cash drawer: cashAmount - expensesAmount. */
+  cashLeftAmount: number;
 }
 export interface WaiterRow {
   waiterId: string;

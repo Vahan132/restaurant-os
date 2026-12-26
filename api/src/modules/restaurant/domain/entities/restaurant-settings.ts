@@ -30,6 +30,12 @@ export interface RestaurantSettingsProps {
   enableCustomerOrdering: boolean;
   /** 3A: when false (default), admin/manager email login must be device-anchored. */
   allowUnanchoredAdminLogin: boolean;
+  /**
+   * PRICE-1: show the fraction part of prices (1,500.00) in every app. Off by
+   * default — prices show as whole amounts (1,500). Display only: amounts are
+   * always stored in minor units.
+   */
+  showPriceDecimals: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -54,6 +60,7 @@ export interface UpdateRestaurantSettingsInput {
   enableQrMenu?: boolean;
   enableCustomerOrdering?: boolean;
   allowUnanchoredAdminLogin?: boolean;
+  showPriceDecimals?: boolean;
 }
 
 /** RestaurantSettings aggregate (1:1 with Restaurant). Rates are basis points. */
@@ -114,6 +121,8 @@ export class RestaurantSettings extends AggregateRoot<string> {
       this.props.enableCustomerOrdering = input.enableCustomerOrdering;
     if (input.allowUnanchoredAdminLogin !== undefined)
       this.props.allowUnanchoredAdminLogin = input.allowUnanchoredAdminLogin;
+    if (input.showPriceDecimals !== undefined)
+      this.props.showPriceDecimals = input.showPriceDecimals;
     // Keep stored state honest: customer ordering requires the public QR menu.
     if (this.props.enableCustomerOrdering && !this.props.enableQrMenu) {
       this.props.enableCustomerOrdering = false;

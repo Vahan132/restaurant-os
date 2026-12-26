@@ -342,6 +342,8 @@ model RestaurantSettings {
   // true, admin login is allowed from any device. The Owner is always exempt
   // (break-glass), regardless of this toggle.
   allowUnanchoredAdminLogin      Boolean @default(false)
+  // PRICE-1: show the fraction part of prices in every app. Display only.
+  showPriceDecimals              Boolean @default(false) @map("show_price_decimals")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

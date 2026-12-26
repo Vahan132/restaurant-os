@@ -36,6 +36,7 @@ export class PrismaRestaurantSettingsRepository implements RestaurantSettingsRep
         enableQrMenu: p.enableQrMenu,
         enableCustomerOrdering: p.enableCustomerOrdering,
         allowUnanchoredAdminLogin: p.allowUnanchoredAdminLogin,
+        showPriceDecimals: p.showPriceDecimals,
         updatedAt: p.updatedAt,
       },
     });
@@ -62,6 +63,7 @@ export class PrismaRestaurantSettingsRepository implements RestaurantSettingsRep
       enableQrMenu: r.enableQrMenu,
       enableCustomerOrdering: r.enableCustomerOrdering,
       allowUnanchoredAdminLogin: r.allowUnanchoredAdminLogin,
+      showPriceDecimals: r.showPriceDecimals,
       createdAt: r.createdAt,
       updatedAt: r.updatedAt,
     });

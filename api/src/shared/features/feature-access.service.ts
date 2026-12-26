@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import { EdgeConfigService } from '../edge/edge-config.service';
 import { PrismaService } from '../infrastructure/prisma/prisma.service';
 import {
+  APP_FUNCTION_CODES,
   BusinessType,
   CORE_FEATURES,
   DEFAULT_ON_FEATURES,
@@ -16,6 +17,25 @@ import {
 import { FeatureDisabled } from './feature-disabled.error';
 
 const TTL_MS = 30_000;
+
+/**
+ * APPFN-1 — Organization.enabledFeatures as stored (and synced to hubs): the
+ * enabled codes plus "-CODE" for every per-app function that is switched off.
+ * A hub whose synced list predates a function (neither form present) therefore
+ * keeps it ON, as before the function became switchable.
+ */
+function toStored(effective: readonly string[]): string[] {
+  const off = APP_FUNCTION_CODES.filter((c) => !effective.includes(c)).map((c) => `-${c}`);
+  return [...effective, ...off];
+}
+
+function fromStored(stored: readonly string[]): string[] {
+  const list = stored.filter((c) => !c.startsWith('-'));
+  for (const code of APP_FUNCTION_CODES) {
+    if (!list.includes(code) && !stored.includes(`-${code}`)) list.push(code);
+  }
+  return list;
+}
 
 export interface OrganizationFeatureState {
   /** Plan's enabledModules (null = no subscription/plan). */
@@ -70,7 +90,8 @@ export class FeatureAccessService {
       : 'RESTAURANT';
     let list: string[];
     if (this.edge.isEdge) {
-      list = parseCodeList(org?.enabledFeatures) ?? [...DEFAULT_ON_FEATURES];
+      const stored = parseCodeList(org?.enabledFeatures);
+      list = stored ? fromStored(stored) : [...DEFAULT_ON_FEATURES];
     } else {
       list = await this.recompute(organizationId);
     }
@@ -144,15 +165,14 @@ export class FeatureAccessService {
     const st = await this.state(organizationId);
     const effective = st?.effective ?? [...DEFAULT_ON_FEATURES];
     const stored = parseCodeList(org.enabledFeatures);
+    const next = toStored(effective);
     const same =
-      stored !== null &&
-      stored.length === effective.length &&
-      effective.every((c) => stored.includes(c));
+      stored !== null && stored.length === next.length && next.every((c) => stored.includes(c));
     if (!same) {
       try {
         await this.prisma.organization.update({
           where: { id: organizationId },
-          data: { enabledFeatures: effective as unknown as Prisma.InputJsonValue },
+          data: { enabledFeatures: next as unknown as Prisma.InputJsonValue },
         });
       } catch (e) {
         this.logger.warn(`could not persist enabledFeatures for ${organizationId}: ${String(e)}`);
