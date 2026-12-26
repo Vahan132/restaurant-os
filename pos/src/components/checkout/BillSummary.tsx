@@ -48,6 +48,12 @@ export function BillSummary({ order, canVoid, voiding, onVoid }: BillSummaryProp
                   {item.modifiers.map((m) => m.nameSnapshot).join(', ')}
                 </p>
               ) : null}
+              {item.note ? (
+                <p className="text-sm font-medium text-amber-800">
+                  <span aria-hidden>✎ </span>
+                  {item.note}
+                </p>
+              ) : null}
             </div>
             <span className="font-semibold text-gray-900">{format(item.lineTotalAmount)}</span>
           </div>

@@ -40,6 +40,7 @@ import { CancelOrderItemUseCase } from './application/commands/cancel-order-item
 import { CancelOrderUseCase } from './application/commands/cancel-order.usecase';
 import { MoveOrderToTableUseCase } from './application/commands/move-order-to-table.usecase';
 import { MarkOrderServedUseCase } from './application/commands/mark-order-served.usecase';
+import { MarkOrderItemServedUseCase } from './application/commands/mark-order-item-served.usecase';
 import { UpdateOrderNoteUseCase } from './application/commands/update-order-note.usecase';
 import { ListOrdersUseCase } from './application/queries/list-orders.usecase';
 import { GetOrderUseCase } from './application/queries/get-order.usecase';
@@ -156,6 +157,7 @@ import { ConsumerThrottlerGuard } from './presentation/http/consumer-throttler.g
     CancelOrderUseCase,
     MoveOrderToTableUseCase,
     MarkOrderServedUseCase,
+    MarkOrderItemServedUseCase,
     UpdateOrderNoteUseCase,
     ListOrdersUseCase,
     GetOrderUseCase,

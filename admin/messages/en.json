@@ -1367,7 +1367,8 @@
       "reservations": "Reservations",
       "kds": "Kitchen display",
       "tables": "Tables",
-      "customer": "Customer / QR menu"
+      "customer": "Customer / QR menu",
+      "prices": "Prices"
     },
     "toggle": {
       "allowDiscounts": "Allow discounts",
@@ -1389,7 +1390,9 @@
       "enableCustomerOrdering": "Customer ordering",
       "enableCustomerOrderingDesc": "Let customers place dine-in order requests from their phone (requires a table QR).",
       "orderingRequiresQr": "Enable the QR menu first.",
-      "orderingInactiveHint": "QR menu is off, so customer ordering is inactive."
+      "orderingInactiveHint": "QR menu is off, so customer ordering is inactive.",
+      "showPriceDecimals": "Show price decimals",
+      "showPriceDecimalsDesc": "Off: prices show as whole amounts (1,500). On: with decimals (1,500.00). Applies to admin, POS and the other apps."
     },
     "security": {
       "adminLoginTitle": "Admin login",

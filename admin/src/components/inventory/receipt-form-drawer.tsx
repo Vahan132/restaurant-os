@@ -26,7 +26,7 @@ import {
   unitOptions,
   type BaseUnit,
 } from '@/lib/inventory/units';
-import { formatMoney, toMinor } from '@/lib/money';
+import { toMinor, formatMoneyPrecise } from '@/lib/money';
 import { useRestaurant } from '@/lib/restaurant/use-restaurant';
 import { toast } from '@/stores/toast';
 
@@ -105,7 +105,7 @@ export function ReceiptFormDrawer({ onClose }: { onClose: () => void }) {
     if (baseQty <= 0) return null;
     const perBase = minor / baseQty;
     const abbr = BASE_UNIT_ABBR[item.baseUnit as BaseUnit] ?? item.baseUnit;
-    return t('rUnitCostPreview', { cost: formatMoney(perBase, currency), unit: abbr });
+    return t('rUnitCostPreview', { cost: formatMoneyPrecise(perBase, currency), unit: abbr });
   };
 
   const save = async () => {

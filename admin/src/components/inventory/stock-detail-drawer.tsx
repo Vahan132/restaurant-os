@@ -14,7 +14,7 @@ import {
 } from '@/components/inventory/shared';
 import { useItemLayers, useItemMovements } from '@/lib/inventory/use-inventory-data';
 import { BASE_UNIT_ABBR, formatNumber, type BaseUnit } from '@/lib/inventory/units';
-import { formatMoney } from '@/lib/money';
+import { formatMoney, formatMoneyPrecise } from '@/lib/money';
 import { useRestaurant } from '@/lib/restaurant/use-restaurant';
 
 const PAGE_SIZE = 20;
@@ -115,7 +115,7 @@ export function StockDetailDrawer({
                         {formatNumber(layer.baseQtyRemaining)} {abbr}
                       </td>
                       <td className="py-2 pr-3 text-gray-700">
-                        {formatMoney(Number(layer.unitCostMicro) / 1e6, currency)}
+                        {formatMoneyPrecise(Number(layer.unitCostMicro) / 1e6, currency)}
                       </td>
                       <td className="py-2">
                         <LayerStatusBadge status={layer.status} />

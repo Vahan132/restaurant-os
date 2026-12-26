@@ -48,6 +48,12 @@ export class BranchPaymentMethodsResponse {
   @ApiProperty() paymentCount!: number;
   @ApiProperty({ description: 'Closed orders in the day that carry at least one payment.' })
   orderCount!: number;
+  @ApiProperty({ description: 'Cash taken in the day (minor units).' })
+  cashAmount!: number;
+  @ApiProperty({ description: 'Expenses recorded at this branch in the day (minor units).' })
+  expensesAmount!: number;
+  @ApiProperty({ description: 'Left in the cash drawer: cash taken minus the day expenses.' })
+  cashLeftAmount!: number;
 }
 export class WaiterRowResponse {
   @ApiProperty() waiterId!: string;

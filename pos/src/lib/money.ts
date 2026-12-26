@@ -1,34 +1,32 @@
 /**
  * Money helpers — REUSED by P3–P5 (cart, discounts, payments, receipts).
  *
- * Amounts move around the system as integer MINOR units (e.g. luma for AMD,
- * cents for USD) to avoid floating-point drift. The number of decimals depends
- * on the currency: AMD is a 0-decimal currency, USD/EUR are 2-decimal, etc.
+ * Amounts move around the system as integer MINOR units, at the currency's ISO
+ * grain — the same rule the API, the admin and the fiscal module use (AMD, USD
+ * and EUR are 1/100; JPY has no minor unit). So 1,500 AMD is 150000 everywhere.
+ *
+ * How many decimals are SHOWN is a separate, per-restaurant choice (admin →
+ * Settings → "Show price decimals", off by default): off shows whole amounts
+ * (1,500), on shows the full grain (1,500.00).
  */
 
-/** Currencies that have no minor unit (amount in minor === amount in major). */
-const ZERO_DECIMAL_CURRENCIES = new Set([
-  'AMD', // Armenian dram — used without decimals in practice
-  'JPY',
-  'KRW',
-  'VND',
-  'CLP',
-  'ISK',
-  'UGX',
-  'XAF',
-  'XOF',
-  'PYG',
-  'RWF',
-]);
+const digitsCache = new Map<string, number>();
 
-const THREE_DECIMAL_CURRENCIES = new Set(['BHD', 'KWD', 'OMR', 'TND', 'JOD']);
-
-/** Number of minor-unit decimals for a currency (default 2). */
+/** Number of minor-unit decimals for a currency per ISO 4217 (default 2). */
 export function currencyDecimals(currency: string): number {
   const code = currency.toUpperCase();
-  if (ZERO_DECIMAL_CURRENCIES.has(code)) return 0;
-  if (THREE_DECIMAL_CURRENCIES.has(code)) return 3;
-  return 2;
+  const hit = digitsCache.get(code);
+  if (hit !== undefined) return hit;
+  let digits = 2;
+  try {
+    digits =
+      new Intl.NumberFormat('en', { style: 'currency', currency: code }).resolvedOptions()
+        .maximumFractionDigits ?? 2;
+  } catch {
+    // Unknown ISO code — keep the 2-decimal default.
+  }
+  digitsCache.set(code, digits);
+  return digits;
 }
 
 /** Convert a human-entered major amount (e.g. 12.50) into integer minor units. */
@@ -45,11 +43,16 @@ export function fromMinor(minor: number, currency: string): number {
 
 /**
  * Format an amount given in MINOR units as a localized currency string.
- * e.g. formatMoney(1250, 'AMD') -> "AMD 1,250"  (0 decimals)
- *      formatMoney(1250, 'USD') -> "$12.50"
+ * e.g. formatMoney(150000, 'AMD')             -> "AMD 1,500"
+ *      formatMoney(150000, 'AMD', 'en', true) -> "AMD 1,500.00"
  */
-export function formatMoney(minor: number, currency: string, locale = 'en'): string {
-  const decimals = currencyDecimals(currency);
+export function formatMoney(
+  minor: number,
+  currency: string,
+  locale = 'en',
+  showDecimals = false,
+): string {
+  const decimals = showDecimals ? currencyDecimals(currency) : 0;
   try {
     return new Intl.NumberFormat(locale, {
       style: 'currency',

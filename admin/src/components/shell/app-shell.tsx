@@ -9,6 +9,7 @@ import { BranchSync } from '@/components/shell/branch-sync';
 import { CommandPalette } from '@/components/shell/command-palette';
 import { EdgeBanner } from '@/components/shell/edge-banner';
 import { FeatureRouteGate } from '@/components/shell/feature-gate';
+import { PriceDisplayBoundary } from '@/components/shell/price-display';
 import { SectionNav } from '@/components/shell/section-nav';
 import { SectionTabs } from '@/components/shell/section-tabs';
 import { Topbar } from '@/components/shell/topbar';
@@ -36,7 +37,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <SectionNav />
           </Suspense>
           <div className="min-w-0 flex-1">
-            <FeatureRouteGate>{children}</FeatureRouteGate>
+            <PriceDisplayBoundary>
+              <FeatureRouteGate>{children}</FeatureRouteGate>
+            </PriceDisplayBoundary>
           </div>
         </div>
       </main>

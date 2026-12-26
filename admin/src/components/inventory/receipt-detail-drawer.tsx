@@ -7,7 +7,7 @@ import { formatDate } from '@/components/inventory/shared';
 import { itemDisplayName } from '@/lib/inventory/display-name';
 import { useItemsForSelect, useReceipt, useSuppliersList } from '@/lib/inventory/use-inventory-data';
 import { formatNumber } from '@/lib/inventory/units';
-import { formatMoney } from '@/lib/money';
+import { formatMoney, formatMoneyPrecise } from '@/lib/money';
 import { useRestaurant } from '@/lib/restaurant/use-restaurant';
 
 export function ReceiptDetailDrawer({
@@ -85,7 +85,7 @@ export function ReceiptDetailDrawer({
                         {formatMoney(line.lineTotalCost_amount, currency)}
                       </td>
                       <td className="py-2 pr-3 text-gray-600">
-                        {line.baseQty > 0 ? formatMoney(line.lineTotalCost_amount / line.baseQty, currency) : '—'}
+                        {line.baseQty > 0 ? formatMoneyPrecise(line.lineTotalCost_amount / line.baseQty, currency) : '—'}
                       </td>
                       <td className="py-2 text-gray-600">{formatDate(line.expiryDate)}</td>
                     </tr>

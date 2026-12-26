@@ -20,6 +20,12 @@ export interface ShiftReport {
   totalAmount: number;
   paymentCount: number;
   orderCount: number;
+  /** Cash taken in the day. Optional: an older hub may not send the till figures. */
+  cashAmount?: number;
+  /** Expenses recorded at this branch in the day (paid out of the till). */
+  expensesAmount?: number;
+  /** What should be left in the cash drawer: cash taken − expenses. */
+  cashLeftAmount?: number;
 }
 
 /**

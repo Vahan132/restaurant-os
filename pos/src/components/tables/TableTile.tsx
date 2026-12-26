@@ -5,7 +5,8 @@ import type { OrderResponse, TableResponse } from '@/api/generated/model';
 import { STATUS_TILE } from './statusColors';
 import { useMoney } from '@/lib/useMoney';
 import { orderItemCount } from '@/lib/orders';
-import { elapsedLabel, isRoom, liveHours, roomRate, type RoomTimer } from '@/lib/useRoomTimers';
+import { isRoom, liveHours, roomRate, type RoomTimer } from '@/lib/useRoomTimers';
+import { LiveElapsed } from '@/components/rooms/LiveElapsed';
 import { useVenueKey } from '@/lib/useFeatures';
 
 interface TableTileProps {
@@ -54,7 +55,7 @@ export function TableTile({ table, order, busy, timer, now, onSelect }: TableTil
           data-testid="room-tile-timer"
           className="rounded-lg bg-amber-500 px-2 py-0.5 text-sm font-bold tabular-nums text-white"
         >
-          ⏱ {elapsedLabel(timer.startedAt, now ?? Date.now())} ·{' '}
+          ⏱ <LiveElapsed startedAt={timer.startedAt} /> ·{' '}
           {format(liveHours(timer.startedAt, timer.graceMinutes, now ?? Date.now()) * timer.hourlyRateAmount)}
         </span>
       ) : null}

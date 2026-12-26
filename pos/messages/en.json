@@ -9,7 +9,8 @@
     "confirm": "Confirm",
     "back": "Back",
     "switchUser": "Change account",
-    "shiftReport": "Shift report"
+    "shiftReport": "Shift report",
+    "close": "Close"
   },
   "connection": {
     "offline": "Connection lost — trying to reconnect…",
@@ -260,7 +261,12 @@
     "orderCancelled": "Order cancelled",
     "reasonLabel": "Reason",
     "reasonPlaceholder": "Why is this being cancelled?",
-    "checkout": "Checkout / Pay"
+    "checkout": "Checkout / Pay",
+    "currentDiscount": "Current discount",
+    "noDiscount": "None",
+    "serveItem": "Served",
+    "keepItem": "Keep item",
+    "cancelItemReason": "Cancelled at the POS"
   },
   "approval": {
     "title": "Manager approval required",
@@ -428,7 +434,15 @@
     "loadError": "Couldn't load the shift report.",
     "refresh": "Refresh",
     "noPermission": "You don't have permission to view the shift report.",
-    "basisNote": "Counts every active payment on bills closed today."
+    "basisNote": "Counts every active payment on bills closed today.",
+    "print": "Print",
+    "cashDrawer": "Cash drawer",
+    "cashTaken": "Cash taken",
+    "expenses": "Expenses today",
+    "cashLeft": "Left in the cash drawer",
+    "printedAt": "Printed: {time}",
+    "printedBy": "By: {name}",
+    "signature": "Signature"
   },
   "hdm": {
     "button": "HDM",

@@ -7,7 +7,22 @@ export interface FeatureDefinition {
   name: string;
   description: string;
   group: string;
+  /**
+   * APPFN-1: set when this is a function of ONE app (a button or step inside
+   * it). Not sold by plan — on unless switched off for the account.
+   */
+  app?: string;
 }
+
+/** APPFN-1 — apps a function can belong to, in display order. */
+export const FEATURE_APP_LABELS: Record<string, string> = {
+  POS: "POS",
+  ADMIN: "Admin",
+  KDS: "Kitchen display",
+  QR_MENU: "QR menu",
+  STAFF_APP: "Staff app",
+  GUEST_APP: "Guest app",
+};
 
 export interface FeatureCatalog {
   features: FeatureDefinition[];

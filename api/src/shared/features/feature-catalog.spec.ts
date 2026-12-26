@@ -39,3 +39,11 @@ describe('business type defaults (BIZTYPE-1)', () => {
     expect(resolveFeatures(['KDS'], { ROOMS: true }, 'RESTAURANT')).toContain('ROOMS');
   });
 });
+
+describe('per-app functions (APPFN-1)', () => {
+  it('are on whatever the plan lists, until a super admin switches them off', () => {
+    expect(resolveFeatures(['KDS'], {})).toContain('POS_SERVED');
+    expect(resolveFeatures(null, {})).toContain('POS_SERVED');
+    expect(resolveFeatures(['KDS'], { POS_SERVED: false })).not.toContain('POS_SERVED');
+  });
+});

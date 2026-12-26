@@ -11,7 +11,7 @@ import {
   largestAlternate,
   type BaseUnit,
 } from '@/lib/inventory/units';
-import { formatMoney } from '@/lib/money';
+import { formatMoney, formatMoneyPrecise } from '@/lib/money';
 
 export interface CalcInput {
   itemId: string;
@@ -161,7 +161,7 @@ export function ProcessCalculationPanel({
                     <td className="py-1 text-right">{qtyLabel(i.qty, it)}</td>
                     <td className="py-1 text-right text-gray-500">
                       {i.unitCost > 0 ? (
-                        `${formatMoney(i.unitCost * pu.factor, currency)} / ${pu.label}`
+                        `${formatMoneyPrecise(i.unitCost * pu.factor, currency)} / ${pu.label}`
                       ) : (
                         <span className="text-amber-600">{t('calcNoCost')}</span>
                       )}
@@ -214,7 +214,7 @@ export function ProcessCalculationPanel({
                 <div className="mt-1 text-gray-700">
                   {t('calcCostPer', { unit: pu.label })}:{' '}
                   <span className="font-medium">
-                    {formatMoney(o.costPerBase * pu.factor, currency)}
+                    {formatMoneyPrecise(o.costPerBase * pu.factor, currency)}
                   </span>
                   <span className="text-gray-400">
                     {' '}

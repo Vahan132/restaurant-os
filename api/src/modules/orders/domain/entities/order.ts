@@ -384,11 +384,16 @@ export class Order extends AggregateRoot<string> {
   }
 
   addItem(item: OrderItem, serviceFeeRateBps: number): void {
+    // SERVED is allowed too: with per-item serving a table is SERVED as soon as
+    // its last dish is handed over, and the guests may still order more.
     if (
       this.props.status !== OrderStatus.DRAFT &&
-      this.props.status !== OrderStatus.SENT_TO_KITCHEN
+      this.props.status !== OrderStatus.SENT_TO_KITCHEN &&
+      this.props.status !== OrderStatus.SERVED
     ) {
-      throw new OrderNotMutableError('Items can only be added while DRAFT or SENT_TO_KITCHEN.');
+      throw new OrderNotMutableError(
+        'Items can only be added while DRAFT, SENT_TO_KITCHEN or SERVED.',
+      );
     }
     this.props.items.push(item);
     this.recomputeTotals(serviceFeeRateBps);
@@ -452,6 +457,9 @@ export class Order extends AggregateRoot<string> {
     }
     if (this.props.status === OrderStatus.DRAFT) {
       this.transitionTo(OrderStatus.SENT_TO_KITCHEN);
+    } else if (this.props.status === OrderStatus.SERVED) {
+      // A new round on an already-served table: back to the kitchen phase.
+      this.props.status = OrderStatus.SENT_TO_KITCHEN;
     }
     this.touch();
     this.addDomainEvent(
@@ -461,8 +469,52 @@ export class Order extends AggregateRoot<string> {
 
   markServed(): void {
     this.transitionTo(OrderStatus.SERVED);
+    // Everything that went to the kitchen is now on the table.
+    for (const item of this.props.items) {
+      if (item.isActiveOnStation()) item.markServed();
+    }
     this.touch();
     this.addDomainEvent(new OrderServedEvent(this.id, this.props.restaurantId));
+  }
+
+  /**
+   * Serve ONE item (SENT/PREPARING/READY -> SERVED). When it was the last one
+   * still to serve — nothing unsent, nothing left at a station — the order
+   * itself becomes SERVED.
+   */
+  markItemServed(itemId: string): void {
+    this.assertNotTerminal();
+    const item = this.findItem(itemId);
+    if (!item) {
+      throw new OrderItemNotFoundError();
+    }
+    if (!item.isActiveOnStation()) {
+      throw new InvalidOrderItemTransitionError(item.status, OrderItemStatus.SERVED);
+    }
+    item.markServed();
+    const pending = this.props.items.some((i) => i.isNew() || i.isActiveOnStation());
+    const inKitchenPhase =
+      this.props.status === OrderStatus.SENT_TO_KITCHEN ||
+      this.props.status === OrderStatus.PREPARING ||
+      this.props.status === OrderStatus.READY;
+    if (!pending && inKitchenPhase) {
+      this.props.status = OrderStatus.SERVED;
+      this.addDomainEvent(new OrderServedEvent(this.id, this.props.restaurantId));
+    } else {
+      this.recomputeKitchenStatus();
+    }
+    this.addDomainEvent(
+      new OrderItemStatusChangedEvent(
+        this.id,
+        this.props.restaurantId,
+        this.props.branchId,
+        item.id,
+        item.preparationStation,
+        item.status,
+        this.props.status,
+      ),
+    );
+    this.touch();
   }
 
   applyDiscount(
@@ -663,7 +715,11 @@ export class Order extends AggregateRoot<string> {
    * stores the gateway reference. Requires a fresh, unpaid, non-terminal order;
    * on success paymentStatus becomes PAID (via recomputePaymentStatus).
    */
-  settlePrepaymentCard(input: { paymentId: string; amount: number; paymentReference: string }): Payment {
+  settlePrepaymentCard(input: {
+    paymentId: string;
+    amount: number;
+    paymentReference: string;
+  }): Payment {
     this.assertNotTerminal();
     if (this.props.paymentStatus === PaymentStatus.PAID) {
       throw new OrderAlreadyPaidError();

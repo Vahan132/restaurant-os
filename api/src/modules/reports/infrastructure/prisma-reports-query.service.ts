@@ -16,6 +16,12 @@ import {
   WaiterRow,
 } from '../application/ports/reports-query.port';
 
+/** Payment totals by method, before the cash-drawer figures are added. */
+type PaymentBreakdown = Pick<
+  BranchPaymentMethodsData,
+  'rows' | 'totalAmount' | 'paymentCount' | 'orderCount'
+>;
+
 /** BR-REPORTS-1: optional branch filter for order-based queries. */
 const inBranches = (branchIds?: string[]) => (branchIds ? { branchId: { in: branchIds } } : {});
 
@@ -210,11 +216,25 @@ export class PrismaReportsQueryService implements ReportsQuery {
       where: { restaurantId, branchId, status: 'CLOSED', closedAt: { gte: from, lt: to } },
       select: { id: true },
     });
-    return this.paymentBreakdown(closed.map((o) => o.id));
+    const [breakdown, expenses] = await Promise.all([
+      this.paymentBreakdown(closed.map((o) => o.id)),
+      this.prisma.expense.aggregate({
+        where: { restaurantId, branchId, deletedAt: null, occurredAt: { gte: from, lt: to } },
+        _sum: { amount: true },
+      }),
+    ]);
+    const cashAmount = breakdown.rows.find((r) => r.method === 'CASH')?.amount ?? 0;
+    const expensesAmount = expenses._sum.amount ?? 0;
+    return {
+      ...breakdown,
+      cashAmount,
+      expensesAmount,
+      cashLeftAmount: cashAmount - expensesAmount,
+    };
   }
 
   /** Sum ACTIVE payments on the given orders, grouped by method. */
-  private async paymentBreakdown(orderIds: string[]): Promise<BranchPaymentMethodsData> {
+  private async paymentBreakdown(orderIds: string[]): Promise<PaymentBreakdown> {
     if (orderIds.length === 0) {
       return { rows: [], totalAmount: 0, paymentCount: 0, orderCount: 0 };
     }

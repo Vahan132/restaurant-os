@@ -8,6 +8,7 @@ import {
   useOrganizationFeatures,
   useSetOrganizationFeatures,
   BUSINESS_TYPE_LABELS,
+  FEATURE_APP_LABELS,
   type BusinessType,
   type FeatureDefinition,
   type OrganizationFeatureRow,
@@ -18,6 +19,12 @@ type Choice = "plan" | "on" | "off";
 
 const CHOICES: { value: Choice; label: string }[] = [
   { value: "plan", label: "Plan" },
+  { value: "on", label: "On" },
+  { value: "off", label: "Off" },
+];
+
+/** APPFN-1: a per-app function is not sold by plan — just on or off. */
+const APP_CHOICES: { value: Choice; label: string }[] = [
   { value: "on", label: "On" },
   { value: "off", label: "Off" },
 ];
@@ -42,9 +49,23 @@ export function FeaturesPanel({ orgId }: { orgId: string }) {
   const groups = useMemo(() => {
     const byGroup = new Map<string, FeatureDefinition[]>();
     for (const f of catalog.data?.features ?? []) {
+      if (f.app) continue; // listed per app below
       byGroup.set(f.group, [...(byGroup.get(f.group) ?? []), f]);
     }
     return [...byGroup.entries()];
+  }, [catalog.data]);
+
+  /** APPFN-1 — functions of one app, grouped by app in the label order. */
+  const appGroups = useMemo(() => {
+    const byApp = new Map<string, FeatureDefinition[]>();
+    for (const f of catalog.data?.features ?? []) {
+      if (!f.app) continue;
+      byApp.set(f.app, [...(byApp.get(f.app) ?? []), f]);
+    }
+    const order = Object.keys(FEATURE_APP_LABELS);
+    return [...byApp.entries()].sort(
+      (a, b) => (order.indexOf(a[0]) + 1 || 99) - (order.indexOf(b[0]) + 1 || 99),
+    );
   }, [catalog.data]);
 
   const rows = useMemo(
@@ -131,56 +152,123 @@ export function FeaturesPanel({ orgId }: { orgId: string }) {
                   {defs.map((f) => {
                     const row = rows.get(f.code);
                     if (!row) return null;
-                    const current = choiceOf(row);
                     return (
-                      <li key={f.code} className="flex flex-wrap items-center gap-3 px-3 py-2.5">
-                        <span
-                          className={`h-2.5 w-2.5 shrink-0 rounded-full ${row.enabled ? "bg-green-500" : "bg-gray-300"}`}
-                          title={row.enabled ? "On for this account" : "Off for this account"}
-                        />
-                        <div className="min-w-0 flex-1">
-                          <p className="text-sm font-medium text-gray-900">
-                            {f.name}
-                            <span className="ml-2 text-xs font-normal text-gray-400">{f.code}</span>
-                          </p>
-                          <p className="text-xs text-gray-500">
-                            {f.description}{" "}
-                            <span className="text-gray-400">
-                              · plan: {row.inPlan ? "included" : "not included"}
-                              {row.inPlan && row.typeDefault === false ? " · off for this business type" : ""}
-                            </span>
-                          </p>
-                        </div>
-                        <div className="inline-flex overflow-hidden rounded-md border border-gray-300">
-                          {CHOICES.map((c) => (
-                            <button
-                              key={c.value}
-                              type="button"
-                              disabled={save.isPending}
-                              onClick={() => current !== c.value && void setChoice(f.code, c.value)}
-                              className={`px-3 py-1 text-xs font-medium transition-colors ${
-                                current === c.value
-                                  ? c.value === "off"
-                                    ? "bg-red-600 text-white"
-                                    : c.value === "on"
-                                      ? "bg-green-600 text-white"
-                                      : "bg-gray-800 text-white"
-                                  : "bg-white text-gray-700 hover:bg-gray-50"
-                              }`}
-                            >
-                              {c.label}
-                            </button>
-                          ))}
-                        </div>
-                      </li>
+                      <FeatureRow
+                        key={f.code}
+                        def={f}
+                        row={row}
+                        choices={CHOICES}
+                        current={choiceOf(row)}
+                        disabled={save.isPending}
+                        note={`plan: ${row.inPlan ? "included" : "not included"}${
+                          row.inPlan && row.typeDefault === false ? " · off for this business type" : ""
+                        }`}
+                        onChoose={(c) => void setChoice(f.code, c)}
+                      />
                     );
                   })}
                 </ul>
               </div>
             ))}
+
+            {appGroups.length > 0 ? (
+              <div className="border-t border-gray-200 pt-4">
+                <h3 className="text-sm font-semibold text-gray-900">Functions by app</h3>
+                <p className="mb-3 mt-1 text-xs text-gray-500">
+                  Single functions inside an app. They are not part of a plan: each is on until you
+                  switch it off for this account.
+                </p>
+                <div className="space-y-4">
+                  {appGroups.map(([app, defs]) => (
+                    <div key={app} data-testid={`app-functions-${app}`}>
+                      <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                        {FEATURE_APP_LABELS[app] ?? app}
+                      </h4>
+                      <ul className="divide-y divide-gray-100 rounded-md border border-gray-200">
+                        {defs.map((f) => {
+                          const row = rows.get(f.code);
+                          if (!row) return null;
+                          return (
+                            <FeatureRow
+                              key={f.code}
+                              def={f}
+                              row={row}
+                              choices={APP_CHOICES}
+                              current={row.enabled ? "on" : "off"}
+                              disabled={save.isPending}
+                              // "On" is the default, so it clears the override.
+                              onChoose={(c) => void setChoice(f.code, c === "off" ? "off" : "plan")}
+                            />
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </>
         )}
       </CardBody>
     </Card>
+  );
+}
+
+function FeatureRow({
+  def: f,
+  row,
+  choices,
+  current,
+  disabled,
+  note,
+  onChoose,
+}: {
+  def: FeatureDefinition;
+  row: OrganizationFeatureRow;
+  choices: { value: Choice; label: string }[];
+  current: Choice;
+  disabled: boolean;
+  /** Muted text after the description (plan / business-type hints). */
+  note?: string;
+  onChoose: (choice: Choice) => void;
+}) {
+  return (
+    <li className="flex flex-wrap items-center gap-3 px-3 py-2.5">
+      <span
+        className={`h-2.5 w-2.5 shrink-0 rounded-full ${row.enabled ? "bg-green-500" : "bg-gray-300"}`}
+        title={row.enabled ? "On for this account" : "Off for this account"}
+      />
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-medium text-gray-900">
+          {f.name}
+          <span className="ml-2 text-xs font-normal text-gray-400">{f.code}</span>
+        </p>
+        <p className="text-xs text-gray-500">
+          {f.description}
+          {note ? <span className="text-gray-400"> · {note}</span> : null}
+        </p>
+      </div>
+      <div className="inline-flex overflow-hidden rounded-md border border-gray-300">
+        {choices.map((c) => (
+          <button
+            key={c.value}
+            type="button"
+            disabled={disabled}
+            onClick={() => current !== c.value && onChoose(c.value)}
+            className={`px-3 py-1 text-xs font-medium transition-colors ${
+              current === c.value
+                ? c.value === "off"
+                  ? "bg-red-600 text-white"
+                  : c.value === "on"
+                    ? "bg-green-600 text-white"
+                    : "bg-gray-800 text-white"
+                : "bg-white text-gray-700 hover:bg-gray-50"
+            }`}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+    </li>
   );
 }

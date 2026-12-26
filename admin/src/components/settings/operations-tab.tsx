@@ -34,9 +34,11 @@ type ToggleKey =
   | 'enableKds'
   | 'allowManualTableStatus'
   | 'enableQrMenu'
-  | 'enableCustomerOrdering';
+  | 'enableCustomerOrdering'
+  | 'showPriceDecimals';
 
 const TOGGLE_GROUPS: { group: string; keys: ToggleKey[] }[] = [
+  { group: 'prices', keys: ['showPriceDecimals'] },
   { group: 'discounts', keys: ['allowDiscounts', 'requireApprovalForDiscount'] },
   { group: 'cancellations', keys: ['allowOrderCancellation', 'requireApprovalForCancellation'] },
   { group: 'reservations', keys: ['enableReservations'] },
@@ -73,6 +75,7 @@ export function OperationsTab() {
     allowManualTableStatus: false,
     enableQrMenu: false,
     enableCustomerOrdering: false,
+    showPriceDecimals: false,
   });
   const [feeError, setFeeError] = useState<string>();
 
@@ -95,6 +98,10 @@ export function OperationsTab() {
       allowManualTableStatus: settings.allowManualTableStatus,
       enableQrMenu: settings.enableQrMenu,
       enableCustomerOrdering: settings.enableCustomerOrdering,
+      // PRICE-1: not in the generated model until the client is regenerated.
+      showPriceDecimals: Boolean(
+        (settings as { showPriceDecimals?: boolean }).showPriceDecimals,
+      ),
     });
   }, [settings]);
 

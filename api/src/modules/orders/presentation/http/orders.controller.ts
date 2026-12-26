@@ -35,6 +35,7 @@ import { CancelOrderItemUseCase } from '../../application/commands/cancel-order-
 import { CreateOrderUseCase } from '../../application/commands/create-order.usecase';
 import { EditOrderItemUseCase } from '../../application/commands/edit-order-item.usecase';
 import { MarkOrderServedUseCase } from '../../application/commands/mark-order-served.usecase';
+import { MarkOrderItemServedUseCase } from '../../application/commands/mark-order-item-served.usecase';
 import { MoveOrderToTableUseCase } from '../../application/commands/move-order-to-table.usecase';
 import { RemoveDiscountUseCase } from '../../application/commands/remove-discount.usecase';
 import { RemoveOrderItemUseCase } from '../../application/commands/remove-order-item.usecase';
@@ -95,6 +96,7 @@ export class OrdersController {
     private readonly cancelOrder: CancelOrderUseCase,
     private readonly moveTable: MoveOrderToTableUseCase,
     private readonly markServed: MarkOrderServedUseCase,
+    private readonly markItemServed: MarkOrderItemServedUseCase,
     private readonly updateNote: UpdateOrderNoteUseCase,
     private readonly recordPayment: RecordPaymentUseCase,
     private readonly voidPayment: VoidPaymentUseCase,
@@ -413,6 +415,30 @@ export class OrdersController {
       branchId,
       orderId: id,
       tableId: dto.tableId,
+    });
+    return OrderResponse.from(order);
+  }
+
+  @Post(':id/items/:itemId/serve')
+  @RequirePermissions(P.ORDER_EDIT)
+  @OwnOrderOrEditOthers()
+  @HttpCode(200)
+  @ApiForbiddenResponse({ description: 'Missing ORDER_EDIT permission.' })
+  @ApiOperation({
+    summary: 'Mark ONE item as SERVED; the order turns SERVED when nothing is left to serve.',
+  })
+  @ApiOkResponse({ type: OrderResponse })
+  async serveItem(
+    @CurrentTenant() tenant: TenantContext,
+    @ActiveBranchId() branchId: string,
+    @Param('id') id: string,
+    @Param('itemId') itemId: string,
+  ): Promise<OrderResponse> {
+    const order = await this.markItemServed.execute({
+      restaurantId: tenant.restaurantId,
+      branchId,
+      orderId: id,
+      itemId,
     });
     return OrderResponse.from(order);
   }
