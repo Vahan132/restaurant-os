@@ -60,7 +60,7 @@ export class RestaurantSettingsResponse {
   showPriceDecimals!: boolean;
   @ApiProperty({ description: 'PRINT-1: direct receipt printing from the POS browser.' })
   receiptPrinterEnabled!: boolean;
-  @ApiProperty({ enum: ['USB', 'SERIAL'] }) receiptPrinterConnection!: string;
+  @ApiProperty({ enum: ['USB', 'SERIAL', 'AGENT'] }) receiptPrinterConnection!: string;
   @ApiProperty({ enum: [58, 80] }) receiptPrinterPaperWidthMm!: number;
   @ApiProperty() receiptPrinterBaudRate!: number;
   @ApiProperty() receiptPrinterAutoPrint!: boolean;

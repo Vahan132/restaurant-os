@@ -1,8 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from '@/lib/toast';
+import {
+  AGENT_INSTALL_COMMAND,
+  agentChoose,
+  agentStatus,
+  type AgentMode,
+  type AgentStatus,
+} from '@/lib/printer/agent';
 import { useReceiptPrinter } from '@/lib/printer/useReceiptPrinter';
 
 /**
@@ -128,12 +135,19 @@ function ReceiptPrinterDialog({ onClose }: { onClose: () => void }) {
 
         <p className="mb-3 text-sm text-gray-500">
           {t('summary', {
-            connection: config.connection === 'USB' ? 'USB' : t('serial'),
+            connection:
+              config.connection === 'USB'
+                ? 'USB'
+                : config.connection === 'AGENT'
+                  ? t('agent')
+                  : t('serial'),
             mm: config.paperWidthMm,
           })}
         </p>
 
-        {unsupported === 'insecure' ? (
+        {config.connection === 'AGENT' ? (
+          <AgentSection busy={busy} onTest={() => void onTest()} />
+        ) : unsupported === 'insecure' ? (
           <div className="space-y-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
             <p className="font-semibold">{t('insecureTitle')}</p>
             <p>{t('insecureBody')}</p>
@@ -201,6 +215,133 @@ function ReceiptPrinterDialog({ onClose }: { onClose: () => void }) {
             </p>
           </>
         )}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * PRINT-2 — the Windows print agent on this till: is it running, which Windows
+ * printer does it use, and in which mode. The choice is stored by the agent, so
+ * it holds for every address this till opens the POS from (cloud or hub).
+ */
+function AgentSection({ busy, onTest }: { busy: boolean; onTest: () => void }) {
+  const t = useTranslations('printer');
+  const { refresh } = useReceiptPrinter();
+  const [status, setStatus] = useState<AgentStatus | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setStatus(await agentStatus());
+    await refresh();
+    setLoading(false);
+  }, [refresh]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  async function choose(choice: { name?: string; mode?: AgentMode }) {
+    if (saving) return;
+    setSaving(true);
+    try {
+      setStatus(await agentChoose(choice));
+      await refresh();
+    } catch (err) {
+      toast.error(t('failed'), (err as { message?: string })?.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const btn =
+    'min-h-tap w-full select-none rounded-xl border border-gray-300 bg-white px-4 text-base font-semibold text-gray-800 active:scale-95 disabled:opacity-50';
+  const select =
+    'h-12 w-full rounded-xl border border-gray-300 bg-white px-3 text-base text-gray-900 outline-none focus:border-gray-900 disabled:opacity-50';
+
+  if (loading) {
+    return <p className="rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-600">{t('working')}</p>;
+  }
+
+  if (!status) {
+    return (
+      <div className="space-y-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        <p className="font-semibold" data-testid="agent-missing">
+          {t('agentMissing')}
+        </p>
+        <p>{t('agentInstall')}</p>
+        <code className="block break-all rounded bg-white px-2 py-1 text-xs">
+          {AGENT_INSTALL_COMMAND}
+        </code>
+        <p>{t('fallbackNote')}</p>
+        <button type="button" className={btn} onClick={() => void load()}>
+          {t('agentRetry')}
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-3">
+      <p
+        data-testid="printer-status"
+        className={`rounded-lg px-3 py-2 text-sm font-semibold ${
+          status.printer ? 'bg-green-50 text-green-800' : 'bg-amber-50 text-amber-900'
+        }`}
+      >
+        {status.printer ? t('statusConnected', { name: status.printer }) : t('agentNoPrinters')}
+        <span className="ml-2 font-normal opacity-70">
+          {t('agentVersion', { version: status.version })}
+        </span>
+      </p>
+
+      <label className="block text-sm font-medium text-gray-700">
+        {t('agentPrinter')}
+        <select
+          data-testid="agent-printer"
+          className={`${select} mt-1`}
+          value={status.printer}
+          disabled={saving || status.printers.length === 0}
+          onChange={(e) => void choose({ name: e.target.value })}
+        >
+          {status.printers.map((p) => (
+            <option key={p.name} value={p.name}>
+              {p.name}
+              {p.isDefault ? ` (${t('agentDefault')})` : ''}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label className="block text-sm font-medium text-gray-700">
+        {t('agentMode')}
+        <select
+          data-testid="agent-mode"
+          className={`${select} mt-1`}
+          value={status.mode}
+          disabled={saving}
+          onChange={(e) => void choose({ mode: e.target.value === 'driver' ? 'driver' : 'raw' })}
+        >
+          <option value="raw">{t('agentModeRaw')}</option>
+          <option value="driver">{t('agentModeDriver')}</option>
+        </select>
+      </label>
+      <p className="text-xs text-gray-400">{t('agentModeHint')}</p>
+
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          className={btn}
+          disabled={busy || saving || !status.printer}
+          onClick={onTest}
+        >
+          {busy ? t('working') : t('test')}
+        </button>
+        <button type="button" className={btn} disabled={saving} onClick={() => void load()}>
+          {t('agentRetry')}
+        </button>
       </div>
     </div>
   );

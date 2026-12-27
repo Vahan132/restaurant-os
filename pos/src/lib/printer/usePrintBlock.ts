@@ -43,8 +43,16 @@ export function usePrintBlock<T extends HTMLElement = HTMLDivElement>() {
         if (manual && printer.config.enabled && !printer.unsupported && !printer.link) {
           try {
             const picked = await printer.connect();
-            if (picked) toast.success(t('connected'), picked.label);
-            else toast.warning(t('notChosen'), t('fallbackNote'));
+            if (picked) {
+              if (printer.config.connection !== 'AGENT') {
+                toast.success(t('connected'), picked.label);
+              }
+            } else {
+              toast.warning(
+                t(printer.config.connection === 'AGENT' ? 'agentMissing' : 'notChosen'),
+                t('fallbackNote'),
+              );
+            }
           } catch (err) {
             toast.error(t('failed'), describe(err));
           }

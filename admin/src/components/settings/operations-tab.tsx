@@ -8,13 +8,17 @@ import {
   useRestaurantControllerSettings,
 } from '@/api/generated/restaurant/restaurant';
 import { useMediaControllerPresignLogo } from '@/api/generated/media/media';
-import type { RestaurantSettingsResponse, UpdateRestaurantSettingsDto } from '@/api/generated/model';
+import type {
+  RestaurantSettingsResponse,
+  UpdateRestaurantSettingsDto,
+} from '@/api/generated/model';
 import {
   OpeningHoursEditor,
   defaultOpeningHours,
   parseOpeningHours,
   type OpeningHour,
 } from '@/components/settings/opening-hours-editor';
+import { PrintAgentSetup } from '@/components/settings/print-agent-setup';
 import { ReceiptPrinterPairing } from '@/components/settings/receipt-printer-pairing';
 import { Button } from '@/components/ui/button';
 import { Field, inputClass } from '@/components/ui/form';
@@ -23,7 +27,11 @@ import { Toggle } from '@/components/ui/toggle';
 import { getErrorMessage } from '@/lib/api-error';
 import { usePermission } from '@/lib/auth/use-permission';
 import { PERMISSIONS } from '@/lib/permissions';
-import { bpsToPercent, percentToBps, useSettingsInvalidation } from '@/lib/settings/use-settings-data';
+import {
+  bpsToPercent,
+  percentToBps,
+  useSettingsInvalidation,
+} from '@/lib/settings/use-settings-data';
 import { toast } from '@/stores/toast';
 
 type ToggleKey =
@@ -44,7 +52,7 @@ type ToggleKey =
  */
 interface PrinterConfig {
   receiptPrinterEnabled: boolean;
-  receiptPrinterConnection: 'USB' | 'SERIAL';
+  receiptPrinterConnection: 'USB' | 'SERIAL' | 'AGENT';
   receiptPrinterPaperWidthMm: number;
   receiptPrinterBaudRate: number;
   receiptPrinterAutoPrint: boolean;
@@ -128,19 +136,22 @@ export function OperationsTab() {
       enableQrMenu: settings.enableQrMenu,
       enableCustomerOrdering: settings.enableCustomerOrdering,
       // PRICE-1: not in the generated model until the client is regenerated.
-      showPriceDecimals: Boolean(
-        (settings as { showPriceDecimals?: boolean }).showPriceDecimals,
-      ),
+      showPriceDecimals: Boolean((settings as { showPriceDecimals?: boolean }).showPriceDecimals),
     });
     const saved = settings as Partial<PrinterConfig>;
     setPrinter({
       receiptPrinterEnabled: Boolean(saved.receiptPrinterEnabled),
-      receiptPrinterConnection: saved.receiptPrinterConnection === 'SERIAL' ? 'SERIAL' : 'USB',
+      receiptPrinterConnection:
+        saved.receiptPrinterConnection === 'SERIAL' || saved.receiptPrinterConnection === 'AGENT'
+          ? saved.receiptPrinterConnection
+          : 'USB',
       receiptPrinterPaperWidthMm:
         saved.receiptPrinterPaperWidthMm ?? DEFAULT_PRINTER.receiptPrinterPaperWidthMm,
-      receiptPrinterBaudRate: saved.receiptPrinterBaudRate ?? DEFAULT_PRINTER.receiptPrinterBaudRate,
+      receiptPrinterBaudRate:
+        saved.receiptPrinterBaudRate ?? DEFAULT_PRINTER.receiptPrinterBaudRate,
       receiptPrinterAutoPrint: Boolean(saved.receiptPrinterAutoPrint),
-      receiptPrinterCutPaper: saved.receiptPrinterCutPaper ?? DEFAULT_PRINTER.receiptPrinterCutPaper,
+      receiptPrinterCutPaper:
+        saved.receiptPrinterCutPaper ?? DEFAULT_PRINTER.receiptPrinterCutPaper,
       receiptPrinterOpenDrawer: Boolean(saved.receiptPrinterOpenDrawer),
     });
   }, [settings]);
@@ -237,10 +248,20 @@ export function OperationsTab() {
         />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('phone')}>
-            <input className={inputClass} value={phone} disabled={disabled} onChange={(e) => setPhone(e.target.value)} />
+            <input
+              className={inputClass}
+              value={phone}
+              disabled={disabled}
+              onChange={(e) => setPhone(e.target.value)}
+            />
           </Field>
           <Field label={t('address')}>
-            <input className={inputClass} value={address} disabled={disabled} onChange={(e) => setAddress(e.target.value)} />
+            <input
+              className={inputClass}
+              value={address}
+              disabled={disabled}
+              onChange={(e) => setAddress(e.target.value)}
+            />
           </Field>
         </div>
       </section>
@@ -275,7 +296,9 @@ export function OperationsTab() {
                   <Toggle
                     key={key}
                     label={t(`toggle.${key}`)}
-                    description={lockedByQr ? t('toggle.orderingRequiresQr') : t(`toggle.${key}Desc`)}
+                    description={
+                      lockedByQr ? t('toggle.orderingRequiresQr') : t(`toggle.${key}Desc`)
+                    }
                     checked={lockedByQr ? false : toggles[key]}
                     disabled={disabled || lockedByQr}
                     onChange={(v) => setToggles((prev) => ({ ...prev, [key]: v }))}
@@ -310,12 +333,16 @@ export function OperationsTab() {
                   onChange={(e) =>
                     setPrinter((prev) => ({
                       ...prev,
-                      receiptPrinterConnection: e.target.value === 'SERIAL' ? 'SERIAL' : 'USB',
+                      receiptPrinterConnection:
+                        e.target.value === 'SERIAL' || e.target.value === 'AGENT'
+                          ? e.target.value
+                          : 'USB',
                     }))
                   }
                 >
                   <option value="USB">{t('printer.connectionUsb')}</option>
                   <option value="SERIAL">{t('printer.connectionSerial')}</option>
+                  <option value="AGENT">{t('printer.connectionAgent')}</option>
                 </select>
               </Field>
               <Field label={t('printer.paperWidth')}>
@@ -359,7 +386,11 @@ export function OperationsTab() {
                 </Field>
               ) : null}
             </div>
-            <ReceiptPrinterPairing connection={printer.receiptPrinterConnection} />
+            {printer.receiptPrinterConnection === 'AGENT' ? (
+              <PrintAgentSetup />
+            ) : (
+              <ReceiptPrinterPairing connection={printer.receiptPrinterConnection} />
+            )}
             <div className="mt-2 divide-y divide-gray-100">
               <Toggle
                 label={t('printer.autoPrint')}

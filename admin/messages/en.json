@@ -1474,7 +1474,22 @@
       "pairForget": "Disconnect",
       "pairConnected": "Printer connected: {name}",
       "pairInsecure": "This address is not secure (http), so the browser blocks printer access. Open the POS on this computer and press Printer for the steps to allow it.",
-      "pairBrowser": "This browser cannot connect to printers. Use Chrome or Edge on Windows, Mac, Linux or Android."
+      "pairBrowser": "This browser cannot connect to printers. Use Chrome or Edge on Windows, Mac, Linux or Android.",
+      "connectionAgent": "Windows print service",
+      "agentTitle": "Print service on this computer",
+      "agentHint": "For Windows tills: a small program that prints on any printer installed in Windows, with no browser window. Install it once on each till — open PowerShell (not as administrator) and run:",
+      "agentChecking": "Checking…",
+      "agentRunning": "Running on this computer (version {version}).",
+      "agentNotRunning": "Not running on this computer.",
+      "agentCheck": "Check again",
+      "agentPrinter": "Printer for receipts on this computer",
+      "agentDefault": "Windows default",
+      "agentNoPrinters": "No printer is installed in Windows on this computer.",
+      "agentCopy": "Copy command",
+      "agentCopied": "Command copied",
+      "agentCopyFailed": "Could not copy — select the command and copy it by hand.",
+      "agentInstallerLink": "Open the installer script",
+      "agentDownloadLink": "Download page"
     }
   },
   "audit": {

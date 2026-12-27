@@ -41,7 +41,10 @@ function readConfig(settings: unknown): ReceiptPrinterConfig {
   const s = (settings ?? {}) as RawPrinterSettings;
   return {
     enabled: Boolean(s.receiptPrinterEnabled),
-    connection: s.receiptPrinterConnection === 'SERIAL' ? 'SERIAL' : 'USB',
+    connection:
+      s.receiptPrinterConnection === 'SERIAL' || s.receiptPrinterConnection === 'AGENT'
+        ? s.receiptPrinterConnection
+        : 'USB',
     paperWidthMm: s.receiptPrinterPaperWidthMm === 58 ? 58 : 80,
     baudRate: s.receiptPrinterBaudRate ?? 9600,
     autoPrint: Boolean(s.receiptPrinterAutoPrint),
@@ -113,6 +116,13 @@ export function useReceiptPrinter() {
     return picked;
   }, [config.connection, config.baudRate, linkKey, setLink]);
 
+  /** Look the printer up again (after the choice changed in the agent). */
+  const refresh = useCallback(async (): Promise<PrinterLink | null> => {
+    const found = await findPaired(config.connection, config.baudRate).catch(() => null);
+    setLink(linkKey, found);
+    return found;
+  }, [config.connection, config.baudRate, linkKey, setLink]);
+
   const forget = useCallback(async () => {
     const current = useLinkStore.getState().link;
     setLink(linkKey, null);
@@ -132,13 +142,26 @@ export function useReceiptPrinter() {
     ): Promise<PrintOutcome> => {
       const fallback = options.fallbackToDialog ?? true;
       const current = useLinkStore.getState();
-      const activeLink = current.key === linkKey ? current.link : null;
+      let activeLink = current.key === linkKey ? current.link : null;
+      // The agent may have been installed or started after this page loaded.
+      if (config.enabled && node && !activeLink && config.connection === 'AGENT') {
+        activeLink = await refresh();
+      }
       if (!config.enabled || !node || !activeLink || unsupportedReason(config.connection)) {
         if (fallback) printWithDialog(node, config.paperWidthMm);
         return fallback ? 'dialog' : 'failed';
       }
       try {
         const canvas = await renderReceiptNode(node, dotsForPaperWidth(config.paperWidthMm));
+        if (activeLink.sendImage) {
+          // Printed through the Windows driver: cutting is the driver's setting.
+          const png = await new Promise<Blob | null>((resolve) =>
+            canvas.toBlob(resolve, 'image/png'),
+          );
+          if (!png) throw new Error('Could not render the receipt');
+          await activeLink.sendImage(png);
+          return 'direct';
+        }
         const job = encodeReceipt(canvas, {
           cut: config.cutPaper,
           openDrawer: config.openDrawer && Boolean(options.drawer),
@@ -150,8 +173,8 @@ export function useReceiptPrinter() {
         return 'failed';
       }
     },
-    [config, linkKey],
+    [config, linkKey, refresh],
   );
 
-  return { config, unsupported, link, ready, connect, forget, print };
+  return { config, unsupported, link, ready, connect, refresh, forget, print };
 }

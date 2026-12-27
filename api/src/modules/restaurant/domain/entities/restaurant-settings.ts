@@ -8,7 +8,12 @@ export interface OpeningHour {
   closed: boolean;
 }
 
-export const RECEIPT_PRINTER_CONNECTIONS = ['USB', 'SERIAL'] as const;
+/**
+ * USB / SERIAL: the till's browser talks to the printer itself (WebUSB / Web
+ * Serial). AGENT (PRINT-2): the POS hands the receipt to the ArtRestOS print
+ * agent installed on the Windows till, which prints on a Windows printer.
+ */
+export const RECEIPT_PRINTER_CONNECTIONS = ['USB', 'SERIAL', 'AGENT'] as const;
 export type ReceiptPrinterConnection = (typeof RECEIPT_PRINTER_CONNECTIONS)[number];
 export const RECEIPT_PRINTER_PAPER_WIDTHS_MM = [58, 80] as const;
 export const RECEIPT_PRINTER_BAUD_RATES = [9600, 19200, 38400, 57600, 115200] as const;

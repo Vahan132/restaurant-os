@@ -545,6 +545,18 @@
     "browserTitle": "This browser cannot print directly.",
     "browserBody": "Use Chrome or Edge on Windows, Mac, Linux or Android. iPad and iPhone are not supported.",
     "fallbackNote": "Until then, Print opens the normal browser print window.",
-    "notChosen": "No printer was chosen."
+    "notChosen": "No printer was chosen.",
+    "agent": "Windows print service",
+    "agentMissing": "The print service is not running on this computer.",
+    "agentInstall": "Install it once on this till: open PowerShell (not as administrator) and run:",
+    "agentRetry": "Check again",
+    "agentNoPrinters": "No printer is installed in Windows on this computer.",
+    "agentVersion": "service {version}",
+    "agentPrinter": "Printer",
+    "agentDefault": "Windows default",
+    "agentMode": "Print mode",
+    "agentModeRaw": "Receipt printer (ESC/POS)",
+    "agentModeDriver": "Through the Windows driver",
+    "agentModeHint": "Receipt printer mode is sharper, cuts the paper and can open the cash drawer. Use the Windows driver mode if the test page prints as garbage or not at all."
   }
 }

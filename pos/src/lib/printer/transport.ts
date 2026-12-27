@@ -4,17 +4,31 @@
  * picks it ONCE in its own chooser (`pair`); the grant is remembered per site
  * address, so later prints reconnect silently (`findPaired`).
  *
- * Both APIs need a secure context (https:// or localhost). A till that loads
+ * A third route, AGENT (PRINT-2), hands the job to the ArtRestOS print agent
+ * installed on a Windows till — see ./agent.ts.
+ *
+ * Both browser APIs need a secure context (https:// or localhost). A till that loads
  * the POS from the offline hub over plain http://<hub-ip> must mark that
  * address as secure in Chrome — see `secureContextHelp()`.
  */
 
-export type PrinterConnection = 'USB' | 'SERIAL';
+import { agentPrint, agentPrintImage, agentStatus } from './agent';
+
+/**
+ * USB / SERIAL: the browser talks to the printer itself. AGENT (PRINT-2): the
+ * ArtRestOS print agent on a Windows till prints on a Windows printer.
+ */
+export type PrinterConnection = 'USB' | 'SERIAL' | 'AGENT';
 
 export interface PrinterLink {
   /** Human-readable name for the POS printer panel. */
   label: string;
   send(data: Uint8Array): Promise<void>;
+  /**
+   * Set when the printer wants the receipt as a picture printed through its
+   * Windows driver (agent mode "driver") instead of an ESC/POS job.
+   */
+  sendImage?(png: Blob): Promise<void>;
   /** Drop the browser's grant so another printer can be chosen. */
   forget(): Promise<void>;
 }
@@ -85,6 +99,8 @@ export type Unsupported = 'insecure' | 'browser';
  */
 export function unsupportedReason(connection: PrinterConnection): Unsupported | null {
   if (typeof window === 'undefined') return 'browser';
+  // The agent is reached over plain loopback HTTP: any browser, any address.
+  if (connection === 'AGENT') return null;
   if (!window.isSecureContext) return 'insecure';
   return (connection === 'USB' ? usbApi() : serialApi()) ? null : 'browser';
 }
@@ -216,6 +232,21 @@ function serialLink(port: SerialPort, baudRate: number): PrinterLink {
   };
 }
 
+// ── Print agent (Windows) ────────────────────────────────────────────────────
+
+/** A link to the agent, or null when it is not running / has no printer at all. */
+async function agentLink(): Promise<PrinterLink | null> {
+  const status = await agentStatus();
+  if (!status || !status.printer) return null;
+  return {
+    label: status.printer,
+    send: (data) => agentPrint(data),
+    sendImage: status.mode === 'driver' ? (png) => agentPrintImage(png) : undefined,
+    // The printer choice lives in the agent; there is no browser grant to drop.
+    forget: async () => undefined,
+  };
+}
+
 // ── Public API ───────────────────────────────────────────────────────────────
 
 /** The printer this till already granted, if any (no prompt). */
@@ -223,6 +254,7 @@ export async function findPaired(
   connection: PrinterConnection,
   baudRate: number,
 ): Promise<PrinterLink | null> {
+  if (connection === 'AGENT') return agentLink();
   if (unsupportedReason(connection)) return null;
   if (connection === 'USB') {
     const [device] = await usbApi()!.getDevices();
@@ -240,6 +272,8 @@ export async function pair(
   connection: PrinterConnection,
   baudRate: number,
 ): Promise<PrinterLink | null> {
+  // The agent needs no browser chooser: its printer is picked in the POS panel.
+  if (connection === 'AGENT') return agentLink();
   try {
     if (connection === 'USB') {
       const device = await usbApi()!.requestDevice({ filters: [{ classCode: USB_PRINTER_CLASS }] });
