@@ -15,6 +15,7 @@ import {
   parseOpeningHours,
   type OpeningHour,
 } from '@/components/settings/opening-hours-editor';
+import { ReceiptPrinterPairing } from '@/components/settings/receipt-printer-pairing';
 import { Button } from '@/components/ui/button';
 import { Field, inputClass } from '@/components/ui/form';
 import { ImageUpload } from '@/components/ui/image-upload';
@@ -358,6 +359,7 @@ export function OperationsTab() {
                 </Field>
               ) : null}
             </div>
+            <ReceiptPrinterPairing connection={printer.receiptPrinterConnection} />
             <div className="mt-2 divide-y divide-gray-100">
               <Toggle
                 label={t('printer.autoPrint')}

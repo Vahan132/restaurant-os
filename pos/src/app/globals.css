@@ -43,21 +43,42 @@ textarea {
 
 /* --- Print: show only the receipt, hide all on-screen chrome --- */
 @media print {
-  body * {
-    visibility: hidden;
+  /*
+   * Everything that is neither the receipt nor one of its ancestors is REMOVED
+   * (display:none), not merely hidden: hidden content still takes up its space,
+   * which printed metres of blank paper under the receipt on a roll printer.
+   */
+  body *:not(.receipt-print):not(.receipt-print *):not(:has(.receipt-print)) {
+    display: none !important;
   }
-  .receipt-print,
-  .receipt-print * {
-    visibility: visible;
+  /* The receipt's ancestors collapse to plain boxes exactly as tall as the receipt. */
+  html,
+  body,
+  body *:has(.receipt-print) {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    transform: none !important;
   }
   .receipt-print {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 80mm;
+    display: block !important;
+    /* --receipt-width is set from the admin paper-width setting (PRINT-1). */
+    width: var(--receipt-width, 80mm);
     max-height: none;
     overflow: visible;
-    padding: 4mm;
+    padding: 3mm;
+    color: #000;
+    break-inside: avoid;
   }
   .no-print {
     display: none !important;

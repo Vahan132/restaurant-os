@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { create } from 'zustand';
 import { useSettings } from '@/lib/useSettings';
 import { dotsForPaperWidth, encodeReceipt } from './escpos';
+import { printWithDialog } from './printDialog';
 import { renderReceiptNode } from './render';
 import {
   findPaired,
@@ -133,7 +134,7 @@ export function useReceiptPrinter() {
       const current = useLinkStore.getState();
       const activeLink = current.key === linkKey ? current.link : null;
       if (!config.enabled || !node || !activeLink || unsupportedReason(config.connection)) {
-        if (fallback) window.print();
+        if (fallback) printWithDialog(node, config.paperWidthMm);
         return fallback ? 'dialog' : 'failed';
       }
       try {

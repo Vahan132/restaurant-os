@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from '@/lib/toast';
+import { printWithDialog } from './printDialog';
 import { useReceiptPrinter, type PrintOptions, type PrintOutcome } from './useReceiptPrinter';
 
 /**
@@ -20,18 +21,39 @@ export function usePrintBlock<T extends HTMLElement = HTMLDivElement>() {
   const [printing, setPrinting] = useState(false);
   const { print: send } = printer;
 
+  function describe(err: unknown): string | undefined {
+    const e = err as { name?: string; message?: string };
+    // Windows keeps USB printers behind its own driver; Chrome then refuses access.
+    if (e?.name === 'SecurityError' || /access denied/i.test(e?.message ?? '')) {
+      return t('accessDenied');
+    }
+    return e?.message;
+  }
+
   const print = useCallback(
     async (options: PrintOptions = {}): Promise<PrintOutcome> => {
       if (running.current) return 'failed';
       running.current = true;
       setPrinting(true);
       try {
+        const manual = options.fallbackToDialog ?? true;
+        // Direct printing is on but this till has no printer yet: a Print click
+        // is a user gesture, so ask for the printer right here (the browser's
+        // own chooser) instead of silently opening the print window.
+        if (manual && printer.config.enabled && !printer.unsupported && !printer.link) {
+          try {
+            const picked = await printer.connect();
+            if (picked) toast.success(t('connected'), picked.label);
+          } catch (err) {
+            toast.error(t('failed'), describe(err));
+          }
+        }
         const outcome = await send(ref.current, options, (err) =>
-          toast.error(t('failed'), (err as { message?: string })?.message),
+          toast.error(t('failed'), describe(err)),
         );
         if (outcome === 'direct') toast.success(t('printed'));
         if (outcome === 'failed' && (options.fallbackToDialog ?? true)) {
-          window.print();
+          printWithDialog(ref.current, printer.config.paperWidthMm);
           return 'dialog';
         }
         return outcome;
@@ -40,7 +62,8 @@ export function usePrintBlock<T extends HTMLElement = HTMLDivElement>() {
         setPrinting(false);
       }
     },
-    [send, t],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `describe` only reads `t`
+    [send, t, printer.config, printer.unsupported, printer.link, printer.connect],
   );
 
   return { ref, print, printing, printer };
