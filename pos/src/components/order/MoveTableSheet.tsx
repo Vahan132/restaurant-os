@@ -81,13 +81,15 @@ export function MoveTableSheet({ currentTableId, busy, onPick, onClose }: MoveTa
           )}
         </div>
 
-        <div className="border-t border-gray-100 p-5">
+        <div className="flex justify-end border-t border-gray-100 p-5">
           <button
             type="button"
             onClick={onClose}
-            className="h-14 w-full select-none rounded-xl border border-gray-300 text-lg font-semibold text-gray-700 active:scale-[0.98]"
+            aria-label={tc('cancel')}
+            title={tc('cancel')}
+            className="flex h-14 w-14 shrink-0 select-none items-center justify-center rounded-xl border border-gray-300 text-xl font-bold text-gray-700 active:scale-[0.98]"
           >
-            {tc('cancel')}
+            ✕
           </button>
         </div>
       </div>

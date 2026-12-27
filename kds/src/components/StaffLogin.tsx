@@ -145,9 +145,11 @@ export function StaffLogin({
           <button
             type="button"
             onClick={onCancel}
-            className="absolute left-6 top-6 rounded-lg border border-kiosk-border px-5 py-3 text-kiosk text-kiosk-muted hover:bg-kiosk-border"
+            aria-label={t('cancel')}
+            title={t('cancel')}
+            className="absolute left-6 top-6 flex h-14 w-14 items-center justify-center rounded-lg border border-kiosk-border text-kiosk font-bold text-kiosk-muted hover:bg-kiosk-border"
           >
-            {t('cancel')}
+            ✕
           </button>
         )}
 

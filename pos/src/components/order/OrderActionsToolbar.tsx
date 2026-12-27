@@ -57,6 +57,7 @@ export function OrderActionsToolbar({ order, actions }: OrderActionsToolbarProps
                 disabled={!actions.allowCancellation}
                 className="block w-full px-4 py-3 text-left text-base font-semibold text-red-600 disabled:opacity-40"
               >
+                <span aria-hidden>✕ </span>
                 {t('cancelOrder')}
               </button>
             </div>
