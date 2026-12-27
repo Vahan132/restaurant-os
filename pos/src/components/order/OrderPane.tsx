@@ -18,12 +18,13 @@ interface OrderPaneProps {
   actions: ReturnType<typeof useOrderActions>;
 }
 
-const LINE_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(128px,1fr))] gap-1.5';
+const LINE_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(168px,1fr))] gap-2';
 
 /**
  * Right pane: actions toolbar, line items, order note, totals, send + checkout.
  * Lines are small cards in two groups: "not sent to kitchen" (added but not
- * ordered yet) and "ordered". Tapping a card docks its actions under the grid.
+ * ordered yet) and "ordered". Each card carries its own controls; tapping an
+ * unsent card docks its note editor under the grid.
  */
 export function OrderPane({ order, builder, actions }: OrderPaneProps) {
   const t = useTranslations('builder');
@@ -41,7 +42,7 @@ export function OrderPane({ order, builder, actions }: OrderPaneProps) {
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = selectedId ? items.find((i) => i.id === selectedId) : undefined;
-  const selectedActionable = selected ? lineCapabilities(selected, linePerms).actionable : false;
+  const selectedEditable = selected ? lineCapabilities(selected, linePerms).editable : false;
 
   /** Checkout was tapped while some lines are still unsent — ask to send first. */
   const [unsentPrompt, setUnsentPrompt] = useState(false);
@@ -51,7 +52,7 @@ export function OrderPane({ order, builder, actions }: OrderPaneProps) {
   }
 
   function renderLine(item: (typeof items)[number]) {
-    const selectable = lineCapabilities(item, linePerms).actionable;
+    const selectable = lineCapabilities(item, linePerms).editable;
     return (
       <OrderLineItem
         key={item.id}
@@ -61,7 +62,12 @@ export function OrderPane({ order, builder, actions }: OrderPaneProps) {
         onSelect={
           selectable ? (id) => setSelectedId((cur) => (cur === id ? null : id)) : undefined
         }
+        canEdit={builder.canEdit}
+        canCancel={actions.canCancel}
         canServe={actions.canServe}
+        onQty={(itemId, qty) => builder.edit(itemId, { quantity: qty })}
+        onRemove={(itemId) => builder.remove(itemId)}
+        onCancel={requestCancelItem}
         onServe={(itemId) => void actions.serveItem(itemId)}
       />
     );
@@ -118,18 +124,11 @@ export function OrderPane({ order, builder, actions }: OrderPaneProps) {
         ) : null}
       </div>
 
-      {selected && selectedActionable ? (
+      {selected && selectedEditable ? (
         <OrderLineActions
           item={selected}
-          busy={builder.itemBusy(selected.id) || actions.servingItemId === selected.id}
-          canEdit={builder.canEdit}
-          canCancel={actions.canCancel}
-          canServe={actions.canServe}
-          onServe={(itemId) => void actions.serveItem(itemId)}
-          onQty={(itemId, qty) => builder.edit(itemId, { quantity: qty })}
+          busy={builder.itemBusy(selected.id)}
           onNote={(itemId, note) => builder.edit(itemId, { note })}
-          onRemove={(itemId) => builder.remove(itemId)}
-          onCancel={requestCancelItem}
           onClose={() => setSelectedId(null)}
         />
       ) : null}
