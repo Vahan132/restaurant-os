@@ -30,7 +30,7 @@ export async function renderReceiptNode(
     maxHeight: 'none',
     height: 'auto',
     overflow: 'visible',
-    padding: '8px',
+    padding: '4px 2px',
     margin: '0',
     background: '#ffffff',
     color: '#000000',

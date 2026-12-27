@@ -11,6 +11,11 @@
 const PX_PER_MM = 96 / 25.4;
 const STYLE_ID = 'receipt-page-size';
 
+/** Printable width of the head: 72 mm on 80 mm paper, 48 mm on 58 mm. */
+function printableWidthMm(paperWidthMm: number): number {
+  return paperWidthMm <= 58 ? 48 : 72;
+}
+
 /** Height in mm the block will take when printed at `widthMm`. */
 function measureHeightMm(source: HTMLElement, widthMm: number): number {
   const holder = document.createElement('div');
@@ -26,7 +31,7 @@ function measureHeightMm(source: HTMLElement, widthMm: number): number {
     height: 'auto',
     maxHeight: 'none',
     overflow: 'visible',
-    padding: '3mm',
+    padding: '1mm 0',
     margin: '0',
   });
   holder.appendChild(clone);
@@ -41,15 +46,18 @@ function measureHeightMm(source: HTMLElement, widthMm: number): number {
 /** Open the browser print dialog for one `.receipt-print` block. */
 export function printWithDialog(node: HTMLElement | null, paperWidthMm: number): void {
   const root = document.documentElement;
-  root.style.setProperty('--receipt-width', `${paperWidthMm}mm`);
+  const contentMm = printableWidthMm(paperWidthMm);
+  root.style.setProperty('--receipt-width', `${contentMm}mm`);
 
   document.getElementById(STYLE_ID)?.remove();
   if (node) {
-    // A few mm of slack so rounding never pushes the last line onto a 2nd page.
-    const heightMm = Math.ceil(measureHeightMm(node, paperWidthMm) + 4);
+    // 1 mm of slack so rounding never pushes the last line onto a 2nd page.
+    const heightMm = Math.ceil(measureHeightMm(node, contentMm) + 1);
     const style = document.createElement('style');
     style.id = STYLE_ID;
-    style.textContent = `@page { size: ${paperWidthMm}mm ${heightMm}mm; margin: 0; }`;
+    // Page = the printable strip itself, with no margins, so nothing is scaled
+    // down or padded by the browser.
+    style.textContent = `@page { size: ${contentMm}mm ${heightMm}mm; margin: 0; }`;
     document.head.appendChild(style);
   }
 

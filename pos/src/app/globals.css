@@ -72,11 +72,15 @@ textarea {
   }
   .receipt-print {
     display: block !important;
-    /* --receipt-width is set from the admin paper-width setting (PRINT-1). */
-    width: var(--receipt-width, 80mm);
+    /*
+     * --receipt-width is the PRINTABLE width for the admin paper-width setting
+     * (PRINT-1): 72 mm on 80 mm paper, 48 mm on 58 mm. Thermal heads cannot
+     * print the outer ~4 mm, so no extra side padding is added on top of that.
+     */
+    width: var(--receipt-width, 72mm);
     max-height: none;
     overflow: visible;
-    padding: 3mm;
+    padding: 1mm 0 !important;
     color: #000;
     break-inside: avoid;
   }

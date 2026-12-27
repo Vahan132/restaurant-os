@@ -44,9 +44,16 @@ export function usePrintBlock<T extends HTMLElement = HTMLDivElement>() {
           try {
             const picked = await printer.connect();
             if (picked) toast.success(t('connected'), picked.label);
+            else toast.warning(t('notChosen'), t('fallbackNote'));
           } catch (err) {
             toast.error(t('failed'), describe(err));
           }
+        } else if (manual && printer.config.enabled && printer.unsupported) {
+          // Say WHY the print window is about to open instead of the printer.
+          toast.warning(
+            t(printer.unsupported === 'insecure' ? 'insecureTitle' : 'browserTitle'),
+            t('fallbackNote'),
+          );
         }
         const outcome = await send(ref.current, options, (err) =>
           toast.error(t('failed'), describe(err)),

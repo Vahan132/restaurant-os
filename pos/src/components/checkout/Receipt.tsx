@@ -1,10 +1,21 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { useTranslations, useLocale } from 'next-intl';
+import { useEffect, useMemo, useRef } from 'react';
+import { createTranslator, useTranslations } from 'next-intl';
 import { useOrdersControllerReceipt } from '@/api/generated/orders/orders';
+import { formatMoney } from '@/lib/money';
 import { useMoney } from '@/lib/useMoney';
+import hy from '../../../messages/hy.json';
 import { usePrintBlock } from '@/lib/printer/usePrintBlock';
+
+/**
+ * The printed receipt is ALWAYS in Armenian — labels, dates and amounts —
+ * whatever language the cashier's POS is set to. Only the on-screen buttons
+ * follow the POS language.
+ */
+const RECEIPT_LOCALE = 'hy';
+const RECEIPT_DATE_LOCALE = 'hy-AM';
+const RECEIPT_MESSAGES = { receipt: hy.receipt, pay: { method: hy.pay.method } };
 
 interface ReceiptProps {
   orderId: string;
@@ -20,11 +31,29 @@ interface ReceiptProps {
  * (`.no-print`).
  */
 export function Receipt({ orderId, onDone }: ReceiptProps) {
-  const t = useTranslations('receipt');
+  // `tUi` = the POS language (buttons); `t` / `tMethod` = the receipt itself.
+  const tUi = useTranslations('receipt');
   const tc = useTranslations('common');
-  const tMethod = useTranslations('pay.method');
-  const locale = useLocale();
-  const { format } = useMoney();
+  const t = useMemo(
+    () =>
+      createTranslator({
+        locale: RECEIPT_LOCALE,
+        messages: RECEIPT_MESSAGES,
+        namespace: 'receipt',
+      }),
+    [],
+  );
+  const tMethod = useMemo(
+    () =>
+      createTranslator({
+        locale: RECEIPT_LOCALE,
+        messages: RECEIPT_MESSAGES,
+        namespace: 'pay.method',
+      }),
+    [],
+  );
+  const { currency, showDecimals } = useMoney();
+  const format = (minor: number) => formatMoney(minor, currency, RECEIPT_LOCALE, showDecimals);
 
   const { data: receipt, isLoading } = useOrdersControllerReceipt(orderId, {
     query: { enabled: Boolean(orderId) },
@@ -54,7 +83,7 @@ export function Receipt({ orderId, onDone }: ReceiptProps) {
   function fmtDate(value?: string | null) {
     if (!value) return '';
     try {
-      return new Date(value).toLocaleString(locale);
+      return new Date(value).toLocaleString(RECEIPT_DATE_LOCALE);
     } catch {
       return value;
     }
@@ -69,15 +98,17 @@ export function Receipt({ orderId, onDone }: ReceiptProps) {
           <>
             <div
               ref={slipRef}
-              className="receipt-print overflow-y-auto p-6 font-mono text-sm text-gray-900"
+              className="receipt-print overflow-y-auto p-6 font-mono text-sm leading-snug text-gray-900"
             >
               <div className="text-center">
-                <p className="text-base font-bold">{receipt.restaurantName}</p>
+                <p className="text-base font-bold uppercase [overflow-wrap:anywhere]">
+                  {receipt.restaurantName}
+                </p>
                 {receipt.address ? <p>{receipt.address}</p> : null}
                 {receipt.phone ? <p>{receipt.phone}</p> : null}
               </div>
 
-              <div className="my-3 border-t border-dashed border-gray-400" />
+              <div className="my-1.5 border-t border-dashed border-gray-400" />
 
               <div className="space-y-0.5">
                 <Line label={t('orderNumber')} value={`#${receipt.orderNumber}`} />
@@ -85,31 +116,47 @@ export function Receipt({ orderId, onDone }: ReceiptProps) {
                 {receipt.servedByName ? (
                   <Line label={t('servedBy')} value={receipt.servedByName} />
                 ) : null}
-                <Line label={t('date')} value={fmtDate(receipt.closedAt ?? receipt.createdAt)} />
+                <Line label={t('opened')} value={fmtDate(receipt.createdAt)} />
+                {receipt.closedAt ? (
+                  <Line label={t('closed')} value={fmtDate(receipt.closedAt)} />
+                ) : null}
               </div>
 
-              <div className="my-3 border-t border-dashed border-gray-400" />
+              <div className="my-1.5 border-t border-dashed border-gray-400" />
 
-              <div className="space-y-1">
+              {/* Every line shows the item, quantity × unit price and the line total. */}
+              <div className="flex justify-between gap-2 text-xs font-bold uppercase">
+                <span>{t('item')}</span>
+                <span className="shrink-0">{t('amount')}</span>
+              </div>
+              <div className="mt-1 space-y-1.5">
                 {receipt.items.map((item, i) => (
                   <div key={i}>
-                    <div className="flex justify-between">
-                      <span>
-                        {item.qty}× {item.name}
-                      </span>
-                      <span>{format(item.lineTotal)}</span>
-                    </div>
+                    <p className="font-semibold [overflow-wrap:anywhere]">{item.name}</p>
                     {item.modifiers.map((m, j) => (
-                      <div key={j} className="pl-4 text-xs text-gray-600">
+                      <div key={j} className="pl-3 text-xs [overflow-wrap:anywhere]">
                         + {m.name}
                         {m.priceDelta ? ` (${format(m.priceDelta)})` : ''}
                       </div>
                     ))}
+                    <div className="flex justify-between gap-2 pl-3">
+                      <span>
+                        {item.qty} × {format(item.unitPrice)}
+                      </span>
+                      <span className="shrink-0 font-semibold">{format(item.lineTotal)}</span>
+                    </div>
                   </div>
                 ))}
               </div>
 
-              <div className="my-3 border-t border-dashed border-gray-400" />
+              <div className="my-1.5 border-t border-dashed border-gray-400" />
+
+              <Line
+                label={t('itemsCount')}
+                value={String(receipt.items.reduce((n, item) => n + item.qty, 0))}
+              />
+
+              <div className="my-1.5 border-t border-dashed border-gray-400" />
 
               <div className="space-y-0.5">
                 <Line label={t('subtotal')} value={format(receipt.subtotalAmount)} />
@@ -127,7 +174,7 @@ export function Receipt({ orderId, onDone }: ReceiptProps) {
 
               {receipt.payments.length > 0 ? (
                 <>
-                  <div className="my-3 border-t border-dashed border-gray-400" />
+                  <div className="my-1.5 border-t border-dashed border-gray-400" />
                   <div className="space-y-0.5">
                     {receipt.payments.map((p, i) => (
                       <div key={i}>
@@ -146,7 +193,7 @@ export function Receipt({ orderId, onDone }: ReceiptProps) {
 
               {receipt.footer ? (
                 <>
-                  <div className="my-3 border-t border-dashed border-gray-400" />
+                  <div className="my-1.5 border-t border-dashed border-gray-400" />
                   <p className="whitespace-pre-line text-center text-xs text-gray-600">
                     {receipt.footer}
                   </p>
@@ -160,7 +207,7 @@ export function Receipt({ orderId, onDone }: ReceiptProps) {
                 onClick={onDone}
                 className="h-14 flex-1 select-none rounded-xl border border-gray-300 text-lg font-semibold text-gray-700 active:scale-[0.98]"
               >
-                {t('done')}
+                {tUi('done')}
               </button>
               <button
                 type="button"
@@ -168,7 +215,7 @@ export function Receipt({ orderId, onDone }: ReceiptProps) {
                 disabled={printing}
                 className="h-14 flex-1 select-none rounded-xl bg-gray-900 text-lg font-bold text-white active:scale-[0.98] disabled:opacity-50"
               >
-                {t('print')}
+                {tUi('print')}
               </button>
             </div>
           </>
@@ -180,9 +227,9 @@ export function Receipt({ orderId, onDone }: ReceiptProps) {
 
 function Line({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between">
+    <div className="flex justify-between gap-2">
       <span>{label}</span>
-      <span>{value}</span>
+      <span className="text-right [overflow-wrap:anywhere]">{value}</span>
     </div>
   );
 }

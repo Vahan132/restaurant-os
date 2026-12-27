@@ -83,7 +83,7 @@ export function encodeReceipt(canvas: HTMLCanvasElement, options: EncodeOptions)
     );
     parts.push(bits.subarray(start * widthBytes, (start + rows) * widthBytes));
   }
-  parts.push(Uint8Array.of(ESC, 0x64, 0x04)); // feed 4 lines so the tear bar clears the text
+  parts.push(Uint8Array.of(ESC, 0x64, 0x03)); // feed 3 lines so the tear bar clears the text
   if (options.cut) {
     parts.push(Uint8Array.of(GS, 0x56, 0x42, 0x00)); // feed to cutter + partial cut
   }

@@ -369,7 +369,12 @@
     "cashReceived": "Cash received",
     "change": "Change",
     "print": "Print",
-    "done": "Done"
+    "done": "Done",
+    "opened": "Opened",
+    "closed": "Closed",
+    "item": "Item",
+    "amount": "Amount",
+    "itemsCount": "Items"
   },
   "requests": {
     "title": "Incoming requests",
@@ -539,6 +544,7 @@
     "insecureStep3": "Restart the browser, then come back here and connect the printer.",
     "browserTitle": "This browser cannot print directly.",
     "browserBody": "Use Chrome or Edge on Windows, Mac, Linux or Android. iPad and iPhone are not supported.",
-    "fallbackNote": "Until then, Print opens the normal browser print window."
+    "fallbackNote": "Until then, Print opens the normal browser print window.",
+    "notChosen": "No printer was chosen."
   }
 }
