@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import type { OrderResponse, TableResponse } from '@/api/generated/model';
 import { STATUS_TILE } from './statusColors';
 import { useMoney } from '@/lib/useMoney';
-import { orderItemCount } from '@/lib/orders';
+import { orderItemCount, unsentItemCount } from '@/lib/orders';
 import { isRoom, liveHours, roomRate, type RoomTimer } from '@/lib/useRoomTimers';
 import { LiveElapsed } from '@/components/rooms/LiveElapsed';
 import { useVenueKey } from '@/lib/useFeatures';
@@ -68,6 +68,14 @@ export function TableTile({ table, order, busy, timer, now, onSelect }: TableTil
           <span className="text-xs font-medium opacity-90">
             {t('home.items', { count: orderItemCount(order) })} · {format(order.totals.totalAmount)}
           </span>
+          {unsentItemCount(order) > 0 ? (
+            <span
+              data-testid="table-unsent"
+              className="rounded bg-amber-400 px-1.5 py-px text-[11px] font-bold leading-tight text-amber-950"
+            >
+              {t('builder.unsentTile', { count: unsentItemCount(order) })}
+            </span>
+          ) : null}
         </span>
       ) : (
         <span className="mt-1 rounded-full bg-black/20 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide">

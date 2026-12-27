@@ -207,7 +207,16 @@
     "noPermissionTitle": "Not allowed",
     "noPermissionAdd": "You don't have permission to add items.",
     "noPermissionEdit": "You don't have permission to edit this order.",
-    "noPermissionSend": "You don't have permission to send orders."
+    "noPermissionSend": "You don't have permission to send orders.",
+    "notSent": "Not sent",
+    "notSentSection": "Not sent to kitchen",
+    "orderedSection": "Ordered",
+    "sendToKitchenCount": "Send to kitchen · {count}",
+    "unsentTitle": "Items not sent to kitchen",
+    "unsentBody": "{count, plural, one {# item has} other {# items have}} not been sent to the kitchen yet. Send before checkout?",
+    "unsentBack": "Back to order",
+    "unsentTile": "{count} not sent",
+    "closeItem": "Close"
   },
   "itemStatus": {
     "NEW": "New",

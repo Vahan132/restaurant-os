@@ -207,7 +207,16 @@
     "noPermissionTitle": "Թույլատրված չէ",
     "noPermissionAdd": "Դուք իրավունք չունեք ավելացնելու դիրքեր։",
     "noPermissionEdit": "Դուք իրավունք չունեք խմբագրելու այս պատվերը։",
-    "noPermissionSend": "Դուք իրավունք չունեք ուղարկելու պատվերներ։"
+    "noPermissionSend": "Դուք իրավունք չունեք ուղարկելու պատվերներ։",
+    "notSent": "Ուղարկված չէ",
+    "notSentSection": "Խոհանոց չուղարկված",
+    "orderedSection": "Պատվիրված",
+    "sendToKitchenCount": "Ուղարկել խոհանոց · {count}",
+    "unsentTitle": "Կան խոհանոց չուղարկված դիրքեր",
+    "unsentBody": "{count, plural, one {# դիրք} other {# դիրք}} դեռ ուղարկված չէ խոհանոց։ Ուղարկե՞լ մինչև վճարումը։",
+    "unsentBack": "Վերադառնալ պատվերին",
+    "unsentTile": "{count} չուղարկված",
+    "closeItem": "Փակել"
   },
   "itemStatus": {
     "NEW": "Նոր",

@@ -29,6 +29,11 @@ export function hasUnsentItems(order: OrderResponse): boolean {
   return (order.items ?? []).some((i) => i.status === 'NEW');
 }
 
+/** Lines added at the POS but not sent to the kitchen yet — not ordered so far. */
+export function unsentItemCount(order: OrderResponse): number {
+  return (order.items ?? []).filter((i) => i.status === 'NEW').length;
+}
+
 /** Visible line items (hide CANCELLED to keep the pane clean). */
 export function visibleItems(order: OrderResponse): OrderItemResponse[] {
   return (order.items ?? []).filter((i) => i.status !== 'CANCELLED');

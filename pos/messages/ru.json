@@ -207,7 +207,16 @@
     "noPermissionTitle": "Нет доступа",
     "noPermissionAdd": "У вас нет прав добавлять позиции.",
     "noPermissionEdit": "У вас нет прав редактировать этот заказ.",
-    "noPermissionSend": "У вас нет прав отправлять заказы."
+    "noPermissionSend": "У вас нет прав отправлять заказы.",
+    "notSent": "Не отправлено",
+    "notSentSection": "Не отправлено на кухню",
+    "orderedSection": "Заказано",
+    "sendToKitchenCount": "Отправить на кухню · {count}",
+    "unsentTitle": "Есть позиции, не отправленные на кухню",
+    "unsentBody": "{count, plural, one {# позиция ещё не отправлена} few {# позиции ещё не отправлены} other {# позиций ещё не отправлено}} на кухню. Отправить перед оплатой?",
+    "unsentBack": "Вернуться к заказу",
+    "unsentTile": "{count} не отправлено",
+    "closeItem": "Закрыть"
   },
   "itemStatus": {
     "NEW": "Новый",

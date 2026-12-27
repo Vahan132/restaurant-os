@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import type { OrderResponse } from '@/api/generated/model';
-import { hasUnsentItems, visibleItems } from '@/lib/orders';
+import { isItemEditable, visibleItems } from '@/lib/orders';
 import type { useOrderBuilder } from '@/lib/useOrderBuilder';
 import type { useOrderActions } from '@/lib/useOrderActions';
-import { OrderLineItem } from './OrderLineItem';
+import { OrderLineActions, OrderLineItem, lineCapabilities } from './OrderLineItem';
 import { TotalsPanel } from './TotalsPanel';
 import { OrderActionsToolbar } from './OrderActionsToolbar';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -18,16 +18,54 @@ interface OrderPaneProps {
   actions: ReturnType<typeof useOrderActions>;
 }
 
+const LINE_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(128px,1fr))] gap-1.5';
+
 /**
  * Right pane: actions toolbar, line items, order note, totals, send + checkout.
- * The toolbar and footer are kept short so the item list gets the height.
+ * Lines are small cards in two groups: "not sent to kitchen" (added but not
+ * ordered yet) and "ordered". Tapping a card docks its actions under the grid.
  */
 export function OrderPane({ order, builder, actions }: OrderPaneProps) {
   const t = useTranslations('builder');
   const tActions = useTranslations('actions');
   const router = useRouter();
   const items = visibleItems(order);
-  const canSend = hasUnsentItems(order) && builder.canEdit;
+  const unsent = items.filter(isItemEditable);
+  const ordered = items.filter((i) => !isItemEditable(i));
+  const canSend = unsent.length > 0 && builder.canEdit;
+  const linePerms = {
+    canEdit: builder.canEdit,
+    canCancel: actions.canCancel,
+    canServe: actions.canServe,
+  };
+
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = selectedId ? items.find((i) => i.id === selectedId) : undefined;
+  const selectedActionable = selected ? lineCapabilities(selected, linePerms).actionable : false;
+
+  /** Checkout was tapped while some lines are still unsent — ask to send first. */
+  const [unsentPrompt, setUnsentPrompt] = useState(false);
+
+  function goToCheckout() {
+    router.push(`/orders/${order.id}/checkout`);
+  }
+
+  function renderLine(item: (typeof items)[number]) {
+    const selectable = lineCapabilities(item, linePerms).actionable;
+    return (
+      <OrderLineItem
+        key={item.id}
+        item={item}
+        busy={builder.itemBusy(item.id) || actions.servingItemId === item.id}
+        selected={item.id === selectedId}
+        onSelect={
+          selectable ? (id) => setSelectedId((cur) => (cur === id ? null : id)) : undefined
+        }
+        canServe={actions.canServe}
+        onServe={(itemId) => void actions.serveItem(itemId)}
+      />
+    );
+  }
 
   const [orderNote, setOrderNote] = useState(order.note ?? '');
   useEffect(() => {
@@ -55,27 +93,46 @@ export function OrderPane({ order, builder, actions }: OrderPaneProps) {
         <OrderActionsToolbar order={order} actions={actions} />
       </div>
 
-      <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto p-2">
+      <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-2">
         {items.length === 0 ? (
           <p className="p-6 text-center text-base text-gray-400">{t('emptyOrder')}</p>
-        ) : (
-          items.map((item) => (
-            <OrderLineItem
-              key={item.id}
-              item={item}
-              busy={builder.itemBusy(item.id) || actions.servingItemId === item.id}
-              canEdit={builder.canEdit}
-              canCancel={actions.canCancel}
-              canServe={actions.canServe}
-              onServe={(itemId) => void actions.serveItem(itemId)}
-              onQty={(itemId, qty) => builder.edit(itemId, { quantity: qty })}
-              onNote={(itemId, note) => builder.edit(itemId, { note })}
-              onRemove={(itemId) => builder.remove(itemId)}
-              onCancel={requestCancelItem}
-            />
-          ))
-        )}
+        ) : null}
+
+        {unsent.length > 0 ? (
+          <section data-testid="unsent-items">
+            <h3 className="mb-1 flex items-center gap-1.5 px-0.5 text-xs font-bold uppercase tracking-wide text-amber-800">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-amber-500" />
+              {t('notSentSection')} · {unsent.length}
+            </h3>
+            <div className={LINE_GRID}>{unsent.map(renderLine)}</div>
+          </section>
+        ) : null}
+
+        {ordered.length > 0 ? (
+          <section data-testid="ordered-items">
+            <h3 className="mb-1 px-0.5 text-xs font-bold uppercase tracking-wide text-gray-500">
+              {t('orderedSection')} · {ordered.length}
+            </h3>
+            <div className={LINE_GRID}>{ordered.map(renderLine)}</div>
+          </section>
+        ) : null}
       </div>
+
+      {selected && selectedActionable ? (
+        <OrderLineActions
+          item={selected}
+          busy={builder.itemBusy(selected.id) || actions.servingItemId === selected.id}
+          canEdit={builder.canEdit}
+          canCancel={actions.canCancel}
+          canServe={actions.canServe}
+          onServe={(itemId) => void actions.serveItem(itemId)}
+          onQty={(itemId, qty) => builder.edit(itemId, { quantity: qty })}
+          onNote={(itemId, note) => builder.edit(itemId, { note })}
+          onRemove={(itemId) => builder.remove(itemId)}
+          onCancel={requestCancelItem}
+          onClose={() => setSelectedId(null)}
+        />
+      ) : null}
 
       <div className="space-y-2 border-t border-gray-200 bg-white p-2">
         {builder.canEdit ? (
@@ -105,13 +162,13 @@ export function OrderPane({ order, builder, actions }: OrderPaneProps) {
               disabled={builder.sending}
               className="h-14 flex-1 select-none rounded-xl bg-emerald-600 px-2 text-base font-bold text-white transition active:scale-[0.98] disabled:opacity-50"
             >
-              {builder.sending ? t('sending') : t('sendToKitchen')}
+              {builder.sending ? t('sending') : t('sendToKitchenCount', { count: unsent.length })}
             </button>
           ) : null}
           <button
             type="button"
             data-testid="go-to-checkout"
-            onClick={() => router.push(`/orders/${order.id}/checkout`)}
+            onClick={() => (canSend ? setUnsentPrompt(true) : goToCheckout())}
             className={`h-14 flex-1 select-none rounded-xl bg-gray-900 px-2 font-bold text-white transition active:scale-[0.98] ${
               canSend ? 'text-base' : 'text-lg'
             }`}
@@ -120,6 +177,21 @@ export function OrderPane({ order, builder, actions }: OrderPaneProps) {
           </button>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={unsentPrompt}
+        title={t('unsentTitle')}
+        body={t('unsentBody', { count: unsent.length })}
+        confirmLabel={t('sendToKitchen')}
+        cancelLabel={t('unsentBack')}
+        busy={builder.sending}
+        onConfirm={async () => {
+          const sent = await builder.sendToKitchen();
+          setUnsentPrompt(false);
+          if (sent) goToCheckout();
+        }}
+        onCancel={() => setUnsentPrompt(false)}
+      />
 
       <ConfirmDialog
         open={Boolean(cancelItemId)}
