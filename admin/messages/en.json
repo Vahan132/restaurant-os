@@ -1447,6 +1447,24 @@
           "body": "Tables and hourly rooms in one place."
         }
       }
+    },
+    "printer": {
+      "title": "Receipt printer",
+      "hint": "Print receipts from the POS straight to a thermal (ESC/POS) printer, without the browser print window. Each till connects its own printer once, from the Printer button in the POS. Works in Chrome or Edge on Windows, Mac, Linux and Android.",
+      "enabled": "Direct printing",
+      "enabledDesc": "Off: the POS opens the browser print window.",
+      "connection": "Connection",
+      "connectionUsb": "USB",
+      "connectionSerial": "Serial / Bluetooth (COM port)",
+      "paperWidth": "Paper width",
+      "paperWidthMm": "{mm} mm",
+      "baudRate": "Baud rate",
+      "autoPrint": "Print automatically",
+      "autoPrintDesc": "Print the receipt as soon as a bill is closed.",
+      "cutPaper": "Cut paper",
+      "cutPaperDesc": "Cut after each receipt (printers with a cutter).",
+      "openDrawer": "Open cash drawer",
+      "openDrawerDesc": "Open the drawer connected to the printer when a receipt with a cash payment prints."
     }
   },
   "audit": {

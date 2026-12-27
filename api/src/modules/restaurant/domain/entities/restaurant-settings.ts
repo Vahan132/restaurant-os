@@ -1,5 +1,5 @@
 import { AggregateRoot } from '../../../../shared/domain/aggregate-root';
-import { InvalidRateError } from '../restaurant.errors';
+import { InvalidRateError, InvalidReceiptPrinterConfigError } from '../restaurant.errors';
 
 export interface OpeningHour {
   day: number; // 0-6
@@ -7,6 +7,11 @@ export interface OpeningHour {
   close: string; // "HH:mm"
   closed: boolean;
 }
+
+export const RECEIPT_PRINTER_CONNECTIONS = ['USB', 'SERIAL'] as const;
+export type ReceiptPrinterConnection = (typeof RECEIPT_PRINTER_CONNECTIONS)[number];
+export const RECEIPT_PRINTER_PAPER_WIDTHS_MM = [58, 80] as const;
+export const RECEIPT_PRINTER_BAUD_RATES = [9600, 19200, 38400, 57600, 115200] as const;
 
 export interface RestaurantSettingsProps {
   restaurantId: string;
@@ -36,6 +41,20 @@ export interface RestaurantSettingsProps {
    * always stored in minor units.
    */
   showPriceDecimals: boolean;
+  /**
+   * PRINT-1: the POS prints receipts straight to a thermal printer paired in the
+   * till's browser (no print dialog). Off ⇒ the browser print dialog is used.
+   */
+  receiptPrinterEnabled: boolean;
+  receiptPrinterConnection: ReceiptPrinterConnection;
+  receiptPrinterPaperWidthMm: number;
+  /** Serial connection only. */
+  receiptPrinterBaudRate: number;
+  /** Print the receipt automatically when a bill is closed. */
+  receiptPrinterAutoPrint: boolean;
+  receiptPrinterCutPaper: boolean;
+  /** Kick the cash drawer when a receipt with a cash payment prints. */
+  receiptPrinterOpenDrawer: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -61,6 +80,13 @@ export interface UpdateRestaurantSettingsInput {
   enableCustomerOrdering?: boolean;
   allowUnanchoredAdminLogin?: boolean;
   showPriceDecimals?: boolean;
+  receiptPrinterEnabled?: boolean;
+  receiptPrinterConnection?: ReceiptPrinterConnection;
+  receiptPrinterPaperWidthMm?: number;
+  receiptPrinterBaudRate?: number;
+  receiptPrinterAutoPrint?: boolean;
+  receiptPrinterCutPaper?: boolean;
+  receiptPrinterOpenDrawer?: boolean;
 }
 
 /** RestaurantSettings aggregate (1:1 with Restaurant). Rates are basis points. */
@@ -123,6 +149,38 @@ export class RestaurantSettings extends AggregateRoot<string> {
       this.props.allowUnanchoredAdminLogin = input.allowUnanchoredAdminLogin;
     if (input.showPriceDecimals !== undefined)
       this.props.showPriceDecimals = input.showPriceDecimals;
+    if (input.receiptPrinterEnabled !== undefined)
+      this.props.receiptPrinterEnabled = input.receiptPrinterEnabled;
+    if (input.receiptPrinterConnection !== undefined) {
+      if (!RECEIPT_PRINTER_CONNECTIONS.includes(input.receiptPrinterConnection)) {
+        throw new InvalidReceiptPrinterConfigError('receiptPrinterConnection');
+      }
+      this.props.receiptPrinterConnection = input.receiptPrinterConnection;
+    }
+    if (input.receiptPrinterPaperWidthMm !== undefined) {
+      if (
+        !(RECEIPT_PRINTER_PAPER_WIDTHS_MM as readonly number[]).includes(
+          input.receiptPrinterPaperWidthMm,
+        )
+      ) {
+        throw new InvalidReceiptPrinterConfigError('receiptPrinterPaperWidthMm');
+      }
+      this.props.receiptPrinterPaperWidthMm = input.receiptPrinterPaperWidthMm;
+    }
+    if (input.receiptPrinterBaudRate !== undefined) {
+      if (
+        !(RECEIPT_PRINTER_BAUD_RATES as readonly number[]).includes(input.receiptPrinterBaudRate)
+      ) {
+        throw new InvalidReceiptPrinterConfigError('receiptPrinterBaudRate');
+      }
+      this.props.receiptPrinterBaudRate = input.receiptPrinterBaudRate;
+    }
+    if (input.receiptPrinterAutoPrint !== undefined)
+      this.props.receiptPrinterAutoPrint = input.receiptPrinterAutoPrint;
+    if (input.receiptPrinterCutPaper !== undefined)
+      this.props.receiptPrinterCutPaper = input.receiptPrinterCutPaper;
+    if (input.receiptPrinterOpenDrawer !== undefined)
+      this.props.receiptPrinterOpenDrawer = input.receiptPrinterOpenDrawer;
     // Keep stored state honest: customer ordering requires the public QR menu.
     if (this.props.enableCustomerOrdering && !this.props.enableQrMenu) {
       this.props.enableCustomerOrdering = false;

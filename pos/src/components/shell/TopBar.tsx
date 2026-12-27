@@ -16,6 +16,7 @@ import { OrderRequestsBell } from '@/components/requests/OrderRequestsBell';
 import { BranchMenu } from '@/components/branch/BranchMenu';
 import { EndpointSettings } from '@/components/settings/EndpointSettings';
 import { HdmDeviceButton } from '@/components/settings/HdmDevicePanel';
+import { ReceiptPrinterButton } from '@/components/settings/ReceiptPrinterPanel';
 import { StaffPickerLogin } from '@/components/auth/StaffPickerLogin';
 import { Can, PERMISSIONS } from '@/lib/permissions';
 import brandMark from '@/assets/brand/mark.svg';
@@ -97,6 +98,7 @@ export function TopBar() {
         <Can perform={PERMISSIONS.FISCAL_RECEIPT_PRINT}>
           <HdmDeviceButton />
         </Can>
+        <ReceiptPrinterButton />
         <EndpointSettings />
         <LanguageSwitcher />
         <button

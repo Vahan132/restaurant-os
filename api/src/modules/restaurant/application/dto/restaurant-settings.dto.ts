@@ -3,6 +3,7 @@ import { Type } from 'class-transformer';
 import {
   IsArray,
   IsBoolean,
+  IsIn,
   IsInt,
   IsOptional,
   IsString,
@@ -10,6 +11,13 @@ import {
   Min,
   ValidateNested,
 } from 'class-validator';
+
+import {
+  RECEIPT_PRINTER_BAUD_RATES,
+  RECEIPT_PRINTER_CONNECTIONS,
+  RECEIPT_PRINTER_PAPER_WIDTHS_MM,
+  ReceiptPrinterConnection,
+} from '../../domain/entities/restaurant-settings';
 
 export class OpeningHourDto {
   @ApiPropertyOptional({ minimum: 0, maximum: 6 })
@@ -141,4 +149,42 @@ export class UpdateRestaurantSettingsDto {
   @IsOptional()
   @IsBoolean()
   showPriceDecimals?: boolean;
+
+  @ApiPropertyOptional({
+    description:
+      'PRINT-1: POS prints receipts directly to a thermal printer paired in the till browser (no print dialog).',
+  })
+  @IsOptional()
+  @IsBoolean()
+  receiptPrinterEnabled?: boolean;
+
+  @ApiPropertyOptional({ enum: RECEIPT_PRINTER_CONNECTIONS })
+  @IsOptional()
+  @IsIn(RECEIPT_PRINTER_CONNECTIONS)
+  receiptPrinterConnection?: ReceiptPrinterConnection;
+
+  @ApiPropertyOptional({ enum: RECEIPT_PRINTER_PAPER_WIDTHS_MM })
+  @IsOptional()
+  @IsIn(RECEIPT_PRINTER_PAPER_WIDTHS_MM)
+  receiptPrinterPaperWidthMm?: number;
+
+  @ApiPropertyOptional({ enum: RECEIPT_PRINTER_BAUD_RATES, description: 'Serial connection only.' })
+  @IsOptional()
+  @IsIn(RECEIPT_PRINTER_BAUD_RATES)
+  receiptPrinterBaudRate?: number;
+
+  @ApiPropertyOptional({ description: 'Print the receipt automatically when a bill is closed.' })
+  @IsOptional()
+  @IsBoolean()
+  receiptPrinterAutoPrint?: boolean;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsBoolean()
+  receiptPrinterCutPaper?: boolean;
+
+  @ApiPropertyOptional({ description: 'Open the cash drawer on receipts with a cash payment.' })
+  @IsOptional()
+  @IsBoolean()
+  receiptPrinterOpenDrawer?: boolean;
 }

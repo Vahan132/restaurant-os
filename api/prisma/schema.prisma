@@ -344,6 +344,15 @@ model RestaurantSettings {
   allowUnanchoredAdminLogin      Boolean @default(false)
   // PRICE-1: show the fraction part of prices in every app. Display only.
   showPriceDecimals              Boolean @default(false) @map("show_price_decimals")
+  // PRINT-1: direct receipt printing from the POS browser (WebUSB / Web Serial,
+  // ESC/POS raster). Config only — each till pairs its own printer in the POS.
+  receiptPrinterEnabled          Boolean @default(false) @map("receipt_printer_enabled")
+  receiptPrinterConnection       String  @default("USB") @map("receipt_printer_connection")
+  receiptPrinterPaperWidthMm     Int     @default(80) @map("receipt_printer_paper_width_mm")
+  receiptPrinterBaudRate         Int     @default(9600) @map("receipt_printer_baud_rate")
+  receiptPrinterAutoPrint        Boolean @default(false) @map("receipt_printer_auto_print")
+  receiptPrinterCutPaper         Boolean @default(true) @map("receipt_printer_cut_paper")
+  receiptPrinterOpenDrawer       Boolean @default(false) @map("receipt_printer_open_drawer")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

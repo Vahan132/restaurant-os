@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useMoney } from '@/lib/useMoney';
+import { usePrintBlock } from '@/lib/printer/usePrintBlock';
 import { PERMISSIONS, usePermission } from '@/lib/permissions';
 import { useShiftReport } from '@/lib/useShiftReport';
 import { useAuthMe } from '@/lib/useAuthMe';
@@ -24,6 +25,7 @@ export function ShiftReportScreen() {
   const t = useTranslations('shiftReport');
   const tMethod = useTranslations('pay.method');
   const tCommon = useTranslations('common');
+  const { ref: slipRef, print, printing } = usePrintBlock();
   const router = useRouter();
   const { format } = useMoney();
   const allowed = usePermission(PERMISSIONS.REPORTS_SHIFT_VIEW);
@@ -163,8 +165,8 @@ export function ShiftReportScreen() {
         <button
           type="button"
           data-testid="shift-print"
-          onClick={() => window.print()}
-          disabled={!canPrint}
+          onClick={() => void print()}
+          disabled={!canPrint || printing}
           className="min-h-tap rounded-xl bg-gray-900 px-6 text-base font-bold text-white active:scale-95 disabled:opacity-50"
         >
           {t('print')}
@@ -174,7 +176,10 @@ export function ShiftReportScreen() {
 
       {/* Print-only slip (80 mm). Hidden on screen; globals.css shows only this when printing. */}
       {canPrint ? (
-        <div className="receipt-print hidden font-mono text-sm text-black print:block">
+        <div
+          ref={slipRef}
+          className="receipt-print hidden font-mono text-sm text-black print:block"
+        >
           <div className="text-center">
             {restaurant?.name ? <p className="text-base font-bold">{restaurant.name}</p> : null}
             {branchName ? <p>{branchName}</p> : null}

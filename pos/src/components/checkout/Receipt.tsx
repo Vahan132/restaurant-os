@@ -1,8 +1,10 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { useOrdersControllerReceipt } from '@/api/generated/orders/orders';
 import { useMoney } from '@/lib/useMoney';
+import { usePrintBlock } from '@/lib/printer/usePrintBlock';
 
 interface ReceiptProps {
   orderId: string;
@@ -11,8 +13,11 @@ interface ReceiptProps {
 
 /**
  * Printable receipt overlay. Renders GET /orders/:id/receipt. NO tax line.
- * "Print" uses window.print(); print-only CSS (see globals.css) shows only the
- * `.receipt-print` block and hides on-screen chrome (`.no-print`).
+ * "Print" goes straight to the till's receipt printer when direct printing is
+ * set up (PRINT-1), and — if "print automatically" is on — so does the receipt
+ * the moment it appears. Otherwise it uses window.print(); print-only CSS (see
+ * globals.css) shows only the `.receipt-print` block and hides on-screen chrome
+ * (`.no-print`).
  */
 export function Receipt({ orderId, onDone }: ReceiptProps) {
   const t = useTranslations('receipt');
@@ -24,6 +29,27 @@ export function Receipt({ orderId, onDone }: ReceiptProps) {
   const { data: receipt, isLoading } = useOrdersControllerReceipt(orderId, {
     query: { enabled: Boolean(orderId) },
   });
+
+  const { ref: slipRef, print, printing, printer } = usePrintBlock();
+  const hasCash = Boolean(receipt?.payments.some((p) => p.method === 'CASH'));
+  // The drawer opens with the FIRST print of this receipt only, never on reprints.
+  const drawerKicked = useRef(false);
+  const autoPrinted = useRef(false);
+
+  function printReceipt(auto: boolean) {
+    const drawer = hasCash && !drawerKicked.current;
+    drawerKicked.current = true;
+    // An automatic print never pops the browser dialog on its own.
+    void print({ drawer, fallbackToDialog: !auto });
+  }
+
+  const autoPrint = printer.config.autoPrint && printer.ready;
+  useEffect(() => {
+    if (!receipt || !autoPrint || autoPrinted.current) return;
+    autoPrinted.current = true;
+    printReceipt(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per receipt
+  }, [receipt, autoPrint]);
 
   function fmtDate(value?: string | null) {
     if (!value) return '';
@@ -41,7 +67,10 @@ export function Receipt({ orderId, onDone }: ReceiptProps) {
           <div className="p-8 text-center text-lg text-gray-500">{tc('loading')}</div>
         ) : (
           <>
-            <div className="receipt-print overflow-y-auto p-6 font-mono text-sm text-gray-900">
+            <div
+              ref={slipRef}
+              className="receipt-print overflow-y-auto p-6 font-mono text-sm text-gray-900"
+            >
               <div className="text-center">
                 <p className="text-base font-bold">{receipt.restaurantName}</p>
                 {receipt.address ? <p>{receipt.address}</p> : null}
@@ -135,8 +164,9 @@ export function Receipt({ orderId, onDone }: ReceiptProps) {
               </button>
               <button
                 type="button"
-                onClick={() => window.print()}
-                className="h-14 flex-1 select-none rounded-xl bg-gray-900 text-lg font-bold text-white active:scale-[0.98]"
+                onClick={() => printReceipt(false)}
+                disabled={printing}
+                className="h-14 flex-1 select-none rounded-xl bg-gray-900 text-lg font-bold text-white active:scale-[0.98] disabled:opacity-50"
               >
                 {t('print')}
               </button>
