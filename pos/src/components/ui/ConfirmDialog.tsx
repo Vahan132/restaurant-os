@@ -43,9 +43,11 @@ export function ConfirmDialog({
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="h-14 flex-1 select-none rounded-xl border border-gray-300 text-lg font-semibold text-gray-700 active:scale-[0.98] disabled:opacity-60"
+            aria-label={cancelLabel ?? tc('cancel')}
+            title={cancelLabel ?? tc('cancel')}
+            className="flex h-14 w-14 shrink-0 select-none items-center justify-center rounded-xl border border-gray-300 text-xl font-bold text-gray-700 active:scale-[0.98] disabled:opacity-60"
           >
-            {cancelLabel ?? tc('cancel')}
+            ✕
           </button>
           <button
             type="button"

@@ -182,7 +182,7 @@ function ManagerPinModal({
           {keys.map((k) => (
             <PadButton key={k} label={k} disabled={busy || locked} onClick={() => press(k)} />
           ))}
-          <PadButton label={tc('cancel')} variant="muted" onClick={onCancel} />
+          <PadButton label="✕" ariaLabel={tc('cancel')} variant="muted" onClick={onCancel} />
           <PadButton label="0" disabled={busy || locked} onClick={() => press('0')} />
           <PadButton
             label="⌫"
@@ -198,11 +198,13 @@ function ManagerPinModal({
 
 function PadButton({
   label,
+  ariaLabel,
   onClick,
   disabled,
   variant = 'digit',
 }: {
   label: string;
+  ariaLabel?: string;
   onClick: () => void;
   disabled?: boolean;
   variant?: 'digit' | 'muted';
@@ -212,6 +214,8 @@ function PadButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
+      aria-label={ariaLabel}
+      title={ariaLabel}
       className={`min-h-tap h-16 select-none rounded-xl text-xl font-bold active:scale-95 disabled:opacity-40 ${
         variant === 'digit'
           ? 'bg-gray-100 text-gray-900'

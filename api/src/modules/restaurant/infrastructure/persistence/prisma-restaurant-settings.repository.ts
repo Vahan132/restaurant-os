@@ -1,7 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { RestaurantSettings as PrismaSettings } from '@prisma/client';
 import { PrismaService } from '../../../../shared/infrastructure/prisma/prisma.service';
-import { OpeningHour, RestaurantSettings } from '../../domain/entities/restaurant-settings';
+import {
+  OpeningHour,
+  ReceiptPrinterConnection,
+  RestaurantSettings,
+} from '../../domain/entities/restaurant-settings';
 import { RestaurantSettingsRepository } from '../../domain/repositories/restaurant-settings.repository';
 
 @Injectable()
@@ -37,6 +41,15 @@ export class PrismaRestaurantSettingsRepository implements RestaurantSettingsRep
         enableCustomerOrdering: p.enableCustomerOrdering,
         allowUnanchoredAdminLogin: p.allowUnanchoredAdminLogin,
         showPriceDecimals: p.showPriceDecimals,
+        receiptPrinterEnabled: p.receiptPrinterEnabled,
+        receiptPrinterConnection: p.receiptPrinterConnection,
+        receiptPrinterPaperWidthMm: p.receiptPrinterPaperWidthMm,
+        receiptPrinterBaudRate: p.receiptPrinterBaudRate,
+        receiptPrinterAutoPrint: p.receiptPrinterAutoPrint,
+        receiptPrinterCutPaper: p.receiptPrinterCutPaper,
+        receiptPrinterOpenDrawer: p.receiptPrinterOpenDrawer,
+        receiptPrinterCategorySlips: p.receiptPrinterCategorySlips,
+        receiptPrinterCategorySlipCodes: p.receiptPrinterCategorySlipCodes,
         updatedAt: p.updatedAt,
       },
     });
@@ -64,6 +77,15 @@ export class PrismaRestaurantSettingsRepository implements RestaurantSettingsRep
       enableCustomerOrdering: r.enableCustomerOrdering,
       allowUnanchoredAdminLogin: r.allowUnanchoredAdminLogin,
       showPriceDecimals: r.showPriceDecimals,
+      receiptPrinterEnabled: r.receiptPrinterEnabled,
+      receiptPrinterConnection: r.receiptPrinterConnection as ReceiptPrinterConnection,
+      receiptPrinterPaperWidthMm: r.receiptPrinterPaperWidthMm,
+      receiptPrinterBaudRate: r.receiptPrinterBaudRate,
+      receiptPrinterAutoPrint: r.receiptPrinterAutoPrint,
+      receiptPrinterCutPaper: r.receiptPrinterCutPaper,
+      receiptPrinterOpenDrawer: r.receiptPrinterOpenDrawer,
+      receiptPrinterCategorySlips: r.receiptPrinterCategorySlips,
+      receiptPrinterCategorySlipCodes: r.receiptPrinterCategorySlipCodes,
       createdAt: r.createdAt,
       updatedAt: r.updatedAt,
     });

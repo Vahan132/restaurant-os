@@ -20,7 +20,7 @@ export function MenuItemTile({ item, disabled, onSelect }: MenuItemTileProps) {
       type="button"
       disabled={isDisabled}
       onClick={() => onSelect(item)}
-      className={`flex min-h-[96px] select-none flex-col justify-between rounded-2xl border p-3 text-left shadow-sm transition active:scale-95 ${
+      className={`flex min-h-[96px] min-w-0 select-none flex-col justify-between rounded-2xl border p-3 text-left shadow-sm transition [overflow-wrap:anywhere] active:scale-95 ${
         isDisabled
           ? 'border-gray-200 bg-gray-100 text-gray-400'
           : 'border-gray-200 bg-white text-gray-900 hover:border-gray-300'

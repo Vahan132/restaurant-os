@@ -2,7 +2,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Order } from '../../domain/entities/order';
 import { OrderItem } from '../../domain/entities/order-item';
 import { Payment } from '../../domain/entities/payment';
-import { ReceiptMeta } from '../ports/receipt-reader.port';
+import { ReceiptItemCategory, ReceiptMeta } from '../ports/receipt-reader.port';
 
 export class OrderItemModifierResponse {
   @ApiProperty() id!: string;
@@ -201,6 +201,13 @@ export class ReceiptItemLine {
   @ApiProperty() unitPrice!: number;
   @ApiProperty({ type: [ReceiptModifierLine] }) modifiers!: ReceiptModifierLine[];
   @ApiProperty() lineTotal!: number;
+  @ApiProperty({
+    nullable: true,
+    type: String,
+    description: 'PRINT-2: code of the menu category (null when the item left the menu).',
+  })
+  categoryCode!: string | null;
+  @ApiProperty({ nullable: true, type: String }) categoryName!: string | null;
 }
 
 export class ReceiptPaymentLine {
@@ -235,7 +242,11 @@ export class ReceiptResponse {
   @ApiProperty({ enum: ['UNPAID', 'PARTIALLY_PAID', 'PAID'] }) paymentStatus!: string;
   @ApiProperty({ nullable: true, type: String }) footer!: string | null;
 
-  static build(o: Order, meta: ReceiptMeta): ReceiptResponse {
+  static build(
+    o: Order,
+    meta: ReceiptMeta,
+    categories: Map<string, ReceiptItemCategory> = new Map(),
+  ): ReceiptResponse {
     return {
       restaurantName: meta.restaurantName,
       address: meta.address,
@@ -256,6 +267,8 @@ export class ReceiptResponse {
             priceDelta: m.priceDeltaAmount,
           })),
           lineTotal: i.lineTotalAmount,
+          categoryCode: categories.get(i.menuItemId)?.code ?? null,
+          categoryName: categories.get(i.menuItemId)?.name ?? null,
         })),
       subtotalAmount: o.subtotalAmount,
       discountAmount: o.discountAmount,

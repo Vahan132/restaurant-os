@@ -16,3 +16,6 @@ next-env.d.ts
 
 # stray pnpm store-probe temp files (safe to delete)
 _tmp_*
+
+# Local pnpm build approvals (newer pnpm). Breaks the pinned pnpm 9 Docker build.
+pnpm-workspace.yaml

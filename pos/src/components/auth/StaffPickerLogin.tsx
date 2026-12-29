@@ -126,9 +126,11 @@ export function StaffPickerLogin({
             <button
               type="button"
               onClick={onCancel}
-              className="min-h-tap shrink-0 rounded-xl border border-gray-300 bg-white px-5 text-base font-semibold text-gray-700 active:scale-95"
+              aria-label={tCommon('cancel')}
+              title={tCommon('cancel')}
+              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-gray-300 bg-white text-xl font-bold text-gray-700 active:scale-95"
             >
-              {tCommon('cancel')}
+              ✕
             </button>
           ) : (
             <EndpointSettings variant="gear" />

@@ -58,6 +58,17 @@ export class RestaurantSettingsResponse {
     description: 'PRICE-1: show the fraction part of prices (false: whole amounts).',
   })
   showPriceDecimals!: boolean;
+  @ApiProperty({ description: 'PRINT-1: direct receipt printing from the POS browser.' })
+  receiptPrinterEnabled!: boolean;
+  @ApiProperty({ enum: ['USB', 'SERIAL', 'AGENT'] }) receiptPrinterConnection!: string;
+  @ApiProperty({ enum: [58, 80] }) receiptPrinterPaperWidthMm!: number;
+  @ApiProperty() receiptPrinterBaudRate!: number;
+  @ApiProperty() receiptPrinterAutoPrint!: boolean;
+  @ApiProperty() receiptPrinterCutPaper!: boolean;
+  @ApiProperty() receiptPrinterOpenDrawer!: boolean;
+  @ApiProperty() receiptPrinterCategorySlips!: boolean;
+  @ApiProperty({ type: [String], description: 'Menu category codes; empty = all categories.' })
+  receiptPrinterCategorySlipCodes!: string[];
 
   static from(s: RestaurantSettings): RestaurantSettingsResponse {
     const p = s.snapshot;
@@ -83,6 +94,15 @@ export class RestaurantSettingsResponse {
       enableCustomerOrdering: p.enableCustomerOrdering,
       allowUnanchoredAdminLogin: p.allowUnanchoredAdminLogin,
       showPriceDecimals: p.showPriceDecimals,
+      receiptPrinterEnabled: p.receiptPrinterEnabled,
+      receiptPrinterConnection: p.receiptPrinterConnection,
+      receiptPrinterPaperWidthMm: p.receiptPrinterPaperWidthMm,
+      receiptPrinterBaudRate: p.receiptPrinterBaudRate,
+      receiptPrinterAutoPrint: p.receiptPrinterAutoPrint,
+      receiptPrinterCutPaper: p.receiptPrinterCutPaper,
+      receiptPrinterOpenDrawer: p.receiptPrinterOpenDrawer,
+      receiptPrinterCategorySlips: p.receiptPrinterCategorySlips,
+      receiptPrinterCategorySlipCodes: p.receiptPrinterCategorySlipCodes,
     };
   }
 }

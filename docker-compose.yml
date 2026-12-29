@@ -60,6 +60,10 @@ services:
       # artrestos.am on the server: {slug}.artrestos.am resolves the restaurant.
       PLATFORM_ROOT_DOMAIN: ${PLATFORM_ROOT_DOMAIN:-localhost}
       STORAGE_DRIVER: ${STORAGE_DRIVER:-dev}
+      # Base of every image URL the API hands out (and, with STORAGE_DRIVER=dev, of
+      # the upload URL too). Must be reachable from the BROWSER — without it the API
+      # falls back to http://localhost:3001 and uploads/images break on a server.
+      STORAGE_PUBLIC_BASE_URL: ${STORAGE_PUBLIC_BASE_URL:-http://localhost:5200}
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?set in .env}
       JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?set in .env}
       PLATFORM_JWT_ACCESS_SECRET: ${PLATFORM_JWT_ACCESS_SECRET:?set in .env}

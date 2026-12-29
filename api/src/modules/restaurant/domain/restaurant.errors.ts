@@ -10,6 +10,15 @@ export class InvalidRateError extends DomainError {
   }
 }
 
+/** PRINT-1: a receipt-printer setting is outside its allowed values. */
+export class InvalidReceiptPrinterConfigError extends DomainError {
+  readonly code = 'INVALID_RECEIPT_PRINTER_CONFIG';
+  override readonly httpStatus = 400;
+  constructor(field: string) {
+    super(`${field} has an unsupported value.`);
+  }
+}
+
 /**
  * A branch OrderingConfig invariant was broken (ordering enabled with no flow,
  * qrOrdering without prepayment, or idle-expiry out of bounds).

@@ -1,15 +1,26 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
   IsArray,
   IsBoolean,
+  IsIn,
   IsInt,
   IsOptional,
   IsString,
   Matches,
+  MaxLength,
   Min,
   ValidateNested,
 } from 'class-validator';
+
+import {
+  MAX_CATEGORY_SLIP_CODES,
+  RECEIPT_PRINTER_BAUD_RATES,
+  RECEIPT_PRINTER_CONNECTIONS,
+  RECEIPT_PRINTER_PAPER_WIDTHS_MM,
+  ReceiptPrinterConnection,
+} from '../../domain/entities/restaurant-settings';
 
 export class OpeningHourDto {
   @ApiPropertyOptional({ minimum: 0, maximum: 6 })
@@ -141,4 +152,61 @@ export class UpdateRestaurantSettingsDto {
   @IsOptional()
   @IsBoolean()
   showPriceDecimals?: boolean;
+
+  @ApiPropertyOptional({
+    description:
+      'PRINT-1: POS prints receipts directly to a thermal printer paired in the till browser (no print dialog).',
+  })
+  @IsOptional()
+  @IsBoolean()
+  receiptPrinterEnabled?: boolean;
+
+  @ApiPropertyOptional({ enum: RECEIPT_PRINTER_CONNECTIONS })
+  @IsOptional()
+  @IsIn(RECEIPT_PRINTER_CONNECTIONS)
+  receiptPrinterConnection?: ReceiptPrinterConnection;
+
+  @ApiPropertyOptional({ enum: RECEIPT_PRINTER_PAPER_WIDTHS_MM })
+  @IsOptional()
+  @IsIn(RECEIPT_PRINTER_PAPER_WIDTHS_MM)
+  receiptPrinterPaperWidthMm?: number;
+
+  @ApiPropertyOptional({ enum: RECEIPT_PRINTER_BAUD_RATES, description: 'Serial connection only.' })
+  @IsOptional()
+  @IsIn(RECEIPT_PRINTER_BAUD_RATES)
+  receiptPrinterBaudRate?: number;
+
+  @ApiPropertyOptional({ description: 'Print the receipt automatically when a bill is closed.' })
+  @IsOptional()
+  @IsBoolean()
+  receiptPrinterAutoPrint?: boolean;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsBoolean()
+  receiptPrinterCutPaper?: boolean;
+
+  @ApiPropertyOptional({ description: 'Open the cash drawer on receipts with a cash payment.' })
+  @IsOptional()
+  @IsBoolean()
+  receiptPrinterOpenDrawer?: boolean;
+
+  @ApiPropertyOptional({
+    description:
+      'PRINT-2: after the receipt, print one small slip per menu category for the customer to collect their order with.',
+  })
+  @IsOptional()
+  @IsBoolean()
+  receiptPrinterCategorySlips?: boolean;
+
+  @ApiPropertyOptional({
+    type: [String],
+    description: 'Menu category codes that get a slip; empty = every category.',
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(MAX_CATEGORY_SLIP_CODES)
+  @IsString({ each: true })
+  @MaxLength(100, { each: true })
+  receiptPrinterCategorySlipCodes?: string[];
 }

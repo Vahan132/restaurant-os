@@ -2,6 +2,7 @@
 
 import { useTranslations, useLocale } from 'next-intl';
 import { useOrdersControllerFiscalReceipt } from '@/api/generated/orders/orders';
+import { usePrintBlock } from '@/lib/printer/usePrintBlock';
 
 interface FiscalReceiptModalProps {
   orderId: string;
@@ -12,7 +13,7 @@ interface FiscalReceiptModalProps {
  * Reprint overlay for an already-fiscalized order. Re-renders the STORED fiscal
  * block (GET /orders/:id/fiscal-receipt) — no device call. Reuses the same
  * print pipeline as Receipt.tsx: the `.receipt-print` block is the only thing
- * `window.print()` shows (see globals.css), `.no-print` hides on-screen chrome.
+ * `window.print()` shows (see globals.css; PRINT-1 sends it straight to the till printer when set up), `.no-print` hides on-screen chrome.
  * The SRC `qr` is a fixed-format string; with no QR lib in the app it's rendered
  * as the raw payload the receipt/printer encodes.
  */
@@ -21,9 +22,15 @@ export function FiscalReceiptModal({ orderId, onDone }: FiscalReceiptModalProps)
   const tc = useTranslations('common');
   const locale = useLocale();
 
-  const { data: fiscal, isLoading, isError } = useOrdersControllerFiscalReceipt(orderId, {
+  const {
+    data: fiscal,
+    isLoading,
+    isError,
+  } = useOrdersControllerFiscalReceipt(orderId, {
     query: { enabled: Boolean(orderId) },
   });
+
+  const { ref: slipRef, print, printing } = usePrintBlock();
 
   function fmtDate(value?: string | null) {
     if (!value) return '';
@@ -52,7 +59,10 @@ export function FiscalReceiptModal({ orderId, onDone }: FiscalReceiptModalProps)
           </div>
         ) : (
           <>
-            <div className="receipt-print overflow-y-auto p-6 font-mono text-sm text-gray-900">
+            <div
+              ref={slipRef}
+              className="receipt-print overflow-y-auto p-6 font-mono text-sm text-gray-900"
+            >
               <div className="text-center">
                 <p className="text-base font-bold">{t('receiptTitle')}</p>
                 <p>#{fiscal.orderNumber}</p>
@@ -86,8 +96,9 @@ export function FiscalReceiptModal({ orderId, onDone }: FiscalReceiptModalProps)
               </button>
               <button
                 type="button"
-                onClick={() => window.print()}
-                className="h-14 flex-1 select-none rounded-xl bg-gray-900 text-lg font-bold text-white active:scale-[0.98]"
+                onClick={() => void print()}
+                disabled={printing}
+                className="h-14 flex-1 select-none rounded-xl bg-gray-900 text-lg font-bold text-white active:scale-[0.98] disabled:opacity-50"
               >
                 {t('print')}
               </button>

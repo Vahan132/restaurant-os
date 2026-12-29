@@ -8,13 +8,19 @@ import {
   useRestaurantControllerSettings,
 } from '@/api/generated/restaurant/restaurant';
 import { useMediaControllerPresignLogo } from '@/api/generated/media/media';
-import type { RestaurantSettingsResponse, UpdateRestaurantSettingsDto } from '@/api/generated/model';
+import type {
+  RestaurantSettingsResponse,
+  UpdateRestaurantSettingsDto,
+} from '@/api/generated/model';
 import {
   OpeningHoursEditor,
   defaultOpeningHours,
   parseOpeningHours,
   type OpeningHour,
 } from '@/components/settings/opening-hours-editor';
+import { CategorySlipPicker } from '@/components/settings/category-slip-picker';
+import { PrintAgentSetup } from '@/components/settings/print-agent-setup';
+import { ReceiptPrinterPairing } from '@/components/settings/receipt-printer-pairing';
 import { Button } from '@/components/ui/button';
 import { Field, inputClass } from '@/components/ui/form';
 import { ImageUpload } from '@/components/ui/image-upload';
@@ -22,7 +28,11 @@ import { Toggle } from '@/components/ui/toggle';
 import { getErrorMessage } from '@/lib/api-error';
 import { usePermission } from '@/lib/auth/use-permission';
 import { PERMISSIONS } from '@/lib/permissions';
-import { bpsToPercent, percentToBps, useSettingsInvalidation } from '@/lib/settings/use-settings-data';
+import {
+  bpsToPercent,
+  percentToBps,
+  useSettingsInvalidation,
+} from '@/lib/settings/use-settings-data';
 import { toast } from '@/stores/toast';
 
 type ToggleKey =
@@ -36,6 +46,39 @@ type ToggleKey =
   | 'enableQrMenu'
   | 'enableCustomerOrdering'
   | 'showPriceDecimals';
+
+/**
+ * PRINT-1: receipt-printer config. Not in the generated model until the client
+ * is regenerated, so it is read/written through this local shape.
+ */
+interface PrinterConfig {
+  receiptPrinterEnabled: boolean;
+  receiptPrinterConnection: 'USB' | 'SERIAL' | 'AGENT';
+  receiptPrinterPaperWidthMm: number;
+  receiptPrinterBaudRate: number;
+  receiptPrinterAutoPrint: boolean;
+  receiptPrinterCutPaper: boolean;
+  receiptPrinterOpenDrawer: boolean;
+  /** PRINT-2: one small slip per menu category after the receipt. */
+  receiptPrinterCategorySlips: boolean;
+  /** Menu category codes that get a slip; empty = every category. */
+  receiptPrinterCategorySlipCodes: string[];
+}
+
+const DEFAULT_PRINTER: PrinterConfig = {
+  receiptPrinterEnabled: false,
+  receiptPrinterConnection: 'USB',
+  receiptPrinterPaperWidthMm: 80,
+  receiptPrinterBaudRate: 9600,
+  receiptPrinterAutoPrint: false,
+  receiptPrinterCutPaper: true,
+  receiptPrinterOpenDrawer: false,
+  receiptPrinterCategorySlips: false,
+  receiptPrinterCategorySlipCodes: [],
+};
+
+const PAPER_WIDTHS = [80, 58];
+const BAUD_RATES = [9600, 19200, 38400, 57600, 115200];
 
 const TOGGLE_GROUPS: { group: string; keys: ToggleKey[] }[] = [
   { group: 'prices', keys: ['showPriceDecimals'] },
@@ -77,6 +120,7 @@ export function OperationsTab() {
     enableCustomerOrdering: false,
     showPriceDecimals: false,
   });
+  const [printer, setPrinter] = useState<PrinterConfig>(DEFAULT_PRINTER);
   const [feeError, setFeeError] = useState<string>();
 
   useEffect(() => {
@@ -99,9 +143,25 @@ export function OperationsTab() {
       enableQrMenu: settings.enableQrMenu,
       enableCustomerOrdering: settings.enableCustomerOrdering,
       // PRICE-1: not in the generated model until the client is regenerated.
-      showPriceDecimals: Boolean(
-        (settings as { showPriceDecimals?: boolean }).showPriceDecimals,
-      ),
+      showPriceDecimals: Boolean((settings as { showPriceDecimals?: boolean }).showPriceDecimals),
+    });
+    const saved = settings as Partial<PrinterConfig>;
+    setPrinter({
+      receiptPrinterEnabled: Boolean(saved.receiptPrinterEnabled),
+      receiptPrinterConnection:
+        saved.receiptPrinterConnection === 'SERIAL' || saved.receiptPrinterConnection === 'AGENT'
+          ? saved.receiptPrinterConnection
+          : 'USB',
+      receiptPrinterPaperWidthMm:
+        saved.receiptPrinterPaperWidthMm ?? DEFAULT_PRINTER.receiptPrinterPaperWidthMm,
+      receiptPrinterBaudRate:
+        saved.receiptPrinterBaudRate ?? DEFAULT_PRINTER.receiptPrinterBaudRate,
+      receiptPrinterAutoPrint: Boolean(saved.receiptPrinterAutoPrint),
+      receiptPrinterCutPaper:
+        saved.receiptPrinterCutPaper ?? DEFAULT_PRINTER.receiptPrinterCutPaper,
+      receiptPrinterOpenDrawer: Boolean(saved.receiptPrinterOpenDrawer),
+      receiptPrinterCategorySlips: Boolean(saved.receiptPrinterCategorySlips),
+      receiptPrinterCategorySlipCodes: saved.receiptPrinterCategorySlipCodes ?? [],
     });
   }, [settings]);
 
@@ -129,7 +189,7 @@ export function OperationsTab() {
 
     // NOTE: taxRateBps is intentionally never sent — the platform doesn't
     // handle tax, so we leave it untouched server-side.
-    const payload: UpdateRestaurantSettingsDto = {
+    const payload: UpdateRestaurantSettingsDto & PrinterConfig = {
       serviceFeeRateBps: bps,
       logoUrl: logoKey ? undefined : logoUrl.trim() || undefined,
       logoKey: logoKey || undefined,
@@ -138,6 +198,7 @@ export function OperationsTab() {
       receiptFooter: receiptFooter.trim() || undefined,
       openingHours: hours,
       ...effectiveToggles,
+      ...printer,
     };
     try {
       await setSettings.mutateAsync({ data: payload });
@@ -196,10 +257,20 @@ export function OperationsTab() {
         />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('phone')}>
-            <input className={inputClass} value={phone} disabled={disabled} onChange={(e) => setPhone(e.target.value)} />
+            <input
+              className={inputClass}
+              value={phone}
+              disabled={disabled}
+              onChange={(e) => setPhone(e.target.value)}
+            />
           </Field>
           <Field label={t('address')}>
-            <input className={inputClass} value={address} disabled={disabled} onChange={(e) => setAddress(e.target.value)} />
+            <input
+              className={inputClass}
+              value={address}
+              disabled={disabled}
+              onChange={(e) => setAddress(e.target.value)}
+            />
           </Field>
         </div>
       </section>
@@ -234,7 +305,9 @@ export function OperationsTab() {
                   <Toggle
                     key={key}
                     label={t(`toggle.${key}`)}
-                    description={lockedByQr ? t('toggle.orderingRequiresQr') : t(`toggle.${key}Desc`)}
+                    description={
+                      lockedByQr ? t('toggle.orderingRequiresQr') : t(`toggle.${key}Desc`)
+                    }
                     checked={lockedByQr ? false : toggles[key]}
                     disabled={disabled || lockedByQr}
                     onChange={(v) => setToggles((prev) => ({ ...prev, [key]: v }))}
@@ -244,6 +317,132 @@ export function OperationsTab() {
             </div>
           </div>
         ))}
+      </section>
+
+      <section className="rounded-lg border border-gray-200 p-4">
+        <h3 className="mb-1 text-sm font-semibold text-gray-900">{t('printer.title')}</h3>
+        <p className="mb-2 text-xs text-gray-500">{t('printer.hint')}</p>
+        <div className="divide-y divide-gray-100">
+          <Toggle
+            label={t('printer.enabled')}
+            description={t('printer.enabledDesc')}
+            checked={printer.receiptPrinterEnabled}
+            disabled={disabled}
+            onChange={(v) => setPrinter((prev) => ({ ...prev, receiptPrinterEnabled: v }))}
+          />
+        </div>
+        {printer.receiptPrinterEnabled ? (
+          <>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <Field label={t('printer.connection')}>
+                <select
+                  className={inputClass}
+                  value={printer.receiptPrinterConnection}
+                  disabled={disabled}
+                  onChange={(e) =>
+                    setPrinter((prev) => ({
+                      ...prev,
+                      receiptPrinterConnection:
+                        e.target.value === 'SERIAL' || e.target.value === 'AGENT'
+                          ? e.target.value
+                          : 'USB',
+                    }))
+                  }
+                >
+                  <option value="USB">{t('printer.connectionUsb')}</option>
+                  <option value="SERIAL">{t('printer.connectionSerial')}</option>
+                  <option value="AGENT">{t('printer.connectionAgent')}</option>
+                </select>
+              </Field>
+              <Field label={t('printer.paperWidth')}>
+                <select
+                  className={inputClass}
+                  value={printer.receiptPrinterPaperWidthMm}
+                  disabled={disabled}
+                  onChange={(e) =>
+                    setPrinter((prev) => ({
+                      ...prev,
+                      receiptPrinterPaperWidthMm: Number(e.target.value),
+                    }))
+                  }
+                >
+                  {PAPER_WIDTHS.map((w) => (
+                    <option key={w} value={w}>
+                      {t('printer.paperWidthMm', { mm: w })}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              {printer.receiptPrinterConnection === 'SERIAL' ? (
+                <Field label={t('printer.baudRate')}>
+                  <select
+                    className={inputClass}
+                    value={printer.receiptPrinterBaudRate}
+                    disabled={disabled}
+                    onChange={(e) =>
+                      setPrinter((prev) => ({
+                        ...prev,
+                        receiptPrinterBaudRate: Number(e.target.value),
+                      }))
+                    }
+                  >
+                    {BAUD_RATES.map((b) => (
+                      <option key={b} value={b}>
+                        {b}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              ) : null}
+            </div>
+            {printer.receiptPrinterConnection === 'AGENT' ? (
+              <PrintAgentSetup />
+            ) : (
+              <ReceiptPrinterPairing connection={printer.receiptPrinterConnection} />
+            )}
+            <div className="mt-2 divide-y divide-gray-100">
+              <Toggle
+                label={t('printer.autoPrint')}
+                description={t('printer.autoPrintDesc')}
+                checked={printer.receiptPrinterAutoPrint}
+                disabled={disabled}
+                onChange={(v) => setPrinter((prev) => ({ ...prev, receiptPrinterAutoPrint: v }))}
+              />
+              <Toggle
+                label={t('printer.cutPaper')}
+                description={t('printer.cutPaperDesc')}
+                checked={printer.receiptPrinterCutPaper}
+                disabled={disabled}
+                onChange={(v) => setPrinter((prev) => ({ ...prev, receiptPrinterCutPaper: v }))}
+              />
+              <Toggle
+                label={t('printer.openDrawer')}
+                description={t('printer.openDrawerDesc')}
+                checked={printer.receiptPrinterOpenDrawer}
+                disabled={disabled}
+                onChange={(v) => setPrinter((prev) => ({ ...prev, receiptPrinterOpenDrawer: v }))}
+              />
+              <Toggle
+                label={t('printer.categorySlips')}
+                description={t('printer.categorySlipsDesc')}
+                checked={printer.receiptPrinterCategorySlips}
+                disabled={disabled}
+                onChange={(v) =>
+                  setPrinter((prev) => ({ ...prev, receiptPrinterCategorySlips: v }))
+                }
+              />
+            </div>
+            {printer.receiptPrinterCategorySlips ? (
+              <CategorySlipPicker
+                codes={printer.receiptPrinterCategorySlipCodes}
+                disabled={disabled}
+                onChange={(codes) =>
+                  setPrinter((prev) => ({ ...prev, receiptPrinterCategorySlipCodes: codes }))
+                }
+              />
+            ) : null}
+          </>
+        ) : null}
       </section>
 
       {canManage && (

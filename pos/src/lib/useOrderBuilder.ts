@@ -144,19 +144,21 @@ export function useOrderBuilder(orderId: string) {
   );
 
   /** Send all NEW items to the kitchen. Needs ORDER_EDIT. */
-  const sendToKitchen = useCallback(async () => {
+  const sendToKitchen = useCallback(async (): Promise<boolean> => {
     if (!can(PERMISSIONS.ORDER_EDIT)) {
       toast.error(t('noPermissionTitle'), t('noPermissionSend'));
-      return;
+      return false;
     }
     try {
       const order = await send.mutateAsync({ id: orderId });
       writeOrder(order);
       invalidateFloor();
       toast.success(t('sentTitle'), t('sentBody'));
+      return true;
     } catch (err) {
       toast.error(t('sendFailed'), (err as ApiError)?.message);
       refetch();
+      return false;
     }
   }, [can, send, orderId, writeOrder, invalidateFloor, refetch, t]);
 
