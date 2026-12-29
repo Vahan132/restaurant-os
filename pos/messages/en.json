@@ -358,6 +358,7 @@
     }
   },
   "receipt": {
+    "printSlips": "Print category slips ({count})",
     "orderNumber": "Order",
     "table": "Table",
     "servedBy": "Served by",

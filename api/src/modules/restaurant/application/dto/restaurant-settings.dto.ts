@@ -1,6 +1,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
   IsArray,
   IsBoolean,
   IsIn,
@@ -8,11 +9,13 @@ import {
   IsOptional,
   IsString,
   Matches,
+  MaxLength,
   Min,
   ValidateNested,
 } from 'class-validator';
 
 import {
+  MAX_CATEGORY_SLIP_CODES,
   RECEIPT_PRINTER_BAUD_RATES,
   RECEIPT_PRINTER_CONNECTIONS,
   RECEIPT_PRINTER_PAPER_WIDTHS_MM,
@@ -187,4 +190,23 @@ export class UpdateRestaurantSettingsDto {
   @IsOptional()
   @IsBoolean()
   receiptPrinterOpenDrawer?: boolean;
+
+  @ApiPropertyOptional({
+    description:
+      'PRINT-2: after the receipt, print one small slip per menu category for the customer to collect their order with.',
+  })
+  @IsOptional()
+  @IsBoolean()
+  receiptPrinterCategorySlips?: boolean;
+
+  @ApiPropertyOptional({
+    type: [String],
+    description: 'Menu category codes that get a slip; empty = every category.',
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(MAX_CATEGORY_SLIP_CODES)
+  @IsString({ each: true })
+  @MaxLength(100, { each: true })
+  receiptPrinterCategorySlipCodes?: string[];
 }

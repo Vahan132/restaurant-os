@@ -24,6 +24,10 @@ export interface ReceiptPrinterConfig {
   autoPrint: boolean;
   cutPaper: boolean;
   openDrawer: boolean;
+  /** PRINT-2: after the receipt, print one small slip per menu category. */
+  categorySlips: boolean;
+  /** Menu category codes that get a slip; empty = every category. */
+  categorySlipCodes: string[];
 }
 
 /** Not in the generated settings model until the API client is regenerated. */
@@ -35,6 +39,8 @@ interface RawPrinterSettings {
   receiptPrinterAutoPrint?: boolean;
   receiptPrinterCutPaper?: boolean;
   receiptPrinterOpenDrawer?: boolean;
+  receiptPrinterCategorySlips?: boolean;
+  receiptPrinterCategorySlipCodes?: string[];
 }
 
 function readConfig(settings: unknown): ReceiptPrinterConfig {
@@ -50,6 +56,10 @@ function readConfig(settings: unknown): ReceiptPrinterConfig {
     autoPrint: Boolean(s.receiptPrinterAutoPrint),
     cutPaper: s.receiptPrinterCutPaper ?? true,
     openDrawer: Boolean(s.receiptPrinterOpenDrawer),
+    categorySlips: Boolean(s.receiptPrinterCategorySlips),
+    categorySlipCodes: Array.isArray(s.receiptPrinterCategorySlipCodes)
+      ? s.receiptPrinterCategorySlipCodes
+      : [],
   };
 }
 

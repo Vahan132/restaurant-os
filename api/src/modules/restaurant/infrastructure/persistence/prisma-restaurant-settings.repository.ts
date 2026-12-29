@@ -48,6 +48,8 @@ export class PrismaRestaurantSettingsRepository implements RestaurantSettingsRep
         receiptPrinterAutoPrint: p.receiptPrinterAutoPrint,
         receiptPrinterCutPaper: p.receiptPrinterCutPaper,
         receiptPrinterOpenDrawer: p.receiptPrinterOpenDrawer,
+        receiptPrinterCategorySlips: p.receiptPrinterCategorySlips,
+        receiptPrinterCategorySlipCodes: p.receiptPrinterCategorySlipCodes,
         updatedAt: p.updatedAt,
       },
     });
@@ -82,6 +84,8 @@ export class PrismaRestaurantSettingsRepository implements RestaurantSettingsRep
       receiptPrinterAutoPrint: r.receiptPrinterAutoPrint,
       receiptPrinterCutPaper: r.receiptPrinterCutPaper,
       receiptPrinterOpenDrawer: r.receiptPrinterOpenDrawer,
+      receiptPrinterCategorySlips: r.receiptPrinterCategorySlips,
+      receiptPrinterCategorySlipCodes: r.receiptPrinterCategorySlipCodes,
       createdAt: r.createdAt,
       updatedAt: r.updatedAt,
     });

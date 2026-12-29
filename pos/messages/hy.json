@@ -358,6 +358,7 @@
     }
   },
   "receipt": {
+    "printSlips": "Տպել կտրոններն ըստ բաժինների ({count})",
     "orderNumber": "Պատվեր",
     "table": "Սեղան",
     "servedBy": "Մատուցեց",

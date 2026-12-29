@@ -18,6 +18,7 @@ import {
   parseOpeningHours,
   type OpeningHour,
 } from '@/components/settings/opening-hours-editor';
+import { CategorySlipPicker } from '@/components/settings/category-slip-picker';
 import { PrintAgentSetup } from '@/components/settings/print-agent-setup';
 import { ReceiptPrinterPairing } from '@/components/settings/receipt-printer-pairing';
 import { Button } from '@/components/ui/button';
@@ -58,6 +59,10 @@ interface PrinterConfig {
   receiptPrinterAutoPrint: boolean;
   receiptPrinterCutPaper: boolean;
   receiptPrinterOpenDrawer: boolean;
+  /** PRINT-2: one small slip per menu category after the receipt. */
+  receiptPrinterCategorySlips: boolean;
+  /** Menu category codes that get a slip; empty = every category. */
+  receiptPrinterCategorySlipCodes: string[];
 }
 
 const DEFAULT_PRINTER: PrinterConfig = {
@@ -68,6 +73,8 @@ const DEFAULT_PRINTER: PrinterConfig = {
   receiptPrinterAutoPrint: false,
   receiptPrinterCutPaper: true,
   receiptPrinterOpenDrawer: false,
+  receiptPrinterCategorySlips: false,
+  receiptPrinterCategorySlipCodes: [],
 };
 
 const PAPER_WIDTHS = [80, 58];
@@ -153,6 +160,8 @@ export function OperationsTab() {
       receiptPrinterCutPaper:
         saved.receiptPrinterCutPaper ?? DEFAULT_PRINTER.receiptPrinterCutPaper,
       receiptPrinterOpenDrawer: Boolean(saved.receiptPrinterOpenDrawer),
+      receiptPrinterCategorySlips: Boolean(saved.receiptPrinterCategorySlips),
+      receiptPrinterCategorySlipCodes: saved.receiptPrinterCategorySlipCodes ?? [],
     });
   }, [settings]);
 
@@ -413,7 +422,25 @@ export function OperationsTab() {
                 disabled={disabled}
                 onChange={(v) => setPrinter((prev) => ({ ...prev, receiptPrinterOpenDrawer: v }))}
               />
+              <Toggle
+                label={t('printer.categorySlips')}
+                description={t('printer.categorySlipsDesc')}
+                checked={printer.receiptPrinterCategorySlips}
+                disabled={disabled}
+                onChange={(v) =>
+                  setPrinter((prev) => ({ ...prev, receiptPrinterCategorySlips: v }))
+                }
+              />
             </div>
+            {printer.receiptPrinterCategorySlips ? (
+              <CategorySlipPicker
+                codes={printer.receiptPrinterCategorySlipCodes}
+                disabled={disabled}
+                onChange={(codes) =>
+                  setPrinter((prev) => ({ ...prev, receiptPrinterCategorySlipCodes: codes }))
+                }
+              />
+            ) : null}
           </>
         ) : null}
       </section>

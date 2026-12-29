@@ -354,6 +354,10 @@ model RestaurantSettings {
   receiptPrinterAutoPrint        Boolean @default(false) @map("receipt_printer_auto_print")
   receiptPrinterCutPaper         Boolean @default(true) @map("receipt_printer_cut_paper")
   receiptPrinterOpenDrawer       Boolean @default(false) @map("receipt_printer_open_drawer")
+  // PRINT-2: one small slip per menu category after the receipt. Codes = which
+  // categories get a slip (MenuCategory.code, same across branches); empty = all.
+  receiptPrinterCategorySlips     Boolean  @default(false) @map("receipt_printer_category_slips")
+  receiptPrinterCategorySlipCodes String[] @default([]) @map("receipt_printer_category_slip_codes")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

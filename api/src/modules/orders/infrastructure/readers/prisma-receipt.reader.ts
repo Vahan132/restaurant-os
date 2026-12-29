@@ -1,6 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../shared/infrastructure/prisma/prisma.service';
-import { ReceiptMeta, ReceiptReader } from '../../application/ports/receipt-reader.port';
+import {
+  ReceiptItemCategory,
+  ReceiptMeta,
+  ReceiptReader,
+} from '../../application/ports/receipt-reader.port';
 
 /** Reads receipt header/footer/name fields (restaurant + settings + waiter + table). */
 @Injectable()
@@ -31,5 +35,25 @@ export class PrismaReceiptReader implements ReceiptReader {
       servedByName: waiter?.fullName ?? null,
       tableName: table?.name ?? null,
     };
+  }
+
+  async itemCategories(
+    restaurantId: string,
+    menuItemIds: string[],
+  ): Promise<Map<string, ReceiptItemCategory>> {
+    const ids = [...new Set(menuItemIds)];
+    if (ids.length === 0) return new Map();
+    // Deleted items/categories still resolve: the slip must print for what was sold.
+    const rows = await this.prisma.menuItem.findMany({
+      where: { restaurantId, id: { in: ids } },
+      select: { id: true, category: { select: { code: true, name: true, nameHy: true } } },
+    });
+    // The printed receipt is always Armenian, so prefer the Armenian name.
+    return new Map(
+      rows.map((r) => [
+        r.id,
+        { code: r.category.code, name: r.category.nameHy?.trim() || r.category.name },
+      ]),
+    );
   }
 }

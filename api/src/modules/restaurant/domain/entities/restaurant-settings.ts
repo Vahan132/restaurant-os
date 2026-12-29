@@ -17,6 +17,7 @@ export const RECEIPT_PRINTER_CONNECTIONS = ['USB', 'SERIAL', 'AGENT'] as const;
 export type ReceiptPrinterConnection = (typeof RECEIPT_PRINTER_CONNECTIONS)[number];
 export const RECEIPT_PRINTER_PAPER_WIDTHS_MM = [58, 80] as const;
 export const RECEIPT_PRINTER_BAUD_RATES = [9600, 19200, 38400, 57600, 115200] as const;
+export const MAX_CATEGORY_SLIP_CODES = 200;
 
 export interface RestaurantSettingsProps {
   restaurantId: string;
@@ -60,6 +61,13 @@ export interface RestaurantSettingsProps {
   receiptPrinterCutPaper: boolean;
   /** Kick the cash drawer when a receipt with a cash payment prints. */
   receiptPrinterOpenDrawer: boolean;
+  /**
+   * PRINT-2: after the receipt, print one small slip per menu category — the
+   * customer hands each slip over to collect that part of the order.
+   */
+  receiptPrinterCategorySlips: boolean;
+  /** MenuCategory codes that get a slip (same across branches). Empty = all. */
+  receiptPrinterCategorySlipCodes: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -92,6 +100,8 @@ export interface UpdateRestaurantSettingsInput {
   receiptPrinterAutoPrint?: boolean;
   receiptPrinterCutPaper?: boolean;
   receiptPrinterOpenDrawer?: boolean;
+  receiptPrinterCategorySlips?: boolean;
+  receiptPrinterCategorySlipCodes?: string[];
 }
 
 /** RestaurantSettings aggregate (1:1 with Restaurant). Rates are basis points. */
@@ -186,6 +196,15 @@ export class RestaurantSettings extends AggregateRoot<string> {
       this.props.receiptPrinterCutPaper = input.receiptPrinterCutPaper;
     if (input.receiptPrinterOpenDrawer !== undefined)
       this.props.receiptPrinterOpenDrawer = input.receiptPrinterOpenDrawer;
+    if (input.receiptPrinterCategorySlips !== undefined)
+      this.props.receiptPrinterCategorySlips = input.receiptPrinterCategorySlips;
+    if (input.receiptPrinterCategorySlipCodes !== undefined) {
+      const codes = input.receiptPrinterCategorySlipCodes.map((c) => c.trim());
+      if (codes.length > MAX_CATEGORY_SLIP_CODES || codes.some((c) => !c)) {
+        throw new InvalidReceiptPrinterConfigError('receiptPrinterCategorySlipCodes');
+      }
+      this.props.receiptPrinterCategorySlipCodes = [...new Set(codes)];
+    }
     // Keep stored state honest: customer ordering requires the public QR menu.
     if (this.props.enableCustomerOrdering && !this.props.enableQrMenu) {
       this.props.enableCustomerOrdering = false;

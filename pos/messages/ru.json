@@ -358,6 +358,7 @@
     }
   },
   "receipt": {
+    "printSlips": "Печать талонов по категориям ({count})",
     "orderNumber": "Заказ",
     "table": "Стол",
     "servedBy": "Обслужил",

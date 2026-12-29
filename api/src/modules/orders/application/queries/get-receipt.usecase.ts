@@ -27,7 +27,13 @@ export class GetReceiptUseCase implements UseCase<GetReceiptInput, ReceiptRespon
     if (!order) {
       throw OrderNotFound();
     }
-    const meta = await this.receipts.get(input.restaurantId, order.waiterId, order.tableId);
-    return ReceiptResponse.build(order, meta);
+    const [meta, categories] = await Promise.all([
+      this.receipts.get(input.restaurantId, order.waiterId, order.tableId),
+      this.receipts.itemCategories(
+        input.restaurantId,
+        order.items.map((i) => i.menuItemId),
+      ),
+    ]);
+    return ReceiptResponse.build(order, meta, categories);
   }
 }

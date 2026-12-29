@@ -66,6 +66,9 @@ export class RestaurantSettingsResponse {
   @ApiProperty() receiptPrinterAutoPrint!: boolean;
   @ApiProperty() receiptPrinterCutPaper!: boolean;
   @ApiProperty() receiptPrinterOpenDrawer!: boolean;
+  @ApiProperty() receiptPrinterCategorySlips!: boolean;
+  @ApiProperty({ type: [String], description: 'Menu category codes; empty = all categories.' })
+  receiptPrinterCategorySlipCodes!: string[];
 
   static from(s: RestaurantSettings): RestaurantSettingsResponse {
     const p = s.snapshot;
@@ -98,6 +101,8 @@ export class RestaurantSettingsResponse {
       receiptPrinterAutoPrint: p.receiptPrinterAutoPrint,
       receiptPrinterCutPaper: p.receiptPrinterCutPaper,
       receiptPrinterOpenDrawer: p.receiptPrinterOpenDrawer,
+      receiptPrinterCategorySlips: p.receiptPrinterCategorySlips,
+      receiptPrinterCategorySlipCodes: p.receiptPrinterCategorySlipCodes,
     };
   }
 }
