@@ -8,6 +8,7 @@
 export const AGENT_URL = 'http://127.0.0.1:17777';
 
 export const AGENT_INSTALL_COMMAND =
+  '[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; ' +
   'irm https://raw.githubusercontent.com/Vahan132/restaurant-os-hub/main/install-print-agent.ps1 | iex';
 
 /** Public page with the installer files (double-click install-print-agent.bat). */

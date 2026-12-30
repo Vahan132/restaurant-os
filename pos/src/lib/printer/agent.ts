@@ -11,6 +11,7 @@ export const AGENT_URL = 'http://127.0.0.1:17777';
 
 /** One-line install command shown to whoever sets the till up. */
 export const AGENT_INSTALL_COMMAND =
+  '[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; ' +
   'irm https://raw.githubusercontent.com/Vahan132/restaurant-os-hub/main/install-print-agent.ps1 | iex';
 
 export type AgentMode = 'raw' | 'driver';

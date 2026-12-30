@@ -8,6 +8,9 @@ const basePath = '/admin';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // HUB-NATIVE: the Windows (no-Docker) hub bundle builds a self-contained
+  // server (api/windows-native/build-bundle.ps1). Every other build is unchanged.
+  output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined,
   basePath,
   assetPrefix: basePath,
   // Expose the basePath to client code so non-React hard redirects (e.g. the
