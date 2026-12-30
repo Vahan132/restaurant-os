@@ -4,6 +4,19 @@ import { ProvisionHubFile } from './dto/provision.dto';
 const HUB_COMPOSE_URL =
   'https://raw.githubusercontent.com/Vahan132/restaurant-os-hub/main/docker-compose.edge.yml';
 
+/** HUB-NATIVE: the no-Docker Windows installer, mirrored to the same public repo. */
+const HUB_NATIVE_INSTALLER = 'install-hub-native.ps1';
+const HUB_NATIVE_INSTALLER_URL = `https://raw.githubusercontent.com/Vahan132/restaurant-os-hub/main/${HUB_NATIVE_INSTALLER}`;
+
+/**
+ * How the hub is set up on the computer:
+ *  - `docker`: run/update scripts around docker compose (Windows, Mac, Linux).
+ *  - `native`: Windows only, no Docker - one installer that sets everything up
+ *    (see api/windows-native/README.md). For PCs that cannot run Docker Desktop.
+ */
+export const HUB_SETUPS = ['docker', 'native'] as const;
+export type HubSetup = (typeof HUB_SETUPS)[number];
+
 export interface HubBundleInput {
   organizationId: string;
   restaurantId: string;
@@ -21,6 +34,8 @@ export interface HubBundleInput {
   consumerRefresh: string;
   posDeviceSecret: string;
   kdsDeviceSecret: string;
+  /** Default `docker`. */
+  setup?: HubSetup;
 }
 
 /**
@@ -87,6 +102,13 @@ export function buildHubBundle(input: HubBundleInput): ProvisionHubFile[] {
     'EDGE_SEED=false',
     '',
   ].join('\n');
+
+  if (input.setup === 'native') {
+    return [
+      { path: '.env.edge', content: envEdge },
+      { path: 'install.cmd', content: buildNativeInstallCmd() },
+    ];
+  }
 
   const composeFetchCmd = `curl -fsSL -o docker-compose.edge.yml ${HUB_COMPOSE_URL}`;
 
@@ -168,4 +190,45 @@ export function buildHubBundle(input: HubBundleInput): ProvisionHubFile[] {
     { path: 'update.cmd', content: updateCmd },
     { path: 'update.sh', content: updateSh },
   ];
+}
+
+/**
+ * HUB-NATIVE: the ONE file the operator double-clicks. It fetches the current
+ * no-Docker installer next to itself and runs it; the installer finds the
+ * `.env.edge` of this package in the same folder, so the hub comes up already
+ * paired. Re-running it repairs / updates the installation. If the download
+ * fails (no internet) an installer already in the folder is used, which is also
+ * how an offline install works: copy the installer and the hub bundle files into
+ * this folder first.
+ *
+ * No parenthesised blocks on purpose: the PowerShell one-liner contains `)`.
+ */
+function buildNativeInstallCmd(): string {
+  // TLS 1.2 first: old Windows 10 builds default to TLS 1.0, which GitHub refuses.
+  const fetch =
+    'powershell -NoProfile -ExecutionPolicy Bypass -Command ' +
+    '"[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; ' +
+    `(New-Object Net.WebClient).DownloadFile('${HUB_NATIVE_INSTALLER_URL}', '${HUB_NATIVE_INSTALLER}.new')"`;
+  return [
+    '@echo off',
+    'setlocal',
+    'cd /d "%~dp0"',
+    'echo Restaurant OS hub - setting up this computer (Docker is not needed)...',
+    'echo.',
+    `del "${HUB_NATIVE_INSTALLER}.new" >nul 2>nul`,
+    fetch,
+    'if errorlevel 1 goto nodownload',
+    `move /y "${HUB_NATIVE_INSTALLER}.new" "${HUB_NATIVE_INSTALLER}" >nul`,
+    'goto run',
+    ':nodownload',
+    `del "${HUB_NATIVE_INSTALLER}.new" >nul 2>nul`,
+    `if exist "${HUB_NATIVE_INSTALLER}" goto run`,
+    'echo Could not download the installer. Check the internet connection and run this file again.',
+    'pause',
+    'exit /b 1',
+    ':run',
+    'echo Windows will ask for permission once - choose Yes.',
+    `powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0${HUB_NATIVE_INSTALLER}"`,
+    '',
+  ].join('\r\n');
 }

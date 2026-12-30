@@ -24,11 +24,18 @@ interface ProvisionResponse {
   files: ProvisionFile[];
 }
 
+/** How the hub is set up on its computer (api: HUB_SETUPS in hub-bundle.builder.ts). */
+type HubSetup = 'docker' | 'native';
+
 /**
  * Self-service hub provisioning: pick a branch + name, and download a ready-to-run
  * package (filled .env.edge + run scripts). The operator unzips and runs it once —
  * the hub boots already paired and every device it serves is accepted with no
  * enrollment. No codes, no copy/paste, no file editing.
+ *
+ * Two setups: `docker` (run.cmd / run.sh around Docker) and `native` (HUB-NATIVE —
+ * Windows without Docker: one install.cmd that sets everything up, for PCs that
+ * cannot run Docker Desktop).
  */
 export function DownloadHubModal({
   onClose,
@@ -43,6 +50,7 @@ export function DownloadHubModal({
 
   const [branchId, setBranchId] = useState(activeBranchId ?? accessibleBranches[0]?.id ?? '');
   const [name, setName] = useState('');
+  const [setup, setSetup] = useState<HubSetup>('docker');
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
 
@@ -64,7 +72,7 @@ export function DownloadHubModal({
         url: '/edge-nodes/provision',
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        data: { branchId, name: name.trim(), cloudUrl },
+        data: { branchId, name: name.trim(), cloudUrl, setup },
       });
       const blob = makeStoreZip(res.files);
       const url = URL.createObjectURL(blob);
@@ -124,14 +132,43 @@ export function DownloadHubModal({
             autoFocus
           />
         </Field>
+        <Field label={t('setupType')}>
+          <div className="space-y-2">
+            {(['docker', 'native'] as const).map((option) => (
+              <label
+                key={option}
+                className={`flex cursor-pointer items-start gap-2 rounded-md border px-3 py-2 ${
+                  setup === option ? 'border-gray-900 bg-gray-50' : 'border-gray-200'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="hub-setup"
+                  className="mt-1"
+                  checked={setup === option}
+                  onChange={() => setSetup(option)}
+                  data-testid={`hub-setup-${option}`}
+                />
+                <span>
+                  <span className="block text-sm font-medium text-gray-900">
+                    {t(option === 'docker' ? 'setupDocker' : 'setupNative')}
+                  </span>
+                  <span className="block text-xs text-gray-500">
+                    {t(option === 'docker' ? 'setupDockerHint' : 'setupNativeHint')}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </Field>
         <div className="space-y-2 rounded-md border border-gray-200 bg-gray-50 px-3 py-3">
           <span className="block text-sm font-medium text-gray-700">
             {t('instructionsTitle')}
           </span>
           <ol className="list-decimal space-y-1 pl-5 text-sm text-gray-600">
             <li>{t('dlStep1')}</li>
-            <li>{t('dlStep2')}</li>
-            <li>{t('dlStep3')}</li>
+            <li>{t(setup === 'native' ? 'dlStep2Native' : 'dlStep2')}</li>
+            <li>{t(setup === 'native' ? 'dlStep3Native' : 'dlStep3')}</li>
           </ol>
         </div>
       </div>

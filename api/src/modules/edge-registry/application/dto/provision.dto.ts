@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsIn, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { HUB_SETUPS, HubSetup } from '../hub-bundle.builder';
 
 /** POST /edge-nodes/provision body (restaurant-admin, EDGE_MANAGE). */
 export class ProvisionHubDto {
@@ -23,6 +24,16 @@ export class ProvisionHubDto {
   @IsString()
   @MaxLength(2048)
   cloudUrl?: string;
+
+  @ApiPropertyOptional({
+    enum: HUB_SETUPS,
+    description:
+      'How the hub is set up: `docker` (default; run scripts around docker compose) ' +
+      'or `native` (Windows only, no Docker; one installer).',
+  })
+  @IsOptional()
+  @IsIn(HUB_SETUPS)
+  setup?: HubSetup;
 }
 
 export class ProvisionHubFile {

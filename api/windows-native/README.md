@@ -17,7 +17,7 @@ Operator guide: [`../windows/EDGE_HUB_WINDOWS_NATIVE_GUIDE.md`](../windows/EDGE_
 | `admin` / `pos` / `kds` containers | Next.js standalone servers, bound to 127.0.0.1                |
 | `proxy` (nginx) container          | `hub/proxy.cjs` — same routes as `api/edge-proxy/nginx.conf`  |
 | `updater` container                | the supervisor's updater + `hub-run.ps1` rollback             |
-| `restart: unless-stopped`          | scheduled task `RestaurantOS Hub` (at boot, LOCAL SERVICE)    |
+| `restart: unless-stopped`          | scheduled task `RestaurantOS Hub` (at boot + 5-minute watchdog, LOCAL SERVICE) |
 | `edge_data` volume (`/data`)       | `C:\RestaurantOS\data\edge`                                   |
 
 The API's environment is **generated from the compose file**: the build copies the
@@ -25,6 +25,11 @@ The API's environment is **generated from the compose file**: the build copies t
 supervisor resolves it against `.env.edge` the way compose would. Add a variable to
 the compose file and the native hub gets it too. Only three values differ natively:
 `DATABASE_URL`, `EDGE_IDENTITY_PATH` and `MEDIA_DEV_DIR`.
+
+The dashboard offers both setups (Hubs → Download hub package): `setup: 'native'`
+on `POST /edge-nodes/provision` returns the pre-paired `.env.edge` plus one
+`install.cmd` that fetches and runs `install-hub-native.ps1`
+(`hub-bundle.builder.ts`).
 
 If you change the routes in `api/edge-proxy/nginx.conf`, change `hub/proxy.cjs`
 (and its test) to match.
