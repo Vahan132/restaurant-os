@@ -85,6 +85,7 @@ try {
   Write-Host '== installed the way it should be ==' -ForegroundColor Cyan
   $task = Get-ScheduledTask -TaskName 'RestaurantOS Hub' -ErrorAction SilentlyContinue
   Assert-That ($null -ne $task -and [string]$task.State -eq 'Running') 'boot task is registered and running'
+  Assert-That ($null -ne $task -and @($task.Triggers).Count -eq 2) 'boot task has its boot trigger and its 5-minute watchdog'
   $service = Get-Service -Name 'RestaurantOSPostgres' -ErrorAction SilentlyContinue
   Assert-That ($null -ne $service -and $service.Status -eq 'Running' -and $service.StartType -eq 'Automatic') 'database service runs and starts with Windows'
   $envText = Get-Content -Path (Join-Path $InstallDir '.env.edge') -Raw

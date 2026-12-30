@@ -82,7 +82,8 @@ export class EdgeNodesController {
   @ApiOperation({
     summary:
       'Provision a hub for a branch: register the node and return a ready-to-run ' +
-      'bundle (filled .env.edge + run scripts). Secrets are shown ONCE.',
+      'bundle (filled .env.edge + run scripts, or the no-Docker Windows installer ' +
+      'when `setup` is `native`). Secrets are shown ONCE.',
   })
   @ApiCreatedResponse({ type: ProvisionHubResponse })
   async provision(
@@ -114,6 +115,7 @@ export class EdgeNodesController {
       consumerRefresh: secret(),
       posDeviceSecret: secret(),
       kdsDeviceSecret: secret(),
+      setup: dto.setup,
     });
     const safe = dto.name.replace(/[^a-zA-Z0-9-_]+/g, '-').toLowerCase() || 'hub';
     return {
